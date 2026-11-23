@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 920" width="800" height="920">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="goldLaurelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+
+    <linearGradient id="greenBannerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="50%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+
+    <linearGradient id="crownPurpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="60%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+
+    <linearGradient id="torchFireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="85%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+
+    <linearGradient id="torchBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="40%" stop-color="#d97706"/>
+      <stop offset="70%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+
+    <linearGradient id="pencilShaft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+
+    <!-- Clip path for Shield Interior -->
+    <!-- Shield Outline: Top peaks at (220, 140) and (580, 140), dipping to (400, 175) in center.
+         Sides flare to (595, 360) and (205, 360), curving down to point at (400, 670). -->
+    <clipPath id="shieldClip">
+      <path d="M 220 145 C 270 168 335 178 400 178 C 465 178 530 168 580 145 C 595 240 600 340 575 440 C 545 540 480 620 400 670 C 320 620 255 540 225 440 C 200 340 205 240 220 145 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Filter Drop Shadow for Crest -->
+  <filter id="crestShadow" x="-10%" y="-10%" width="120%" height="120%">
+    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.18"/>
+  </filter>
+
+  <g id="full-crest" filter="url(#crestShadow)">
+
+    <!-- ========================================== -->
+    <!-- 1. TOP HEADER TEXT                         -->
+    <!-- ========================================== -->
+    <text x="400" y="85" text-anchor="middle"
+          font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+          font-weight="900" font-size="31" letter-spacing="1.8" fill="#14532d">
+      JULITOLA INTERNATIONAL SCHOOLS
+    </text>
+
+    <!-- ========================================== -->
+    <!-- 2. GOLDEN LAUREL WREATH (Both sides)       -->
+    <!-- ========================================== -->
+    <g id="laurel-wreath" fill="url(#goldLaurelGrad)" stroke="#b45309" stroke-width="1.5">
+      <!-- Left Laurel Branch -->
+      <!-- Stem -->
+      <path d="M 400 705 C 330 705 200 660 145 530 C 105 430 115 310 170 230"
+            fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <!-- Left Leaves -->
+      <path d="M 170 230 C 150 215 135 220 130 240 C 135 260 160 250 170 230 Z"/>
+      <path d="M 148 270 C 120 265 105 280 110 300 C 125 310 145 290 148 270 Z"/>
+      <path d="M 180 280 C 165 295 160 315 175 325 C 195 325 195 300 180 280 Z"/>
+      <path d="M 130 325 C 100 330 90 350 100 370 C 118 375 135 350 130 325 Z"/>
+      <path d="M 165 340 C 150 360 150 380 168 390 C 185 385 185 360 165 340 Z"/>
+      <path d="M 120 385 C 92 400 88 425 102 442 C 122 442 135 415 120 385 Z"/>
+      <path d="M 158 405 C 148 430 152 450 172 455 C 188 445 182 420 158 405 Z"/>
+      <path d="M 125 455 C 100 475 105 505 122 518 C 140 512 148 485 125 455 Z"/>
+      <path d="M 165 470 C 160 495 170 515 190 518 C 205 505 195 480 165 470 Z"/>
+      <path d="M 145 528 C 130 555 140 580 160 590 C 178 580 178 555 145 528 Z"/>
+      <path d="M 188 538 C 190 565 205 580 225 578 C 235 560 225 540 188 538 Z"/>
+      <path d="M 180 600 C 175 628 195 648 218 648 C 230 635 225 610 180 600 Z"/>
+      <path d="M 230 605 C 240 630 260 642 278 635 C 285 618 268 600 230 605 Z"/>
+      <path d="M 240 660 C 248 682 275 695 295 688 C 302 670 282 655 240 660 Z"/>
+      <path d="M 300 658 C 318 678 340 682 355 670 C 355 655 332 645 300 658 Z"/>
+
+      <!-- Right Laurel Branch (Mirrored) -->
+      <!-- Stem -->
+      <path d="M 400 705 C 470 705 600 660 655 530 C 695 430 685 310 630 230"
+            fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <!-- Right Leaves -->
+      <path d="M 630 230 C 650 215 665 220 670 240 C 665 260 640 250 630 230 Z"/>
+      <path d="M 652 270 C 680 265 695 280 690 300 C 675 310 655 290 652 270 Z"/>
+      <path d="M 620 280 C 635 295 640 315 625 325 C 605 325 605 300 620 280 Z"/>
+      <path d="M 670 325 C 700 330 710 350 700 370 C 682 375 665 350 670 325 Z"/>
+      <path d="M 635 340 C 650 360 650 380 632 390 C 615 385 615 360 635 340 Z"/>
+      <path d="M 680 385 C 708 400 712 425 698 442 C 678 442 665 415 680 385 Z"/>
+      <path d="M 642 405 C 652 430 648 450 628 455 C 612 445 618 420 642 405 Z"/>
+      <path d="M 675 455 C 700 475 695 505 678 518 C 660 512 652 485 675 455 Z"/>
+      <path d="M 635 470 C 640 495 630 515 610 518 C 595 505 605 480 635 470 Z"/>
+      <path d="M 655 528 C 670 555 660 580 640 590 C 622 580 622 555 655 528 Z"/>
+      <path d="M 612 538 C 610 565 595 580 575 578 C 565 560 575 540 612 538 Z"/>
+      <path d="M 620 600 C 625 628 605 648 582 648 C 570 635 575 610 620 600 Z"/>
+      <path d="M 570 605 C 560 630 540 642 522 635 C 515 618 532 600 570 605 Z"/>
+      <path d="M 560 660 C 552 682 525 695 505 688 C 498 670 518 655 560 660 Z"/>
+      <path d="M 500 658 C 482 678 460 682 445 670 C 445 655 468 645 500 658 Z"/>
+
+      <!-- Stem Crossed Knot at Base -->
+      <path d="M 370 710 C 390 702 410 702 430 710 C 440 718 430 728 415 726 C 400 724 390 726 385 728 Z" fill="#d97706"/>
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 3. HERALDIC SHIELD (Base & Quadrants)      -->
+    <!-- ========================================== -->
+
+    <!-- Outer Green Border Layer -->
+    <path d="M 220 145 C 270 168 335 178 400 178 C 465 178 530 168 580 145 C 595 240 600 340 575 440 C 545 540 480 620 400 670 C 320 620 255 540 225 440 C 200 340 205 240 220 145 Z"
+          fill="#ffffff" stroke="#16a34a" stroke-width="8" stroke-linejoin="round"/>
+
+    <!-- Inner Shield Quadrant Content (Clipped) -->
+    <g clip-path="url(#shieldClip)">
+      <!-- Quadrant 1 (Top-Left): Light Green Background -->
+      <rect x="200" y="140" width="200" height="270" fill="#84cc16"/>
+
+      <!-- Quadrant 2 (Top-Right): Clean White Background -->
+      <rect x="400" y="140" width="210" height="270" fill="#ffffff"/>
+
+      <!-- Quadrant 3 (Bottom-Left): Clean White Background -->
+      <rect x="200" y="410" width="200" height="280" fill="#ffffff"/>
+
+      <!-- Quadrant 4 (Bottom-Right): Light Green Background -->
+      <rect x="400" y="410" width="210" height="280" fill="#84cc16"/>
+
+      <!-- Divider Cross (Dark Green Border) -->
+      <line x1="400" y1="140" x2="400" y2="680" stroke="#15803d" stroke-width="5"/>
+      <line x1="200" y1="410" x2="600" y2="410" stroke="#15803d" stroke-width="5"/>
+
+      <!-- ========================================================= -->
+      <!-- QUADRANT 1 CONTENT: REGAL PURPLE CROWN                    -->
+      <!-- ========================================================= -->
+      <g id="crown-icon" transform="translate(305, 290)">
+        <!-- Crown Shadow -->
+        <path d="M -56 22 L 56 22 L 48 28 L -48 28 Z" fill="#4c1d95" opacity="0.3"/>
+        <!-- Crown Base Band -->
+        <rect x="-52" y="12" width="104" height="12" rx="3" fill="#6b21a8" stroke="#4c1d95" stroke-width="2"/>
+        <!-- Crown Gold Band Trim -->
+        <rect x="-48" y="15" width="96" height="5" rx="1.5" fill="#facc15"/>
+        <!-- Jewels on Base Band -->
+        <circle cx="-32" cy="17.5" r="2.5" fill="#ef4444"/>
+        <circle cx="-16" cy="17.5" r="2.5" fill="#3b82f6"/>
+        <circle cx="0" cy="17.5" r="3" fill="#10b981"/>
+        <circle cx="16" cy="17.5" r="2.5" fill="#3b82f6"/>
+        <circle cx="32" cy="17.5" r="2.5" fill="#ef4444"/>
+        <!-- Crown 5 Peaks -->
+        <path d="M -50 12
+                 L -58 -18
+                 L -28 0
+                 L 0 -34
+                 L 28 0
+                 L 58 -18
+                 L 50 12 Z"
+              fill="url(#crownPurpleGrad)" stroke="#4c1d95" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Crown Tip Pearls -->
+        <circle cx="-58" cy="-18" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        <circle cx="-28" cy="0" r="3.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        <circle cx="0" cy="-34" r="5" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        <circle cx="28" cy="0" r="3.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        <circle cx="58" cy="-18" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+      </g>
+
+      <!-- ========================================================= -->
+      <!-- QUADRANT 2 CONTENT: TWO DANCING / PLAYING CHILDREN        -->
+      <!-- ========================================================= -->
+      <g id="dancing-children" transform="translate(500, 290)">
+        <!-- Small Grass Turf at feet -->
+        <path d="M -60 70 Q 0 65 60 70 Q 0 74 -60 70 Z" fill="#15803d" opacity="0.3"/>
+        <path d="M -50 68 L -48 60 L -45 68 M -30 68 L -27 58 L -24 68 M 20 68 L 23 59 L 26 68 M 42 68 L 45 61 L 48 68"
+              stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- GIRL (Left Child Silhouette) -->
+        <!-- Head & Pigtails -->
+        <circle cx="-28" cy="-28" r="11" fill="#18181b"/>
+        <!-- Left Pigtail Ribbon -->
+        <path d="M -37 -32 C -46 -38 -48 -28 -42 -22 C -37 -24 -36 -28 -37 -32 Z" fill="#18181b"/>
+        <!-- Right Pigtail Ribbon -->
+        <path d="M -19 -32 C -12 -38 -10 -28 -16 -22 C -20 -24 -20 -28 -19 -32 Z" fill="#18181b"/>
+        <!-- Torso & Flared Dress -->
+        <path d="M -34 -17 L -22 -17 L -14 26 L -44 26 Z" fill="#18181b"/>
+        <!-- Left Arm Raised Outward -->
+        <path d="M -34 -14 C -46 -10 -56 5 -54 18 C -51 18 -49 14 -44 2 C -41 -6 -36 -10 -34 -14 Z" fill="#18181b"/>
+        <!-- Right Arm Raised High Reaching Boy's Hand -->
+        <path d="M -22 -14 C -14 -22 -4 -32 4 -28 C 6 -24 -4 -16 -12 -8 Z" fill="#18181b"/>
+        <!-- Left Leg Running/Bending Back -->
+        <path d="M -36 26 C -40 38 -45 52 -40 58 C -36 60 -34 54 -32 46 L -30 26 Z" fill="#18181b"/>
+        <!-- Right Leg Stepping Down to Floor -->
+        <path d="M -22 26 C -20 38 -20 54 -22 66 C -18 67 -14 66 -16 58 C -16 48 -18 36 -20 26 Z" fill="#18181b"/>
+
+        <!-- BOY (Right Child Silhouette) -->
+        <!-- Head & Short Hair -->
+        <circle cx="28" cy="-28" r="11.5" fill="#18181b"/>
+        <!-- Torso T-shirt -->
+        <path d="M 18 -17 L 38 -17 L 37 12 L 19 12 Z" fill="#18181b"/>
+        <!-- Shorts -->
+        <path d="M 18 12 L 38 12 L 40 34 L 30 34 L 28 20 L 26 34 L 16 34 Z" fill="#18181b"/>
+        <!-- Left Arm Reaching High Clasping Girl's Hand -->
+        <path d="M 18 -14 C 12 -22 2 -32 -4 -28 C -6 -24 4 -16 12 -8 Z" fill="#18181b"/>
+        <!-- Hand Clasp Connection Point Highlight -->
+        <circle cx="0" cy="-28" r="4.5" fill="#18181b"/>
+        <!-- Right Arm Swung Back Energetically -->
+        <path d="M 38 -14 C 48 -8 58 4 58 18 C 54 18 50 12 44 2 C 40 -6 38 -10 38 -14 Z" fill="#18181b"/>
+        <!-- Left Leg Stepping Down Forward -->
+        <path d="M 20 34 C 20 44 21 56 22 66 C 26 66 28 65 27 56 L 26 34 Z" fill="#18181b"/>
+        <!-- Right Leg Kicking/Jumping Upward Backwards -->
+        <path d="M 36 34 C 42 44 50 52 56 50 C 58 46 52 40 44 34 Z" fill="#18181b"/>
+      </g>
+
+      <!-- ========================================================= -->
+      <!-- QUADRANT 3 CONTENT: DETAILED DOWNWARD DIAGONAL PENCIL     -->
+      <!-- ========================================================= -->
+      <g id="pencil-icon" transform="translate(305, 525) rotate(-38)">
+        <!-- Eraser at top -->
+        <path d="M -11 -70 C -11 -78 11 -78 11 -70 L 11 -58 L -11 -58 Z" fill="#f43f5e" stroke="#be123c" stroke-width="1.5"/>
+        <!-- Metal Ferrule band with crimp lines -->
+        <rect x="-11.5" y="-58" width="23" height="16" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="-11.5" y1="-53" x2="11.5" y2="-53" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="-11.5" y1="-47" x2="11.5" y2="-47" stroke="#94a3b8" stroke-width="1.2"/>
+
+        <!-- Hexagonal Pencil Wooden Body -->
+        <rect x="-11" y="-42" width="22" height="85" fill="url(#pencilShaft)" stroke="#b45309" stroke-width="1.5"/>
+        <!-- Body Facet Lines -->
+        <line x1="-3.5" y1="-42" x2="-3.5" y2="43" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="4" y1="-42" x2="4" y2="43" stroke="#d97706" stroke-width="2"/>
+
+        <!-- Sharpened Cone Wood Tip -->
+        <path d="M -11 43 L 11 43 L 0 72 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+        <path d="M -6 43 Q 0 49 6 43 L 0 72 Z" fill="#fde047"/>
+
+        <!-- Graphite Lead Point -->
+        <path d="M -3.5 63 L 3.5 63 L 0 72 Z" fill="#1e293b"/>
+      </g>
+
+      <!-- ========================================================= -->
+      <!-- QUADRANT 4 CONTENT: BURNING OLYMPIC TORCH                 -->
+      <!-- ========================================================= -->
+      <g id="torch-icon" transform="translate(495, 530)">
+        <!-- Torch Flames (Layered for depth & energy) -->
+        <!-- Outer Big Flame -->
+        <path d="M -3 -30
+                 C -18 -45 -26 -65 -12 -90
+                 C -6 -76 -2 -68 2 -60
+                 C 8 -80 20 -95 14 -115
+                 C 28 -85 24 -65 14 -48
+                 C 26 -58 32 -48 24 -30
+                 C 18 -15 0 -15 -3 -30 Z"
+              fill="url(#torchFireGrad)" opacity="0.95"/>
+        <!-- Inner Hot Core Flame -->
+        <path d="M -1 -30
+                 C -10 -42 -12 -58 -2 -72
+                 C 1 -62 4 -54 8 -46
+                 C 12 -62 16 -70 12 -82
+                 C 20 -60 16 -45 10 -35
+                 C 6 -20 0 -20 -1 -30 Z"
+              fill="#fef08a"/>
+
+        <!-- Torch Bowl / Chalice Top Rim -->
+        <ellipse cx="0" cy="-28" rx="22" ry="5" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+        <!-- Torch Bowl Flare Body -->
+        <path d="M -22 -28
+                 C -20 -10 -15 8 -9 20
+                 L 9 20
+                 C 15 8 20 -10 22 -28 Z"
+              fill="url(#torchBodyGrad)" stroke="#78350f" stroke-width="2"/>
+        <!-- Decorative Horizontal Ridges on Bowl -->
+        <line x1="-16" y1="-14" x2="16" y2="-14" stroke="#fde047" stroke-width="2" opacity="0.8"/>
+        <line x1="-12" y1="2" x2="12" y2="2" stroke="#b45309" stroke-width="2"/>
+
+        <!-- Torch Fluted Stem / Handle -->
+        <path d="M -9 20 L -6 65 L 6 65 L 9 20 Z" fill="url(#torchBodyGrad)" stroke="#78350f" stroke-width="2"/>
+        <!-- Vertical Fluting Highlights -->
+        <line x1="-2" y1="20" x2="-1.5" y2="65" stroke="#fde047" stroke-width="1.5" opacity="0.8"/>
+        <line x1="2" y1="20" x2="2.5" y2="65" stroke="#92400e" stroke-width="1.5"/>
+
+        <!-- Bottom Base Knob -->
+        <ellipse cx="0" cy="65" rx="8" ry="3.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+        <circle cx="0" cy="71" r="4" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- Outer Shield Inner Green Line for Crisp Definition -->
+    <path d="M 220 145 C 270 168 335 178 400 178 C 465 178 530 168 580 145 C 595 240 600 340 575 440 C 545 540 480 620 400 670 C 320 620 255 540 225 440 C 200 340 205 240 220 145 Z"
+          fill="none" stroke="#15803d" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- ========================================== -->
+    <!-- 4. BOTTOM GREEN MOTTO RIBBON BANNER       -->
+    <!-- ========================================== -->
+    <g id="motto-banner" transform="translate(0, 770)">
+      <!-- Ribbon Back Folds & Shadow Tails -->
+      <!-- Left Back Fold -->
+      <path d="M 120 40 L 70 15 L 75 75 L 120 50 Z" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+      <path d="M 70 15 L 45 42 L 75 75 Z" fill="#0f3d1e"/>
+      <!-- Right Back Fold -->
+      <path d="M 680 40 L 730 15 L 725 75 L 680 50 Z" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+      <path d="M 730 15 L 755 42 L 725 75 Z" fill="#0f3d1e"/>
+
+      <!-- Front Curved Banner Ribbon -->
+      <!-- Path curves gracefully upward in center under the shield -->
+      <path d="M 100 45
+               C 220 0 320 -12 400 -12
+               C 480 -12 580 0 700 45
+               C 690 95 680 98 670 95
+               C 560 52 470 42 400 42
+               C 330 42 240 52 130 95
+               C 120 98 110 95 100 45 Z"
+            fill="url(#greenBannerGrad)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Inner Golden Edge Stitch Lines -->
+      <path d="M 115 48 C 230 8 325 -4 400 -4 C 475 -4 570 8 685 48"
+            fill="none" stroke="#facc15" stroke-width="1.8" opacity="0.85"/>
+      <path d="M 142 88 C 245 48 330 40 400 40 C 470 40 555 48 658 88"
+            fill="none" stroke="#facc15" stroke-width="1.8" opacity="0.85"/>
+
+      <!-- Curved Text Path for Motto -->
+      <path id="mottoCurve" d="M 115 56 C 235 16 325 5 400 5 C 475 5 565 16 685 56" fill="none"/>
+
+      <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            font-weight="900" font-size="20.5" fill="#ffffff" letter-spacing="1.2">
+        <textPath href="#mottoCurve" startOffset="50%" text-anchor="middle">
+          LAYING THE FOUNDATION FOR A BRIGHTER FUTURE
+        </textPath>
+      </text>
+    </g>
+
+  </g>
+</svg>

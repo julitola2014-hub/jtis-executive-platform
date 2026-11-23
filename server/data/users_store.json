@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Oluwaseun Bamidele",
+    "role": "Executive Director",
+    "email": "director@julitola.edu.ng",
+    "phone": "+234 803 555 0100",
+    "title": "Executive Director",
+    "active": true,
+    "createdAt": "2026-10-23T10:13:13.996Z",
+    "updatedAt": "2026-10-29T10:00:00.000Z",
+    "department": "Administrative & Secretarial"
+  },
+  {
+    "name": "Mr. Ajayi J. Bamidele",
+    "role": "Chairman",
+    "email": "chairman@julitola.edu.ng",
+    "phone": "+234 803 200 1199",
+    "title": "Chairman, Board of Governors",
+    "active": true,
+    "createdAt": "2026-10-23T10:13:13.996Z",
+    "updatedAt": "2026-10-29T10:00:00.000Z",
+    "department": "Administrative & Secretarial"
+  },
+  {
+    "name": "Mrs. Folashade Bamidele",
+    "role": "Proprietress",
+    "email": "proprietress@julitola.edu.ng",
+    "phone": "+234 803 331 9922",
+    "title": "Proprietress & Trustee",
+    "active": true,
+    "createdAt": "2026-10-23T10:13:13.996Z",
+    "updatedAt": "2026-10-29T10:00:00.000Z",
+    "department": "Administrative & Secretarial"
+  }
+]

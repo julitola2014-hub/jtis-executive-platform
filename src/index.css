@@ -1,0 +1,805 @@
+@import "tailwindcss";
+@import "./PrintLayout.css";
+
+/* ==========================================================================
+   JTOS DESIGN SYSTEM  ·  "Crest & Campus"
+   Palette is lifted from the school crest: leaf-green shield, laurel gold →
+   ember gradient, plum crown. Every screen in the app already uses Tailwind
+   colour utilities, so remapping the tokens below re-skins the whole platform.
+   ========================================================================== */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Neutrals: ink with a faint leaf-green undertone (was cold slate) */
+  --color-slate-50: #f5f8f4;
+  --color-slate-100: #ebf1ea;
+  --color-slate-200: #dce5da;
+  --color-slate-300: #c2cfc0;
+  --color-slate-400: #93a592;
+  --color-slate-500: #6a7c6a;
+  --color-slate-600: #4f604f;
+  --color-slate-700: #3b4a3c;
+  --color-slate-800: #263328;
+  --color-slate-900: #14211a;
+  --color-slate-950: #0a140e;
+
+  /* Primary action colour: crown plum-violet (was indigo) */
+  --color-indigo-50: #f7f0ff;
+  --color-indigo-100: #eedcff;
+  --color-indigo-200: #ddbcff;
+  --color-indigo-300: #c78dfb;
+  --color-indigo-400: #ab5ff0;
+  --color-indigo-500: #9340e0;
+  --color-indigo-600: #7c2fc4;
+  --color-indigo-700: #6625a3;
+  --color-indigo-800: #521f82;
+  --color-indigo-900: #3f1a63;
+  --color-indigo-950: #260e40;
+
+  /* Success / "all clear": slightly cooler than the brand green so they never blur together */
+  --color-emerald-50: #ecfdf6;
+  --color-emerald-100: #d1fae8;
+  --color-emerald-200: #a6f3d2;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #12b886;
+  --color-emerald-600: #0a9a6e;
+  --color-emerald-700: #0a7b58;
+  --color-emerald-800: #0b6046;
+  --color-emerald-900: #0a4d3a;
+  --color-emerald-950: #042f23;
+
+  /* Laurel gold */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #dd8a06;
+  --color-amber-700: #b06a06;
+  --color-amber-800: #8f540c;
+  --color-amber-900: #75440f;
+
+  /* Brand scales (use as bg-leaf-600, text-leaf-800, from-forest-900 …) */
+  --color-leaf-50: #f0faf2;
+  --color-leaf-100: #d9f3de;
+  --color-leaf-200: #b4e7bf;
+  --color-leaf-300: #84d596;
+  --color-leaf-400: #4dbc67;
+  --color-leaf-500: #25a24a;
+  --color-leaf-600: #1a8438;
+  --color-leaf-700: #166830;
+  --color-leaf-800: #14522a;
+  --color-leaf-900: #0f3f22;
+  --color-leaf-950: #06261a;
+  --color-lime-crest: #8cc63f;
+  --color-gold-crest: #f7b32b;
+  --color-ember-crest: #ee6a2b;
+  --color-crown: #9b3d9a;
+  --color-forest: #0a3a26;
+  --color-forest-deep: #062a1b;
+
+  /* Softer, green-black tinted shadows */
+  --shadow-2xs: 0 1px 0 rgb(15 40 25 / 0.04);
+  --shadow-xs: 0 1px 2px rgb(15 40 25 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(15 40 25 / 0.05), 0 4px 10px -2px rgb(15 40 25 / 0.07);
+  --shadow-md: 0 2px 4px rgb(15 40 25 / 0.05), 0 10px 22px -6px rgb(15 40 25 / 0.12);
+  --shadow-lg: 0 4px 8px rgb(15 40 25 / 0.05), 0 18px 36px -10px rgb(15 40 25 / 0.18);
+  --shadow-xl: 0 8px 16px rgb(15 40 25 / 0.06), 0 28px 56px -14px rgb(15 40 25 / 0.24);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-sheen: sheen 5.5s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes sheen {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    55%, 100% { transform: translateX(260%) skewX(-18deg); }
+  }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(3%, -4%, 0) scale(1.08); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-slate-900);
+    background-color: #f3f7f1;
+    background-image:
+      radial-gradient(1000px 520px at 108% -10%, rgb(140 198 63 / 0.16), transparent 62%),
+      radial-gradient(820px 460px at -8% 6%, rgb(247 179 43 / 0.11), transparent 60%),
+      radial-gradient(900px 560px at 62% 118%, rgb(155 61 154 / 0.07), transparent 62%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headlines get a warmer, more institutional voice on screen only */
+  @media screen {
+    h1, h2 {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 650;
+      letter-spacing: -0.018em;
+    }
+  }
+
+  button, [role="button"], summary, select, label[for], input[type="checkbox"], input[type="radio"], input[type="file"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+
+  /* Tactile press feedback on every control */
+  button:not(:disabled):active, [role="button"]:active { transform: scale(0.985); }
+  button, a, [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+
+  ::selection { background: rgb(247 179 43 / 0.35); color: var(--color-slate-950); }
+
+  /* Quiet, tinted scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: var(--color-slate-300) transparent; }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
+  *::-webkit-scrollbar-thumb { background: var(--color-slate-300); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--color-slate-400); background-clip: content-box; border: 2px solid transparent; }
+
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* Glass surface used by the header and floating panels */
+  .jt-glass {
+    background: rgb(255 255 255 / 0.78);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+  }
+  /* The crest's laurel gradient, reusable as a hairline or accent */
+  .jt-crest-line { background: linear-gradient(90deg, #1a8438, #8cc63f 28%, #f7b32b 55%, #ee6a2b 78%, #9b3d9a); }
+  .jt-text-crest {
+    background: linear-gradient(100deg, #f7d46b, #f7b32b 45%, #ee8a2b);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  /* Route change: content eases in once per navigation */
+  .jt-page { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* Light sweep across hero banners */
+  .jt-sheen::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 38%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.14), transparent);
+    animation: sheen 5.5s ease-in-out infinite; pointer-events: none;
+  }
+  /* Forest sidebar scroll region */
+  .jt-side-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.16); }
+  .jt-side-scroll { scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+}
+
+@layer components {
+  /* Print-only blocks (letterheads) must not appear on screen */
+  @media screen {
+    .print-only, .print-only-inline, .print-only-flex { display: none; }
+  }
+  .jt-sidebar .jt-nav-active svg { color: #0a3a26 !important; }
+  .jt-side-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  /* ==========================================================================
+     EXECUTIVE SUMMARY A4 BOARD PRINT LAYOUT
+     Julitola International Schools Governance & Institutional Standards
+     ========================================================================== */
+
+  /* 1. Page Dimensions & Margins for Standard A4 Paper */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 15mm 12mm;
+  }
+
+  @page :first {
+    margin-top: 10mm;
+  }
+
+  /* 2. Color & Print Fidelity Engine */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. Base Document Architecture */
+  html,
+  body {
+    width: 100% !important;
+    min-width: 100% !important;
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 4. Reset Viewport & Layout Wrappers */
+  #root,
+  .min-h-screen,
+  main,
+  section,
+  article,
+  div {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .max-w-\[1600px\],
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-5xl,
+  .max-w-4xl,
+  .max-w-3xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 5. Visibility Controls: Hide Screen-Only & Interactive Elements */
+  .no-print,
+  nav,
+  aside,
+  header.no-print,
+  footer.no-print,
+  button,
+  [role="button"],
+  a[role="button"],
+  select,
+  input,
+  textarea,
+  .modal-backdrop,
+  .backdrop-blur-2xs,
+  .backdrop-blur-xs,
+  .fixed:not(.print-fixed):not(.print-executive-footer),
+  [role="dialog"],
+  .search-modal,
+  #assistant-root,
+  .animate-pulse,
+  .animate-spin,
+  .animate-bounce {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-inline {
+    display: inline-block !important;
+  }
+
+  .print-only-flex {
+    display: flex !important;
+  }
+
+  /* 6. Typography & Document Hierarchy for Board Presentations */
+  h1 {
+    font-size: 15pt !important;
+    font-weight: 800 !important;
+    color: #020617 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.2 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  h2 {
+    font-size: 12pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.25 !important;
+    margin-top: 8pt !important;
+    margin-bottom: 3pt !important;
+  }
+
+  h3 {
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    line-height: 1.3 !important;
+    margin-top: 6pt !important;
+    margin-bottom: 2pt !important;
+  }
+
+  h4, h5, h6 {
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+  }
+
+  p, li {
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #1e293b !important;
+  }
+
+  strong {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  /* Prevent Headings from Becoming Stranded (Orphan Prevention) */
+  h1, h2, h3, h4, h5, h6,
+  .section-title,
+  .card-header,
+  thead {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Prevent Awkward Page Splitting Inside Logical Units */
+  .break-inside-avoid,
+  .card,
+  .stat-card,
+  [class*="rounded-xl"],
+  [class*="rounded-2xl"],
+  [class*="rounded-lg"],
+  section,
+  figure,
+  blockquote,
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Page Break Utilities */
+  .print-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-break-after {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  /* 7. Executive Header & Document Metadata Banner */
+  .print-executive-header {
+    display: block !important;
+    margin-bottom: 12pt !important;
+    padding-bottom: 6pt !important;
+    border-bottom: 2pt solid #0f172a !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-board-classification {
+    display: inline-block !important;
+    font-size: 6.5pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #991b1b !important;
+    background-color: #fee2e2 !important;
+    border: 0.75pt solid #f87171 !important;
+    padding: 1.5pt 4.5pt !important;
+    border-radius: 2pt !important;
+  }
+
+  /* 8. Dashboard Metric Cards & KPI Grid Formatting */
+  .grid {
+    display: grid !important;
+    gap: 5pt !important;
+  }
+
+  /* 4-column metric layout fits A4 width cleanly without squeezing */
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-6 {
+    gap: 4pt !important;
+  }
+
+  /* StatCard and Metric Box Styling on Paper */
+  .stat-card,
+  div[class*="rounded-xl"][class*="border"],
+  div[class*="rounded-2xl"][class*="border"],
+  div[class*="rounded-lg"][class*="border"] {
+    background-color: #ffffff !important;
+    border: 0.75pt solid #cbd5e1 !important;
+    border-radius: 4pt !important;
+    box-shadow: none !important;
+    padding: 5pt 7pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Numeric KPI Metrics */
+  .text-xl,
+  .text-2xl,
+  .text-3xl {
+    font-size: 13pt !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    color: #0f172a !important;
+  }
+
+  .tabular-nums {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+    font-feature-settings: "tnum" on, "lnum" on !important;
+  }
+
+  /* Microcopy inside KPI Cards */
+  .text-\[10px\],
+  .text-\[11px\],
+  .text-xs {
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+  }
+
+  /* 9. Visual Distribution Charts & Progress Indicators */
+  /* Chart container formatting */
+  .chart-container,
+  div:has(> div > .h-2.w-full.bg-slate-100),
+  div:has(> .h-2.w-full.bg-slate-100),
+  div:has(> .h-1\.5.w-full.bg-slate-100) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 4pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  /* Progress Bar Track on A4 Paper */
+  .bg-slate-100.rounded-full,
+  .h-2.w-full.bg-slate-100,
+  .h-1\.5.w-full.bg-slate-100,
+  div[class*="h-2"][class*="bg-slate-100"],
+  div[class*="h-1.5"][class*="bg-slate-100"],
+  div[class*="rounded-full"][class*="bg-slate-100"],
+  div[class*="rounded-full"][class*="bg-slate-200"] {
+    background-color: #e2e8f0 !important;
+    border: 0.5pt solid #cbd5e1 !important;
+    height: 6pt !important;
+    min-height: 6pt !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  /* Progress Bar Filled Bars (Preserve Vivid Colors) */
+  .bg-emerald-500,
+  .bg-emerald-600 {
+    background-color: #059669 !important;
+    height: 100% !important;
+  }
+
+  .bg-blue-500,
+  .bg-blue-600 {
+    background-color: #2563eb !important;
+    height: 100% !important;
+  }
+
+  .bg-amber-400,
+  .bg-amber-500 {
+    background-color: #d97706 !important;
+    height: 100% !important;
+  }
+
+  .bg-rose-500,
+  .bg-rose-600 {
+    background-color: #dc2626 !important;
+    height: 100% !important;
+  }
+
+  .bg-purple-500,
+  .bg-purple-600 {
+    background-color: #7c3aed !important;
+    height: 100% !important;
+  }
+
+  .bg-indigo-500,
+  .bg-indigo-600 {
+    background-color: #4f46e5 !important;
+    height: 100% !important;
+  }
+
+  /* 10. Tables from Dashboard & Reports Sections */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 4pt 0 8pt 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+    border: 0.75pt solid #cbd5e1 !important;
+    break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    font-size: 7pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border: 0.75pt solid #cbd5e1 !important;
+    padding: 3.5pt 5pt !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+  }
+
+  td {
+    padding: 3.5pt 5pt !important;
+    border: 0.5pt solid #e2e8f0 !important;
+    color: #1e293b !important;
+    font-size: 7.5pt !important;
+    vertical-align: middle !important;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc !important;
+  }
+
+  /* Unwrap Text in Table Cells (No ellipsis truncation on board documents) */
+  td .line-clamp-1,
+  td .line-clamp-2,
+  td .truncate,
+  th .truncate {
+    display: block !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+  }
+
+  /* Hide interactive actions column inside table printouts */
+  td button,
+  th:last-child:has(button),
+  td:last-child:has(button),
+  td a.cursor-pointer {
+    display: none !important;
+  }
+
+  /* 11. Priority & Status Badges Formatting */
+  span[class*="rounded"][class*="border"],
+  span[class*="rounded-full"][class*="border"] {
+    display: inline-block !important;
+    font-size: 6.5pt !important;
+    font-weight: 700 !important;
+    padding: 1pt 3.5pt !important;
+    border-radius: 2pt !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Soft Tint Backgrounds for Executive Document Callouts */
+  .bg-rose-50,
+  .bg-rose-50\/60,
+  .bg-rose-50\/40,
+  .bg-rose-50\/20 {
+    background-color: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+  }
+
+  .bg-emerald-50,
+  .bg-emerald-50\/60,
+  .bg-emerald-50\/40 {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+  }
+
+  .bg-amber-50,
+  .bg-amber-50\/60,
+  .bg-amber-50\/40 {
+    background-color: #fffbeb !important;
+    border-color: #fde68a !important;
+  }
+
+  .bg-blue-50,
+  .bg-blue-50\/60,
+  .bg-blue-50\/40 {
+    background-color: #eff6ff !important;
+    border-color: #bfdbfe !important;
+  }
+
+  .bg-purple-50,
+  .bg-purple-50\/60,
+  .bg-purple-50\/40 {
+    background-color: #faf5ff !important;
+    border-color: #e9d5ff !important;
+  }
+
+  .bg-slate-50,
+  .bg-slate-50\/70,
+  .bg-slate-50\/80 {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  /* 12. Dual Apex Sign-off & Board Governance Signatures */
+  .executive-sign-off,
+  .pt-6.border-t-2.border-slate-200.grid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 14pt !important;
+    padding-top: 8pt !important;
+    border-top: 1.5pt solid #0f172a !important;
+  }
+
+  /* 13. Reports Modal Dossier Print Formatting */
+  .fixed.inset-0.z-50 {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .fixed.inset-0.z-50 > div {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 14. Running Board Docket Footer */
+  .print-executive-footer {
+    display: block !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    background-color: #ffffff !important;
+    padding-top: 3pt !important;
+    border-top: 0.5pt solid #cbd5e1 !important;
+    font-size: 7pt !important;
+    color: #64748b !important;
+    z-index: 1000 !important;
+  }
+
+  /* 15. Pure White Background Enforcement on Paper */
+  #root,
+  body,
+  html,
+  main,
+  div:not(.print-board-classification),
+  section,
+  article,
+  aside,
+  header,
+  footer,
+  .card,
+  .stat-card {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  /* 16. Non-Executive Staff Financial Masking Print Engine */
+  .non-executive-print-restricted .financial-restricted-section,
+  .non-executive-print-restricted [data-financial-section="true"],
+  .non-executive-print-restricted [data-financial="true"],
+  .non-executive-print-restricted .financial-metrics,
+  .non-executive-print-restricted .financial-card,
+  .non-executive-print-restricted .financial-table,
+  .non-executive-print-restricted .financial-column,
+  .non-executive-print-restricted .bursary-section,
+  .non-executive-print-restricted .print-executive-only,
+  .non-executive-print-restricted [data-tab="financial"],
+  .non-executive-print-restricted [data-tab="budget-requisitions"],
+  body.non-executive-print-restricted .financial-restricted-section,
+  body.non-executive-print-restricted [data-financial-section="true"],
+  body.non-executive-print-restricted [data-financial="true"],
+  body.non-executive-print-restricted .financial-metrics,
+  body.non-executive-print-restricted .financial-card,
+  body.non-executive-print-restricted .financial-table,
+  body.non-executive-print-restricted .financial-column,
+  body.non-executive-print-restricted .bursary-section,
+  body.non-executive-print-restricted .print-executive-only,
+  body.non-executive-print-restricted [data-tab="financial"],
+  body.non-executive-print-restricted [data-tab="budget-requisitions"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  /* Notice shown only when non-executive accounts print */
+  .print-staff-financial-restricted-banner {
+    display: none !important;
+  }
+
+  .non-executive-print-restricted .print-staff-financial-restricted-banner,
+  body.non-executive-print-restricted .print-staff-financial-restricted-banner {
+    display: block !important;
+    background-color: #fffbeb !important;
+  }
+
+  /* 17. Dedicated Daily Briefing Summary Board Document Print Isolation */
+  body.print-briefing-isolated * {
+    visibility: hidden;
+  }
+
+  body.print-briefing-isolated #daily-briefing-board-document,
+  body.print-briefing-isolated #daily-briefing-board-document * {
+    visibility: visible !important;
+  }
+
+  body.print-briefing-isolated #daily-briefing-board-document {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    z-index: 99999 !important;
+  }
+}
+

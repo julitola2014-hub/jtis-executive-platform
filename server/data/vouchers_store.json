@@ -1,0 +1,29 @@
+[
+  {
+    "id": "6adb1977f0edd2e8cc07cdfd",
+    "code": "VCH-2026-866",
+    "date": "2026-10-23",
+    "item": "Business Studies Orphanage Trip",
+    "amount": 10000,
+    "status": "PENDING",
+    "urgency": "High",
+    "category": "Requisition",
+    "createdAt": "2026-10-23T08:23:19.148Z",
+    "department": "Business Studies",
+    "hosVetting": {
+      "status": "Approved",
+      "vettedAt": "2026-10-23T08:23:19.148Z"
+    },
+    "requestedBy": "Mrs. Folashade Esther Olumorin (HOD Business Studies)",
+    "academicTerm": "First Term",
+    "contactEmail": "folashade.olumorin@julitola.edu.ng",
+    "justification": "Logistics and learning materials for students orphanage outreach",
+    "academicSession": "2026/2027 Session",
+    "requestedByRole": "Head of Department",
+    "executiveVetting": {
+      "status": "Pending"
+    },
+    "tieredApprovalGate": "Executive Director Single Sign-Off (≤ ₦500k)",
+    "executiveFeedbackNotes": ""
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "live-iss-bus-hum-pacing-2026",
+    "code": "ISS-2026-ACD-02",
+    "title": "Week 8 Syllabus Catch-Up & 1st CA Slow-Learner Coaching (Business & Humanities)",
+    "source": "live",
+    "status": "In Progress",
+    "dueDate": "2026-12-04",
+    "category": "Academic Quality",
+    "priority": "MEDIUM",
+    "timeline": [
+      {
+        "id": "tl-1795026828558",
+        "note": "Midterm Week 9 check: Government & Economics (Business) and English Language, Music, CCA & Yoruba (Humanities) are at Week 8. Plus 1st CA slow learners/low achievers & Spelling Bee phonetics/pronunciation gaps require coaching before exams.",
+        "role": "Heads of Department",
+        "actor": "Olumorin Folashade Esther & Eniolorunda Peculiar",
+        "action": "Created issue: Week 8 Syllabus Catch-Up & 1st CA Slow-Learner Coaching (Business & Humanities)",
+        "timestamp": "2026-11-18 06:33 PM"
+      }
+    ],
+    "createdAt": "2026-11-18T18:33:48.558Z",
+    "updatedAt": "2026-11-18T18:33:48.558Z",
+    "assignedTo": "Adedayo Adewunmi (Head of School)",
+    "department": "Academic Quality & Records",
+    "reportedBy": "Olumorin Folashade Esther & Eniolorunda Peculiar",
+    "daysPending": 0,
+    "description": "Midterm Week 9 check: Government & Economics (Business) and English Language, Music, CCA & Yoruba (Humanities) are at Week 8. Plus 1st CA slow learners/low achievers & Spelling Bee phonetics/pronunciation gaps require coaching before exams.",
+    "dateReported": "2026-11-18",
+    "reportedByRole": "Heads of Department",
+    "assignedToDepartment": "Academic Quality & Records",
+    "requiresChairmanAttention": false,
+    "requiresDirectorAttention": true
+  },
+  {
+    "id": "live-iss-hum-staffing-2026",
+    "code": "ISS-2026-HUM-01",
+    "title": "Urgent Humanities Teaching Vacancies (English Language, CRS, CCA)",
+    "source": "live",
+    "status": "Under Review",
+    "dueDate": "2026-12-15",
+    "category": "Staffing & HR",
+    "priority": "HIGH",
+    "timeline": [
+      {
+        "id": "tl-1795026828539",
+        "note": "Humanities Midterm Report (Eniolorunda Peculiar): English Language teacher resigned for service; CRS teacher Mrs. Olushola Victoria resigned mid-term; CCA NYSC corps member completed service. 3 qualified teachers required ahead of Second Term.",
+        "role": "HOD Humanities Department",
+        "actor": "Eniolorunda Peculiar",
+        "action": "Created issue: Urgent Humanities Teaching Vacancies (English Language, CRS, CCA)",
+        "timestamp": "2026-11-18 06:33 PM"
+      }
+    ],
+    "createdAt": "2026-11-18T18:33:48.538Z",
+    "updatedAt": "2026-11-18T18:33:48.538Z",
+    "assignedTo": "Executive Director / HR",
+    "department": "Humanities Department",
+    "reportedBy": "Eniolorunda Peculiar",
+    "daysPending": 0,
+    "description": "Humanities Midterm Report (Eniolorunda Peculiar): English Language teacher resigned for service; CRS teacher Mrs. Olushola Victoria resigned mid-term; CCA NYSC corps member completed service. 3 qualified teachers required ahead of Second Term.",
+    "dateReported": "2026-11-18",
+    "reportedByRole": "HOD Humanities Department",
+    "assignedToDepartment": "Humanities Department",
+    "requiresChairmanAttention": true,
+    "requiresDirectorAttention": true
+  }
+]

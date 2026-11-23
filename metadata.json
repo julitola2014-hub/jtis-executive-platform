@@ -1,0 +1,6 @@
+{
+  "name": "JTOS | JuliTola OmniSchool - Executive Management Platform",
+  "description": "Executive school management, accountability, operational reporting, and governance platform for JTOS | JuliTola OmniSchool for Session 2026/2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

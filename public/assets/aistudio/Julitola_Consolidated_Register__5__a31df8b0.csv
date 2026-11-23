@@ -1,0 +1,305 @@
+Name,Gender,Returning/New,Class,Status,Location,Pay Status,Text Book,Note book,Invoice (?),Amount Paid (?),Balance (?),Last Payment Date,Bank,Transport,Summer Class Paid (?),Summer Class Balance (?),Acceptance Fee (?),Parent / Guardian Phone(s),Route / Location,Route Group,On Bus Register,Payment Record Matched,Match Confidence
+Alabi Johanna,Female,Returning,Pre-Nursery,Day,Felele,No record,,,,,,,,,,,,07066422652,Felele,Felele,Yes,,No payment record
+Gabriel-Edonogwu Joshua,Male,,Pre-Nursery,Day,Felele,No record,,,,,,,,,,,,07033904665,Felele,Felele,Yes,,No payment record
+Obed Ojoenedu Crown,Male,Returning,Pre-Nursery,Day,Felele,Staff ward,,,,,,,,,,,,08072423554,Felele,Felele,Yes,JTIS_26: OBED OJOENEDU CROWN,JTIS
+Okoro Godstime,Male,,Pre-Nursery,Day,Felele,No record,,,,,,,,,,,,08066813285,Felele,Felele,Yes,,No payment record
+Emmanuel Daniel,Male,,Pre-Nursery,Day,Zango,Staff ward,,,,,,,,,,,,08135236727,Zango,Zango,Yes,JTIS_26: EMMANUEL DANIEL,JTIS
+Olushola Blossom,Female,Returning,Pre-Nursery,Day,Zango,Staff ward,,,,,,,,,,,,08161890369,Zango,Zango,Yes,JTIS_26: OLUSHOLA BLOSSOM,JTIS
+Simon E-Love,,,Pre-Nursery,Day,Zango,Staff ward,,,,,,,,,,,,08167979520,Zango,Zango,Yes,JTIS_26: SIMON E-LOVE,JTIS
+Adekunle Prevail Ayomikun,Male,Returning,Pre-Nursery,Day,Crusher,Paid,,,"140,050","140,050",-,,,Transport,,,,08103247016,Crusher,Crusher,Yes,JTIS_26: ADEKUNLE PREVAIL AYOMIKUN,JTIS
+Balogun Eniola Queesn Esther,Female,,Pre-Nursery,Day,Crusher,Paid,,,"70,050","70,050",-,,,,,,,08064931933,Crusher,Crusher,Yes,JTIS_26: BALOGUN ENIOLA QUEESN ESTHER,JTIS � check
+Adamu Maryam,Female,New,Pre-Nursery,Day,Barak,Paid,,,"268,050","268,050",-,,,Transport,,,,08166211746,Barak,To confirm,Yes,JTIS_26: ADAMU MARYAM,JTIS
+Al-Ganiyu Abdulrasheed,,,Pre-Nursery,Day,Felele,Paid,,,"195,050","195,050",-,,,Transport,,,,09025150763,Felele,Felele,Yes,JTIS_26: AL-GANIYU ABDULRASHEED,JTIS
+Arua Kamsi,Female,Returning,Nursery,Day,Felele,Paid,,,"130,050","130,050",-,,,One Way,,,,,Felele,Felele,Yes,JTIS_26: ARUA KAMSI,JTIS
+Olorundare Oluwalonimi,Male,Returning,Nursery,Day,Felele,Paid,,,"245,050","245,050",-,28/09/2026,ZENITH,,,,,08036314988,Felele,Felele,Yes,JTIS_26: OLORUNDARE OLUWALONIMI,JTIS
+Okoro Desytiny,Male,Returning,Nursery,Day,Felele,Part-paid,,,"175,050","150,000","25,050",,,,,,,,Felele,Felele,Yes,JTIS_26: OKORO DESYTINY,JTIS
+Olorunshola Philo,Male,Returning,Nursery,Day,Crusher,Staff ward,,,,,,,,,,,,,Crusher,Crusher,Yes,JTIS_26: OLORUNSHOLA PHILO,JTIS
+Odubu Felix Alisha,Female,Returning,Nursery,Day,Crusher,Part-paid,,,"125,050","100,000","25,050",24/09/2026,ZENITH,Transport,,,,,Crusher,Crusher,Yes,JTIS_26: ODUBU FELIX ALISHA,JTIS
+Prosper Oluwasidara Peter,Male,New,Nursery,Day,Bike,Paid,,,"146,050","146,050",-,,,,,,"50,000",,Bike,Not on bus (confirm),Yes,JTIS_26: PROSPER OLUWASIDARA PETER,JTIS
+Samuel Onu David,Male,New,Nursery,Boarding,Boarder,Part-paid,,,"446,050","200,000","246,050",,,,,,,,Boarder,Not on bus (confirm),Yes,JTIS_26: SAMUEL ONU DAVID,JTIS
+Bala Isah Hikmat,Female,New,Pre-School,Day,Zango,Paid,,,"181,050","181,050",-,,,Transport,,,"50,000",08035958705,Zango,Zango,Yes,JTIS_26: BALA ISAH HIKMAT,JTIS
+Musa Abrielle Ijafida,,New,Pre-School,Day,Zango,Paid,,,"241,050","241,050",-,,,Transport,,,,08166211746,Zango,Zango,Yes,JTIS_26: MUSA ABRIELLE IJAFIDA,JTIS
+Glory Olawale,Female,,Pre-School,Day,Felele,No record,,,,,,,,,,,,09062146343,Felele,Felele,Yes,,No payment record
+Isah Rayah,Male,,Pre-School,Day,Felele,Paid,,,"211,050","211,500",(450),,,,,,,08145688886,Felele,Felele,Yes,JTIS_26: ISAH RAYAH,JTIS � check
+Muhammad Onize Fadilah,Female,New,Pre-School,Day,Felele,Paid,,,"231,050","231,050",-,,,Transport,,,,,Felele,Felele,Yes,JTIS_26: MUHAMMAD ONIZE FADILAH,JTIS
+Olorunshola Philip,,,Pre-School,Day,Crusher Feb,No record,,,,,,,,,,,,07033437510,Crusher Feb,Crusher,Yes,,No payment record
+Frank Bezalel Uriel,,,Pre-School,Day,,Unpaid,,,"126,050",-,"126,050",,,No Transport,,,,,,,,JTIS_26: FRANK BEZALEL URIEL,JTIS
+Atobele Zion,,,Pre-School,Day,,No record,,,,,,,,,,,,,,,,,No payment record
+Bala Isah Habibulah,Male,New,Year 1,Day,Zango,Paid,,,"216,050","216,050",-,,,Transport,,,"50,000",,Zango,Zango,Yes,JTIS_26: BALA ISAH HABIBULAH,JTIS
+Abdulganiyu Feranmi,Male,,Year 1,Day,Felele,Part-paid,,,"199,050","100,000","99,050",,,,,,,08161361613,Felele,Felele,Yes,JTIS_26: ABDULGANIYU FERANMI,JTIS
+Abohi Destiny,,Returning,Year 1,Day,Felele,Paid,,,"199,050","199,050",-,,,Transport,,,,08038714088,Felele,Felele,Yes,JTIS_26: ABOHI DESTINY,JTIS
+Oluwafemi King David,Male,Returning,Year 1,Day,Felele,Staff ward,,,,,,,,,,,,08034521931,Felele,Felele,Yes,JTIS_26: OLUWAFEMI KING DAVID,JTIS
+Olorunfemi Sarah,Female,,Year 1,Day,Felele,No record,,,,,,,,,,,,08034677169,Felele,Felele,Yes,,No payment record
+Gabriel Flourish,,,Year 1,Day,Felele,No record,,,,,,,,,,,,07033904665,Felele,Felele,Yes,,No payment record
+Moses Ibrahim,Male,,Year 1,Day,Felele,No record,,,,,,,,,,,,09039970036,Felele,Felele,Yes,,No payment record
+Abdullahi Shalom,,,Year 1,Day,Felele,No record,,,,,,,,,,,,08160482470,Felele,Felele,Yes,,No payment record
+Dennis Shalom Ohunene,,New,Year 1,Day,Felele,Paid,,,"196,050","196,050",-,,,One Way,,,,08083090188,Felele,Felele,Yes,JTIS_26: DENNIS SHALOM OHUNENE,JTIS
+Alade-Michael Semilore,Female,,Year 1,Day,Felele,No record,,,,,,,,,,,,07038925942,Felele,Felele,Yes,,No payment record
+Odeyale Arvind,,,Year 1,Day,Felele,No record,,,,,,,,,,,,09169508211,Felele,Felele,Yes,,No payment record
+Popoola Oluwapelumi Emmanuel,,,Year 1,Day,Felele,Staff ward,,,,,,,,,,,,,Felele,Felele,Yes,JTIS_26: POPOOLA OLUWAPELUMI EMMANUEL,JTIS
+Ajibili Ojochenemi Hadassah,,New,Year 1,Day,Crusher,Paid,,,"226,050","226,050",-,19/09/2026,MONIEPOINT,Transport,,,,09163525539,Crusher,Crusher,Yes,JTIS_26: AJIBILI OJOCHENEMI HADASSAH,JTIS
+Aaron Wealth,Male,Returning,Year 1,Day,Zone 8,Part-paid,,,"149,050","100,000","49,050",,ZENITH,Transport,,,,08061571761,Zone 8,Zone 8,Yes,JTIS_26: AARON WEALTH,JTIS
+Aaron Leonard,Male,Returning,Year 1,Day,Zone 8,Part-paid,,,"119,050","100,000","19,050",09/10/2026,ZENITH,Transport,,,,09037447312,Zone 8,Zone 8,Yes,JTIS_26: AARON LEONARD,JTIS
+Atoba Desmond,Male,,Year 1,Day,Barracks,Part-paid,,,"204,100","200,000","4,100",02/10/2026,STANBIC,Transport,,,,08031806074,Barracks,Barracks,Yes,ATOBA DESMOND (Primary),High
+Dominic Destiny,,,Year 1,Day,Barracks,Paid,,,"179,050","179,050",-,13/10/2026,ZENITH,Transport,,,,09153180484,Barracks,Barracks,Yes,JTIS_26: DOMINIC DESTINY,JTIS
+Adekunle Peniel,Male,,Year 1,Day,Alama,Paid,,,"154,050","154,050",-,04/09/2026,ZENITH,Transport,,,,08103247016,Alama,To confirm,Yes,JTIS_26: ADEKUNLE PENIEL,JTIS
+Gabriel Serah,Female,,Year 1,Day,,Staff ward,,,,,,,,,,,,,,,,JTIS_26: GABRIEL SERAH,JTIS
+Moses Flourish,,,Year 1,Day,,Unpaid,,,"179,050",-,"179,050",,,,,,,,,,,JTIS_26: MOSES FLOURISH,JTIS
+Abdulahi Olarewaju Ibrahim,Male,Returning,Year 1,Day,,Paid,,,"174,050","174,050",-,,,Transport,,,,,,,,JTIS_26: ABDULAHI OLAREWAJU IBRAHIM,JTIS
+Odeyele Divine Mercy,,Returning,Year 1,Day,,Paid,,,"174,050","174,050",-,,,Transport,,,,,,,,JTIS_26: ODEYELE DIVINE MERCY,JTIS
+Okpanachi Chubbiojo Rapheal,Male,New,Year 1,Day,Crusher,Part-paid,,,"261,050","241,050","20,000",,,Transport,,,,,Crusher,Crusher,Yes,JTIS_26: OKPANACHI CHUBBIOJO RAPHEAL,JTIS
+Olumorin Hero,Male,,Year 1,Day,,Staff ward,,,,,,,,,,,,,,,,JTIS_26: OLUMORIN HERO,JTIS
+Joseph Micheal,Male,,Year 2,Day,Felele,Part-paid,,,"239,050","125,000","114,050",,,Transport,,,,08068348465,Felele,Felele,Yes,JTIS_26: JOSEPH MICHEAL,JTIS
+Abu-Saeed Abdul Rafiu,Male,,Year 2,Day,Felele,Paid,,,"114,050","114,050",-,25/09/2026,ZENITH,Transport,,,,08033463707,Felele,Felele,Yes,JTIS_26: ABU-SAEED ABDUL RAFIU,JTIS � check
+Abu-Saeed Abdulrauf,Male,,Year 2,Day,Felele,Paid,,,"114,050","114,050",-,25/09/2026,ZENITH,Transport,,,,08033463707,Felele,Felele,Yes,JTIS_26: ABU-SAEED ABDULRAUF,JTIS
+Arua Danwies Chizuroke,,,Year 2,Day,Felele,Paid,,,"134,050","134,050",-,,,One Way,,,,07035177997,Felele,Felele,Yes,JTIS_26: ARUA DANWIES CHIZUROKE,JTIS
+Julius Adorable,Female,,Year 2,Day,Felele,No record,,,,,,,,,,,,07036242922,Felele,Felele,Yes,,No payment record
+Samuel Sonia,Female,,Year 2,Day,Felele,Paid,,,"169,050","169,050",-,,,,,,,08036031473,Felele,Felele,Yes,JTIS_26: SAMUEL SONIA,JTIS
+Samuel Sophia,Female,,Year 2,Day,Felele,Paid,,,"179,050","179,050",-,15/09/2026,ZENITH,,,,,,Felele,Felele,Yes,JTIS_26: SAMUEL SOPHIA,JTIS
+Peter Eniola Precious,Female,New,Year 2,Day,Felele,Paid,,,"181,050","181,050",-,,,,,,"50,000",08062391474,Felele,Felele,Yes,JTIS_26: PETER ENIOLA PRECIOUS,JTIS
+Ridwam Rodiat,Female,,Year 2,Day,Felele,Part-paid,,,"199,050","120,000","79,050",,,,,,,,Felele,Felele,Yes,JTIS_26: RIDWAM RODIAT,JTIS � check
+Olushola Flourish,Female,,Year 2,Day,Zango,Staff ward,,,,,,,,,,,,08161890369,Zango,Zango,Yes,JTIS_26: OLUSHOLA FLOURISH,JTIS
+Ekundayo Adunoluwa Victoria,Female,,Year 2,Day,Town Bus,Staff ward,,,,,,,,,,,,08062623147,Town Bus,Town,Yes,JTIS_26: EKUNDAYO ADUNOLUWA VICTORIA,JTIS
+Adoke Gowell,Male,,Year 2,Day,,Paid,,,"119,050","119,050",-,,,No Transport,,,,,,Not stated,Yes,JTIS_26: ADOKE GOWELL,JTIS
+Abdullahi Awwal,Male,Returning,Year 3,Day,Felele,Paid,,,"164,050","164,050",-,,,Transport,,,,,Felele,Felele,Yes,JTIS_26: ABDULLAHI AWWAL,JTIS
+Aledare Eniola,,,Year 3,Day,Felele,Unpaid,,,"249,050",-,"249,050",,,Transport,,,,08038863858,Felele,Felele,Yes,JTIS_26: ALEDARE ENIOLA,JTIS
+Bala Isah Hibatullah,,New,Year 3,Day,Felele Bassa Village,Part-paid,,,"233,050","58,050","175,000",,,Transport,,,"50,000",,Felele Bassa Village,Felele,Yes,JTIS_26: BALA ISAH HIBATULLAH,JTIS � check
+Adulog Ebuka,Male,,Year 3,Day,Felele,No record,,,,,,,,,,,,08135702725,Felele,Felele,Yes,,No payment record
+Peter Korede Prevail,,New,Year 3,Day,Felele,Paid,,,"181,050","181,050",-,,,,,,"50,000",,Felele,Felele,Yes,JTIS_26: PETER KOREDE PREVAIL,JTIS
+Abdullateef Jamal,Male,,Year 3,Day,Down Zango,Paid,,,"174,050","174,050",-,,,Transport,,,,08064935527,Down Zango,Zango,Yes,JTIS_26: ABDULLATEEF JAMAL,JTIS
+Emmanuel Cecillia,Female,,Year 3,Day,Zango,Staff ward,,,,,,,,Staff,,,,08062735037,Zango,Zango,Yes,JTIS_26: EMMANUEL CECILLIA,JTIS
+Samuel O Favour,Male,Returning,Year 3,Day,Crusher,Staff ward,,,,,,,,,,,,,Crusher,Crusher,Yes,JTIS_26: SAMUEL O FAVOUR,JTIS
+Oladipupo Flourish,Male,Returning,Year 3,Day,Shettima,Unpaid,,,"99,050",-,"99,050",,,,,,,,Shettima,Shettima,Yes,JTIS_26: OLADIPUPO FLOURISH,JTIS
+Aaron Zion,Male,Returning,Year 3,Day,Zone 8,Part-paid,,,"199,050","100,000","99,050",09/10/2026,ZENITH,Transport,,,,08033321460,Zone 8,Zone 8,Yes,JTIS_26: AARON ZION,JTIS
+Yunusa Mariam,Female,Returning,Year 3,Day,Zone 8,Part-paid,,,"74,050","60,000","14,050",,,,,,,07034793679,Zone 8,Zone 8,Yes,JTIS_26: YUNUSA MARIAM,JTIS
+Bathran Jubilant,Female,Returning,Year 3,Day,Barracks,Part-paid,,,"99,050","69,050","30,000",,,,,,,08035958705,Barracks,Barracks,Yes,JTIS_26: BATHRAN JUBILANT,JTIS � check
+Balogun Daniel,Male,Returning,Year 3,Day,Tricycle,Paid,,,"99,050","99,050",-,,,No Transport,,,,08135236727,Tricycle,Not on bus (confirm),Yes,JTIS_26: BALOGUN DANIEL,JTIS
+Oluwatimilehin Jesse,Male,Returning,Year 3,Day,,Unpaid,,,"179,050",-,"179,050",,,,,,,07063523634,-,Not stated,Yes,JTIS_26: OLUWATIMILEHIN JESSE,JTIS
+Olukaye Solomon,Male,Returning,Year 3,Day,,Staff ward,,,,,,,,,,,,07035241331,-,Not stated,Yes,JTIS_26: OLUKAYE SOLOMON,JTIS � check
+Yunusa Zahra,Female,Returning,Year 3,Day,,Part-paid,,,"114,050","72,900","41,150",18/09/2026,ZENITH,,,,,,,Not stated,Yes,JTIS_26: YUNUSA ZAHRA,JTIS
+Adekunle Triphena,Female,New,Year 3,Day,Zango,Paid,,,"278,050","278,050",-,,,Transport,,,,"Mummy - 08057297553, Daddy - 08022171227",Zango,Zango,Yes,JTIS_26: ADEKUNLE TRIPHENA,JTIS
+Adegoke David,Male,Returning,Year 4,Day,Felele,Paid,,,"181,050","181,050",-,,,Transport,,,,"Daddy - 08067535808, Mummy - 081180867",Felele,Felele,Yes,JTIS_26: ADEGOKE DAVID,JTIS
+Oyedepo Joshua,Male,Returning,Year 4,Day,Felele,Paid,,,"256,050","256,050",-,28/09/2026,ZENITH,,,,,Mummy -,Felele,Felele,Yes,JTIS_26: OYEDEPO JOSHUA,JTIS
+Olawale Churchill,Male,Returning,Year 4,Day,NNPC Felele,Part-paid,,,"186,050","100,000","86,050",21/09/2026,ZENITH,,,,,09062146343,NNPC Felele,Felele,Yes,JTIS_26: OLAWALE CHURCHILL,JTIS
+Olawale Jasmine,Male,Returning,Year 4,Day,NNPC Felele,Part-paid,,,"186,050","100,000","86,050",21/09/2026,ZENITH,,,,,09062146343,NNPC Felele,Felele,Yes,JTIS_26: OLAWALE JASMINE,JTIS
+Olorunfemi Ayodeji,Male,,Year 4,Day,Kings and Queen Felele,Paid,,,"186,050","186,050",-,05/09/2026,STANBIC,,,,,08036013269,Kings and Queen Felele,Felele,Yes,JTIS_26: OLORUNFEMI AYODEJI,JTIS
+Abu-Saeed Salman,Male,Returning,Year 4,Day,Nasfatt Felele,Paid,,,"186,050","186,050",-,25/09/2026,ZENITH,Transport,,,,08033463707,Nasfatt Felele,Felele,Yes,JTIS_26: ABU-SAEED SALMAN,JTIS
+Olumorin Majesty,Male,Returning,Year 4,Day,Bassa Village Felele,Staff ward,,,,,,,,,,,,05069616927,Bassa Village Felele,Felele,Yes,JTIS_26: OLUMORIN MAJESTY,JTIS
+Arua Franklin Obieze,Male,Returning,Year 4,Day,Bassa Village Felele,Paid,,,"166,050","166,050",-,,,One Way,,,,07035779927,Bassa Village Felele,Felele,Yes,JTIS_26: ARUA FRANKLIN OBIEZE,JTIS
+Alade M. Wisdom,Male,Returning,Year 4,Day,Bassa Village Felele,No record,,,,,,,,,,,,08067643700 / 07039749193,Bassa Village Felele,Felele,Yes,,No payment record
+Adekunle Adewale,Male,Returning,Year 4,Day,Felele Bus Stop,Part-paid,,,"206,050","200,000","6,050",14/09/2026,ZENITH,Transport,,,,,Felele Bus Stop,Felele,Yes,JTIS_26: ADEKUNLE ADEWALE,JTIS
+Ikotidem Peniel,Female,Returning,Year 4,Day,Zango,Paid,Collected,,"206,050","206,050",-,18/09/2026,UBA,Transport,,,,"Daddy - 08035682439, Mummy - 08037908719",Zango,Zango,Yes,JTIS_26: IKOTIDEM PENIEL,JTIS
+Taiwo Gabriel,Male,Returning,Year 4,Day,Zango,Paid,,,"236,050","236,050",-,20/09/2026,ZENITH,,,,,Mummy - 08163487311,Zango,Zango,Yes,JTIS_26: TAIWO GABRIEL,JTIS
+Gideon Grace,Female,,Year 4,Day,Zango,Paid,,,"186,050","186,050",-,14/09/2026,ZENITH,Transport,,,,Mummy - 08066029383,Zango,Zango,Yes,GRACE NANTONG GIDEON (Primary),High
+Andrew Abalaka Ruby,Female,Returning,Year 4,Day,Crusher,Paid,,,"206,050","206,050",-,,,Transport,,,,Mummy - 0805530055,Crusher,Crusher,Yes,JTIS_26: ANDREW ABALAKA RUBY,JTIS
+Yunusa Hamza,,Returning,Year 4,Day,Crusher,Part-paid,,,"133,050","115,000","18,050",,UBA,,,,,,Crusher,Crusher,Yes,JTIS_26: YUNUSA HAMZA,JTIS
+Ekundayo Dominion Obaloluwa,,New,Year 4,Day,Zone 8,Staff ward,,,,,,,,,,,,Mummy - 08062623147,Zone 8,Zone 8,Yes,JTIS_26: EKUNDAYO DOMINION OBALOLUWA,JTIS
+Michael Mbanugo,Male,Returning,Year 4,Day,Old Living Faith Lelongoma,Part-paid,,,"176,050","96,050","80,000",14/09/2026,MONIEPOINT,Transport,,,,07032196911,Old Living Faith Lelongoma,To confirm,Yes,MBANUGO OLISAEMEKA MICHAEL (Primary),High
+Ibrahim Zainab,Female,Returning,Year 4,Day,500 Unit,Part-paid,,,"296,050","200,000","96,050",,ZENITH,Transport,,,,08067049695,500 Unit,To confirm,Yes,JTIS_26: IBRAHIM ZAINAB,JTIS
+Mejida Thankgod,Male,Returning,Year 4,Boarding,,Unpaid,,,"351,050",-,"351,050",,,,,,,,,,,JTIS_26: MEJIDA THANKGOD,JTIS
+Obiajulu Kelvin,Male,Returning,Year 4,Day,,Unpaid,,,"101,050",-,"101,050",,,No Transport,,,,,,,,JTIS_26: OBIAJULU KELVIN,JTIS
+Olatunji Comfort,Female,Returning,Year 4,Day,,Staff ward,,,,,,,,,,,,,,,,JTIS_26: OLATUNJI COMFORT,JTIS
+Alhassan Dede Rafiat,Female,Returning,Year 5,Day,Felele 2,Part-paid,,,"176,050","96,450","79,600",03/09/2026,STANBIC,Transport,,,,08065098293,Felele 2,Felele,Yes,JTIS_26: ALHASSAN DEDE RAFIAT,JTIS
+Alonge Oluwatimilehin David,Male,Returning,Year 5,Day,Felele 1,Paid,,,"136,050","136,050",-,,,One Way,,,,08138948116,Felele 1,Felele,Yes,JTIS_26: ALONGE OLUWATIMILEHIN DAVID,JTIS
+Usman Abdulrazak Aminu,Male,Returning,Year 5,Day,Felele 1,Part-paid,,,"186,050","100,000","86,050",20/09/2026,UBA,,,,,,Felele 1,Felele,Yes,JTIS_26: USMAN ABDULRAZAK AMINU,JTIS
+Abraham Deborah,Female,Returning,Year 5,Day,Felele 2,Paid,,,"181,050","181,050",-,,,Transport,,,,,Felele 2,Felele,Yes,JTIS_26: ABRAHAM DEBORAH,JTIS
+Ezezebor Desmond,Male,Returning,Year 5,Day,Felele 1,Paid,,,"206,050","206,050",-,,,Transport,,,,09153180484,Felele 1,Felele,Yes,JTIS_26: EZEZEBOR DESMOND,JTIS
+Aaron Kings Ojoajogwu,Male,Returning,Year 5,Day,Crusher,Part-paid,,,"181,050","100,000","81,050",,,Transport,,,,08033321460,Crusher,Crusher,Yes,JTIS_26: AARON KINGS OJOAJOGWU,JTIS
+Eniolorunda Peterson,Male,Returning,Year 5,Day,Shettima,Staff ward,,,,,,,,Staff,,,,07036888382,Shettima,Shettima,Yes,JTIS_26: ENIOLORUNDA PETERSON,JTIS
+Abiodun Imoleoluwa Dominion,Male,Returning,Year 5,Day,Zango Felele 1,Part-paid,,,"146,050","100,000","46,050",14/09/2026,ZENITH,One Way,,,,,Zango Felele 1,To confirm,Yes,JTIS_26: ABIODUN IMOLEOLUWA DOMINION,JTIS
+Ogidan Godspower Ethan,Male,Returning,Year 5,Day,,Paid,,,"196,050","196,050",-,28/09/2026,ZENITH,Transport,,,,,,Not stated,Yes,JTIS_26: OGIDAN GODSPOWER ETHAN,JTIS
+Alabi Yahswill,Female,Returning,Year 5,Day,,Unpaid,,,"81,050",-,"81,050",,,No Transport,,,,,,,,JTIS_26: ALABI YAHSWILL,JTIS
+Olofindare Ayomikun Enoch,Male,Returning,Year 5,Day,,Paid,,,"341,050","341,050",-,14/09/2026,STANBIC,,,,,,,,,JTIS_26: OLOFINDARE AYOMIKUN ENOCH,JTIS
+Nathaniel Samuel,Male,Returning,Year 5,Boarding,,Unpaid,,,"326,050",-,"326,050",,,,,,,,,,,JTIS_26: NATHANIEL SAMUEL,JTIS
+Olarewaju Eri Ife Enoch,Male,Returning,Year 5,Day,,Paid,,,"96,050","96,050",-,,STANBIC,,,,,,,,,JTIS_26: OLAREWAJU ERI IFE ENOCH,JTIS
+Auwal Baba Isah,,,Year 5,Day,,Unpaid,,,"106,050",-,"106,050",,,No Transport,,,,,,,,JTIS_26: AUWAL BABA ISAH,JTIS
+Mohammed Fahad Aminu Musa,Male,Returning,Year 5,Boarding,,Part-paid,,,"351,050","100,000","251,050",,,,,,,,,,,JTIS_26: MOHAMMED FAHAD AMINU MUSA,JTIS
+Aiyelereo Tofunmi Blossom,Female,Returning,Year 5,Day,,Part-paid,,,"126,050","20,000","106,050",,,No Transport,,,,,,,,JTIS_26: AIYELEREO TOFUNMI BLOSSOM,JTIS
+Akinola Ayomikun Samuel,Male,Returning,Year 5,Boarding,,Paid,,,"361,050","361,050",-,17/09/2026,UBA,,,,,,,,,JTIS_26: AKINOLA AYOMIKUN SAMUEL,JTIS
+Oloniyo Fidel,Male,Returning,Year 5,Day,,Unpaid,,,"96,050",-,"96,050",,,,,,,,,,,JTIS_26: OLONIYO FIDEL,JTIS
+Arua Nelson,Male,Returning,Year 6,Day,Felele 1,Paid,,,"166,050","166,050",-,,,One Way,,,,,Felele 1,Felele,Yes,JTIS_26: ARUA NELSON,JTIS
+Benedicta Boniface,Female,Returning,Year 6,Day,Felele 1,Part-paid,,,"196,050","100,000","96,050",25/09/2026,ZENITH,Transport,,,,,Felele 1,Felele,Yes,JTIS_26: BENEDICTA BONIFACE,JTIS
+Joseph Benjamin,Male,Returning,Year 6,Day,Felele 2,Part-paid,,,"206,050","175,000","31,050",,,Transport,,,,,Felele 2,Felele,Yes,JTIS_26: JOSEPH BENJAMIN,JTIS
+Yunusa Salim,Female,Returning,Year 6,Day,Crusher,Part-paid,,,"133,550","115,000","18,550",,UBA,,,,,,Crusher,Crusher,Yes,JTIS_26: YUNUSA SALIM,JTIS
+Yunusa Nafisat,Female,Returning,Year 6,Day,Zone 8,Unpaid,,,"186,050",-,"186,050",,,,,,,,Zone 8,Zone 8,Yes,JTIS_26: YUNUSA NAFISAT,JTIS
+Abdullateef Salman,Female,Returning,Year 6,Day,Kaduna Junction,Paid,,,"206,050","206,050",-,,,Transport,,,,,Kaduna Junction,Kaduna Junction,Yes,JTIS_26: ABDULLATEEF SALMAN,JTIS
+Ezekiel Friday Marvelous,Female,Returning,Year 6,Day,Shagari,Paid,,,"206,050","206,050",-,21/09/2026,UBA,Transport,,,,,Shagari,Shagari,Yes,JTIS_26: EZEKIEL FRIDAY MARVELOUS,JTIS
+Iyanda Simisola,Female,Returning,Year 6,Day,Shagari,Paid,,,"156,050","156,050",-,,,,,,,,Shagari,Shagari,Yes,JTIS_26: IYANDA SIMISOLA,JTIS � check
+Ajiboye Nafisa,Female,Returning,Year 6,Day,Shettima - Barrack,Part-paid,,,"181,050","100,000","81,050",,,Transport,,,,,Shettima - Barrack,To confirm,Yes,JTIS_26: AJIBOYE NAFISA,JTIS
+Adewunmi Isaiah,Male,Returning,Year 6,Day,,Staff ward,,,,,,,,,,,,,,,,JTIS_26: ADEWUNMI ISAIAH,JTIS � check
+Balogun Victor,Male,Returning,Year 6,Day,,Paid,,,"106,050","106,050",-,,,No Transport,"100,000",-,,,,,,JTIS_26: BALOGUN VICTOR,JTIS
+David Eliana,Female,Returning,Year 6,Day,,Paid,,,"96,050","96,050",-,,ZENITH,No Transport,,,,,,,,JTIS_26: DAVID ELIANA,JTIS
+Frank Jophiel Elyon,Male,Returning,Year 6,Day,,Part-paid,,,"116,050","50,000","66,050",,,No Transport,,,,,,,,JTIS_26: FRANK JOPHIEL ELYON,JTIS
+Obiajulu Ebubechukwu,,Returning,Year 6,Day,,Part-paid,,,"101,050","52,900","48,150",18/09/2026,UBA,No Transport,,,,,,,,JTIS_26: OBIAJULU EBUBECHUKWU,JTIS
+Achebe Uchechukwu Dominic,Male,New,Year 7,Day,Felele Bus,Paid,,,"383,550","383,550",-,16/09/2026,,Transport,,,,08036737074,Felele Bus,Felele,Yes,JTIS_26: ACHEBE UCHECHUKWU DOMINIC,JTIS
+Alike Oyineh Emmanuella,Female,New,Year 7,Day,Felele Bus,Part-paid,,,"383,550","308,000","75,550",26/08/2026,ZENITH/STANBIC,Transport,,,,08032851700,Felele Bus,Felele,Yes,JTIS_26: ALIKE OYINEH EMMANUELLA,JTIS � check
+Arishe Ann,Female,Returning,Year 7,Day,Felele Bus,Part-paid,,,"358,550","300,000","58,550",03/10/2026,zENITH,Transport,,,,08032851700,Felele Bus,Felele,Yes,JTIS_26: ARISHE ANN,JTIS
+Adeyanju Semilore Delight,,New,Year 7,Day,Felele Bus,Part-paid,,,"383,550","350,000","33,550",11/08/2026,ZENITH,Transport,,,"100,000",07062951568,Felele Bus,Felele,Yes,JTIS_26: ADEYANJU SEMILORE DELIGHT,JTIS
+Tolufashe Ruth Darasimi,Female,Returning,Year 7,Day,-,Paid,,,"258,550","258,550",-,14/09/2026,ZENITH,Pickup,,,,08164022814,-,Not stated,Yes,JTIS_26: TOLUFASHE RUTH DARASIMI,JTIS
+Adeyemi Prince,Male,Returning,Year 7,Day,Town,Staff ward,,,,,,,,Transport,,,,07034444424,Town,Town,Yes,JTIS_26: ADEYEMI PRINCE,JTIS
+Ekundayo Delight Inioluwa,Female,New,Year 7,Day,Town,Staff ward,,,,,,,,Transport,,,,08037598525,Town,Town,Yes,JTIS_26: EKUNDAYO DELIGHT INIOLUWA,JTIS
+Onile Oluwapamilerin Paul,Male,New,Year 7,Boarding,Border,Paid,,,"523,550","523,550",-,11/08/2026,ZENITH,,,,,08062623147,Border,Border,Yes,JTIS_26: ONILE OLUWAPAMILERIN PAUL,JTIS
+Olukaye David,Male,Returning,Year 7,Boarding,Border,Staff ward,,,,,,,,Staff,,,,07055880919,Border,Border,Yes,JTIS_26: OLUKAYE DAVID,JTIS
+Zakari Muhammad Manzur Ataba,Male,New,Year 7,Day,-,Paid,,,"248,550","248,550",-,,ZENITH,Transport,,,,08033910914,-,Not stated,Yes,JTIS_26: ZAKARI MUHAMMAD MANZUR ATABA,JTIS
+Adebola David Adeoluwa,Male,Returning,Year 7,Day,Zango Bus,Paid,,,"348,550","358,550","(10,000)",09/09/2026,ZENITH,Transport,,,,0802398263,Zango Bus,Zango,Yes,JTIS_26: ADEBOLA DAVID ADEOLUWA,JTIS
+Aledare Abimbola,Female,New,Year 7,Day,Felele Bus,Part-paid,,,"363,550","358,500","5,050",13/10/2026,UBA,Transport,,,,08067535808,Felele Bus,Felele,Yes,JTIS_26: ALEDARE ABIMBOLA,JTIS
+Adegoke Divine Omeiza,Female,Returning,Year 7,Day,Zango (Barracks),Paid,,,"253,550","253,550",-,,,Transport,,,,08038504052,Zango (Barracks),To confirm,Yes,JTIS_26: ADEGOKE DIVINE OMEIZA,JTIS
+Ayomoh Peace Uyorojo,Female,New,Year 7,Day,Felele Bus 2,Part-paid,,,"323,550","200,000","123,550",30/08/2026,ZENITH,Transport,,,,08034521931,Felele Bus 2,Felele,Yes,JTIS_26: AYOMOH PEACE UYOROJO,JTIS
+Oluwafemi Divine,Female,Returning,Year 7,Day,-,Staff ward,,,,,,,,Transport,,,,07034730957,-,Not stated,Yes,JTIS_26: OLUWAFEMI DIVINE,JTIS
+Solomon Esther Omojo,Female,Returning,Year 7,Day,Zango Athansan,Staff ward,,,,,,,,Transport,,,,08066175637,Zango Athansan,Zango,Yes,JTIS_26: SOLOMON ESTHER OMOJO,JTIS � check
+Isesele Osereme Joy,Female,New,Year 7,Day,Town Bus,Paid,Paid � Maths&Eng (18/08/2026),,"358,550","358,550",-,,,Transport,,,"100,000",07034793679,Town Bus,Town,Yes,JTIS_26: ISESELE OSEREME JOY,JTIS
+Yunusa Ohunene Zulfah,Female,Returning,Year 7,Day,TOWN,Paid,,,"358,550","358,550",-,18/09/2026,ZENITH,Transport,,,,,TOWN,Town,Yes,JTIS_26: YUNUSA OHUNENE ZULFAH,JTIS
+Mustapha Farida,Female,New,Year 7,Day,Shaggan,Paid,,,"373,550","373,550",-,24/09/2026,ZENITH,Transport,,,,08036041238,Shaggan,To confirm,Yes,JTIS_26: MUSTAPHA FARIDA,JTIS
+Obaro Jesutofunmi,Female,Returning,Year 7,Day,,Staff ward,,,,,,,,No transport,,,,,,,No,JTIS_26: OBARO JESUTOFUNMI,JTIS
+Uhumago David Osagunwendia,Male,Returning,Year 7,Boarding,,Part-paid,,,"528,550","483,550","45,000",,,,,,,,,,No,JTIS_26: UHUMAGO DAVID OSAGUNWENDIA,JTIS
+Ikeyina Prince Emmanuel,Male,New,Year 7,Day,,Part-paid,,,"313,550","213,550","100,000",16/09/2026,ZENITH,Transport,,,"50,000",,,,No,JTIS_26: IKEYINA PRINCE EMMANUEL,JTIS
+Abeni Ayotomi Peculiar,Female,Returning,Year 7,Day,,Unpaid,,,"258,550",-,"258,550",,,Pickup,,,,,,,No,JTIS_26: ABENI AYOTOMI PECULIAR,JTIS
+Onile Oluwasemilore Peter,Male,New,Year 7,Boarding,,Paid,,,"498,550","498,550",-,11/08/2026,ZENITH,,,,,,,,No,JTIS_26: ONILE OLUWASEMILORE PETER,JTIS
+Fatope Oluwafikayomi O,Female,New,Year 7,Day,,Paid,,,"283,550","283,550",-,,,No transport,,,,,,,No,JTIS_26: FATOPE OLUWAFIKAYOMI O,JTIS � check
+Auwal Nana Aisha,Female,Returning,Year 7,Day,,No record,,,,,,,,Pickup,,,,,,,No,JTIS_26: AUWAL NANA AISHA,JTIS
+Ojonimi Miracle,,,Year 7,,,Part-paid,,,"363,550","283,550","80,000",,,,,,,,,,,JTIS_26: OJONIMI MIRACLE,JTIS
+Medaiyese Phine,Male,Returning,Year 8,Day,"Zango, Apemside",Staff ward,,,,,,,,Transport,,,,08032290175,"Zango, Apemside",Zango,Yes,JTIS_26: MEDAIYESE PHINE,JTIS
+Adeola Flourish Oyinkansola,Female,Returning,Year 8,Day,"Zango, Shagari",Paid,,,"248,550","248,550",-,02/09/2026,ZENITH,Transport,,,,08067076815,"Zango, Shagari",To confirm,Yes,JTIS_26: ADEOLA FLOURISH OYINKANSOLA,JTIS
+Abu-Saeed Adavise Ahmad,Male,Returning,Year 8,Day,"Felele, Nasfat",Part-paid,,,"273,550","248,550","25,000",,,Transport,,,,08033463707,"Felele, Nasfat",Felele,Yes,JTIS_26: ABU-SAEED ADAVISE AHMAD,JTIS
+Mbanugo Kamsiyochukwu Mediatrix,Female,Returning,Year 8,Day,"Town, Lokongoma",Paid,,,"248,550","248,550",-,14/09/2026,MONIEPOINT,Transport,,,,07032597919,"Town, Lokongoma",Town,Yes,JTIS_26: MBANUGO KAMSIYOCHUKWU MEDIATRIX,JTIS
+Ajiboye Abdulqudus,Male,Returning,Year 8,Day,Shettima,Part-paid,,,"248,550","215,900","32,650",,,Transport,,,,08054577450,Shettima,Shettima,Yes,JTIS_26: AJIBOYE ABDULQUDUS,JTIS � check
+Timileke Theophilus,Male,Returning,Year 8,Day,"Down Zango, Transformer Area, West",Part-paid,,,"262,550","162,050","100,500",,,Transport,,,,08036015225,"Down Zango, Transformer Area, West",Zango,Yes,JTIS_26: TIMILEKE THEOPHILUS,JTIS
+Alonge Iyanuoluwa Testimony,Female,Returning,Year 8,Day,"First Season, Felele",Paid,,,"223,550","300,000","(76,450)",,,Transport,,,,08065098293,"First Season, Felele",Felele,Yes,JTIS_26: ALONGE IYANUOLUWA TESTIMONY,JTIS
+Isaac Iniabasi,Male,Returning,Year 8,Day,Zango close to Divine Favour School,Paid,,,"248,550","248,550",-,,,Transport,,,,08020679909,Zango close to Divine Favour School,Zango,Yes,JTIS_26: ISAAC INIABASI,JTIS
+Ogidan Celyn Kanyinsola,Female,Returning,Year 8,Day,"Felele, Bassa Village",Paid,,,"273,550","273,550",-,,,Transport,,,,09153180484,"Felele, Bassa Village",Felele,Yes,JTIS_26: OGIDAN CELYN KANYINSOLA,JTIS
+Philip Eniola Naomi,Female,Returning,Year 8,Day,"Crusher, Back of Crusher Primary School",Paid,Paid,,"388,550","388,550",-,,,Transport,"100,000",-,"100,000",07038924479,"Crusher, Back of Crusher Primary School",Crusher,Yes,JTIS_26: PHILIP ENIOLA NAOMI,JTIS
+Adamu Derrick,Male,New,Year 8,Day,"Shettima, Transformer Estate",Paid,,,"383,550","383,550",-,,,Transport,,,,08122028619,"Shettima, Transformer Estate",Shettima,Yes,JTIS_26: ADAMU DERRICK,JTIS
+Onimisi Ziva Ozinati,Female,Returning,Year 8,Day,Phase II behind Navy Quarters,Paid,Paid � Collected (15/08/2026),,"298,550","298,550",-,,,Transport,,,,08035127801,Phase II behind Navy Quarters,To confirm,Yes,JTIS_26: ONIMISI ZIVA OZINATI,JTIS
+Solomon Tabitha Omitenwojo,Female,Returning,Year 8,Day,"Felele, Opposite NNPC",Staff ward,,,,,,,,Transport,,,,07034730957,"Felele, Opposite NNPC",Felele,Yes,JTIS_26: SOLOMON TABITHA OMITENWOJO,JTIS � check
+Isah Mujidat Dede,Female,Returning,Year 8,Day,"Felele, Opposite AAP Junction",Paid,,,"248,550","248,550",-,,,Transport,,,,07044369810,"Felele, Opposite AAP Junction",Felele,Yes,JTIS_26: ISAH MUJIDAT DEDE,JTIS
+Shittu Abdulbaqqi,Male,Returning,Year 8,Day,"Zango, Close to OSV Factory",Paid,,,"248,550","248,550",-,,,Transport,,,,080780973823,"Zango, Close to OSV Factory",Zango,Yes,JTIS_26: SHITTU ABDULBAQQI,JTIS
+Adekoye Precious,Male,Returning,Year 8,Day,"GRA, Hausa Street",Paid,,,"273,550","273,550",-,22/09/2026,STANBIC,Transport,,,,08034573420,"GRA, Hausa Street",To confirm,Yes,JTIS_26: ADEKOYE PRECIOUS,JTIS
+Onimisi Zara Ozichu,Female,Returning,Year 8,Day,Phase II behind Navy Quarters,Paid,Paid � Collected (15/08/2026),,"288,550","288,550",-,,,Transport,,,,08035127801,Phase II behind Navy Quarters,To confirm,Yes,JTIS_26: ONIMISI ZARA OZICHU,JTIS
+Barnabas Precious,Female,Returning,Year 8,Boarding,,Part-paid,,,"418,550","325,000","93,550",,,,"100,000",-,,,,,No,JTIS_26: BARNABAS PRECIOUS,JTIS
+David Oluwasemilore Selah,Female,Returning,Year 8,Day,,Paid,,,"148,550","148,550",-,02/10/2026,ZENITH,Transport,,,,,,,No,JTIS_26: DAVID OLUWASEMILORE SELAH,JTIS
+Ogunleye Oluwapemisire Lauretta,Female,Returning,Year 8,Boarding,,Staff ward,,,,,,,,,,,,,,,No,JTIS_26: OGUNLEYE OLUWAPEMISIRE LAURETTA,JTIS
+Ayeni Mcrobert Olarewaju,Male,Returning,Year 8,Boarding,,Paid,,,"383,550","383,550",-,,,,,,,,,,No,JTIS_26: AYENI MCROBERT OLAREWAJU,JTIS � check
+Olayemi Precious,Female,Returning,Year 8,Boarding,,Paid,,,"358,550","358,550",-,24/08/2026,ZENITH,,,,,,,,No,JTIS_26: OLAYEMI PRECIOUS,JTIS
+Orekoya King David,Male,New,Year 8,Boarding,,Part-paid,,,"533,550","494,450","39,100",05/09/2026,ZENITH,,,,,,,,No,OREKOYA KING DAVID (Secondary),High
+Oladipupo .V. Fortune,Male,Returning,Year 8,Day,,Part-paid,,,"148,550","100,000","48,550",20/09/2026,UBA,No transport,,,,,,,No,JTIS_26: OLADIPUPO .V. FORTUNE,JTIS
+Nathaniel Ojodale Caleb,Male,Returning,Year 8,Boarding,,Part-paid,,,"393,550","300,000","93,550",14/09/2026,ZENITH,,,,,,,,No,JTIS_26: NATHANIEL OJODALE CALEB,JTIS
+Ahmed Suleiman Nana Aishat,Female,Returning,Year 8,Boarding,,Paid,,,"418,550","418,550",-,,,,,,,,,,No,JTIS_26: AHMED SULEIMAN NANA AISHAT,JTIS
+Aaron Treasure,Female,Returning,Year 8,Boarding,,Unpaid,,,"418,550",-,"418,550",,,,,,,,,,No,JTIS_26: AARON TREASURE,JTIS
+Ibrahim Usman Fadil,Male,Returning,Year 8,Boarding,,Part-paid,,,"393,550","200,000","193,550",,UBA,,,,,,,,No,JTIS_26: IBRAHIM USMAN FADIL,JTIS
+Alabi Omeiza Emmanuel,Male,New,Year 8,Boarding,,Paid,,,"558,550","558,550",-,28/08/2026,ZENITH,,,,,,,,No,JTIS_26: ALABI OMEIZA EMMANUEL,JTIS
+Oloniyo Oluwademilade Faith,Female,Returning,Year 8,Day,,Part-paid,,,"148,550","100,000","48,550",,,No transport,,,,,,,No,JTIS_26: OLONIYO OLUWADEMILADE FAITH,JTIS
+Omoba Jeffery Eshiogemhe,Male,New,Year 8,Boarding,,Paid,,,"558,550","558,550",-,31/08/2026,MONIEPOINT,,,,,,,,No,JTIS_26: OMOBA JEFFERY ESHIOGEMHE,JTIS
+Alonge David Iremide,Male,New,Year 8,Boarding,,Part-paid,,,"533,550","250,000","283,550",,,,,,,,,,No,JTIS_26: ALONGE DAVID IREMIDE,JTIS
+Olarewaju Oluwasemilore Grace,Female,Returning,Year 8,Day,,Part-paid,,,"148,550","100,950","47,600",,,No transport,,,,,,,No,JTIS_26: OLAREWAJU OLUWASEMILORE GRACE,JTIS
+Frank Eden Eljubal,Male,Returning,Year 8,Day,,Part-paid,,,"173,550","150,000","23,550",,,No transport,,,,,,,No,JTIS_26: FRANK EDEN ELJUBAL,JTIS
+Atulukwu Sylvester,,,Year 8,,,Unpaid,,,"248,550",-,"248,550",,,,,,,,,,,JTIS_26: ATULUKWU SYLVESTER,JTIS
+Osatogbe Olamide Divine,Female,Returning,Year 9,Day,Zone 8 Bus,Part-paid,,,"238,550","150,000","88,550",,,Transport,,,,07038930331,Zone 8 Bus,Zone 8,Yes,JTIS_26: OSATOGBE OLAMIDE DIVINE,JTIS
+Sanni Onyinoyi Rabiyat,Female,Returning,Year 9,Day,Shettima Bus,Part-paid,,,"213,550","100,000","113,550",09/09/2026,ZENITH,Transport,,,,08028166788,Shettima Bus,Shettima,Yes,JTIS_26: SANNI ONYINOYI RABIYAT,JTIS
+Arishe Abigeal,Female,Returning,Year 9,Day,Felele 2 Bus,Part-paid,,,"248,550","200,000","48,550",03/10/2026,ZENITH,Transport,,,,07062931568,Felele 2 Bus,Felele,Yes,JTIS_26: ARISHE ABIGEAL,JTIS
+Shegunjaye Ewaoluwa Olafenwa,Male,Returning,Year 9,Day,Shettima Bus,Part-paid,,,"298,550","200,000","98,550",,ZENITH,Transport,,,,08057196660,Shettima Bus,Shettima,Yes,JTIS_26: SHEGUNJAYE EWAOLUWA OLAFENWA,JTIS
+Adekunle Anuoluwapo Precious,Female,Returning,Year 9,Day,Zango Bus,Paid,,,"248,550","248,550",-,30/09/2026,UBA,Transport,,,,08069606582,Zango Bus,Zango,Yes,JTIS_26: ADEKUNLE ANUOLUWAPO PRECIOUS,JTIS
+Attah Patrick,Male,Returning,Year 9,Day,Shettima Bus,Part-paid,,,"248,550","100,000","148,550",,,Transport,,,,08166858118,Shettima Bus,Shettima,Yes,JTIS_26: ATTAH PATRICK,JTIS
+Achimugu Ojonuyo Christabel,Female,Returning,Year 9,Day,Zango Bus,Paid,,,"248,550","248,550",-,27/08/2026,ZENITH,Transport,,,,08068097227 / 08106040142,Zango Bus,Zango,Yes,JTIS_26: ACHIMUGU OJONUYO CHRISTABEL,JTIS
+Adebola Boluwatife Faith,Female,Returning,Year 9,Day,Zango Bus,Paid,,,"273,550","273,550",-,,,Transport,,,,08023498582,Zango Bus,Zango,Yes,JTIS_26: ADEBOLA BOLUWATIFE FAITH,JTIS
+Abdullateef Ohinoyi Amir,Male,Returning,Year 9,Day,Zango Bus,Paid,,,"273,550","273,550",-,,,Transport,,,,08032857506,Zango Bus,Zango,Yes,JTIS_26: ABDULLATEEF OHINOYI AMIR,JTIS
+Ayodeji Prosper,Male,Returning,Year 9,Boarding,,Paid,,,"423,550","423,550",-,,,,,,,,,,No,JTIS_26: AYODEJI PROSPER,JTIS
+Ehimony Olayemi Martins,Male,Returning,Year 9,Day,,Part-paid,,,"248,550","100,000","148,550",17/09/2026,ZENITH,Transport,,,,,,,No,JTIS_26: EHIMONY OLAYEMI MARTINS,JTIS
+Abraham Adinoyi King-David,Male,Returning,Year 9,Boarding,,Paid,,,"438,550","438,550",-,,,,,,,,,,No,JTIS_26: ABRAHAM ADINOYI KING-DAVID,JTIS � check
+Funsho Ayomide Grace,Female,Returning,Year 9,Day,,Paid,,,"248,550","248,550",-,,,Transport,,,,,,,No,JTIS_26: FUNSHO AYOMIDE GRACE,JTIS
+Oluwafemi Eniolorunda Abraham,Male,Returning,Year 9,Day,,Paid,,,"148,550","148,550",-,,,No transport,,,,,,,No,JTIS_26: OLUWAFEMI ENIOLORUNDA ABRAHAM,JTIS
+Ezekiel Edidiong Friday Blessing,Female,Returning,Year 9,Day,,Part-paid,,,"273,550","228,500","45,050",,,Transport,,,,,,,No,JTIS_26: EZEKIEL EDIDIONG FRIDAY BLESSING,JTIS
+Alege Olaoluwa Rapheal,Male,Returning,Year 9,Boarding,,Unpaid,,,"383,550",-,"383,550",,,,,,,,,,No,JTIS_26: ALEGE OLAOLUWA RAPHEAL,JTIS
+Odubu Felix Theophilla,Female,Returning,Year 9,Day,,Part-paid,,,"223,550","200,000","23,550",24/09/2026,ZENITH,Transport,,,,,,,No,JTIS_26: ODUBU FELIX THEOPHILLA,JTIS
+Aiyelero Oluwademilade Stephen,Male,Returning,Year 9,Day,,Part-paid,,,"148,550","50,000","98,550",,,No transport,,,,,,,No,JTIS_26: AIYELERO OLUWADEMILADE STEPHEN,JTIS
+Akinola Ayoola Israel,Male,Returning,Year 9,Boarding,,Paid,All Textbook,,"418,550","418,550",-,17/09/2026,UBA,,,,,,,,No,JTIS_26: AKINOLA AYOOLA ISRAEL,JTIS
+Michael Oluwatobi David,Male,Returning,Year 9,Boarding,,Paid,,,"453,550","453,550",-,,,,,,,,,,No,JTIS_26: MICHAEL OLUWATOBI DAVID,JTIS
+Abiodun Adinoyi Emmanuel,,Returning,Year 9,Boarding,,Paid,,,"418,550","418,550",-,,,,,,,,,,No,JTIS_26: ABIODUN ADINOYI EMMANUEL,JTIS � check
+Olumorin Samuel Asiwaju Ayanfe,Male,Returning,Year 10,Day,Felele,Staff ward,,,,,,,,Transport,,,,08069616927,Felele,Felele,Yes,JTIS_26: OLUMORIN SAMUEL ASIWAJU AYANFE,JTIS
+Ehimony Simeon,Male,Returning,Year 10,Day,Felele,Unpaid,"Not paid � Maths,English,Biology",,"385,950",-,"385,950",,,Transport,,,,07039800183,Felele,Felele,Yes,JTIS_26: EHIMONY SIMEON,JTIS
+Yunusa Oyiza Yasmin,Female,Returning,Year 10,Day,Town / Zone 8,Paid,,,"368,550","368,550",-,18/09/2026,ZENITH,Transport,,,,07034793679,Town / Zone 8,To confirm,Yes,JTIS_26: YUNUSA OYIZA YASMIN,JTIS
+Oluwafemi Queeneshter Faith,Female,Returning,Year 10,Day,Felele 1,Staff ward,,,,,,,,Transport,,,,08034521931,Felele 1,Felele,Yes,JTIS_26: OLUWAFEMI QUEENESHTER FAITH,JTIS
+Philip Temidayo Joseph,Male,New,Year 10,Day,Crusher,Paid,,,"408,550","408,550",-,,,Transport,"100,000",-,"100,000",07038924479,Crusher,Crusher,Yes,JTIS_26: PHILIP TEMIDAYO JOSEPH,JTIS
+Isah Iqbal,Male,New,Year 10,Day,Zango,Part-paid,,,"358,550","250,000","108,550",19/09/2026,ZENITH,Transport,,,,08061222046,Zango,Zango,Yes,JTIS_26: ISAH IQBAL,JTIS
+Mustapha Khalid,Male,New,Year 10,Day,Zango,Paid,,,"398,550","398,550",-,24/09/2026,ZENITH,Transport,,,,08036041238,Zango,Zango,Yes,JTIS_26: MUSTAPHA KHALID,JTIS
+Medaiyese Peniel,Female,Returning,Year 10,Day,Felele,Staff ward,,,,,,,,Transport,,,,08035256693,Felele,Felele,Yes,JTIS_26: MEDAIYESE PENIEL,JTIS
+Audu Adeiza Emmanuel,Male,New,Year 10,Day,Felele,Staff ward,,,,,,,,Transport,,,,08035256693,Felele,Felele,Yes,JTIS_26: AUDU ADEIZA EMMANUEL,JTIS
+Mary John Oshagbemi,Female,New,Year 10,Boarding,,Staff ward,,,,,,,,,,,,,,,No,JTIS_26: MARY JOHN OSHAGBEMI,JTIS
+Temitope Promise Olamilekan,Male,New,Year 10,Day,Felele,Part-paid,,,"358,550","350,000","8,550",,,Transport,,,,08038643941 / 08036862552,Felele,Felele,Yes,JTIS_26: TEMITOPE PROMISE OLAMILEKAN,JTIS
+Isah Imran,Male,New,Year 10,Day,Kaduna Junction,Part-paid,,,"348,550","250,000","98,550",19/09/2026,ZENITH,Transport,,,,08061222046,Kaduna Junction,Kaduna Junction,Yes,JTIS_26: ISAH IMRAN,JTIS
+Ajiboye Israel Olamide,Male,Returning,Year 10,Day,Felele,Paid,,,"368,550","368,550",-,,,Transport,,,,08035920499,Felele,Felele,Yes,JTIS_26: AJIBOYE ISRAEL OLAMIDE,JTIS
+Adeyi Moses Flourish,Male,Returning,Year 10,Day,Felele,Part-paid,,,"418,550","368,550","50,000",29/09/2026,ZENITH,Transport,,,,07035584794,Felele,Felele,Yes,JTIS_26: ADEYI MOSES FLOURISH,JTIS
+Dada Lanademioluwa Daniel,Male,Returning,Year 10,Boarding,,Unpaid,,,"513,550",-,"513,550",,,,"100,000",-,,,,,No,JTIS_26: DADA LANADEMIOLUWA DANIEL,JTIS
+Olukaye Deborah,Female,Returning,Year 10,Boarding,,Staff ward,,,,,,,,Staff,,,,,,,No,JTIS_26: OLUKAYE DEBORAH,JTIS
+Jegede Mosioluwasi Emmanuel,Male,Returning,Year 10,Boarding,,Paid,,,"613,550","613,550",-,06/08/2026,UBA,,"100,000",-,,,,,No,JTIS_26: JEGEDE MOSIOLUWASI EMMANUEL,JTIS
+Ajagun Osedinyesiye Mark-King,Male,Returning,Year 10,Day,,Paid,,,"158,550","158,550",-,,,No transport,,,,,,,No,JTIS_26: AJAGUN OSEDINYESIYE MARK-KING,JTIS
+Alabi B-Gold Keren,Female,Returning,Year 10,Day,,Part-paid,,,"513,550","250,000","263,550",19/09/2026,ZENITH,No transport,,,,,,,No,JTIS_26: ALABI B-GOLD KEREN,JTIS
+Dada Oluwatunmise Beatrice,Female,Returning,Year 10,Boarding,,Unpaid,,,"473,550",-,"473,550",,,,,,,,,,No,JTIS_26: DADA OLUWATUNMISE BEATRICE,JTIS
+Johnson Onuruoiza Anthony,Male,Returning,Year 10,Boarding,,Part-paid,,,"513,550","312,950","200,600",13/09/2026,UBA,,,,,,,,No,JTIS_26: JOHNSON ONURUOIZA ANTHONY,JTIS
+Adoke Goodnews,Female,Returning,Year 10,Day,,Paid,,,"268,550","268,550",-,28/08/2026,ZENITH,Transport,,,,,,,No,JTIS_26: ADOKE GOODNEWS,JTIS
+Ahmad Ahmad Yahaya,Male,New,Year 10,Boarding,,Part-paid,,,"543,550","400,000","143,550",27/09/2026,ZENITH,,,,,,,,No,JTIS_26: AHMAD AHMAD YAHAYA,JTIS
+Alabi Godspower Ohinoyi,Male,Returning,Year 10,Boarding,,Paid,,,"513,550","513,550",-,25/08/2026,ZENITH,,,,,,,,No,JTIS_26: ALABI GODSPOWER OHINOYI,JTIS
+Ayomoh Emmanuel,Male,Returning,Year 10,Boarding,,Part-paid,,,"513,550","200,000","313,550",,,,,,,,,,No,JTIS_26: AYOMOH EMMANUEL,JTIS
+Josiah Longden Yenle,Female,New,Year 10,Day,,Part-paid,,,"298,550","250,000","48,550",,,No transport,,,,,,,No,JTIS_26: JOSIAH LONGDEN YENLE,JTIS � check
+Tolufahse Oluwasemilore Naomi,Female,Returning,Year 10,Day,,Paid,,,"268,550","268,550",-,14/09/2026,ZENITH,No transport,,,,,,,No,JTIS_26: TOLUFAHSE OLUWASEMILORE NAOMI,JTIS
+Timothy Faith Araoluwa,Female,Returning,Year 10,Boarding,,Paid,,,"513,550","513,550",-,,,,,,,,,,No,JTIS_26: TIMOTHY FAITH ARAOLUWA,JTIS
+Osamika Salem,Female,New,Year 10,Boarding,,Paid,,,"543,550","543,550",-,01/09/2026,UBA,,,,,,,,No,JTIS_26: OSAMIKA SALEM,JTIS
+Abdulrasaq Mumtahan Otaru,Male,New,Year 10,Day,Crusher,Paid,,,"268,550","268,550",-,29/09/2026,MONIEPOINT,Transport,,,,,Crusher,Crusher,Yes,JTIS_26: ABDULRASAQ MUMTAHAN OTARU,JTIS
+Abdulrahman Oyis Mazeedah,Female,Returning,Year 10,Boarding,,Part-paid,,,"513,550","300,000","213,550",29/09/2026,ZENITH,,,,,,,,No,JTIS_26: ABDULRAHMAN OYIS MAZEEDAH,JTIS
+Ismail Ize Aisha,Female,Returning,Year 10,Day,,Paid,,,"268,550","268,550",-,,,No transport,,,,,,,No,JTIS_26: ISMAIL IZE AISHA,JTIS
+Amari Solomon Olorunleke,Male,Returning,Year 11,Day,Felele,Paid,Collected,,"258,550","258,550",-,,,Transport,,,,08036132874,Felele,Felele,Yes,JTIS_26: AMARI SOLOMON OLORUNLEKE,JTIS
+Umar Rukayat Olaoluwa,Female,Returning,Year 11,Day,,Paid,,,"308,550","308,550",-,,,Transport,,,,,,,No,JTIS_26: UMAR RUKAYAT OLAOLUWA,JTIS
+Sanni Adeiza Ibrahim,Male,Returning,Year 11,Day,Shettima,Part-paid,,,"258,550","200,000","58,550",09/09/2026,ZENITH,Transport,,,,08028166788,Shettima,Shettima,Yes,JTIS_26: SANNI ADEIZA IBRAHIM,JTIS
+Iyanda Nifemi,Female,Returning,Year 11,Day,Zango,Paid,,,"213,550","213,550",-,,,Transport,,,,08035075240,Zango,Zango,Yes,JTIS_26: IYANDA NIFEMI,JTIS
+Osatogbe Ayomide Daniel,Male,Returning,Year 11,Day,Zone 8,Part-paid,,,"258,550","250,000","8,550",,,Transport,,,,07038930331,Zone 8,Zone 8,Yes,JTIS_26: OSATOGBE AYOMIDE DANIEL,JTIS
+Abiodun Princess Hannah,Female,Returning,Year 11,Day,Zango,Unpaid,,,"208,550",-,"208,550",,,Transport,,,,08139774666,Zango,Zango,Yes,JTIS_26: ABIODUN PRINCESS HANNAH,JTIS
+Abu-Saeed Onimisi Abubakar,Male,Returning,Year 11,Day,Felele Phase 2,Paid,,,"258,550","258,550",-,25/09/2026,ZENITH,Transport,,,,08033463707,Felele Phase 2,Felele,Yes,JTIS_26: ABU-SAEED ONIMISI ABUBAKAR,JTIS
+Fatokun Israel Jesutofunmi,Male,New,Year 11,Day,Felele,Paid,,,"423,550","423,550",-,,,Transport,,,,07083008202,Felele,Felele,Yes,JTIS_26: FATOKUN ISRAEL JESUTOFUNMI,JTIS
+Babalola Hephzibah Esther,Female,Returning,Year 11,Day,Crusher,Part-paid,,,"323,550","215,000","108,550",,,Transport,,,,08167255611,Crusher,Crusher,Yes,JTIS_26: BABALOLA HEPHZIBAH ESTHER,JTIS
+Adeyemi Jesupemi Praise,Female,Returning,Year 11,Day,Crusher,Part-paid,,,"158,550","100,000","58,550",30/09/2026,ZENITH,Transport,,,,08062941066,Crusher,Crusher,Yes,JTIS_26: ADEYEMI JESUPEMI PRAISE,JTIS
+Ayodele Toluwani Praise,Male,Returning,Year 11,Boarding,,Unpaid,,,"403,550",-,"403,550",,,,,,,,,,No,JTIS_26: AYODELE TOLUWANI PRAISE,JTIS
+Ahmed Sheida Glory,Female,New,Year 11,Boarding,,Unpaid,,,"403,550",-,"403,550",,,,,,,,,,No,JTIS_26: AHMED SHEIDA GLORY,JTIS
+Hassan Mikailu Rahma,Female,Returning,Year 11,Boarding,,Part-paid,,,"403,550","200,000","203,550",22/09/2026,zENITH,,,,,,,,No,JTIS_26: HASSAN MIKAILU RAHMA,JTIS
+Abeni Ayokunle Dominion,Male,Returning,Year 11,Day,,Unpaid,,,"158,550",-,"158,550",,,No transport,,,,,,,No,JTIS_26: ABENI AYOKUNLE DOMINION,JTIS
+Ajinuhi Salem Jesufemi,Male,Returning,Year 11,Boarding,,Paid,,,"433,550","433,550",-,05/08/2026,UBA,,,,,,,,No,JTIS_26: AJINUHI SALEM JESUFEMI,JTIS
+Joseph Ahuoizagabriella,Female,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,13/09/2026,UBA,,,,,,,,No,JTIS_26: JOSEPH AHUOIZAGABRIELLA,JTIS � check
+Jacob Israel Kenodojo,Male,Returning,Year 11,Day,,Unpaid,,,"463,550",-,"463,550",,,Transport,,,,,,,No,JTIS_26: JACOB ISRAEL KENODOJO,JTIS
+John Omeiza Saintpaul,Male,Returning,Year 11,Boarding,,Part-paid,,,"403,550","200,000","203,550",19/09/2026,ZENITH,,,,,,,,No,JTIS_26: JOHN OMEIZA SAINTPAUL,JTIS � check
+Nathaniel Negedu Joshua Agada,Male,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,,,,,,,,,,No,JTIS_26: NATHANIEL NEGEDU JOSHUA AGADA,JTIS
+Bello Babatunde Saad,Male,Returning,Year 11,Boarding,,Paid,,,"433,550","433,550",-,,,,,,,,,,No,JTIS_26: BELLO BABATUNDE SAAD,JTIS � check
+Musa Alfa Usman,Male,Returning,Year 11,Boarding,,Part-paid,,,"403,550","200,000","203,550",,ZENITH,,,,,,,,No,JTIS_26: MUSA ALFA USMAN,JTIS
+Onile Oluwaferanmi,Female,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,11/08/2026,ZENITH,,,,,,,,No,JTIS_26: ONILE OLUWAFERANMI,JTIS � check
+Austin Olamide Gladys,Female,New,Year 11,Boarding,,Part-paid,,,"543,550","368,550","175,000",18/09/2026,STANBIC,,,,,,,,No,JTIS_26: AUSTIN OLAMIDE GLADYS,JTIS
+Olonikadi Complete,Male,Returning,Year 11,Boarding,,Part-paid,,,"403,550","300,000","103,550",31/08/2026,ZENITH,,,,,,,,No,JTIS_26: OLONIKADI COMPLETE,JTIS
+Obiajulu Chioma Jessica,Female,Returning,Year 11,Day,,Unpaid,,,"173,550",-,"173,550",,,No transport,,,,,,,No,JTIS_26: OBIAJULU CHIOMA JESSICA,JTIS
+Obaijulu Chinyere Jecinta,Female,Returning,Year 11,Day,,Paid,,,"173,550","173,550",-,18/09/2026,UBA,No transport,,,,,,,No,JTIS_26: OBAIJULU CHINYERE JECINTA,JTIS
+Olayemi Adebola Victor,Male,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,24/08/2026,ZENITH,,,,,,,,No,JTIS_26: OLAYEMI ADEBOLA VICTOR,JTIS
+Muhammed Habib Muhammed,Male,Returning,Year 11,Boarding,,Part-paid,,,"403,550","300,000","103,550",26/08/2026,UBA,,,,,,,,No,JTIS_26: MUHAMMED HABIB MUHAMMED,JTIS
+Abraham Adaoiza Joshua,Male,New,Year 11,Boarding,,Part-paid,,,"543,550","507,100","36,450",,,,,,"100,000",,,,No,JTIS_26: ABRAHAM ADAOIZA JOSHUA,JTIS
+Aminullahi Arafat Abdulgafar,Male,Returning,Year 11,Day,,Part-paid,,,"258,550","100,000","158,550",09/09/2026,ZENITH,Transport,,,,,,,No,JTIS_26: AMINULLAHI ARAFAT ABDULGAFAR,JTIS
+Aiyelero Marvel Oluwasemilore,Male,Returning,Year 11,Day,,Part-paid,,,"158,550","150,000","8,550",06/10/2026,ZENITH,No transport,,,,,,,No,JTIS_26: AIYELERO MARVEL OLUWASEMILORE,JTIS
+Alhassan Jemilat Dede,Female,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,03/09/2026,STANBIC,,,,,,,,No,JTIS_26: ALHASSAN JEMILAT DEDE,JTIS
+Ismaila Tauheed,Male,Returning,Year 11,Boarding,,Unpaid,,,"403,550",-,"403,550",,,,,,,,,,No,JTIS_26: ISMAILA TAUHEED,JTIS
+Nweke Chisom Mercy,Female,Returning,Year 11,Boarding,,Part-paid,,,"403,550","136,450","267,100",30/08/2026,UBA,,,,,,,,No,JTIS_26: NWEKE CHISOM MERCY,JTIS
+Oladipo Diekololaoluwa Lukman,Male,Returning,Year 11,Boarding,,Paid,,,"403,550","403,550",-,02/09/2026,ZENITH,,,,,,,,No,JTIS_26: OLADIPO DIEKOLOLAOLUWA LUKMAN,JTIS � check
+Adams Timothy Olamide,,,Year 11,,,Part-paid,,,"343,550","300,000","43,550",,,,,,,,,,,JTIS_26: ADAMS TIMOTHY OLAMIDE,JTIS
+Adebola Oluwatosin Racheal,Female,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,09/09/2026,ZENITH,,"100,000",-,,,,,No,JTIS_26: ADEBOLA OLUWATOSIN RACHEAL,JTIS
+Dada Olamilekan Victor,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","200,000","205,550",,,,"100,000",-,,,,,No,JTIS_26: DADA OLAMILEKAN VICTOR,JTIS
+Alabi C-Peace Excel,Female,Returning,Year 12,Boarding,,Part-paid,,,"405,550","250,000","155,550",19/09/2026,ZENITH,,,,,,,,No,JTIS_26: ALABI C-PEACE EXCEL,JTIS � check
+Daramola Christiana,Female,Returning,Year 12,Boarding,,Staff ward,,,,,,,,,,,,,,,No,JTIS_26: DARAMOLA CHRISTIANA,JTIS
+Olorunyomi Ayomide Solomon,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","200,000","205,550",25/09/2026,ZENITH,,-,"100,000",,,,,No,JTIS_26: OLORUNYOMI AYOMIDE SOLOMON,JTIS
+Hussain Mohammed Saleem,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","199,000","206,550",02/09/2026,UBA,,"100,000",-,,,,,No,JTIS_26: HUSSAIN MOHAMMED SALEEM,JTIS
+Adegbola Idumaaron Osiese,Female,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,,,,"100,000",-,,,,,No,JTIS_26: ADEGBOLA IDUMAARON OSIESE,JTIS
+Olayemi Oluwapamilerin David,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","237,900","167,650",,,,"100,000",-,,,,,No,JTIS_26: OLAYEMI OLUWAPAMILERIN DAVID,JTIS
+Ahmed Ameera Oluseyi,Female,Returning,Year 12,Boarding,,Unpaid,,,"405,550",-,"405,550",,,,,,,,,,No,JTIS_26: AHMED AMEERA OLUSEYI,JTIS
+Hosea David Olamide,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","200,000","205,550",,,,"100,000",-,,,,,No,JTIS_26: HOSEA DAVID OLAMIDE,JTIS
+Olofindare Elizabeth Ayomipo,Female,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,14/09/2026,STANBIC,,"100,000",-,,,,,No,JTIS_26: OLOFINDARE ELIZABETH AYOMIPO,JTIS
+Ehimony Ayomide Desmond,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","300,000","105,550",,,Transport,"100,000",-,,,,,No,JTIS_26: EHIMONY AYOMIDE DESMOND,JTIS
+Aliyu Saad,Male,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,15/09/2026,UBA,,,,,,,,No,JTIS_26: ALIYU SAAD,JTIS
+Sanni Onu King David Divine,Male,Returning,Year 12,Boarding,,Unpaid,,,"405,550",-,"405,550",,,,"100,000",-,,,,,No,JTIS_26: SANNI ONU KING DAVID DIVINE,JTIS
+Alfa Ali Ali,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","250,000","155,550",24/09/2026,UBA,,"100,000",-,,,,,No,JTIS_26: ALFA ALI ALI,JTIS
+Arishe Abraham,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","300,000","105,550",,,,"100,000",-,,,,,No,JTIS_26: ARISHE ABRAHAM,JTIS
+Alege Temiloluwa,Male,Returning,Year 12,Boarding,,Part-paid,,,"405,550","403,550","2,000",05/09/2026,ZENITH,,"100,000",-,,,,,No,JTIS_26: ALEGE TEMILOLUWA,JTIS
+Orekoya Favour,Female,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,,,,"100,000",-,,,,,No,JTIS_26: OREKOYA FAVOUR,JTIS
+Kure Jessica,Female,Returning,Year 12,Boarding,,Unpaid,,,"405,550",-,"405,550",,,,"100,000",-,,,,,No,JTIS_26: KURE JESSICA,JTIS
+Bamidele Iranwo,Female,New,Year 12,Boarding,,Part-paid,,,"405,550","400,000","5,550",,,,,,,,,,No,JTIS_26: BAMIDELE IRANWO,JTIS � check
+Kendra Stephen,Female,Returning,Year 12,Boarding,,Paid,,,"405,550","405,550",-,09/10/2026,STANBIC,,,,,,,,,JTIS_26: SHEIDU OZIOMA KENDRA,JTIS

@@ -1,0 +1,137 @@
+{
+  "appraisals": [],
+  "payrollRuns": [],
+  "personnelFiles": {},
+  "schoolPolicies": [
+    {
+      "id": "POL-SG-001",
+      "code": "JTIS-POL-SG-01",
+      "title": "Child Safeguarding, Protection & DBS Clearance Policy",
+      "summary": "Mandatory background clearance, campus visitor escort, anti-bullying, and child safety reporting obligations for all teaching and support staff.",
+      "version": "v3.2",
+      "category": "SAFEGUARDING",
+      "effectiveDate": "2026-09-01",
+      "mandatoryForAllStaff": true
+    },
+    {
+      "id": "POL-LV-002",
+      "code": "JTIS-POL-HR-02",
+      "title": "Faculty Attendance, Punctuality & Substitute Coverage Handbook",
+      "summary": "Defines 07:30 AM daily sign-in compliance, approved leave notice windows, substitute handover lesson plans, and payroll adjustment formulas.",
+      "version": "v2.4",
+      "category": "LEAVE_AND_ATTENDANCE",
+      "effectiveDate": "2026-09-01",
+      "mandatoryForAllStaff": true
+    },
+    {
+      "id": "POL-PAY-003",
+      "code": "JTIS-POL-FIN-03",
+      "title": "Remuneration, PAYE Tax & Pension Compliance Schedule",
+      "summary": "Explains pay bands (salaried, hourly, coaches, substitute rates), statutory PAYE income tax calculation, 8% employee / 10% employer pension, and extra-curricular stipends.",
+      "version": "v2.1",
+      "category": "PAYROLL_AND_TAX",
+      "effectiveDate": "2026-09-01",
+      "mandatoryForAllStaff": true
+    },
+    {
+      "id": "POL-CON-004",
+      "code": "JTIS-POL-GOV-04",
+      "title": "Staff Code of Ethics & Academic Integrity Charter",
+      "summary": "Professional standards for assessment integrity, student confidentiality, respectful communication, and parent engagement.",
+      "version": "v4.0",
+      "category": "CONDUCT",
+      "effectiveDate": "2026-09-01",
+      "mandatoryForAllStaff": true
+    }
+  ],
+  "timeAdjustments": [],
+  "academicCalendar": [
+    {
+      "id": "CAL-2026-T1",
+      "type": "TERM_SESSION",
+      "notes": "Core 14-week academic instruction window.",
+      "title": "First Term 2026/2027 Active Instruction",
+      "endDate": "2026-12-11",
+      "termName": "First Term",
+      "startDate": "2026-09-07",
+      "academicSession": "2026/2027",
+      "countsAsWorkingSchoolDays": true
+    },
+    {
+      "id": "CAL-2026-MTB1",
+      "type": "MID_TERM_BREAK",
+      "notes": "Scheduled mid-term break; excluded from staff leave day deductions.",
+      "title": "First Term Mid-Term Break",
+      "endDate": "2026-11-02",
+      "termName": "First Term",
+      "startDate": "2026-10-29",
+      "academicSession": "2026/2027",
+      "countsAsWorkingSchoolDays": false
+    },
+    {
+      "id": "CAL-2026-VAC1",
+      "type": "LONG_VACATION",
+      "notes": "Annual school holiday closure (rotational campus security remains active).",
+      "title": "Christmas & End-of-Term Vacation",
+      "endDate": "2027-01-10",
+      "termName": "Term Break",
+      "startDate": "2026-12-12",
+      "academicSession": "2026/2027",
+      "countsAsWorkingSchoolDays": false
+    },
+    {
+      "id": "CAL-2027-T2",
+      "type": "TERM_SESSION",
+      "notes": "Second term instructional calendar.",
+      "title": "Second Term 2026/2027 Active Instruction",
+      "endDate": "2027-04-02",
+      "termName": "Second Term",
+      "startDate": "2027-01-11",
+      "academicSession": "2026/2027",
+      "countsAsWorkingSchoolDays": true
+    }
+  ],
+  "policyAcknowledgments": [],
+  "recruitmentCandidates": [],
+  "recruitmentRequisitions": [
+    {
+      "id": "REQ-828592",
+      "status": "OPEN",
+      "jobTitle": "Cultural & Creative Arts (CCA) Teacher",
+      "createdAt": "2026-11-18T18:33:48.592Z",
+      "createdBy": "Mr. Ajayi J. Bamidele",
+      "department": "Humanities Department",
+      "contractType": "PERMANENT",
+      "payStructure": "SALARIED",
+      "justification": "Replacement after NYSC corps member completed service post-midterm (Humanities First Term Midterm Report).",
+      "openingsCount": 1,
+      "minimumQualification": "B.A. / B.Ed Fine & Applied Arts / CCA + TRCN"
+    },
+    {
+      "id": "REQ-828579",
+      "status": "OPEN",
+      "jobTitle": "Christian Religious Studies (CRS) Teacher",
+      "createdAt": "2026-11-18T18:33:48.579Z",
+      "createdBy": "Mr. Ajayi J. Bamidele",
+      "department": "Humanities Department",
+      "contractType": "PERMANENT",
+      "payStructure": "SALARIED",
+      "justification": "Replacement for Mrs. Olushola Victoria who resigned mid-term (Humanities First Term Midterm Report).",
+      "openingsCount": 1,
+      "minimumQualification": "B.A. / B.Ed CRS + TRCN"
+    },
+    {
+      "id": "REQ-828574",
+      "status": "OPEN",
+      "jobTitle": "English Language Teacher",
+      "createdAt": "2026-11-18T18:33:48.574Z",
+      "createdBy": "Mr. Ajayi J. Bamidele",
+      "department": "Humanities Department",
+      "contractType": "PERMANENT",
+      "payStructure": "SALARIED",
+      "justification": "Replacement following resignation of English Language teacher (Humanities First Term Midterm Report).",
+      "openingsCount": 1,
+      "minimumQualification": "B.A. / B.Ed English + TRCN"
+    }
+  ]
+}
