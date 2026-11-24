@@ -5,3 +5,15 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# --- Phase 0 secret & PII hygiene (JTIS) ---
+# Private archive: backups, recovery checkpoints, retired credential stores. Never commit, never place under public/.
+_archive_private/
+# Runtime-generated stores that can hold PII or secrets
+server/data/n8n_config.json
+server/data/compliance_archives/
+data/auth_passwords_store.json
+data/password_reset_tokens.json
+# Never serve exports from public/
+public/assets/aistudio/
+public/downloads/

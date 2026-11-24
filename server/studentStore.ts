@@ -95,6 +95,8 @@ export interface StudentStateFile {
 }
 
 const DATA_DIR = path.resolve(__dirname, 'data');
+// Recovery checkpoints were moved out of server/data in Phase 0 (private, gitignored, never served).
+const RECOVERY_CHECKPOINT_DIR = path.resolve('_archive_private/recovery_checkpoints');
 const STATE_FILE = path.join(DATA_DIR, 'student_records_persistent.json');
 
 function ensureDataDir(): void {
@@ -153,9 +155,9 @@ export function parseSessionAndTerm(rawSession?: string | null, rawTerm?: string
 
 export function restoreFromRecoveryCheckpoint(): StudentStateFile | null {
   const checkpointFiles = [
-    path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010.json'),
-    path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010_125938.json'),
-    path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010_125850.json'),
+    path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010.json'),
+    path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010_125938.json'),
+    path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010_125850.json'),
   ];
   for (const cpPath of checkpointFiles) {
     if (fs.existsSync(cpPath)) {
@@ -307,9 +309,9 @@ export const MOCK_STUDENTS: Student[] = [];
   // Also purge any stale 524 records from compliance checkpoints so they cannot resurrect
   try {
     const checkpointFiles = [
-      path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010.json'),
-      path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010_125938.json'),
-      path.join(DATA_DIR, 'compliance_archives', 'system_recovery_checkpoint_20261010_125850.json'),
+      path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010.json'),
+      path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010_125938.json'),
+      path.join(RECOVERY_CHECKPOINT_DIR, 'system_recovery_checkpoint_20261010_125850.json'),
     ];
     for (const cpPath of checkpointFiles) {
       if (fs.existsSync(cpPath)) {

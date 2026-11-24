@@ -289,7 +289,7 @@ function getFieldByPrefix(row: Record<string, any>, prefix: string): any {
 }
 
 function buildStudentsDataset(): Student[] {
-  const csvPath = path.resolve('public/assets/aistudio/Julitola_Consolidated_Register__5__a31df8b0.csv');
+  const csvPath = path.resolve('_archive_private/public_assets_aistudio/Julitola_Consolidated_Register__5__a31df8b0.csv');
   const wb = XLSX.read(fs.readFileSync(csvPath), { type: 'buffer' });
   const ws = wb.Sheets[wb.SheetNames[0]];
   const allRows = XLSX.utils.sheet_to_json<Record<string, any>>(ws, { defval: '' });
