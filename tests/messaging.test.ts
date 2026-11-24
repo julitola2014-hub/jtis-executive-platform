@@ -19,8 +19,8 @@ test('SMS: junk and blanks are rejected', () => {
   assert.equal(formatNigerianPhoneNumber(''), null);
 });
 
-// KNOWN BUG, found during the audit: the common "+234 (0) 803 ..." format keeps the trunk 0 and produces an invalid number.
-test('SMS: "+234 (0) 803 123 4567" should normalize to 2348031234567', { todo: 'trunk 0 not stripped: returns 23408031234567' }, () => {
+// Regression: the common "+234 (0) 803 ..." format kept the trunk 0 and produced an invalid number (fixed in Phase 1).
+test('SMS: "+234 (0) 803 123 4567" normalizes to 2348031234567', () => {
   assert.equal(formatNigerianPhoneNumber('+234 (0) 803 123 4567'), '2348031234567');
 });
 

@@ -67,6 +67,11 @@ export function formatNigerianPhoneNumber(phone: string): string | null {
     cleaned = cleaned.substring(1);
   }
 
+  // "+234 (0) 803 ..." keeps a trunk 0 after the country code: drop it (2340803... -> 234803...)
+  if (cleaned.startsWith('2340') && cleaned.length === 14) {
+    cleaned = '234' + cleaned.substring(4);
+  }
+
   // If starts with leading zero (e.g., 080..., 070..., 090..., 091...)
   if (cleaned.startsWith('0') && cleaned.length >= 11) {
     cleaned = '234' + cleaned.substring(1);

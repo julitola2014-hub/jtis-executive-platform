@@ -2,7 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import * as XLSXNamespace from 'xlsx';
 import { DepartmentName, StaffClassification, StaffMember, Student, TeacherAppointment } from '../../src/types';
-import { upsertStoreInDb } from '../../src/db/stores';
 
 const XLSX: typeof XLSXNamespace = (XLSXNamespace as any).default || XLSXNamespace;
 
@@ -470,15 +469,7 @@ export const MOCK_STUDENTS: Student[] = ${JSON.stringify(students, null, 2)};
 
   console.log('Successfully updated local JSON stores and src/data baselines.');
 
-  // 3. Sync directly to Cloud SQL if configured
-  if (process.env.SQL_HOST && process.env.SQL_USER && process.env.SQL_DB_NAME) {
-    console.log('Syncing staff_store.json and student_records_persistent.json to Cloud SQL...');
-    await upsertStoreInDb('staff_store.json', staff, 'official-roster-sync');
-    await upsertStoreInDb('student_records_persistent.json', studentState, 'official-roster-sync');
-    console.log('Successfully synced both stores to Cloud SQL.');
-  } else {
-    console.log('SQL env vars not present in shell process; will sync via Cloud SQL RPC.');
-  }
+  // Cloud SQL sync was removed in Phase 1 (Supabase is the single database layer). The JSON stores written above remain the system of record until the Postgres migration.
 }
 
 main()

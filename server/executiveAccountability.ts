@@ -68,7 +68,14 @@ export interface AuditVerificationResult {
   verifiedAt: string;
 }
 
-const SECRET_HMAC_KEY = process.env.AUDIT_HMAC_KEY || 'juli-tola-jtos-immutable-ledger-salt-2026';
+// AUDIT_HMAC_KEY should be set in the environment. The literal below is the legacy default that existing ledger seals
+// were computed with, so it is kept ONLY to avoid invalidating the current chain. It is public (it ships in source),
+// so ledger seals made with it are not tamper-proof against someone with the code. Rotating requires re-sealing the ledger.
+const LEGACY_HMAC_KEY = 'juli-tola-jtos-immutable-ledger-salt-2026';
+const SECRET_HMAC_KEY = process.env.AUDIT_HMAC_KEY || LEGACY_HMAC_KEY;
+if (!process.env.AUDIT_HMAC_KEY) {
+  console.warn('[SECURITY] AUDIT_HMAC_KEY is not set: the audit ledger is sealed with a key that is public in source code. Set AUDIT_HMAC_KEY and re-seal the ledger.');
+}
 const GENESIS_HASH = '0000000000000000000000000000000000000000000000000000000000000000';
 
 function computePayloadHash(payload: any): string {

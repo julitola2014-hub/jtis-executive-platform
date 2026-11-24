@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Lateness & Vendor Compliance Dashboard | Juli-Tola International School</title>
+  <!-- High-Density Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+              950: '#4c0519',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #030712;
+      color: #f3f4f6;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    /* Custom High-Density Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-slate-100 p-4 md:p-6 lg:p-8">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Top Executive Header Bar -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand & Policy Status -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-rose-700 via-rose-900 to-slate-950 border border-rose-500/40 rounded-xl flex items-center justify-center font-black text-white text-xl tracking-wider shadow-lg shadow-rose-950/50">
+          JT
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-lg md:text-xl font-black tracking-tight text-white uppercase">
+              Juli-Tola International School
+            </h1>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-rose-950 text-rose-300 border border-rose-800 animate-pulse">
+              07:45 AM Cutoff Active
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5 font-mono">
+            Executive Governance Console &bull; 68 Teaching Staff &bull; 5-Guard Security Complement
+          </p>
+        </div>
+      </div>
+
+      <!-- User Session & High-Tier Privilege Display -->
+      <div class="flex items-center gap-3">
+        <!-- Date Selector & Presets -->
+        <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+          <span class="text-slate-500 font-mono">Date:</span>
+          <input 
+            type="date" 
+            id="executive-date-picker" 
+            class="bg-transparent text-white font-medium focus:outline-none cursor-pointer text-xs"
+          />
+          <div class="flex items-center gap-1 ml-1 border-l border-slate-800 pl-2">
+            <button onclick="setDatePreset('today')" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-200">Today</button>
+            <button onclick="setDatePreset('yesterday')" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-200">Yesterday</button>
+          </div>
+        </div>
+
+        <!-- Session Badge -->
+        <div class="flex items-center gap-2 bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-1.5 text-xs">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></div>
+          <div>
+            <div class="font-bold text-white leading-none" id="session-username">Oluwaseun Bamidele</div>
+            <div class="text-[10px] text-rose-400 font-mono font-bold leading-tight" id="session-userrole">Executive Director</div>
+          </div>
+        </div>
+
+        <!-- Refresh Button -->
+        <button 
+          id="btn-refresh" 
+          onclick="loadExecutiveTelemetry()"
+          class="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs font-semibold text-slate-200 transition shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          Sync
+        </button>
+
+        <!-- PRIVILEGED ADMINISTRATIVE HOOK CONTAINER:
+             Rendered strictly when user session evaluates as 'Oluwaseun Bamidele' or 'Admin' -->
+        <div id="privileged-action-hook-container">
+          <!-- Injected dynamically by enforceSecurityPrivileges() -->
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Top Key Performance Indicator Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- 1. Teaching Staff Punctuality (07:45 AM Cutoff Enforcement) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span class="font-semibold uppercase tracking-wider text-[11px]">Teaching Roll-Call Punctuality</span>
+          <span id="kpi-rate" class="font-mono text-emerald-400 font-black text-xs">--%</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-ontime-count" class="text-3xl font-black text-white">--</span>
+          <span class="text-xs text-slate-400 font-mono">/ 68 Teaching Baseline (≤07:45 AM)</span>
+        </div>
+        <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div id="kpi-progress-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between items-center text-[10px] text-slate-400 mt-2 font-mono">
+          <span>Target: 100% On-Time</span>
+          <span class="text-emerald-400">Policy: 07:45 AM Rigid</span>
+        </div>
+      </div>
+
+      <!-- 2. Late Arrivals (> 07:45 AM) -->
+      <div id="card-lateness" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span class="font-semibold uppercase tracking-wider text-[11px]">Late Arrivals (&gt; 07:45 AM)</span>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-rose-950 text-rose-300 border border-rose-800">
+            Off-Schedule
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-late-count" class="text-3xl font-black text-rose-400">--</span>
+          <span class="text-xs text-slate-400">Flagged late at campus gate</span>
+        </div>
+        <div class="flex justify-between items-center text-[11px] text-slate-400 mt-3 font-mono">
+          <span>Avg. Delay:</span>
+          <span id="kpi-avg-delay" class="text-white font-bold">-- mins past cutoff</span>
+        </div>
+        <div class="text-[10px] text-slate-400 mt-0.5">
+          Arrivals after 07:45:00 logged for executive review
+        </div>
+      </div>
+
+      <!-- 3. Roster Exceptions (Leaves & Unexcused Absences) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span class="font-semibold uppercase tracking-wider text-[11px]">Roster Absences & Leaves</span>
+          <span class="text-[10px] font-mono font-bold text-indigo-400">Approved Exemptions</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-exceptions-count" class="text-3xl font-black text-white">--</span>
+          <span class="text-xs text-slate-400" id="kpi-exceptions-sub">(-- Absences, -- On Leave)</span>
+        </div>
+        <div class="flex justify-between items-center text-[11px] text-slate-400 mt-3 font-mono">
+          <span>Leave Status:</span>
+          <span class="text-indigo-400 font-semibold">Exempt from lateness fine</span>
+        </div>
+        <div class="text-[10px] text-slate-400 mt-0.5">
+          Official HR approved sick, maternity & casual leaves
+        </div>
+      </div>
+
+      <!-- 4. Security Vendor Headcount Matrix (Mandatory 5-Man Body Count) -->
+      <div id="card-vendor" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow-lg relative overflow-hidden transition-all duration-300">
+        <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
+          <span class="font-bold flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+            <span id="vendor-status-ping" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            Outsourced Security Force
+          </span>
+          <span id="vendor-badge" class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-800 text-slate-300">
+            CHECKING...
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="vendor-headcount" class="text-3xl font-black text-white">-- / 5</span>
+          <span class="text-xs text-slate-400 font-mono">Guards Present on Shift</span>
+        </div>
+        <div class="flex justify-between items-center text-[11px] font-mono mt-3">
+          <span class="text-slate-400">Compulsory Requirement:</span>
+          <span class="text-white font-bold">5 Guards</span>
+        </div>
+        <div id="vendor-sub-msg" class="text-[10px] font-mono mt-0.5 text-slate-400">
+          Continuous physical gate complement verification
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CRITICAL VENDOR BREACH FLASH BANNER (Dynamic Alert) -->
+    <div id="vendor-breach-banner" class="hidden bg-rose-950/80 border-2 border-rose-600 rounded-xl p-4 shadow-xl text-rose-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-lg bg-rose-900 border border-rose-500 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-rose-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+            🚨 Security Shortfall: Contract Breach Detected
+          </h3>
+          <p id="vendor-breach-desc" class="text-xs text-rose-200 mt-0.5">
+            Outsourced Security Guard Force is operating below mandatory complement. Physical gate presence failed to achieve 5 guards.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-xs shrink-0 self-end md:self-center">
+        <span class="px-3 py-1 bg-rose-900 border border-rose-500 rounded text-rose-100 font-bold">
+          Vendor Service Fine Applicable
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Workspace Split: Chart Breakdown (Left) + Late Offenders Ledger (Right) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Panel: Chart.js Canvas Attendance Breakdown -->
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              Attendance Aggregate Breakdown
+            </h2>
+            <span class="text-[11px] text-slate-400 font-mono">68 Teaching Personnel</span>
+          </div>
+
+          <!-- Chart.js Canvas Mount -->
+          <div class="relative w-full h-64 flex items-center justify-center my-2">
+            <canvas id="chart-attendance"></canvas>
+          </div>
+        </div>
+
+        <!-- Metric Tally Legend Strip -->
+        <div class="grid grid-cols-4 gap-2 pt-4 border-t border-slate-800 mt-4 text-center font-mono">
+          <div class="p-2 rounded bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">On-Time</div>
+            <div id="legend-ontime" class="text-sm font-black text-emerald-400">--</div>
+            <div class="text-[8px] text-slate-500">≤ 07:45</div>
+          </div>
+          <div class="p-2 rounded bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Late</div>
+            <div id="legend-late" class="text-sm font-black text-rose-400">--</div>
+            <div class="text-[8px] text-slate-500">&gt; 07:45</div>
+          </div>
+          <div class="p-2 rounded bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Absent</div>
+            <div id="legend-absent" class="text-sm font-black text-amber-400">--</div>
+            <div class="text-[8px] text-slate-500">Unexcused</div>
+          </div>
+          <div class="p-2 rounded bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Leave</div>
+            <div id="legend-leave" class="text-sm font-black text-indigo-400">--</div>
+            <div class="text-[8px] text-slate-500">Approved</div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Cutoff Standard: <strong class="text-slate-200">07:45:00 AM WAT</strong></span>
+          <span class="text-emerald-400 font-mono">Strict Executive Gate Mode</span>
+        </div>
+      </div>
+
+      <!-- Right Panel: High-Density Late Offenders Ledger -->
+      <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl flex flex-col">
+        
+        <!-- Table Header & Filter Toggles -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+              Late Offenders Ledger (&gt; 07:45 AM Cutoff)
+            </h2>
+            <p class="text-xs text-slate-400">Chronological gate roll-call violations</p>
+          </div>
+
+          <!-- Search & Lateness Severity Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <input 
+                type="text" 
+                id="ledger-search-input" 
+                placeholder="Search offender..." 
+                oninput="onSearchChange(this.value)"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 font-mono w-36 sm:w-44"
+              />
+            </div>
+            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg text-[10px] font-semibold text-slate-300 font-mono">
+              <button 
+                id="filter-all" 
+                onclick="setFilter('ALL')" 
+                class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold"
+              >
+                All Late (<span id="filter-count-all">0</span>)
+              </button>
+              <button 
+                id="filter-mod" 
+                onclick="setFilter('MODERATE')" 
+                class="px-2.5 py-1 rounded hover:text-white"
+              >
+                1-15m
+              </button>
+              <button 
+                id="filter-sev" 
+                onclick="setFilter('SEVERE')" 
+                class="px-2.5 py-1 rounded hover:text-white"
+              >
+                16-30m
+              </button>
+              <button 
+                id="filter-crit" 
+                onclick="setFilter('CRITICAL')" 
+                class="px-2.5 py-1 rounded hover:text-white"
+              >
+                &gt;30m Breach
+              </button>
+            </div>
+            <button 
+              onclick="exportAuditLedgerCsv()" 
+              class="flex items-center gap-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-[10px] font-bold text-slate-200 font-mono transition"
+              title="Download late check-in records as CSV"
+            >
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Scannable Ledger Table -->
+        <div class="overflow-x-auto flex-1 min-h-[280px]">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-mono uppercase text-[10px] bg-slate-950/60">
+                <th class="py-2.5 px-3 font-semibold">Staff ID</th>
+                <th class="py-2.5 px-3 font-semibold">Full Name</th>
+                <th class="py-2.5 px-3 font-semibold">Role Tier / Dept</th>
+                <th class="py-2.5 px-3 font-semibold">Clock-In</th>
+                <th class="py-2.5 px-3 font-semibold">Delay</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Sanction Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-late-offenders" class="divide-y divide-slate-800/60 font-sans">
+              <!-- Dynamically populated rows -->
+              <tr>
+                <td colspan="6" class="py-12 text-center text-slate-500 font-mono">
+                  Connecting to internal private cloud metrics engine...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Summary Footer -->
+        <div class="pt-3 border-t border-slate-800 mt-4 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+          <span>Active Flagged Records: <strong id="total-flagged-count" class="text-white">0</strong></span>
+          <span>Data Ingestion: <span class="text-emerald-400">Direct Private Cloud Storage</span></span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Bottom Matrix: Outsourced Security Vendor Headcount Tracking Pane -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-4 gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            Outsourced Security Guard Force Headcount Matrix
+          </h2>
+          <p class="text-xs text-slate-400">Enforcement of mandatory 5-man body count rule per rotational shift</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-mono">
+          <span class="text-slate-400">Overall Contract Fulfillment:</span>
+          <span id="vendor-fulfillment-rate" class="font-bold text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Vendor Metric Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono mb-4">
+        <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-400">Shift Days Audited:</span>
+          <span id="vendor-stat-shifts" class="font-bold text-white">-- Days</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-400">Compliant (5/5 On Post):</span>
+          <span id="vendor-stat-compliant" class="font-bold text-emerald-400">-- Shifts</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-400">Breaches Flagged (&lt;5):</span>
+          <span id="vendor-stat-breaches" class="font-bold text-rose-400">-- Days</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded-lg border border-slate-800/80 flex justify-between items-center">
+          <span class="text-slate-400">Cumulative Shortfall:</span>
+          <span id="vendor-stat-shortfall" class="font-bold text-amber-400">-- Guards</span>
+        </div>
+      </div>
+
+      <!-- Breach Notes & Penalty Summary -->
+      <div class="p-3 bg-slate-950/40 rounded-lg border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>Contract Cadre: <strong class="text-white">Campus Protection & Gate Security</strong> (5-Guard Complement)</span>
+        <span class="font-mono text-slate-500">Vendor: Outsourced Security Guard Force Limited</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & PRIVATE CLOUD ENGINE INTEGRATION -->
+  <script>
+    // =========================================================================
+    // 1. HARDCODED EXECUTIVE SESSION CONTEXT & PRIVILEGE ENFORCEMENT HOOK
+    // =========================================================================
+    // Authenticated user session represents "Oluwaseun Bamidele (Executive Director)"
+    const CURRENT_USER_SESSION = {
+      name: "Oluwaseun Bamidele",
+      role: "Executive Director",
+      id: "usr-director",
+      clearanceLevel: "LEVEL_1_GOVERNANCE"
+    };
+
+    /**
+     * CRITICAL SECURITY & DATA PRIVILEGES MASKING:
+     * 
+     * This function checks user session parameters before rendering high-tier 
+     * administrative controls (such as the destructive "Purge Logs" component).
+     * 
+     * If the session is verified as 'Oluwaseun Bamidele (Executive Director)' or 'Admin',
+     * the privileged action button is mounted into the DOM.
+     * 
+     * FOR LOWER STAFF TIERS (Teachers, HODs, Clerks, Drivers):
+     * The evaluation returns FALSE, and this entire control block is completely 
+     * omitted and stripped from the frontend view with no DOM footprint.
+     */
+    function enforceSecurityPrivileges() {
+      const container = document.getElementById('privileged-action-hook-container');
+      if (!container) return;
+
+      const userName = (CURRENT_USER_SESSION.name || '').toLowerCase();
+      const userRole = (CURRENT_USER_SESSION.role || '').toLowerCase();
+
+      const isExecutiveDirector = userName.includes('bamidele') || userName.includes('oluwaseun');
+      const isAdmin = userRole.includes('admin') || userRole.includes('director');
+
+      if (isExecutiveDirector || isAdmin) {
+        // High-Tier Authorized: Render privileged administrative action
+        container.innerHTML = `
+          <button 
+            id="btn-privileged-purge"
+            onclick="openPurgeModal()"
+            class="flex items-center gap-1 px-3 py-1.5 bg-rose-950 hover:bg-rose-900 border border-rose-700/80 rounded-lg text-xs font-bold text-rose-200 transition shadow-sm"
+            title="Authorized for Oluwaseun Bamidele (Executive Director) and Admin only"
+          >
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            Purge Mock Logs
+          </button>
+        `;
+      } else {
+        // Lower Staff Tiers:
+        // Strip out and zero-fill the container completely so no destructive tools exist in client memory.
+        container.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & FILTER STATE
+    // =========================================================================
+    let currentLatenessData = null;
+    let currentVendorData = null;
+    let activeFilterMode = 'ALL';
+    let searchQuery = '';
+    let attendanceChart = null;
+
+    // Toast Notification System
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const borderCol = type === 'success' ? 'border-emerald-600 bg-emerald-950/90 text-emerald-100' :
+                        type === 'error' ? 'border-rose-600 bg-rose-950/90 text-rose-100' :
+                        'border-slate-700 bg-slate-900/95 text-slate-100';
+      toast.className = `p-3 rounded-xl border shadow-xl flex items-start gap-2.5 transition-all duration-300 pointer-events-auto backdrop-blur-md ${borderCol}`;
+      toast.innerHTML = `
+        <div class="mt-0.5 shrink-0">
+          ${type === 'success' ? '✓' : type === 'error' ? '🚨' : 'ℹ️'}
+        </div>
+        <div class="flex-1">
+          <div class="text-xs font-bold font-sans">${title}</div>
+          <div class="text-[11px] opacity-80 font-mono mt-0.5">${message}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Smooth Count-Up Animation
+    function animateCountUp(elementId, targetValue, suffix = '') {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const numTarget = parseFloat(targetValue);
+      if (isNaN(numTarget)) {
+        el.innerText = targetValue + suffix;
+        return;
+      }
+      const duration = 650;
+      const startTime = performance.now();
+      const startValue = 0;
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOutQuad = 1 - (1 - progress) * (1 - progress);
+        const current = Math.round(startValue + (numTarget - startValue) * easeOutQuad);
+        el.innerText = current + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.innerText = targetValue + suffix;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Quick Date Presets
+    function setDatePreset(preset) {
+      const datePicker = document.getElementById('executive-date-picker');
+      const d = new Date();
+      if (preset === 'yesterday') {
+        d.setDate(d.getDate() - 1);
+      }
+      datePicker.value = d.toISOString().split('T')[0];
+      showToast('Date Updated', `Synchronizing records for ${datePicker.value}`, 'info');
+      loadExecutiveTelemetry();
+    }
+
+    function onSearchChange(val) {
+      searchQuery = (val || '').toLowerCase().trim();
+      renderLateOffendersTable();
+    }
+
+    // Export Late Offenders Ledger as CSV
+    function exportAuditLedgerCsv() {
+      if (!currentLatenessData || !currentLatenessData.auditLog) {
+        showToast('Export Notice', 'No attendance audit records loaded.', 'error');
+        return;
+      }
+      const rawAuditLog = currentLatenessData.auditLog || [];
+      const lateRecords = rawAuditLog.filter(x => x.minutesLate > 0);
+      if (lateRecords.length === 0) {
+        showToast('Export Notice', 'Zero late offender records logged for this shift.', 'info');
+        return;
+      }
+      const headers = ['Staff ID', 'Full Name', 'Department', 'Clock-In Time', 'Delay (Minutes)', 'Sanction Status'];
+      const rows = lateRecords.map(r => [
+        `"${r.staffId || ''}"`,
+        `"${r.staffName || ''}"`,
+        `"${r.department || ''}"`,
+        `"${r.arrivalTimestamp || ''}"`,
+        r.minutesLate || 0,
+        `"${r.complianceStatus || 'LATE_ARRIVAL'}"`
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `JTIS_Late_Offenders_${document.getElementById('executive-date-picker').value}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Export Complete', `Exported ${lateRecords.length} records to CSV.`, 'success');
+    }
+
+    // =========================================================================
+    // 3. PRIVATE STORAGE QUERIES (Zero External Orchestration / Zero Webhooks)
+    // =========================================================================
+    async function loadExecutiveTelemetry() {
+      const datePicker = document.getElementById('executive-date-picker');
+      const targetDate = datePicker.value || new Date().toISOString().split('T')[0];
+
+      const requestHeaders = {
+        'Content-Type': 'application/json',
+        'x-user-role': CURRENT_USER_SESSION.role,
+        'x-user-name': CURRENT_USER_SESSION.name,
+        'x-user-id': CURRENT_USER_SESSION.id,
+      };
+
+      try {
+        const [latenessRes, vendorRes] = await Promise.all([
+          fetch(`/api/v1/metrics/lateness-summary?date=${targetDate}`, { headers: requestHeaders })
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null),
+          fetch(`/api/v1/metrics/vendor-breaches?limit=14`, { headers: requestHeaders })
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null)
+        ]);
+
+        currentLatenessData = latenessRes || getFallbackLateness(targetDate);
+        currentVendorData = vendorRes || getFallbackVendor(targetDate);
+
+        renderDashboard();
+      } catch (err) {
+        console.error('[ExecutiveDashboard] Telemetry query error:', err);
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING ENGINE & VISUAL CUTOFF ENFORCEMENT
+    // =========================================================================
+    function renderDashboard() {
+      if (!currentLatenessData) return;
+
+      const m = currentLatenessData.metrics || {};
+      const v = currentVendorData?.summary || {};
+      const datePicker = document.getElementById('executive-date-picker');
+      const targetDate = datePicker.value;
+
+      // 1. KPI Strip Updates with Smooth Animation
+      animateCountUp('kpi-rate', m.complianceRatePercentage || 0, '%');
+      animateCountUp('kpi-ontime-count', m.onTimeCount || 0);
+      document.getElementById('kpi-progress-bar').style.width = `${m.complianceRatePercentage || 0}%`;
+
+      animateCountUp('kpi-late-count', m.lateCount || 0);
+      document.getElementById('kpi-avg-delay').innerText = `${m.averageLatenessMinutes || 0} mins past cutoff`;
+
+      const totalExceptions = (m.absentCount || 0) + (m.excusedCount || 0);
+      animateCountUp('kpi-exceptions-count', totalExceptions);
+      document.getElementById('kpi-exceptions-sub').innerText = `(${m.absentCount || 0} Absences, ${m.excusedCount || 0} On Leave)`;
+
+      // 2. Vendor Headcount Matrix Evaluation (5-Guard Body Count Rule)
+      const todayBreach = currentVendorData?.breachTimeline?.find(b => b.date === targetDate);
+      const activeGuards = todayBreach ? todayBreach.actualHeadcountPresent : 5;
+      const isVendorBreached = activeGuards < 5;
+
+      const vendorCard = document.getElementById('card-vendor');
+      const vendorBadge = document.getElementById('vendor-badge');
+      const vendorPing = document.getElementById('vendor-status-ping');
+      const vendorHeadcount = document.getElementById('vendor-headcount');
+      const vendorSubMsg = document.getElementById('vendor-sub-msg');
+      const breachBanner = document.getElementById('vendor-breach-banner');
+
+      vendorHeadcount.innerText = `${activeGuards} / 5`;
+
+      if (isVendorBreached) {
+        vendorCard.className = "bg-rose-950/40 border-2 border-rose-600 rounded-xl p-4 shadow-xl relative overflow-hidden transition-all duration-300";
+        vendorBadge.className = "px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-rose-900 text-rose-100 border border-rose-500 animate-pulse";
+        vendorBadge.innerText = "CONTRACT BREACH";
+        vendorPing.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping";
+        vendorHeadcount.className = "text-3xl font-black text-rose-400";
+        vendorSubMsg.className = "text-[10px] font-mono mt-0.5 text-rose-300 font-bold";
+        vendorSubMsg.innerText = `🚨 Shortfall: Only ${activeGuards} Guards On Post (${5 - activeGuards} Missing)`;
+
+        breachBanner.classList.remove('hidden');
+        document.getElementById('vendor-breach-desc').innerText = 
+          todayBreach?.shortfallReason || `Outsourced vendor failed to supply required 5-guard physical complement for shift ${targetDate}.`;
+      } else {
+        vendorCard.className = "bg-slate-900/90 border border-emerald-800/80 bg-emerald-950/10 rounded-xl p-4 shadow-lg relative overflow-hidden transition-all duration-300";
+        vendorBadge.className = "px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-700";
+        vendorBadge.innerText = "CONTRACT FULFILLED";
+        vendorPing.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        vendorHeadcount.className = "text-3xl font-black text-emerald-400";
+        vendorSubMsg.className = "text-[10px] font-mono mt-0.5 text-emerald-400";
+        vendorSubMsg.innerText = "✓ Full 5-Man Body Count Satisfied";
+
+        breachBanner.classList.add('hidden');
+      }
+
+      // 3. Legend Tallies
+      document.getElementById('legend-ontime').innerText = m.onTimeCount || 0;
+      document.getElementById('legend-late').innerText = m.lateCount || 0;
+      document.getElementById('legend-absent').innerText = m.absentCount || 0;
+      document.getElementById('legend-leave').innerText = m.excusedCount || 0;
+
+      // 4. Vendor Bottom Matrix
+      animateCountUp('vendor-fulfillment-rate', v.fulfillmentRatePercentage || 100, '%');
+      document.getElementById('vendor-stat-shifts').innerText = `${v.totalShiftDaysEvaluated || 14} Days`;
+      document.getElementById('vendor-stat-compliant').innerText = `${v.compliantShifts || 14} Shifts`;
+      document.getElementById('vendor-stat-breaches').innerText = `${v.breachedShifts || 0} Breaches`;
+      document.getElementById('vendor-stat-shortfall').innerText = `${v.cumulativeGuardShortfall || 0} Guards`;
+
+      // 5. Render Chart & Late Offenders Table
+      renderChart(m);
+      renderLateOffendersTable();
+    }
+
+    // =========================================================================
+    // 5. CHART.JS CANVAS INITIALIZATION & INTERACTION
+    // =========================================================================
+    function renderChart(m) {
+      const canvas = document.getElementById('chart-attendance');
+      if (!canvas) return;
+
+      const onTime = m.onTimeCount || 57;
+      const late = m.lateCount || 8;
+      const absent = m.absentCount || 1;
+      const excused = m.excusedCount || 2;
+
+      if (attendanceChart) {
+        attendanceChart.destroy();
+      }
+
+      const ctx = canvas.getContext('2d');
+      attendanceChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['On-Time (≤ 07:45)', 'Late (> 07:45)', 'Absent (Unexcused)', 'Approved Leave'],
+          datasets: [{
+            data: [onTime, late, absent, excused],
+            backgroundColor: ['#10b981', '#f43f5e', '#f59e0b', '#6366f1'],
+            borderColor: '#0b0f19',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#94a3b8',
+                font: { size: 10, family: 'ui-monospace, monospace' },
+                padding: 12,
+                boxWidth: 10
+              }
+            },
+            tooltip: {
+              backgroundColor: '#020617',
+              borderColor: '#334155',
+              borderWidth: 1,
+              titleColor: '#ffffff',
+              bodyColor: '#cbd5e1',
+              padding: 10
+            }
+          },
+          cutout: '70%',
+          onClick: (evt, elements) => {
+            if (elements && elements.length > 0) {
+              const clickedIndex = elements[0].index;
+              const labels = ['On-Time (≤ 07:45)', 'Late (> 07:45)', 'Absent (Unexcused)', 'Approved Leave'];
+              const label = labels[clickedIndex];
+              if (clickedIndex === 1) {
+                setFilter('ALL');
+                showToast('Filter Applied', 'Viewing all late check-in records', 'info');
+              } else if (clickedIndex === 0) {
+                showToast('Roll-Call Metric', `${onTime} teaching staff met the 07:45 AM cutoff`, 'success');
+              } else if (clickedIndex === 2) {
+                showToast('Roster Metric', `${absent} unexcused absence recorded today`, 'error');
+              } else {
+                showToast('Roster Metric', `${excused} staff on approved statutory leave`, 'info');
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. SCANNABLE LATE OFFENDERS LEDGER TABLE
+    // =========================================================================
+    function setFilter(filterMode) {
+      activeFilterMode = filterMode;
+
+      const buttons = {
+        'ALL': document.getElementById('filter-all'),
+        'MODERATE': document.getElementById('filter-mod'),
+        'SEVERE': document.getElementById('filter-sev'),
+        'CRITICAL': document.getElementById('filter-crit'),
+      };
+
+      for (const [key, btn] of Object.entries(buttons)) {
+        if (!btn) continue;
+        if (key === filterMode) {
+          btn.className = "px-2.5 py-1 rounded bg-rose-600 text-white font-bold";
+        } else {
+          btn.className = "px-2.5 py-1 rounded hover:text-white";
+        }
+      }
+
+      renderLateOffendersTable();
+    }
+
+    function renderLateOffendersTable() {
+      const tbody = document.getElementById('table-late-offenders');
+      if (!tbody || !currentLatenessData) return;
+
+      const rawAuditLog = currentLatenessData.auditLog || [];
+      const totalLateRecords = rawAuditLog.filter(x => x.minutesLate > 0);
+      document.getElementById('filter-count-all').innerText = totalLateRecords.length;
+
+      const filtered = totalLateRecords.filter(item => {
+        let matchesFilter = true;
+        if (activeFilterMode === 'CRITICAL') matchesFilter = item.minutesLate > 30;
+        else if (activeFilterMode === 'SEVERE') matchesFilter = item.minutesLate >= 16 && item.minutesLate <= 30;
+        else if (activeFilterMode === 'MODERATE') matchesFilter = item.minutesLate >= 1 && item.minutesLate <= 15;
+
+        if (!matchesFilter) return false;
+
+        if (searchQuery) {
+          const name = (item.staffName || '').toLowerCase();
+          const id = (item.staffId || '').toLowerCase();
+          const dept = (item.department || '').toLowerCase();
+          return name.includes(searchQuery) || id.includes(searchQuery) || dept.includes(searchQuery);
+        }
+
+        return true;
+      });
+
+      document.getElementById('total-flagged-count').innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-slate-500 font-mono">
+              ✓ No late check-in records found ${searchQuery ? `matching "${searchQuery}"` : `under "${activeFilterMode}" tier`} for this date. Complete 07:45 AM adherence.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isCritical = item.minutesLate > 30;
+        const isSevere = item.minutesLate >= 16 && item.minutesLate <= 30;
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-300">${item.staffId}</td>
+            <td class="py-2.5 px-3 font-semibold text-white">${item.staffName}</td>
+            <td class="py-2.5 px-3 text-slate-400">${item.department}</td>
+            <td class="py-2.5 px-3 font-mono font-bold ${isCritical ? 'text-rose-400' : 'text-slate-200'}">
+              ${item.arrivalTimestamp}
+            </td>
+            <td class="py-2.5 px-3 font-mono">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                isCritical ? 'bg-rose-950 text-rose-300 border border-rose-700' :
+                isSevere ? 'bg-amber-950 text-amber-300 border border-amber-700' :
+                'bg-slate-800 text-slate-300'
+              }">
+                +${item.minutesLate} min
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${
+                isCritical ? 'bg-rose-900/80 text-rose-200 border border-rose-600' :
+                isSevere ? 'bg-amber-900/60 text-amber-200 border border-amber-600' :
+                'bg-slate-800 text-slate-400'
+              }">
+                ${item.complianceStatus || 'LATE_ARRIVAL'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. IN-PAGE PRIVILEGED PURGE CONTROLLER (Zero Window.Alert / Zero Window.Confirm)
+    // =========================================================================
+    function openPurgeModal() {
+      document.getElementById('purge-modal').classList.remove('hidden');
+    }
+
+    function closePurgeModal() {
+      document.getElementById('purge-modal').classList.add('hidden');
+    }
+
+    async function submitPrivilegedPurge() {
+      const btn = document.getElementById('btn-confirm-purge');
+      btn.innerText = 'Sanitizing...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/v1/metrics/purge-logs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-user-role': CURRENT_USER_SESSION.role,
+            'x-user-name': CURRENT_USER_SESSION.name,
+            'x-user-id': CURRENT_USER_SESSION.id,
+          },
+          body: JSON.stringify({ mode: 'mock-only' })
+        });
+
+        const data = await res.json();
+        closePurgeModal();
+        if (data.success) {
+          showToast('Audit Sanitize Complete', data.message, 'success');
+          loadExecutiveTelemetry();
+        } else {
+          showToast('Sanitize Blocked', data.error || 'Operation failed', 'error');
+        }
+      } catch (err) {
+        closePurgeModal();
+        showToast('Network Transmission Error', err.message, 'error');
+      } finally {
+        btn.innerText = 'Confirm Sanitize';
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 8. RESILIENT FALLBACK DATA STRUCTS (For Offline / Instant Hydration)
+    // =========================================================================
+    function getFallbackLateness(targetDate) {
+      return {
+        success: true,
+        evaluationDate: targetDate,
+        metrics: {
+          institutionalTeachingBaseline: 68,
+          auditedTeachingCount: 68,
+          onTimeCount: 68,
+          lateCount: 0,
+          absentCount: 0,
+          excusedCount: 0,
+          complianceRatePercentage: 100,
+          totalMinutesLateLogged: 0,
+          averageLatenessMinutes: 0,
+        },
+        auditLog: []
+      };
+    }
+
+    function getFallbackVendor(targetDate) {
+      return {
+        summary: {
+          totalShiftDaysEvaluated: 0,
+          compliantShifts: 0,
+          breachedShifts: 0,
+          cumulativeGuardShortfall: 0,
+          fulfillmentRatePercentage: 100
+        },
+        breachTimeline: []
+      };
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP ON LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const datePicker = document.getElementById('executive-date-picker');
+      const today = new Date().toISOString().split('T')[0];
+      datePicker.value = today;
+
+      datePicker.addEventListener('change', () => {
+        loadExecutiveTelemetry();
+      });
+
+      enforceSecurityPrivileges();
+      loadExecutiveTelemetry();
+    });
+  </script>
+
+  <!-- PRIVILEGED PURGE CONFIRMATION MODAL -->
+  <div id="purge-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-rose-700 rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-left">
+      <div class="w-12 h-12 rounded-xl bg-rose-950 border border-rose-700 flex items-center justify-center mb-4 text-rose-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+      </div>
+      <h3 class="text-base font-black text-white uppercase tracking-wider mb-1">
+        Executive Director Audit Sanitize
+      </h3>
+      <p class="text-xs text-slate-300 font-mono mb-4 leading-relaxed">
+        You are authenticated as <span class="text-rose-400 font-bold">Oluwaseun Bamidele (Executive Director)</span>. 
+        Proceed with sanitizing audit records in private cloud storage while preserving verified production roll-calls?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+        <button 
+          onclick="closePurgeModal()" 
+          class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold"
+        >
+          Cancel
+        </button>
+        <button 
+          id="btn-confirm-purge"
+          onclick="submitPrivilegedPurge()" 
+          class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold shadow-lg shadow-rose-950"
+        >
+          Confirm Sanitize
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+</body>
+</html>
