@@ -30,6 +30,7 @@
     "multer": "^2.4.0",
     "nodemailer": "^10.1.7",
     "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-dropzone": "^20.1.4",

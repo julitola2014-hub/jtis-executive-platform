@@ -9,6 +9,8 @@ Method: static inspection only (unzip, read key files, import graph). `tsc --noE
 > - The first install failed with an `ERESOLVE` peer conflict: `esbuild@^0.25` (devDependency, also pinned by `drizzle-kit`) conflicts with `vite@8`'s optional peer `esbuild ^0.27 || ^0.28`. Removing `drizzle-kit` (Phase 1) and the pinned `esbuild` resolves it.
 > - `typescript ^7.0.2` does exist (7.0.2 installs).
 > - Extra findings from the deeper Phase 1 read are marked **(new)** below.
+> - **`pg` is not Drizzle-only.** `OperationsMetricsEngine.js` (a plain `.js` file at the repo root, mounted by `server.ts`) talks to Postgres directly through `pg` and a `DATABASE_URL`. I removed `pg` by mistake in Phase 1 and the real server boot caught it (`tsc` cannot see `.js` files). `pg` is restored. This is a fourth database path the first audit missed.
+> - **Mongoose was not just a dead dependency.** About 20 files imported it, with ~45 `readyState` branches. It never connected (so those branches never ran), but removing it was a real refactor, not a `package.json` edit.
 
 ---
 
@@ -144,4 +146,68 @@ There was no single backend. Three auth layers and three persistence layers over
 
 ---
 
-_Phase 0 and Phase 1 change log is appended below once those phases are complete._
+
+---
+
+## 5. Phase 0 and Phase 1 change log (24 November 2026)
+
+Verification at the end of Phase 1: `tsc --noEmit` clean (exit 0), `npm test` 37 of 37 passing, `vite build` succeeds, a clean `npm install` works with no `--legacy-peer-deps`, the RLS migration was executed and exercised in an embedded Postgres, and the real server was booted and probed over HTTP. **Not verified:** anything against your real Supabase project (no network access to it from here), so a signed-in login with a real JWT has not been exercised end to end.
+
+### Phase 0: safety net and hygiene
+- Git baseline commit, then one commit per step.
+- Characterization tests for KPI scoring (Master Performance Index and Admin Officer log) and SMS/WhatsApp number handling, run **before** any change.
+- Moved to the gitignored, never-served `_archive_private/`: `public/assets/aistudio/` (live backup, student register CSV, results CSV, report files), `data/auth_passwords_store.json`, `data/password_reset_tokens.json`, `server/data/n8n_config.json`, the three recovery checkpoints and the roster CSV. `.gitignore` now covers them and the runtime copies. `studentStore.ts` and the roster sync script were repointed so recovery still works.
+- **Rotate:** the live `n8n_config.json` apiKey was identical to a literal hardcoded in source. Treat it as public.
+
+### Phase 1: identity, governance and messaging
+**Identity (server is the only authority)**
+- New `server/auth/identity.ts`. Every `/api` request is scrubbed of client-supplied identity, then verified: a Supabase JWT (checked with Supabase, cached 60 s) or a configured automation key. Role order of trust: `app_metadata.role` (only the service role can write it), then the staff directory matched on the **confirmed** email, then least-privilege `Staff`. No identity means 401. There is no default role.
+- Removed: the "no identity means Chairman" default, `?bypass`, `?preview`, `x-user-role`/`x-user-*` headers, `Bearer <role>`, the "unknown caller means Admin Officer" default, `?apiKey=` query keys.
+- Public allowlist only: `GET /api/health` and the website form POSTs. Everything else needs a verified caller.
+- Automation keys are environment-only (`AUTOMATION_API_KEY`). The three literal keys and the always-valid fourth key are gone. n8n outbound broadcasting is off until `N8N_WEBHOOK_URL` and `N8N_API_KEY` are set.
+- Client: `appFetch` sends only the Supabase Bearer token (no role, id, preview or bypass). Browser sessions are no longer read from localStorage. `isGoogleAiStudioPreview()` is now always false, so there is no preview/auto-Chairman mode. The app remounts on sign-in or sign-out, so data loaders always run with the right token.
+- All 13 hardcoded client passwords removed, along with the 13 SHA-256 password hashes in `authCredentials.ts`. Login is Supabase only. Google sign-in now goes through Supabase OAuth (the provider must be enabled in the dashboard).
+- Password recovery rebuilt on Supabase's emailed link. The old flow that returned the reset token to the requester (account takeover by email address) is deleted. Self-service password change re-checks the current password. Changing another person's password from the browser is no longer possible.
+- Raw `fetch('/api/...')` in 10 components was converted to `appFetch`. They only worked before because the server treated everyone as Chairman.
+
+**Removed stacks:** Firebase (`firebase`, `firebase-admin`, `src/lib`, `src/middleware`, config file), Drizzle and Cloud SQL (`src/db`, `drizzle-orm`, `drizzle-kit`), Mongoose (`server/models` Schemas, ~45 dead `readyState` branches, 2 seed scripts), plus the unused `motion`, `@resvg/resvg-js`, `autoprefixer` and the pinned `esbuild` that caused the install conflict.
+
+**Governance**
+- Ratification requires the verified role **Chairman** (assumption: confirm with the Board, edit `BOARD_RATIFIER_ROLES`) and quorum: voting members recorded present (in person or virtual) at least `quorumRequired`. It cannot be repeated. `ratifiedBy` comes from the session, not the request.
+- Closed a bypass: `PUT /api/governance/board-meetings/:id` used to accept `ratification` and `status: "Minutes Ratified"` directly. System fields are now stripped, and creation cannot start ratified.
+- Ratified minutes are sealed: only action items and archiving can change; attendance is locked.
+- All board routes require a board-access role (Chairman, Executive Director, Proprietress, Head of School). Dockets are marked "Strictly Confidential - Board Only".
+- The screen used to mark minutes ratified locally and say "success" even if the server refused. It now shows ratified only when the server accepts, and surfaces the refusal reason.
+
+**SMS**
+- New `server/services/termiiClient.ts`. The key and sender ID are server-only (`TERMII_API_KEY`). Statuses are honest: `SENT` (accepted by Termii, **not** a handset receipt), `FAILED`, `NOT_CONFIGURED`. `DELIVERED` is reserved for a real delivery receipt, which is **not implemented**.
+- `dispatchCrisisSmsAlert` now really sends. The **live** crisis path (`triggerCrisisAlert`, which `dispatchCrisisSmsAlert` was never wired into) also faked `DELIVERED`; it now records `QUEUED`, sends, and writes the real per-recipient result back to the crisis record.
+- `/api/sms/send` and `/bulk`: admin-level roles only, server key and sender only, at most 500 recipients and 1,000 characters. The browser no longer reads `VITE_TERMII_API_KEY` or calls Termii directly.
+- Numbers are normalized to `234XXXXXXXXXX` before sending (local `0803…` would have been rejected). Also fixed `+234 (0) 803…` producing an invalid number.
+
+**Other hardening found on the way**
+- `/api/export-code` zipped the whole tree (including `.env`, student and medical data) into `public/downloads`, which was served without authentication. Disabled (410), and the `/downloads` static mount removed.
+- `/api/compliance/download/:fileName` had a path-traversal hole (`../` could read files such as `.env`). Fixed and restricted to ingestion roles.
+- CORS no longer reflects any origin; it allows only `APP_URL`, `ALLOWED_ORIGINS` and localhost outside production.
+- Audit-tamper simulation, automation config and test-broadcast routes restricted to top-tier roles.
+- RLS (`supabase/migrations/20261124_tighten_rls.sql`): `compliance_logs` and the `roster-compliance-archives` bucket are readable and insertable only by signed-in ingestion authorities (role read from `app_metadata`), with no update or delete (append-only). Tested as anon, Teacher, a user-editable `user_metadata` role claim, and Chairman.
+- `.env.example` rewritten with no real values and every variable the code reads.
+
+### Before you deploy (required)
+1. **Provision users.** Run `scripts/provisionSupabaseUsers.ts` (dry run first, then `--apply`) from a trusted machine with `SUPABASE_SERVICE_ROLE_KEY`. Without it, people who have no Supabase account (the old local-hash login worked without one) are locked out, and the RLS policies see no role. New accounts get an unusable random password; each person uses "Forgot password".
+2. In Supabase: turn off public sign-ups, enable the Google provider if you want it, set the redirect URL to `APP_URL`, and apply the migration.
+3. Set the new environment variables, rename `VITE_TERMII_*` to `TERMII_*`, and rotate the n8n key.
+4. If production had `SQL_HOST` set, Cloud SQL data was being mirrored. That mirror is now gone; confirm before deploying that the JSON files are current.
+5. Existing n8n workflows that sent the key as `?apiKey=` must send the `X-API-KEY` header.
+
+### Open items and decisions for you
+- **Role management is still static.** The server resolves roles from `app_metadata` or the directory in code. Accounts added through the Settings UI exist only in the browser, so they get `Staff` on the server until a role-admin endpoint (service role) is built.
+- **Persistence is still JSON files.** Supabase Postgres is the chosen target, but no data migration was done in Phase 1.
+- **`AUDIT_HMAC_KEY` default is public.** Still the fallback (with a startup warning) so existing ledger seals keep verifying. Set it and re-seal to make the ledger tamper-evident.
+- **Seed data in the crisis history.** A fabricated resolved incident (Lekki corridor, 2026-10-11) is seeded into the crisis log. Not removed.
+- **Headcount masking** (`<= 14 → 301`) remains in three dashboards.
+- `OperationsMetricsEngine.js` falls back to `postgres:postgres@127.0.0.1` when no `DATABASE_URL` is set. Point it at Supabase Postgres and drop the default.
+- The public website form POST writes to disk without authentication (intended) and has no rate limit.
+- `server.ts` ignores the `PORT` variable and listens on 3000.
+- Components still build legacy `x-user-role` headers (about 75 occurrences); `appFetch` strips them. Remove in Phase 2.
+- `switchRole`/`switchUser` remain (blocked while signed in) and role-badge colors are still violet/indigo (Phase 3).
