@@ -27,7 +27,6 @@ import complaintsRouter from './server/routes/complaints';
 import executiveDeleteRouter, {
   readHodReportsFromDisk,
   writeHodReportsToDisk,
-  HodReportModel,
 } from './server/routes/executiveDelete';
 import unifiedApprovalsRouter from './server/routes/unifiedApprovals';
 import unifiedSubmissionsRouter from './server/routes/unifiedSubmissions';
@@ -54,7 +53,6 @@ import {
   dispatchWeeklyDigestEmail,
   getWeeklySubmissionTrends,
 } from './server/services/weeklyDigestGenerator';
-import mongoose from 'mongoose';
 import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth';
 import {
   readTaskAssignments,
@@ -2962,30 +2960,17 @@ app.post(['/api/executive/hod-reports', '/api/reports/hod'], async (req, res) =>
     diskReports.unshift(newReport);
     writeHodReportsToDisk(diskReports);
 
-    // 2. Commit to Mongoose if MongoDB cluster connection is live (triggers post-save hook)
-    let mongooseDoc: any = null;
-    if (mongoose.connection.readyState === 1) {
-      try {
-        mongooseDoc = new HodReportModel(newReport);
-        await mongooseDoc.save();
-      } catch (mErr: any) {
-        console.warn('[HodReportModel] Mongoose direct save notice:', mErr.message);
-      }
-    }
-
-    // 3. Explicit trigger fallback if Mongoose hook was not invoked
-    if (!mongooseDoc) {
-      dispatchReportNotification({
-        id: reportId,
-        departmentName,
-        submittedBy,
-        authorEmail,
-        termWeek,
-        reportContent,
-        submissionDate,
-        source: 'api_controller_direct',
-      });
-    }
+    // 2. Notify executives of the new report
+    dispatchReportNotification({
+      id: reportId,
+      departmentName,
+      submittedBy,
+      authorEmail,
+      termWeek,
+      reportContent,
+      submissionDate,
+      source: 'api_controller_direct',
+    });
 
     // 4. Broadcast mutation across real-time SSE stream
     broadcastDatabaseMutation('HOD_REPORT_UPLOADED', {

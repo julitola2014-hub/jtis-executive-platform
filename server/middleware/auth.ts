@@ -62,109 +62,37 @@ export function isGlobalInstitutionalScope(authContext: AuthenticatedUserContext
 }
 
 /**
- * Extracts and inspects the incoming authenticated session user object.
- * Seamlessly integrates Google AI Studio preview connector cross-account query criteria.
+ * Builds the caller context from the identity the server VERIFIED (see server/auth/identity.ts).
+ * Headers, query strings and request bodies are never consulted, and there is no default role:
+ * a request without a verified identity gets an empty, non-privileged context.
  */
 export function extractAuthSession(req: Request): AuthenticatedUserContext {
-  const roleHeader =
-    (req.headers['x-user-role'] as string) ||
-    (req.headers['X-User-Role'] as string) ||
-    (req.headers['x-role'] as string) ||
-    '';
-  const idHeader =
-    (req.headers['x-user-id'] as string) ||
-    (req.headers['X-User-Id'] as string) ||
-    '';
-  const emailHeader =
-    (req.headers['x-user-email'] as string) ||
-    (req.headers['X-User-Email'] as string) ||
-    '';
-  const nameHeader =
-    (req.headers['x-user-name'] as string) ||
-    (req.headers['X-User-Name'] as string) ||
-    '';
-  const deptHeader =
-    (req.headers['x-user-department'] as string) ||
-    (req.headers['X-User-Department'] as string) ||
-    '';
+  const verified = (req as any).verifiedIdentity as
+    | { userId: string; name: string; email: string; role: string; department: string }
+    | null
+    | undefined;
 
-  const previewHeader =
-    (req.headers['x-preview-mode'] as string) ||
-    (req.headers['X-Preview-Mode'] as string) ||
-    '';
-  const governanceScopeHeader =
-    (req.headers['x-governance-scope'] as string) ||
-    (req.headers['X-Governance-Scope'] as string) ||
-    '';
-  const institutionScopeHeader =
-    (req.headers['x-institution-scope'] as string) ||
-    (req.headers['X-Institution-Scope'] as string) ||
-    '';
-
-  const bodyRole = req.body?.userRole || req.body?.role || '';
-  const bodyId = req.body?.userId || req.body?.id || '';
-  const bodyName = req.body?.userName || req.body?.name || '';
-  const bodyDept = req.body?.userDepartment || req.body?.department || '';
-
-  const queryRole = (req.query?.userRole as string) || (req.query?.role as string) || '';
-  const queryId = (req.query?.userId as string) || (req.query?.id as string) || '';
-  const queryScope = (req.query?.scope as string) || '';
-  const queryGlobal = (req.query?.global as string) || '';
-  const queryPreview = (req.query?.preview as string) || '';
-  const queryBypass = (req.query?.bypass as string) || '';
-
-  const authHeader = (req.headers['authorization'] as string) || '';
-  let bearerRole = '';
-  if (authHeader && authHeader.toLowerCase().startsWith('bearer ')) {
-    bearerRole = authHeader.replace(/^Bearer\s+/i, '').trim();
+  if (!verified) {
+    return {
+      id: '', userId: '', name: '', email: '', role: '', department: '',
+      isTopTierOverseer: false, isExecutive: false, isHOD: false, bypassIsolation: false, previewMode: false,
+    };
   }
 
-  // Detect if request originates from Google AI Studio preview connector or requests global purview
-  const isPreviewOrGlobalScope =
-    previewHeader === 'true' ||
-    governanceScopeHeader === 'GLOBAL_INSTITUTIONAL_BYPASS' ||
-    institutionScopeHeader === 'GLOBAL_REGISTRIES_LIVE' ||
-    queryScope === 'global' ||
-    queryGlobal === 'true' ||
-    queryPreview === 'true' ||
-    queryBypass === 'true';
-
-  let role = roleHeader || bodyRole || queryRole || bearerRole || '';
-  let userId = idHeader || bodyId || queryId || '';
-
-  // In preview mode or cross-account query scope, default to Chairman whole-institution governance
-  if (isPreviewOrGlobalScope && (!role || role.toLowerCase() === 'staff' || role.toLowerCase() === 'admin officer' || !userId || userId === 'usr-anonymous' || userId === 'usr-admin')) {
-    role = 'Chairman';
-    userId = 'usr-chairman';
-  }
-
-  if (!role) {
-    role = 'Chairman';
-  }
-  if (!userId) {
-    userId = 'usr-chairman';
-  }
-
-  const overseer = isTopTierOverseer(role) || isPreviewOrGlobalScope;
-  const executive = isExecutiveSupervisor(role) || overseer;
-  const hod = isHODSupervisor(role);
-
-  const name = nameHeader || bodyName || (overseer ? 'Mr. Ajayi J. Bamidele (Chairman)' : 'Staff Member');
-  const department = deptHeader || bodyDept || (overseer ? 'Administrative & Secretarial' : '');
-
+  const overseer = isTopTierOverseer(verified.role);
   return {
-    id: userId,
-    userId,
-    name,
-    email: emailHeader || (overseer ? 'chairman@julitola.edu.ng' : ''),
-    role,
-    department,
+    id: verified.userId,
+    userId: verified.userId,
+    name: verified.name,
+    email: verified.email,
+    role: verified.role,
+    department: verified.department,
     isTopTierOverseer: overseer,
-    isExecutive: executive,
-    isHOD: hod,
-    // Top-tier institutional overseer and preview connector explicitly bypass standard user-isolated filter
+    isExecutive: isExecutiveSupervisor(verified.role) || overseer,
+    isHOD: isHODSupervisor(verified.role),
+    // Only genuine top-tier overseers (by verified role) bypass per-user record isolation.
     bypassIsolation: overseer,
-    previewMode: isPreviewOrGlobalScope,
+    previewMode: false,
   };
 }
 
@@ -188,8 +116,6 @@ export function globalDataAuthorizationMiddleware(req: Request, res: Response, n
 
   // Header injection for downstream services and client verification
   res.setHeader('X-Governance-Purview', sessionUser.bypassIsolation ? 'GLOBAL_INSTITUTIONAL_BYPASS' : 'USER_ROLE_ISOLATED');
-  res.setHeader('X-Total-Students-Scope', '301');
-  res.setHeader('X-Total-Staff-Scope', '63');
 
   next();
 }

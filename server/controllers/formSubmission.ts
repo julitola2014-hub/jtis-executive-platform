@@ -1,11 +1,8 @@
 import { Request, Response, NextFunction, Router } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import nodemailer, { Transporter } from 'nodemailer';
-import { ContinuousImprovementModel, VoucherRequisitionModel } from '../models/ContinuousImprovement';
-import { HodReportModel } from '../routes/executiveDelete';
 import { formatToWAT } from '../timeUtils';
 import { pushOperationalNotification } from '../routes/notifications';
 
@@ -330,57 +327,16 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
     // DIRECT DATABASE INSERTION (BYPASSING N8N & EXTERNAL AUTOMATIONS)
     // Uses ContinuousImprovementModel.create(...) and/or HodReportModel.create(...)
     // =========================================================================
-    let createdMongooseId = `sub-${Date.now()}`;
+    let recordId = `sub-${Date.now()}`;
 
     // 1. Direct MongoDB Insertion if cluster is live
-    if (mongoose.connection.readyState === 1) {
-      try {
-        if (isHodReport) {
-          await HodReportModel.create({
-            departmentName: department,
-            submissionDate: now,
-            reportContent: body.reportContent || contentSummary,
-            submittedBy,
-            termWeek: Number(body.termWeek) || 5,
-          });
-        }
-
-        const createdForm = await ContinuousImprovementModel.create({
-          formType,
-          submittedBy,
-          contactEmail,
-          priorityLevel,
-          timestamp: now,
-          department,
-          category: contentSummary,
-          urgency,
-          status: 'PENDING', // Guaranteed PENDING status
-        });
-
-        createdMongooseId = String(createdForm._id);
-
-        if (isVoucher) {
-          await VoucherRequisitionModel.create({
-            parentFormId: createdForm._id as any,
-            voucherCode,
-            item: contentSummary,
-            amount,
-            tieredApprovalGate,
-            justification,
-            executiveFeedbackNotes: '',
-          });
-        }
-        console.log(`[FormSubmission] Direct database create successful: ${createdMongooseId}`);
-      } catch (dbErr: any) {
-        console.warn('[FormSubmission] Direct MongoDB create notice:', dbErr.message);
-      }
-    }
+    
 
     // 2. Direct Disk Store Persistence
     if (isVoucher) {
       const diskVouchers = readJsonFile(VOUCHERS_FILE);
       const voucherEntry = {
-        id: createdMongooseId,
+        id: recordId,
         code: voucherCode,
         item: contentSummary,
         department,
@@ -406,7 +362,7 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
     } else {
       const diskImprovements = readJsonFile(IMPROVEMENTS_FILE);
       const impEntry = {
-        id: createdMongooseId,
+        id: recordId,
         title: contentSummary,
         department,
         submittedBy,
@@ -427,8 +383,8 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
       if (isHodReport) {
         const diskReports = readJsonFile(HOD_REPORTS_FILE);
         const newHodReport = {
-          _id: createdMongooseId,
-          id: createdMongooseId,
+          _id: recordId,
+          id: recordId,
           departmentName: department,
           submittedBy,
           termWeek: Number(body.termWeek) || 5,
@@ -442,10 +398,10 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
         // Also commit to master full_reports_ledger.json so it reflects in executive reports count immediately
         const fullReports = readJsonFile(FULL_REPORTS_FILE);
         const existingIdx = fullReports.findIndex(
-          (r: any) => r.id === createdMongooseId || (r.code && r.code === body.code)
+          (r: any) => r.id === recordId || (r.code && r.code === body.code)
         );
         const fullEntry = {
-          id: createdMongooseId,
+          id: recordId,
           code: body.code || `REP-2026-${department.slice(0, 3).toUpperCase()}-${Math.floor(10 + Math.random() * 90)}`,
           department,
           hodName: submittedBy,
@@ -487,7 +443,7 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
     // Record to website submissions ledger
     const websiteSubmissions = readJsonFile(WEBSITE_SUBMISSIONS_FILE);
     websiteSubmissions.unshift({
-      id: createdMongooseId,
+      id: recordId,
       formType,
       title: contentSummary,
       department,
@@ -505,17 +461,17 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
     try {
       const amountFmt = isVoucher && amount > 0 ? ` · ₦${amount.toLocaleString()}` : '';
       pushOperationalNotification({
-        dedupKey: `${isVoucher ? 'voucher' : isHodReport ? 'report' : 'improvement'}:${createdMongooseId}`,
+        dedupKey: `${isVoucher ? 'voucher' : isHodReport ? 'report' : 'improvement'}:${recordId}`,
         title: `${formType}${isHodReport ? ' & HOD Report' : ''}: ${submittedBy}`,
         message: `${submittedBy} (${department}) submitted ${contentSummary}${amountFmt}. Status: PENDING review.`,
         type: isVoucher ? 'voucher_submitted' : isHodReport ? 'report_submitted' : 'improvement_submitted',
         priority: priorityLevel === 'URGENT' ? 'CRITICAL' : priorityLevel === 'HIGH' ? 'HIGH' : 'MEDIUM',
-        targetId: createdMongooseId,
+        targetId: recordId,
         targetType: isVoucher ? 'voucher' : isHodReport ? 'report' : 'approval',
         ownerRole: 'ALL',
         actorName: submittedBy,
         department,
-        metricName: `${formType} ${createdMongooseId}`,
+        metricName: `${formType} ${recordId}`,
         targetDate: now.toISOString().split('T')[0],
       });
     } catch {}
@@ -542,7 +498,7 @@ export async function handleFormSubmission(req: Request, res: Response, next?: N
       success: true,
       message: `${formType} successfully committed directly to database ledger with status 'PENDING'. Native transactional notification dispatched to Chairman and Executive Director.`,
       submission: {
-        id: createdMongooseId,
+        id: recordId,
         formType,
         submittedBy,
         contactEmail,

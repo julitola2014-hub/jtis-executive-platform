@@ -1,9 +1,7 @@
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
-  HodReportModel,
   readHodReportsFromDisk,
   writeHodReportsToDisk,
 } from '../routes/executiveDelete';
@@ -240,37 +238,7 @@ export async function safeScrubHOD(options: { dryRun?: boolean } = {}): Promise<
   }
 
   // Execute database transaction block if Mongoose cluster connection is open
-  if (!isDryRun && mongoose.connection.readyState === 1) {
-    try {
-      const session = await mongoose.startSession();
-      try {
-        session.startTransaction();
-        transactionSupported = true;
-
-        if (removedRecords.length > 0) {
-          const idsToRemove = removedRecords.map((r) => r.id);
-          await HodReportModel.deleteMany(
-            {
-              $or: [
-                { _id: { $in: idsToRemove } },
-                { id: { $in: idsToRemove } },
-              ],
-            },
-            { session }
-          );
-        }
-
-        await session.commitTransaction();
-      } catch (txErr) {
-        await session.abortTransaction();
-        throw txErr;
-      } finally {
-        session.endSession();
-      }
-    } catch (dbErr: any) {
-      console.warn('[Safe Scrub HOD] MongoDB transaction notice, applying atomic disk commit:', dbErr.message);
-    }
-  }
+  
 
   // Atomic file write update if not dry run
   if (!isDryRun) {

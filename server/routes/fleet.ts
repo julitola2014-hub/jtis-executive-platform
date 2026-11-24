@@ -1,7 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
-import mongoose from 'mongoose';
 import {
-  FleetLogModel,
   readFleetLogsFromDisk,
   writeFleetLogsToDisk,
   IFleetLog,
@@ -31,13 +29,7 @@ function notifyMutation(type: string, payload: any = {}): void {
 router.get('/logs', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     let logs: any[] = [];
-    if (mongoose.connection.readyState === 1) {
-      try {
-        logs = await FleetLogModel.find({}).sort({ timestamp: -1 });
-      } catch (dbErr) {
-        console.warn('[Fleet Router] Mongoose query failed, using disk fallback:', dbErr);
-      }
-    }
+    
 
     if (logs.length === 0) {
       logs = readFleetLogsFromDisk();
@@ -70,11 +62,7 @@ router.get('/logs/:id', async (req: Request, res: Response, next: NextFunction):
     const { id } = req.params;
     let log: any = null;
 
-    if (mongoose.connection.readyState === 1) {
-      try {
-        log = await FleetLogModel.findById(id);
-      } catch {}
-    }
+    
 
     if (!log) {
       const diskLogs = readFleetLogsFromDisk();
@@ -158,23 +146,7 @@ router.post('/logs', async (req: Request, res: Response, next: NextFunction): Pr
     };
 
     // Save to Mongoose if connected
-    if (mongoose.connection.readyState === 1) {
-      try {
-        await FleetLogModel.create({
-          vehicleAssetCode: newEntry.vehicleAssetCode,
-          driverName: newEntry.driverName,
-          operatorRole: newEntry.operatorRole,
-          logType: newEntry.logType,
-          costIncurred: newEntry.costIncurred,
-          justification: newEntry.justification,
-          timestamp: now,
-          status: newEntry.status,
-          executiveFeedbackNotes: '',
-        });
-      } catch (dbErr) {
-        console.warn('[Fleet Router] Mongoose creation failed, falling back to disk:', dbErr);
-      }
-    }
+    
 
     // Save to persistent disk store
     const diskLogs = readFleetLogsFromDisk();
@@ -220,22 +192,7 @@ router.put('/logs/:id', restrictToAdminAndED, async (req: Request, res: Response
 
     let updatedLog: any = null;
 
-    if (mongoose.connection.readyState === 1) {
-      try {
-        updatedLog = await FleetLogModel.findByIdAndUpdate(
-          id,
-          {
-            $set: {
-              ...updates,
-              updatedAt: new Date(),
-            },
-          },
-          { new: true }
-        );
-      } catch (err) {
-        console.warn('[Fleet Router] Mongoose update error:', err);
-      }
-    }
+    
 
     const diskLogs = readFleetLogsFromDisk();
     const idx = diskLogs.findIndex((l) => String(l.id) === id || String(l._id) === id);
@@ -294,18 +251,7 @@ router.patch('/logs/:id/status', restrictToAdminAndED, async (req: Request, res:
       return;
     }
 
-    if (mongoose.connection.readyState === 1) {
-      try {
-        await FleetLogModel.findByIdAndUpdate(id, {
-          $set: {
-            status,
-            executiveFeedbackNotes: executiveFeedbackNotes || '',
-            approvedBy: session.name,
-            approvedAt: new Date(),
-          },
-        });
-      } catch {}
-    }
+    
 
     const diskLogs = readFleetLogsFromDisk();
     const idx = diskLogs.findIndex((l) => String(l.id) === id || String(l._id) === id);
@@ -339,12 +285,7 @@ router.delete('/logs/:id', restrictToAdminAndED, async (req: Request, res: Respo
     const session = extractAuthSession(req);
 
     let deletedFromDb = false;
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const res = await FleetLogModel.findByIdAndDelete(id);
-        if (res) deletedFromDb = true;
-      } catch {}
-    }
+    
 
     const diskLogs = readFleetLogsFromDisk();
     const initialLen = diskLogs.length;

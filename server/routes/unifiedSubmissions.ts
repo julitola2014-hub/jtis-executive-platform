@@ -1,11 +1,8 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { ContinuousImprovementModel, VoucherRequisitionModel } from '../models/ContinuousImprovement';
 import {
-  FleetLogModel,
   readFleetLogsFromDisk,
   writeFleetLogsToDisk,
 } from '../models/FleetLog';
@@ -69,13 +66,7 @@ function normalizePriority(val?: string): 'NORMAL' | 'HIGH' | 'URGENT' {
 router.get('/fleet-logs', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     let logs: any[] = [];
-    if (mongoose.connection.readyState === 1) {
-      try {
-        logs = await FleetLogModel.find({}).sort({ timestamp: -1 });
-      } catch (dbErr) {
-        console.warn('[UnifiedSubmissions] FleetLogModel find error, falling back to disk:', dbErr);
-      }
-    }
+    
     if (logs.length === 0) {
       logs = readFleetLogsFromDisk();
     }
@@ -118,92 +109,7 @@ router.get('/all-submissions', async (req: Request, res: Response, next: NextFun
     let normalizedFleet: any[] = [];
 
     // 1. If MongoDB is connected and ready, query Mongoose models
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const [rawImprovements, rawVouchers, rawFleet] = await Promise.all([
-          ContinuousImprovementModel.find({}).sort({ timestamp: -1 }),
-          VoucherRequisitionModel.find({}).populate('parentFormId'),
-          FleetLogModel.find({
-            logType: { $in: ['FUEL_REQUISITION', 'MAINTENANCE_LOG'] },
-          }).sort({ timestamp: -1 }),
-        ]);
-
-        normalizedImprovements = rawImprovements.map((item) => ({
-          id: String(item._id),
-          formType: 'Continuous Improvement',
-          submittedBy: item.submittedBy,
-          contactEmail: item.contactEmail,
-          department: item.department,
-          timestamp: item.timestamp,
-          priorityLevel: normalizePriority(item.priorityLevel),
-          status: item.status || 'PENDING',
-          contentSummary: item.category,
-          metadata: {
-            urgency: item.urgency,
-            executiveFeedbackNotes: '',
-          },
-        }));
-
-        normalizedVouchers = rawVouchers.map((voucher) => {
-          const parent = voucher.parentFormId as any;
-          return {
-            id: String(voucher._id),
-            formType: 'Voucher Requisition',
-            submittedBy: parent?.submittedBy || 'Unknown Staff',
-            contactEmail: parent?.contactEmail || 'N/A',
-            department: parent?.department || 'General',
-            timestamp: parent?.timestamp || new Date(),
-            priorityLevel: normalizePriority(parent?.priorityLevel),
-            status: parent?.status || 'PENDING',
-            contentSummary: voucher.item,
-            metadata: {
-              voucherCode: voucher.voucherCode,
-              amount: voucher.amount,
-              justification: voucher.justification,
-              tieredApprovalGate: voucher.tieredApprovalGate,
-              executiveFeedbackNotes: voucher.executiveFeedbackNotes,
-            },
-          };
-        });
-
-        normalizedFleet = rawFleet.map((fleet) => {
-          const cost = Number(fleet.costIncurred) || 0;
-          const typeLabel =
-            fleet.logType === 'FUEL_REQUISITION'
-              ? 'Fuel Requisition'
-              : 'Maintenance Log';
-          return {
-            id: String(fleet._id),
-            formType: 'Voucher Requisition',
-            submittedBy: `${fleet.driverName} (${fleet.operatorRole || 'Fleet Operator'})`,
-            contactEmail: 'fleet@julitola.edu.ng',
-            department: 'Transport & Fleet Logistics',
-            timestamp: fleet.timestamp || new Date(),
-            priorityLevel: cost > 100000 ? 'HIGH' : 'NORMAL',
-            status: fleet.status || 'PENDING',
-            contentSummary: `[${typeLabel}] Vehicle ${fleet.vehicleAssetCode}: ${fleet.justification}`,
-            metadata: {
-              voucherCode: `FLT-${fleet.vehicleAssetCode}-${String(fleet._id).slice(-4).toUpperCase()}`,
-              amount: cost,
-              justification: `Vehicle: ${fleet.vehicleAssetCode} | Operator: ${fleet.driverName} | Justification: ${fleet.justification}`,
-              tieredApprovalGate:
-                cost > 500000
-                  ? 'Board Dual Co-Approval (> ₦500k)'
-                  : 'Executive Director Single Sign-Off (≤ ₦500k)',
-              executiveFeedbackNotes: fleet.executiveFeedbackNotes || '',
-              vehicleAssetCode: fleet.vehicleAssetCode,
-              driverName: fleet.driverName,
-              operatorRole: fleet.operatorRole,
-              logType: fleet.logType,
-              isFleetLog: true,
-              urgency: cost > 100000 ? 'High' : 'Normal',
-            },
-          };
-        });
-      } catch (dbErr) {
-        console.warn('[UnifiedSubmissions] Mongoose query failed, using persistent disk fallback:', dbErr);
-      }
-    }
+    
 
     // 2. Disk-based store fallback (or supplementation)
     if (normalizedImprovements.length === 0 && normalizedVouchers.length === 0) {
@@ -350,24 +256,7 @@ router.put('/respond/:id', async (req: Request, res: Response, next: NextFunctio
 
     if (isFleetMatch) {
       // 1. Mongoose update if available
-      if (mongoose.connection.readyState === 1) {
-        try {
-          await FleetLogModel.findByIdAndUpdate(
-            id,
-            {
-              $set: {
-                status,
-                executiveFeedbackNotes,
-                approvedBy: userRole,
-                approvedAt: new Date(),
-              },
-            },
-            { new: true }
-          );
-        } catch (fErr) {
-          console.warn('[UnifiedSubmissions] Mongoose FleetLog update warning:', fErr);
-        }
-      }
+      
 
       // 2. Disk store persistence
       const fIndex = diskFleet.findIndex(
@@ -394,31 +283,7 @@ router.put('/respond/:id', async (req: Request, res: Response, next: NextFunctio
     }
 
     // 1. If Mongoose is active, update collections for vouchers / improvements
-    if (mongoose.connection.readyState === 1) {
-      try {
-        if (isVoucher) {
-          const updatedVoucher = await VoucherRequisitionModel.findByIdAndUpdate(
-            id,
-            { $set: { executiveFeedbackNotes } },
-            { new: true }
-          );
-
-          if (updatedVoucher) {
-            await ContinuousImprovementModel.findByIdAndUpdate(updatedVoucher.parentFormId, {
-              $set: { status },
-            });
-          }
-        } else {
-          await ContinuousImprovementModel.findByIdAndUpdate(
-            id,
-            { $set: { status } },
-            { new: true }
-          );
-        }
-      } catch (mErr) {
-        console.warn('[UnifiedSubmissions] Mongoose mutation failed, proceeding with disk store:', mErr);
-      }
-    }
+    
 
     // 2. Persist to disk stores
     if (isVoucher) {

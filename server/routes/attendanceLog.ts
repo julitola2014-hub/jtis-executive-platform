@@ -1,11 +1,8 @@
 import express, { Request, Response } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
-  DailyAttendanceModel,
-  StaffProfileModel,
   IDailyAttendance,
   IStaffProfile,
   IAttendanceRecord,
@@ -183,34 +180,7 @@ export function getOrInitStaffProfiles(): any[] {
   }
 
   // Sync to Mongo if connected
-  if (mongoose.connection?.readyState === 1 && needsSync) {
-    StaffProfileModel.deleteMany({ specificRole: 'In-House Security', isVendor: { $ne: true } })
-      .then(() => {
-        StaffProfileModel.updateOne(
-          { staffId: 'VENDOR-SEC-OUTSOURCED' },
-          {
-            $set: {
-              fullName: 'Outsourced Security Guard Force',
-              staffId: 'VENDOR-SEC-OUTSOURCED',
-              email: 'security.vendor@julitola.edu.ng',
-              phoneNumber: '+234 800 732 8748',
-              employmentCategory: 'NON_TEACHING',
-              specificRole: 'In-House Security',
-              contractType: 'ROTATIONAL_SHIFT',
-              department: 'Security & Campus Protection',
-              position: 'Outsourced Security Guard Force (5-Guard Complement)',
-              gender: 'Corporate Entity',
-              shiftSquad: 'ALPHA',
-              expectedHeadcount: 5,
-              isVendor: true,
-              status: 'ACTIVE',
-            },
-          },
-          { upsert: true }
-        ).catch(() => {});
-      })
-      .catch(() => {});
-  }
+  
 
   return sanitized;
 }
@@ -307,44 +277,7 @@ router.get('/', async (req: Request, res: Response) => {
     }
 
     // Try MongoDB if connected
-    if (mongoose.connection?.readyState === 1) {
-      try {
-        const dbLog: any = await DailyAttendanceModel.findOne({ dateStr: queryDateStr }).lean();
-        if (dbLog) {
-          const actualHeadcountPresent =
-            typeof dbLog.actualHeadcountPresent === 'number'
-              ? dbLog.actualHeadcountPresent
-              : (dbLog.outsourcedSecurity?.actualHeadcountPresent ?? 5);
-          const headcountShortfallReason =
-            dbLog.headcountShortfallReason ||
-            dbLog.outsourcedSecurity?.headcountShortfallReason ||
-            '';
-          const vendorContractBreach =
-            typeof dbLog.vendorContractBreach === 'boolean'
-              ? dbLog.vendorContractBreach
-              : actualHeadcountPresent < 5;
-
-          return res.json({
-            success: true,
-            date: queryDateStr,
-            log: {
-              ...dbLog,
-              actualHeadcountPresent,
-              headcountShortfallReason,
-              vendorContractBreach,
-              outsourcedSecurity: dbLog.outsourcedSecurity || {
-                vendorName: 'Outsourced Security Guard Force',
-                expectedHeadcount: 5,
-                actualHeadcountPresent,
-                headcountShortfallReason,
-                vendorContractBreach,
-              },
-            },
-            isCommitted: true,
-          });
-        }
-      } catch {}
-    }
+    
 
     // If not yet logged, generate default template
     const profiles = getOrInitStaffProfiles();
@@ -720,17 +653,7 @@ router.all(['/', '/bulk-upsert', '/commit'], async (req: Request, res: Response)
     }
 
     // 6. Attempt Mongoose Save if MongoDB is available
-    if (mongoose.connection?.readyState === 1) {
-      try {
-        await DailyAttendanceModel.findOneAndUpdate(
-          { dateStr: targetDateStr },
-          { $set: logPayload },
-          { upsert: true, new: true, runValidators: true }
-        );
-      } catch (mErr) {
-        console.warn('[AttendanceLog] MongoDB sync optional note:', (mErr as any)?.message);
-      }
-    }
+    
 
     // 7. Fire Database Mutation Broadcast so all dashboards re-hydrate instantly
     notifyMutation('ATTENDANCE_LOGGED', {

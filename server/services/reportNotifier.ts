@@ -676,27 +676,3 @@ function recordDispatch(result: DispatchResult): void {
 export function getRecentDispatches(): DispatchResult[] {
   return [...recentDispatches];
 }
-
-/**
- * MONGOOSE POST-SAVE HOOK GENERATOR:
- * Attaches directly to Mongoose Schemas (e.g. HodReportSchema) to automatically
- * alert executives as soon as a new report is saved.
- */
-export function attachReportNotifierMongooseHook(schema: any): void {
-  schema.post('save', function (doc: any) {
-    try {
-      const payload: ReportSubmissionPayload = {
-        id: String(doc._id || doc.id),
-        departmentName: doc.departmentName,
-        submittedBy: doc.submittedBy,
-        termWeek: doc.termWeek,
-        reportContent: doc.reportContent,
-        submissionDate: doc.submissionDate,
-        source: 'mongoose_post_save',
-      };
-      dispatchReportNotification(payload);
-    } catch (hookErr) {
-      console.error('[ReportNotifier] Error in Mongoose post-save hook:', hookErr);
-    }
-  });
-}

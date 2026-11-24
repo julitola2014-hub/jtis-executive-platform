@@ -66,20 +66,10 @@ export function restrictToAdminAndED(req: Request, res: Response, next: NextFunc
     return next();
   }
 
-  const rawRole =
-    (req.headers['x-user-role'] as string) ||
-    (req.headers['x-role'] as string) ||
-    ((req as any).user?.role as string) ||
-    ((req as any).session?.user?.role as string) ||
-    (req.query.role as string) ||
-    (req.body?.userRole as string) ||
-    '';
-
-  const rawUserId =
-    (req.headers['x-user-id'] as string) ||
-    ((req as any).user?.id as string) ||
-    ((req as any).session?.user?.id as string) ||
-    '';
+  // Verified identity only (server/auth/identity.ts). Never headers, query or body.
+  const verified = (req as any).verifiedIdentity as { role?: string; userId?: string } | null | undefined;
+  const rawRole = String(verified?.role || '');
+  const rawUserId = String(verified?.userId || '');
 
   if (!isExecutiveDeleteAuthorized(rawRole, rawUserId)) {
     res.status(403).json({

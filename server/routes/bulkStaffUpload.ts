@@ -1,12 +1,10 @@
 import express, { Request, Response } from 'express';
 import multer from 'multer';
 import * as XLSX from 'xlsx';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
-  StaffProfileModel,
   IStaffProfile,
   mapSpecificRole,
   resolveContractType,
@@ -293,22 +291,7 @@ router.post('/', upload.single('file'), async (req: Request, res: Response) => {
     }
 
     // Mongoose Database Upsert (if MongoDB is connected)
-    if (mongoose.connection?.readyState === 1) {
-      try {
-        const bulkOps = updatedProfileList.map((p) => ({
-          updateOne: {
-            filter: { staffId: p.staffId },
-            update: { $set: p },
-            upsert: true,
-          },
-        }));
-        if (bulkOps.length > 0) {
-          await StaffProfileModel.bulkWrite(bulkOps as any, { ordered: false });
-        }
-      } catch (dbErr: any) {
-        console.warn('[BulkStaffUpload] MongoDB sync non-fatal warning:', dbErr.message);
-      }
-    }
+    
 
     // 8. Fire Global Real-Time Mutation Broadcast
     notifyMutation('STAFF_BATCH_INGESTED', {

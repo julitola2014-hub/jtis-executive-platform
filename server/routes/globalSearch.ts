@@ -1,9 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { ContinuousImprovementModel, VoucherRequisitionModel } from '../models/ContinuousImprovement';
 import { readHealingBayState } from '../healingBayStore';
 import { readVouchersFromDisk } from './vouchers';
 
@@ -113,62 +111,7 @@ async function scanVouchersCollection(regex: RegExp, _rawQuery: string): Promise
   const seenIds = new Set<string>();
 
   // 1. Mongoose Model Scan (when MongoDB connection is live)
-  if (mongoose.connection.readyState === 1) {
-    try {
-      // Find parent forms matching submittedBy or department
-      const matchingParents = await ContinuousImprovementModel.find({
-        $or: [
-          { submittedBy: { $regex: regex } },
-          { department: { $regex: regex } },
-          { category: { $regex: regex } },
-        ],
-      })
-        .limit(20)
-        .lean();
-
-      const parentIds = matchingParents.map((p) => p._id);
-
-      // Search VoucherRequisitionModel where voucherCode matches OR parentFormId matches
-      const filter: any = {
-        $or: [
-          { voucherCode: { $regex: regex } },
-          { parentFormId: { $in: parentIds } },
-          { item: { $regex: regex } },
-          { justification: { $regex: regex } },
-        ],
-      };
-      const mongooseVouchers = (await VoucherRequisitionModel.find(filter)
-        .populate('parentFormId')
-        .limit(20)
-        .lean()) as any[];
-
-      for (const v of mongooseVouchers) {
-        const parent = (v.parentFormId as any) || {};
-        const id = String(v._id || v.voucherCode);
-        if (!seenIds.has(id)) {
-          seenIds.add(id);
-          const amountStr = v.amount ? ` · ₦${Number(v.amount).toLocaleString()}` : '';
-          results.push({
-            id,
-            category: 'VOUCHER',
-            title: v.voucherCode || 'VOUCHER',
-            subtitle: parent.department || 'Department Requisition',
-            bodyPreview: `${v.item || v.justification || 'Voucher Item'}${amountStr}`,
-            statusTag: String(parent.status || 'PENDING').toUpperCase(),
-            details: {
-              ...v,
-              parentForm: parent,
-              submittedBy: parent.submittedBy,
-              department: parent.department,
-              status: parent.status || 'PENDING',
-            },
-          });
-        }
-      }
-    } catch (dbErr: any) {
-      console.warn('[GlobalSearch] Mongoose voucher scan notice (falling back to disk):', dbErr.message);
-    }
-  }
+  
 
   // 2. Disk Stores Scan (vouchers_store.json & continuous_improvements_store.json)
   try {

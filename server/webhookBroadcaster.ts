@@ -34,10 +34,11 @@ export const DEFAULT_N8N_WEBHOOK_URL =
   process.env.N8N_HOST_URL ||
   'https://n8n.cloud/webhook/jtos-events';
 
+// Env only. No built-in key (a literal fallback used to ship in source and in the committed config).
 export const INSTITUTIONAL_API_KEY =
   process.env.N8N_API_KEY ||
   process.env.JTOS_AUTOMATION_API_KEY ||
-  'jtos_n8n_sec_9f8b4e72a1d6c8e3';
+  '';
 
 interface N8nConfig {
   targetUrl: string;
@@ -58,7 +59,8 @@ export function readN8nConfig(): N8nConfig {
     const defaultConfig: N8nConfig = {
       targetUrl: DEFAULT_N8N_WEBHOOK_URL,
       apiKey: INSTITUTIONAL_API_KEY,
-      isEnabled: true,
+      // Outbound broadcasting is off until a real webhook URL AND key are configured via env.
+      isEnabled: Boolean(process.env.N8N_WEBHOOK_URL && INSTITUTIONAL_API_KEY),
       lastUpdated: new Date().toISOString(),
     };
     writeN8nConfig(defaultConfig);
@@ -77,7 +79,7 @@ export function readN8nConfig(): N8nConfig {
     return {
       targetUrl: DEFAULT_N8N_WEBHOOK_URL,
       apiKey: INSTITUTIONAL_API_KEY,
-      isEnabled: true,
+      isEnabled: false,
       lastUpdated: new Date().toISOString(),
     };
   }

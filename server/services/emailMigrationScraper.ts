@@ -4,8 +4,6 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import mongoose from 'mongoose';
-import { ContinuousImprovementModel, VoucherRequisitionModel } from '../models/ContinuousImprovement';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -274,44 +272,8 @@ async function ingestParsedReport(item: ParsedReportItem): Promise<{ id: string;
     }
   }
 
-  const newForm = new ContinuousImprovementModel({
-    formType: item.formType,
-    submittedBy: item.submittedBy,
-    contactEmail: item.contactEmail,
-    priorityLevel: item.priorityLevel,
-    timestamp: item.date,
-    department: item.department,
-    category: item.contentSummary,
-    urgency: item.urgency || 'Normal',
-    status: 'PENDING', // Rule 4: Set status to PENDING
-  });
-
-  let newVoucherDoc: any = null;
-  if (item.formType === 'Voucher Requisition') {
-    newVoucherDoc = new VoucherRequisitionModel({
-      parentFormId: newForm._id,
-      voucherCode: item.voucherCode,
-      item: item.contentSummary,
-      amount: item.amount || 0,
-      tieredApprovalGate: item.tieredApprovalGate || 'Executive Director Single Sign-Off (≤ ₦500k)',
-      justification: item.justification || item.contentSummary,
-      executiveFeedbackNotes: '',
-    });
-  }
-
-  // Asynchronous Database Save (MongoDB)
-  if (mongoose.connection.readyState === 1) {
-    try {
-      await newForm.save();
-      if (newVoucherDoc) {
-        await newVoucherDoc.save();
-      }
-    } catch (mErr: any) {
-      console.warn('[EmailScraper] Mongoose persistence notice:', mErr.message);
-    }
-  }
-
-  const generatedId = String(newForm._id || `mig-${Date.now()}`);
+  // Record id (previously minted by a Mongoose ObjectId; plain unique id now that Mongoose is removed)
+  const generatedId = `mig-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   // Persist to JSON disk stores
   if (item.formType === 'Voucher Requisition') {

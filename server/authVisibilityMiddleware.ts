@@ -5,20 +5,17 @@ import { sealValidatedLogSubmission } from './executiveAccountability';
 export const AUTOMATION_ROLE = 'Automation Service (n8n)';
 
 /**
- * Dedicated backend constant for secure n8n Cloud and external automation integrations
+ * Automation (n8n) API keys come from the environment ONLY. There are no built-in or fallback keys:
+ * if none is configured, every automation request is refused.
  */
-export const AUTOMATION_API_KEY =
-  process.env.AUTOMATION_API_KEY ||
-  process.env.N8N_API_KEY ||
-  process.env.JTOS_AUTOMATION_API_KEY ||
-  'jtos_n8n_sec_9f8b4e72a1d6c8e3';
+export function getConfiguredAutomationKeys(): string[] {
+  return [process.env.AUTOMATION_API_KEY, process.env.N8N_API_KEY, process.env.JTOS_AUTOMATION_API_KEY]
+    .map((k) => (k || '').trim())
+    .filter((k) => k.length >= 16);
+}
 
-export const INSTITUTIONAL_AUTOMATION_KEYS = [
-  AUTOMATION_API_KEY,
-  process.env.N8N_API_KEY || 'jtos_n8n_sec_9f8b4e72a1d6c8e3',
-  process.env.JTOS_AUTOMATION_API_KEY || 'jtos_n8n_sec_9f8b4e72a1d6c8e3',
-  'jtos_live_sec_prod_n8n_77a9c2',
-];
+/** Primary configured key (empty string when none is configured). Kept for callers that report whether automation is set up. */
+export const AUTOMATION_API_KEY = getConfiguredAutomationKeys()[0] || '';
 
 /**
  * Mathematically verifies the provided X-API-KEY header using constant-time SHA-256 hash comparison
@@ -35,7 +32,7 @@ export function verifyApiKey(providedKey?: string): { valid: boolean; keyId: str
   try {
     const providedHash = crypto.createHash('sha256').update(cleanProvided).digest();
 
-    for (const validKey of INSTITUTIONAL_AUTOMATION_KEYS) {
+    for (const validKey of getConfiguredAutomationKeys()) {
       if (!validKey) continue;
       const validHash = crypto.createHash('sha256').update(validKey).digest();
       if (crypto.timingSafeEqual(providedHash, validHash)) {
@@ -80,7 +77,7 @@ export function sanitizeAutomationDataMatrix(obj: any): any {
  * Mathematically verifies key, logs access to immutable audit ledger, and sanitizes payload.
  */
 export function requireAutomationApiKey(req: Request, res: Response, next: NextFunction) {
-  const apiKeyHeader = (req.headers['x-api-key'] || req.headers['X-API-KEY'] || req.headers['x-automation-key'] || req.query.apiKey) as string | undefined;
+  const apiKeyHeader = (req.headers['x-api-key'] || req.headers['X-API-KEY'] || req.headers['x-automation-key']) as string | undefined;
 
   const verification = verifyApiKey(apiKeyHeader);
   if (!verification.valid) {
@@ -194,39 +191,19 @@ export function isDataIngestionAuthorized(role?: string | null): boolean {
  * Express middleware to enforce Executive-Only Data Ingestion Authority
  */
 export function requireExecutiveIngestionAuthority(req: Request, res: Response, next: NextFunction) {
-  const roleHeader =
-    (req.headers['x-user-role'] as string) ||
-    (req.headers['X-User-Role'] as string) ||
-    (req.headers['x-role'] as string) ||
-    '';
-  const authHeader =
-    (req.headers['authorization'] as string) ||
-    (req.headers['Authorization'] as string) ||
-    '';
-  const bodyRole = req.body?.userRole || req.body?.role || '';
-  const queryRole = (req.query?.userRole as string) || (req.query?.role as string) || '';
-
-  let detectedRole = roleHeader || bodyRole || queryRole;
-  if (!detectedRole && authHeader) {
-    detectedRole = authHeader.replace(/^Bearer\s+/i, '').trim();
-  }
-  if (!detectedRole && (req as any).userRole) {
-    detectedRole = (req as any).userRole;
-  }
-
-  // Cross-origin & preview iframe environment tolerance
+  // Role comes from the verified identity only (see server/auth/identity.ts). No header/body/query role, no default role.
+  const detectedRole = String((req as any).verifiedIdentity?.role || '');
   if (!detectedRole) {
-    detectedRole = 'Admin Officer';
+    return res.status(401).json({ success: false, error: 'Authentication required.', code: 'AUTH_REQUIRED' });
   }
-
   (req as any).userRole = detectedRole;
 
   if (!isDataIngestionAuthorized(detectedRole)) {
     return res.status(403).json({
       success: false,
-      error: 'Executive Ingestion Authority Required: Bulk spreadsheet uploads (.xlsx / .csv), cohort advancement routines, term rollover configurations, and master databases are strictly restricted to Admin, Executive Director (ED), Chairman, and Proprietress. HOD accounts must route all file synchronization requests through the Admin or ED accounts.',
+      error: 'Executive Ingestion Authority Required: Bulk spreadsheet uploads (.xlsx / .csv), cohort advancement routines, term rollover configurations, and master database changes are restricted to Admin, Executive Director, Chairman and Proprietress roles.',
       code: 'INGESTION_AUTHORITY_RESTRICTED',
-      userRole: detectedRole || 'Unauthenticated',
+      userRole: detectedRole,
     });
   }
 
@@ -293,18 +270,8 @@ export function sanitizeStudentRecord(record: Record<string, any>, isAuthorized:
  * Express middleware for role-based financial data visibility
  */
 export function authDataVisibilityMiddleware(req: Request, res: Response, next: NextFunction) {
-  // Extract role from headers, auth token, query or body
-  const roleHeader = (req.headers['x-user-role'] as string) || '';
-  const authHeader = (req.headers['authorization'] as string) || '';
-  const bodyRole = req.body?.userRole || req.body?.role || '';
-  const queryRole = (req.query?.userRole as string) || (req.query?.role as string) || '';
-
-  // Determine user role
-  let detectedRole = roleHeader || bodyRole || queryRole;
-  if (!detectedRole && authHeader) {
-    // Check if bearer token includes role info
-    detectedRole = authHeader.replace(/^Bearer\s+/i, '').trim();
-  }
+  // Verified role only. Anything else is treated as unauthenticated (restricted view).
+  const detectedRole = String((req as any).verifiedIdentity?.role || '');
 
   const isAuthorized = isFinancialAuthorized(detectedRole);
 
@@ -420,24 +387,12 @@ export function extractUserAuthContext(req: Request): {
   isAutomation: boolean;
   canIngestAutomation: boolean;
 } {
-  const apiKeyHeader = (req.headers['x-api-key'] || req.headers['X-API-KEY'] || req.query?.apiKey) as string | undefined;
-  const apiKeyVerified = apiKeyHeader ? verifyApiKey(apiKeyHeader).valid : false;
-  const isReqAutomation = Boolean((req as any).isAutomation || apiKeyVerified);
+  // Identity is whatever the server verified (Supabase JWT or automation key). Never headers, body or query.
+  const verified = (req as any).verifiedIdentity as { role: string; department: string; source: string } | null | undefined;
+  const isReqAutomation = Boolean((req as any).isAutomation || verified?.source === 'automation');
 
-  const roleHeader = (req.headers['x-user-role'] as string) || '';
-  const deptHeader = (req.headers['x-user-department'] as string) || '';
-  const authHeader = (req.headers['authorization'] as string) || '';
-  const bodyRole = req.body?.userRole || req.body?.role || '';
-  const bodyDept = req.body?.userDepartment || req.body?.department || '';
-  const queryRole = (req.query?.userRole as string) || (req.query?.role as string) || '';
-  const queryDept = (req.query?.userDepartment as string) || (req.query?.department as string) || '';
-
-  let role = isReqAutomation ? AUTOMATION_ROLE : (roleHeader || bodyRole || queryRole);
-  if (!role && authHeader) {
-    role = authHeader.replace(/^Bearer\s+/i, '').trim();
-  }
-
-  const department = deptHeader || bodyDept || queryDept || (isReqAutomation ? 'Operations & Automation Perimeter' : '');
+  const role = isReqAutomation ? AUTOMATION_ROLE : String(verified?.role || '');
+  const department = String(verified?.department || (isReqAutomation ? 'Operations & Automation Perimeter' : ''));
   const normalizedDepartment = normalizeDepartmentDomain(department);
   const isExecutive = isExecutiveSupervisor(role);
   const isHOD = isHODSupervisor(role);

@@ -1,4 +1,3 @@
-import mongoose, { Schema, model, Document, Model } from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -8,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const DATA_DIR = path.resolve(__dirname, '../data');
 const USERS_STORE_FILE = path.join(DATA_DIR, 'users_store.json');
 
-export interface IUser extends Document {
+export interface IUser {
   name: string;
   email: string;
   role: string;
@@ -49,24 +48,3 @@ export function writeUsersToDisk(users: any[]): void {
     console.error('Error writing users store to disk:', err);
   }
 }
-
-const UserSchema = new Schema<IUser>(
-  {
-    name: { type: String, required: true, trim: true },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    role: { type: String, required: true, trim: true },
-    active: { type: Boolean, required: true, default: true },
-    phone: { type: String, default: '' },
-    department: { type: String, default: 'Administrative & Secretarial' },
-    title: { type: String, default: '' },
-  },
-  { timestamps: true }
-);
-
-UserSchema.index({ email: 1 });
-UserSchema.index({ role: 1 });
-UserSchema.index({ active: 1 });
-
-// Avoid re-compiling existing model across module reloads
-export const UserModel: Model<IUser> =
-  mongoose.models.User || model<IUser>('User', UserSchema);

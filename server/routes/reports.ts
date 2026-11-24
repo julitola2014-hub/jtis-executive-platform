@@ -6,10 +6,9 @@ import { formatToWAT } from '../timeUtils';
 import { dispatchReportNotification } from '../services/reportNotifier';
 import { broadcastDatabaseMutation } from '../../server';
 import { createTaskAssignment } from '../taskAssignmentStore';
-import { readHodReportsFromDisk, writeHodReportsToDisk, HodReportModel } from './executiveDelete';
+import { readHodReportsFromDisk, writeHodReportsToDisk } from './executiveDelete';
 import { restrictToAdminAndED } from '../middleware/deleteGuard';
 import { pushOperationalNotification } from './notifications';
-import mongoose from 'mongoose';
 
 function notifyMutation(type: string, payload: any = {}): void {
   try {

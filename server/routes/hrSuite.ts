@@ -1,5 +1,4 @@
 import express, { Request, Response } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -10,7 +9,6 @@ import {
   bulkDeleteStaffMembers,
 } from '../staffStore';
 import {
-  StaffProfileModel,
   readStaffProfilesFromDisk,
   writeStaffProfilesToDisk,
   readDailyAttendanceFromDisk,
@@ -1063,9 +1061,7 @@ router.post('/staff/bulk-delete', async (req: Request, res: Response) => {
       writeStaffLeavesToDisk(cleanedLeaves);
     }
 
-    if (mongoose.connection?.readyState === 1 && deletedKeys.size > 0) {
-      StaffProfileModel.deleteMany({ staffId: { $in: Array.from(deletedKeys) } }).catch(() => {});
-    }
+    
 
     const actor = String(req.headers['x-user-name'] || 'Executive Director');
     notifyMutation('STAFF_BULK_DELETED', {
@@ -1130,9 +1126,7 @@ router.delete('/staff/:id', async (req: Request, res: Response) => {
       writeStaffLeavesToDisk(filteredLeaves);
     }
 
-    if (mongoose.connection?.readyState === 1) {
-      StaffProfileModel.deleteOne({ $or: [{ staffId: sid }, { id }] }).catch(() => {});
-    }
+    
 
     notifyMutation('STAFF_DELETED', {
       deletedStaff: result.deletedStaff,

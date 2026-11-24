@@ -1,10 +1,8 @@
 import nodemailer, { type Transporter } from 'nodemailer';
 import crypto from 'crypto';
-import mongoose from 'mongoose';
 import { formatToWAT } from '../timeUtils';
 import {
   readHodReportsFromDisk,
-  HodReportModel,
 } from '../routes/executiveDelete';
 import {
   EXECUTIVE_RECIPIENTS,
@@ -167,13 +165,7 @@ export async function generateWeeklyExecutiveDossier(options?: {
 
   // 1. Retrieve all raw reports from database / disk
   let rawReports: any[] = [];
-  if (mongoose.connection.readyState === 1) {
-    try {
-      rawReports = await HodReportModel.find({}).sort({ submissionDate: -1 }).lean();
-    } catch (e: any) {
-      console.warn('[WeeklyDigest] Mongoose query notice, using disk store:', e.message);
-    }
-  }
+  
 
   if (rawReports.length === 0) {
     rawReports = readHodReportsFromDisk();

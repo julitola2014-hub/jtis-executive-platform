@@ -298,20 +298,6 @@ export const SystemLogModel = {
 };
 
 export {
-  ContinuousImprovementModel,
-  VoucherRequisitionModel,
-  ContinuousImprovementModel as ContinuousImprovement,
-  VoucherRequisitionModel as VoucherRequisition,
-} from './ContinuousImprovement';
-
-export type {
-  IContinuousImprovement,
-  IVoucherRequisition,
-} from './ContinuousImprovement';
-
-export {
-  FleetLogModel,
-  FleetLog,
   readFleetLogsFromDisk,
   writeFleetLogsToDisk,
 } from './FleetLog';
@@ -321,4 +307,3 @@ export type {
   FleetLogType,
   FleetLogStatus,
 } from './FleetLog';
-

@@ -1,5 +1,4 @@
 import express, { Request, Response } from 'express';
-import mongoose, { Schema, Document, Model } from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -29,12 +28,12 @@ function notifyMutation(type: string, payload: any = {}): void {
 }
 
 // -------------------------------------------------------------
-// 1. Staff Leave Types & Mongoose Schema
+// 1. Staff Leave Types
 // -------------------------------------------------------------
 export type LeaveType = 'SICK_LEAVE' | 'MATERNITY' | 'ANNUAL' | 'CASUAL' | 'COMPASSIONATE';
 export type LeaveApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
-export interface IStaffLeave extends Document {
+export interface IStaffLeave {
   staffId: string;
   staffName: string;
   department?: string;
@@ -53,44 +52,9 @@ export interface IStaffLeave extends Document {
   updatedAt: Date;
 }
 
-export const StaffLeaveSchema = new Schema<IStaffLeave>(
-  {
-    staffId: { type: String, required: true, index: true, uppercase: true, trim: true },
-    staffName: { type: String, default: 'Staff Member' },
-    department: { type: String, default: 'Academics & Operations' },
-    leaveType: {
-      type: String,
-      enum: ['SICK_LEAVE', 'MATERNITY', 'ANNUAL', 'CASUAL', 'COMPASSIONATE'],
-      required: true,
-      index: true,
-    },
-    startDate: { type: Date, required: true, index: true },
-    endDate: { type: Date, required: true, index: true },
-    startDateStr: { type: String, required: true },
-    endDateStr: { type: String, required: true },
-    approvalStatus: {
-      type: String,
-      enum: ['PENDING', 'APPROVED', 'REJECTED'],
-      default: 'PENDING',
-      index: true,
-    },
-    executiveDirectiveNotes: { type: String, default: '', trim: true },
-    reason: { type: String, default: '', trim: true },
-    requestedBy: { type: String, default: 'Staff Self-Service' },
-    approvedBy: { type: String, default: '' },
-    approvedAt: { type: Date },
-  },
-  {
-    timestamps: true,
-  }
-);
 
-StaffLeaveSchema.index({ staffId: 1, approvalStatus: 1 });
-StaffLeaveSchema.index({ startDate: 1, endDate: 1, approvalStatus: 1 });
 
-export const StaffLeaveModel: Model<IStaffLeave> =
-  (mongoose.models.StaffLeave as Model<IStaffLeave>) ||
-  mongoose.model<IStaffLeave>('StaffLeave', StaffLeaveSchema);
+
 
 // -------------------------------------------------------------
 // 2. Persistent Disk Ledger Fallback Utilities
@@ -304,13 +268,7 @@ router.post('/', (req: Request, res: Response) => {
     writeStaffLeavesToDisk(leaves);
 
     // Mongoose sync if online
-    if (mongoose.connection?.readyState === 1) {
-      StaffLeaveModel.create({
-        ...newLeave,
-        startDate: new Date(startDateStr),
-        endDate: new Date(endDateStr),
-      }).catch(() => {});
-    }
+    
 
     notifyMutation('STAFF_LEAVE_CREATED', newLeave);
 
@@ -381,19 +339,7 @@ router.put('/:id', requireAdminOrED, (req: Request, res: Response) => {
     writeStaffLeavesToDisk(leaves);
 
     // Mongoose sync if online
-    if (mongoose.connection?.readyState === 1) {
-      StaffLeaveModel.updateOne(
-        { $or: [{ id }, { _id: id }] },
-        {
-          $set: {
-            approvalStatus: newStatus,
-            executiveDirectiveNotes: executiveNotes,
-            approvedBy: updated.approvedBy,
-            approvedAt: updated.approvedAt ? new Date(updated.approvedAt) : undefined,
-          },
-        }
-      ).catch(() => {});
-    }
+    
 
     notifyMutation('STAFF_LEAVE_UPDATED', updated);
 
@@ -434,9 +380,7 @@ router.delete('/:id', requireAdminOrED, (req: Request, res: Response) => {
     const remaining = leaves.filter((l) => l.id !== id && l._id !== id);
     writeStaffLeavesToDisk(remaining);
 
-    if (mongoose.connection?.readyState === 1) {
-      StaffLeaveModel.deleteOne({ $or: [{ id }, { _id: id }] }).catch(() => {});
-    }
+    
 
     notifyMutation('STAFF_LEAVE_DELETED', { id });
 

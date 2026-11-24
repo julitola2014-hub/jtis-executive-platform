@@ -1,4 +1,3 @@
-import mongoose, { Schema, model, Document, Model } from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,7 +5,7 @@ import { fileURLToPath } from 'url';
 export type FleetLogType = 'FUEL_REQUISITION' | 'MAINTENANCE_LOG' | 'TRIP_RECORD';
 export type FleetLogStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
-export interface IFleetLog extends Document {
+export interface IFleetLog {
   vehicleAssetCode: string;
   driverName: string;
   operatorRole: string;
@@ -123,41 +122,3 @@ export function writeFleetLogsToDisk(data: any[]): void {
     console.error('[FleetLog] Failed writing to disk store:', err);
   }
 }
-
-// Mongoose Schema Definition
-const FleetLogSchema = new Schema<IFleetLog>(
-  {
-    vehicleAssetCode: { type: String, required: true, trim: true },
-    driverName: { type: String, required: true, trim: true },
-    operatorRole: { type: String, default: 'Fleet Operator', trim: true },
-    logType: {
-      type: String,
-      required: true,
-      enum: ['FUEL_REQUISITION', 'MAINTENANCE_LOG', 'TRIP_RECORD'],
-    },
-    costIncurred: { type: Number, required: true, default: 0 },
-    justification: { type: String, required: true, trim: true },
-    timestamp: { type: Date, required: true, default: Date.now },
-    status: {
-      type: String,
-      required: true,
-      enum: ['PENDING', 'APPROVED', 'REJECTED'],
-      default: 'PENDING',
-    },
-    executiveFeedbackNotes: { type: String, default: '' },
-    approvedBy: { type: String },
-    approvedAt: { type: Date },
-    metadata: { type: Schema.Types.Mixed },
-  },
-  { timestamps: true }
-);
-
-FleetLogSchema.index({ vehicleAssetCode: 1 });
-FleetLogSchema.index({ logType: 1 });
-FleetLogSchema.index({ status: 1 });
-FleetLogSchema.index({ timestamp: -1 });
-
-export const FleetLogModel: Model<IFleetLog> =
-  mongoose.models.FleetLog || model<IFleetLog>('FleetLog', FleetLogSchema);
-
-export const FleetLog = FleetLogModel;

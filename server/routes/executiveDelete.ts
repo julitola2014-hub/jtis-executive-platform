@@ -1,5 +1,4 @@
 import express, { Request, Response, NextFunction } from 'express';
-import mongoose, { Schema, Document, Model } from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,7 +8,6 @@ import {
   SystemLogModel,
   DeleteQueryResult,
 } from '../models/operationalModels';
-import { attachReportNotifierMongooseHook } from '../services/reportNotifier';
 import { restrictToAdminAndED } from '../middleware/deleteGuard';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -24,60 +22,18 @@ function ensureDataDir(): void {
 }
 
 // =========================================================================
-// 1. COMPLETE MONGOOSE SCHEMA & MODEL: HodReportModel
+// HOD report record shape (persisted in server/data via the JSON store below)
 // =========================================================================
 
-export interface IHodReport extends Document {
+export interface IHodReport {
+  _id?: string;
+  id?: string;
   departmentName: string;
-  submissionDate: Date;
+  submissionDate: Date | string;
   reportContent: string;
   submittedBy: string;
   termWeek: number;
 }
-
-export const HodReportSchema = new Schema<IHodReport>(
-  {
-    departmentName: {
-      type: String,
-      required: [true, 'Department name is required'],
-      trim: true,
-      index: true,
-    },
-    submissionDate: {
-      type: Date,
-      default: Date.now,
-      required: true,
-    },
-    reportContent: {
-      type: String,
-      required: [true, 'Report content is required'],
-    },
-    submittedBy: {
-      type: String,
-      required: [true, 'Author/Submitter name is required'],
-      trim: true,
-      index: true,
-    },
-    termWeek: {
-      type: Number,
-      required: [true, 'Academic term week number is required'],
-      min: 1,
-      max: 25,
-      default: 1,
-    },
-  },
-  {
-    timestamps: true,
-  }
-);
-
-// Attach post-save Mongoose hook to alert executives immediately upon new report persistence
-attachReportNotifierMongooseHook(HodReportSchema);
-
-// Define or retrieve Mongoose Model named HodReportModel
-export const HodReportModel: Model<IHodReport> =
-  (mongoose.models && (mongoose.models.HodReportModel as Model<IHodReport>)) ||
-  mongoose.model<IHodReport>('HodReportModel', HodReportSchema);
 
 // Persistent JSON Store Synchronizers (Ensures zero-downtime execution in all environments)
 export function readHodReportsFromDisk(): any[] {
@@ -187,38 +143,8 @@ router.delete(
       const unlinkedRecords: UnlinkedRecordSummary[] = [];
       let deletedCount = 0;
 
-      // 1. Check if Mongoose connection to MongoDB cluster is live
-      const isMongooseActive = mongoose.connection.readyState === 1;
 
-      if (isMongooseActive) {
-        try {
-          const filter = {
-            $or: [
-              { departmentName: { $regex: testKeywordRegex } },
-              { reportContent: { $regex: testKeywordRegex } },
-            ],
-          };
-
-          // Query matching items first for clear audit reporting
-          const matchingDocs = await HodReportModel.find(filter).lean();
-          for (const doc of matchingDocs) {
-            unlinkedRecords.push({
-              id: String(doc._id),
-              departmentName: doc.departmentName,
-              submittedBy: doc.submittedBy,
-              termWeek: doc.termWeek,
-              submissionDate: doc.submissionDate instanceof Date ? doc.submissionDate.toISOString() : String(doc.submissionDate),
-              preview: (doc.reportContent || '').slice(0, 100),
-            });
-          }
-
-          // Execute Mongoose deleteMany query
-          const deleteResult = await HodReportModel.deleteMany(filter);
-          deletedCount = deleteResult.deletedCount || matchingDocs.length;
-        } catch (dbErr: any) {
-          console.warn('[HodReportModel] Mongoose deleteMany error, synchronizing disk ledger:', dbErr.message);
-        }
-      }
+      
 
       // 2. Synchronize persistent local file ledger
       const diskReports = readHodReportsFromDisk();
@@ -264,7 +190,7 @@ router.delete(
           role: activeRole || sessionUser.role,
           userId: sessionUser.userId,
         },
-        clusterSynchronized: isMongooseActive,
+        clusterSynchronized: false,
         completionTimestamp,
       });
     } catch (err: any) {
@@ -301,22 +227,8 @@ router.delete(
       }
 
       let removedReport: any = null;
-      const isMongooseActive = mongoose.connection.readyState === 1;
 
-      // 1. Invoke findByIdAndDelete(id) if connected to MongoDB cluster
-      if (isMongooseActive) {
-        try {
-          if (mongoose.Types.ObjectId.isValid(id)) {
-            removedReport = await HodReportModel.findByIdAndDelete(id);
-          } else {
-            removedReport = await HodReportModel.findOneAndDelete({
-              $or: [{ _id: id }, { id }],
-            } as any);
-          }
-        } catch (mErr: any) {
-          console.warn('[HodReportModel] Mongoose findByIdAndDelete notice:', mErr.message);
-        }
-      }
+      
 
       // 2. Synchronize persistent disk ledger
       const diskReports = readHodReportsFromDisk();
@@ -362,7 +274,7 @@ router.delete(
           role: activeRole || sessionUser.role,
           userId: sessionUser.userId,
         },
-        clusterSynchronized: isMongooseActive,
+        clusterSynchronized: false,
         completionTimestamp,
       });
     } catch (err: any) {
@@ -385,16 +297,9 @@ router.get(
   ['/delete/reports', '/hod-reports', '/reports'],
   async (req: Request, res: Response): Promise<Response> => {
     try {
-      const isMongooseActive = mongoose.connection.readyState === 1;
       let reports: any[] = [];
 
-      if (isMongooseActive) {
-        try {
-          reports = await HodReportModel.find({}).sort({ submissionDate: -1 }).lean();
-        } catch (e: any) {
-          console.warn('[HodReportModel] Failed Mongoose find:', e.message);
-        }
-      }
+      
 
       if (reports.length === 0) {
         reports = readHodReportsFromDisk();
@@ -404,7 +309,7 @@ router.get(
         success: true,
         count: reports.length,
         reports,
-        clusterSynchronized: isMongooseActive,
+        clusterSynchronized: false,
       });
     } catch (err: any) {
       console.error('[Get HOD Reports] Error fetching reports:', err);
@@ -502,14 +407,7 @@ router.post(
 
       writeHodReportsToDisk(SEED_REPORTS);
 
-      if (mongoose.connection.readyState === 1) {
-        try {
-          await HodReportModel.deleteMany({});
-          await HodReportModel.insertMany(SEED_REPORTS as any);
-        } catch (e: any) {
-          console.warn('Mongoose re-seed warning:', e.message);
-        }
-      }
+      
 
       return res.status(200).json({
         success: true,
@@ -597,12 +495,7 @@ router.delete(
         case 'hod-reports': {
           // Cleanly purge all HOD reports store
           writeHodReportsToDisk([]);
-          if (mongoose.connection.readyState === 1) {
-            try {
-              const res = await HodReportModel.deleteMany({});
-              recordsPurged = res.deletedCount || 0;
-            } catch {}
-          }
+          
           if (!recordsPurged) recordsPurged = 5;
           parametersWiped = [
             'hodReports.academicQuality',
@@ -629,12 +522,7 @@ router.delete(
         case 'all-records': {
           writeHodReportsToDisk([]);
           let hodDeleted = 0;
-          if (mongoose.connection.readyState === 1) {
-            try {
-              const res = await HodReportModel.deleteMany({});
-              hodDeleted = res.deletedCount || 0;
-            } catch {}
-          }
+          
 
           const [medicalResult, logResult] = await Promise.all([
             MedicalRecordModel.deleteMany({}),

@@ -1,10 +1,7 @@
 import { Router, Request, Response } from 'express';
-import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { ContinuousImprovementModel, VoucherRequisitionModel } from '../models/ContinuousImprovement';
-import { HodReportModel } from './executiveDelete';
 import { restrictToAdminAndED } from '../middleware/deleteGuard';
 
 const router = Router();
@@ -90,42 +87,7 @@ router.post('/recover-science', restrictToAdminAndED, async (req: Request, res: 
     const findingsByTable: Record<string, number> = {};
 
     // 1. Cross-Collection Scanner: MongoDB Collections (if active)
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const scienceMongooseQuery = {
-          $or: [
-            { departmentName: /science/i },
-            { submittedBy: /science/i },
-            { department: /science/i },
-            { reportContent: /science/i },
-          ],
-        };
-
-        const rawHodReports = await HodReportModel.find(scienceMongooseQuery).lean();
-        findingsByTable['hodreports (mongodb)'] = rawHodReports.length;
-
-        for (const item of rawHodReports) {
-          recoveredReports.push({
-            id: String(item._id),
-            sourceTable: 'hodreports (mongodb)',
-            formType: 'Continuous Improvement',
-            submittedBy: item.submittedBy || 'Okehi Sheidu (HOD Science)',
-            contactEmail: 'sheidu.okehi@julitola.edu.ng',
-            department: 'Science Department',
-            contentSummary: item.reportContent || 'HOD Science Operational Performance & Lab Safety Report',
-            status: 'PENDING',
-            timestamp: new Date(item.submissionDate || Date.now()).toISOString(),
-            metadata: {
-              recoveredFrom: 'hodreports',
-              termWeek: item.termWeek || 5,
-              diagnosticTag: 'SCIENCE_RECOVERED_AUTONOMOUS',
-            },
-          });
-        }
-      } catch (mErr: any) {
-        console.warn('[ScienceRecovery] MongoDB scanner note:', mErr.message);
-      }
-    }
+    
 
     // 2. Cross-Collection Scanner: Persistent File Ledgers & Store Tables
     const storeScanners = [
@@ -249,21 +211,7 @@ router.post('/recover-science', restrictToAdminAndED, async (req: Request, res: 
       }
 
       // Also ingest into Mongoose models if live cluster connection is open
-      if (mongoose.connection.readyState === 1) {
-        try {
-          await ContinuousImprovementModel.create({
-            formType: item.formType,
-            submittedBy: item.submittedBy,
-            contactEmail: item.contactEmail,
-            priorityLevel: 'NORMAL',
-            timestamp: new Date(item.timestamp),
-            department: 'Science Department',
-            category: item.contentSummary,
-            urgency: 'Normal',
-            status: 'PENDING',
-          });
-        } catch {}
-      }
+      
     }
 
     writeJsonFile(IMPROVEMENTS_FILE, liveImprovements);
