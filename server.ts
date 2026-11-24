@@ -6,13 +6,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
 import { execSync } from 'child_process';
-import { requireAuth, AuthRequest } from './src/middleware/auth.ts';
-import { getOrCreateUser } from './src/db/users.ts';
-import {
-  cloudSqlHydrationMiddleware,
-  exportAllStoresSnapshot,
-  mergeLiveBackupIntoCloudSql,
-} from './src/db/cloudSqlSync.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -54,6 +47,10 @@ import {
   getWeeklySubmissionTrends,
 } from './server/services/weeklyDigestGenerator';
 import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth';
+import { authenticate, requireVerifiedIdentity, requireRoles } from './server/auth/identity';
+
+// Whole-institution authority. Used to gate the most sensitive operational endpoints.
+const TOP_TIER_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)', 'Proprietress'] as const;
 import {
   readTaskAssignments,
   createTaskAssignment,
@@ -161,13 +158,6 @@ import {
   updateMemberAttendance,
   ratifyBoardMeeting,
 } from './server/boardGovernanceStore';
-import {
-  createPasswordResetTicket,
-  verifyResetToken,
-  executeTokenizedReset,
-  executeSelfServicePasswordChange,
-  findStaffByEmailOrUsername,
-} from './server/authPasswordStore';
 import {
   JTOS_INSTITUTIONAL_STANDARDS,
   JTIS_INSTITUTIONAL_STANDARDS,
@@ -556,17 +546,23 @@ app.get(['/health', '/api/health', '/_health'], (_req, res) => {
   res.status(200).json({ status: 'ok', uptime: process.uptime() });
 });
 
-// Universal CORS & API Path Resolution Middleware
+// CORS: same-origin needs none. Cross-origin browsers are allowed only for APP_URL, ALLOWED_ORIGINS, and localhost outside production.
+// Auth is a Bearer token (not cookies), so credentialed CORS is not enabled.
+const CORS_ALLOWED_ORIGINS = new Set<string>(
+  (process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean)
+);
+try {
+  if (process.env.APP_URL && !/MY_APP_URL/.test(process.env.APP_URL)) CORS_ALLOWED_ORIGINS.add(new URL(process.env.APP_URL).origin);
+} catch {}
 app.use((req, res, next) => {
-  const origin = req.headers.origin || '*';
-  res.setHeader('Access-Control-Allow-Origin', origin);
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'Content-Type, Authorization, Accept, X-Requested-With, X-User-Role, X-User-Id, X-User-Email, X-Bypass-Auth, X-Api-Key, x-api-key, x-user-role, x-user-id'
-  );
-  res.setHeader('Access-Control-Expose-Headers', 'Content-Type, Authorization, X-User-Role');
+  const origin = String(req.headers.origin || '');
+  const isLocalDev = process.env.NODE_ENV !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  if (origin && (CORS_ALLOWED_ORIGINS.has(origin) || isLocalDev)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, X-Requested-With, X-Api-Key, X-Automation-Key');
+  }
   if (req.method === 'OPTIONS') {
     return res.sendStatus(204);
   }
@@ -575,9 +571,6 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
-
-// Static public downloads for exported packages and reports
-app.use('/downloads', express.static(path.resolve('public/downloads')));
 
 // Ensure all /api responses default to Content-Type application/json unless specifically overridden
 app.use('/api', (req, res, next) => {
@@ -593,55 +586,25 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Lazy Cloud SQL hydration & write-through synchronization on /api requests
-app.use('/api', cloudSqlHydrationMiddleware);
+// ---------------------------------------------------------------------------------------------
+// Identity gate (Phase 1). The server is the ONLY authority on who is calling and in what role.
+//  1. authenticate: scrubs client-supplied identity (x-user-* headers, ?role/?bypass/?preview, "Bearer <role>"),
+//     verifies a Supabase JWT (or a configured automation API key) and stamps the verified identity on the request.
+//  2. requireVerifiedIdentity: every /api route needs a verified identity, except the public website form + health probe.
+// ---------------------------------------------------------------------------------------------
+app.use('/api', authenticate, requireVerifiedIdentity);
 
-// Firebase Auth session verification & PostgreSQL user registration
-app.post('/api/auth/session', requireAuth, async (req: AuthRequest, res) => {
-  try {
-    if (!req.user?.uid) {
-      return res.status(401).json({ success: false, error: 'Invalid Firebase user session.' });
-    }
-    const dbUser = await getOrCreateUser(
-      req.user.uid,
-      req.user.email || `${req.user.uid}@julitola.edu.ng`,
-      req.body?.name || req.user.name,
-      req.body?.role,
-      req.body?.department
-    );
-    return res.json({ success: true, user: dbUser });
-  } catch (err: any) {
-    console.error('Auth session error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Failed to verify user session.' });
-  }
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true, time: new Date().toISOString() });
 });
 
-// Export full Cloud SQL institutional snapshot (for backup/migration)
-app.get('/api/cloudsql/backup', requireAuth, async (_req: AuthRequest, res) => {
-  try {
-    const stores = await exportAllStoresSnapshot();
-    return res.json({ success: true, exportedAt: new Date().toISOString(), stores });
-  } catch (err: any) {
-    console.error('Cloud SQL backup export error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Failed to export backup.' });
-  }
-});
-
-// Merge external live JSON backup safely into Cloud SQL PostgreSQL
-app.post('/api/cloudsql/merge-backup', requireAuth, async (req: AuthRequest, res) => {
-  try {
-    const payload = req.body?.stores && typeof req.body.stores === 'object' && !Array.isArray(req.body.stores)
-      ? req.body.stores
-      : req.body;
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload) || (!req.body?.stores && !payload.apiData && !payload.localStorageData)) {
-      return res.status(400).json({ success: false, error: 'Request body must include a stores object or live backup export payload.' });
-    }
-    const result = await mergeLiveBackupIntoCloudSql(payload, req.user?.email);
-    return res.json({ success: true, ...result });
-  } catch (err: any) {
-    console.error('Cloud SQL backup merge error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Failed to merge backup.' });
-  }
+// Returns the caller's server-verified identity. The client uses this (not localStorage) to know who it is.
+app.get('/api/auth/me', (req, res) => {
+  const id = req.verifiedIdentity!;
+  res.json({
+    success: true,
+    user: { id: id.userId, authUserId: id.authUserId, name: id.name, email: id.email, role: id.role, department: id.department },
+  });
 });
 
 // Global data authorization middleware with top-tier overseer scoping bypass
@@ -7508,56 +7471,16 @@ app.post('/api/report/export-pdf', (req, res) => {
 });
 
 // ============================================================================
-// FULL SOURCE CODEBASE EXPORT (/api/export-code)
+// FULL SOURCE CODEBASE EXPORT: disabled in Phase 1.
+// It zipped the whole working tree (including .env files, server/data student + medical records and the private archive)
+// into public/downloads, which was also served without authentication at /downloads. Use git for source control.
 // ============================================================================
-app.get(['/api/export-code', '/api/download-code'], (req, res) => {
-  try {
-    const format = (req.query.format as string) === 'tar' ? 'tar' : 'zip';
-    const downloadsDir = path.resolve('public/downloads');
-    if (!fs.existsSync(downloadsDir)) {
-      fs.mkdirSync(downloadsDir, { recursive: true });
-    }
-
-    const zipFile = path.join(downloadsDir, 'julitola-omnischool-source.zip');
-    const tarFile = path.join(downloadsDir, 'julitola-omnischool-source.tar.gz');
-
-    // Build or refresh zip archive if missing
-    if (format === 'zip') {
-      if (!fs.existsSync(zipFile)) {
-        execSync(`python3 -c "
-import zipfile, os
-exclude_dirs = {'node_modules', '.git', 'dist', '.tempmediaStorage', '.aistudio'}
-os.makedirs('public/downloads', exist_ok=True)
-with zipfile.ZipFile('public/downloads/julitola-omnischool-source.zip', 'w', zipfile.ZIP_DEFLATED) as zipf:
-    for root, dirs, files in os.walk('.'):
-        dirs[:] = [d for d in dirs if d not in exclude_dirs]
-        for f in files:
-            if f.endswith('.zip') or f.endswith('.tar.gz'): continue
-            p = os.path.join(root, f)
-            zipf.write(p, os.path.relpath(p, '.'))
-"`);
-      }
-      res.setHeader('Content-Type', 'application/zip');
-      res.setHeader('Content-Disposition', 'attachment; filename="julitola-omnischool-source.zip"');
-      return res.sendFile(zipFile);
-    }
-
-    if (format === 'tar') {
-      if (!fs.existsSync(tarFile)) {
-        execSync(`tar --exclude='./node_modules' --exclude='./.git' --exclude='./dist' --exclude='./.tempmediaStorage' --exclude='./public/downloads' --exclude='./.aistudio' -czf public/downloads/julitola-omnischool-source.tar.gz .`);
-      }
-      res.setHeader('Content-Type', 'application/gzip');
-      res.setHeader('Content-Disposition', 'attachment; filename="julitola-omnischool-source.tar.gz"');
-      return res.sendFile(tarFile);
-    }
-
-    res.setHeader('Content-Type', 'application/zip');
-    res.setHeader('Content-Disposition', 'attachment; filename="julitola-omnischool-source.zip"');
-    return res.sendFile(zipFile);
-  } catch (err: any) {
-    console.error('Export Codebase Error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Failed to export codebase.' });
-  }
+app.get(['/api/export-code', '/api/download-code'], requireRoles(TOP_TIER_ROLES), (_req, res) => {
+  return res.status(410).json({
+    success: false,
+    error: 'Source export has been disabled: it bundled environment files and institutional records. Use the git repository instead.',
+    code: 'EXPORT_DISABLED',
+  });
 });
 
 // ============================================================================
@@ -7623,7 +7546,7 @@ app.post(['/api/middleware/auditLock/seal', '/api/auditLock/seal'], (req, res) =
   }
 });
 
-app.post(['/api/middleware/auditLock/simulate-tamper', '/api/auditLock/simulate-tamper'], (req, res) => {
+app.post(['/api/middleware/auditLock/simulate-tamper', '/api/auditLock/simulate-tamper'], requireRoles(TOP_TIER_ROLES), (req, res) => {
   try {
     const blockIndex = req.body.blockIndex ? parseInt(req.body.blockIndex) : 1;
     const fakeScore = req.body.fakeScore ? parseFloat(req.body.fakeScore) : 58.4;
@@ -7641,7 +7564,7 @@ app.post(['/api/middleware/auditLock/simulate-tamper', '/api/auditLock/simulate-
   }
 });
 
-app.post(['/api/middleware/auditLock/restore', '/api/auditLock/restore'], (_req, res) => {
+app.post(['/api/middleware/auditLock/restore', '/api/auditLock/restore'], requireRoles(TOP_TIER_ROLES), (_req, res) => {
   try {
     const restored = restoreAuditLedgerIntegrity();
     const verification = verifyAuditLedgerIntegrity();
@@ -7891,7 +7814,7 @@ app.get(['/api/v1/automation/status', '/api/automation/status'], (req, res) => {
 });
 
 // 3. POST /api/v1/automation/test-broadcast - Test-fire an outbound event to n8n server
-app.post(['/api/v1/automation/test-broadcast', '/api/automation/test-broadcast'], async (req, res) => {
+app.post(['/api/v1/automation/test-broadcast', '/api/automation/test-broadcast'], requireRoles(TOP_TIER_ROLES), async (req, res) => {
   try {
     const result = await broadcastWebhookEvent('automation.test_ping', {
       testMessage: 'Ping from Julitola International Schools JTOS Engine',
@@ -7917,7 +7840,7 @@ app.post(['/api/v1/automation/test-broadcast', '/api/automation/test-broadcast']
 });
 
 // 4. POST /api/v1/automation/config - Update n8n host URL and parameters
-app.post(['/api/v1/automation/config', '/api/automation/config'], (req, res) => {
+app.post(['/api/v1/automation/config', '/api/automation/config'], requireRoles(TOP_TIER_ROLES), (req, res) => {
   try {
     const { targetUrl, isEnabled } = req.body;
     const current = readN8nConfig();
@@ -8133,149 +8056,9 @@ app.post('/api/governance/board-meetings/:id/ratify', (req, res) => {
   }
 });
 
-// =========================================================================
-// Institutional Authentication & Credential Lifecycle API Matrix
-// =========================================================================
-
-// 1. Forgot Password / Request Reset Ticket
-app.post('/api/auth/forgot-password', (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    const { email } = req.body || {};
-    if (!email || typeof email !== 'string' || !email.trim()) {
-      return res.status(400).json({
-        success: false,
-        error: 'Please provide a valid official staff email address.',
-      });
-    }
-
-    const result = createPasswordResetTicket(email.trim());
-    if (!result.success || !result.ticket) {
-      return res.status(404).json({
-        success: false,
-        error: result.error || 'Staff member not recognized in institutional directory.',
-      });
-    }
-
-    const ticket = result.ticket;
-    return res.status(200).json({
-      success: true,
-      message: `Password recovery ticket generated for ${ticket.userName} (${ticket.userRole}).`,
-      ticketRef: ticket.ticketRef,
-      resetToken: ticket.token,
-      expiresAt: ticket.expiresAt,
-      staff: {
-        id: ticket.userId,
-        name: ticket.userName,
-        email: ticket.email,
-        role: ticket.userRole,
-      },
-    });
-  } catch (err: any) {
-    console.error('Forgot Password API error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Server error processing password recovery.' });
-  }
-});
-
-// 2. Verify Recovery Token Status
-app.get('/api/auth/verify-token/:token', (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    const { token } = req.params;
-    const verification = verifyResetToken(token);
-    if (!verification.valid || !verification.ticket) {
-      return res.status(400).json({
-        success: false,
-        error: verification.error || 'Token is invalid or expired.',
-      });
-    }
-
-    return res.json({
-      success: true,
-      valid: true,
-      ticketRef: verification.ticket.ticketRef,
-      staff: {
-        name: verification.ticket.userName,
-        email: verification.ticket.email,
-        role: verification.ticket.userRole,
-      },
-      expiresAt: verification.ticket.expiresAt,
-    });
-  } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// 3. Reset Password Using Verification Token
-app.post('/api/auth/reset-password', (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    const { token, newPassword } = req.body || {};
-    if (!token || typeof token !== 'string') {
-      return res.status(400).json({ success: false, error: 'Verification token is required.' });
-    }
-    if (!newPassword || typeof newPassword !== 'string' || newPassword.trim().length < 8) {
-      return res.status(400).json({
-        success: false,
-        error: 'New password must be at least 8 characters long.',
-      });
-    }
-
-    const result = executeTokenizedReset(token, newPassword);
-    if (!result.success) {
-      return res.status(400).json({
-        success: false,
-        error: result.error || 'Failed to reset password. Token may be invalid or expired.',
-      });
-    }
-
-    return res.json({
-      success: true,
-      message: 'Account password has been successfully updated and cryptographically hashed.',
-      staff: result.staff,
-    });
-  } catch (err: any) {
-    console.error('Reset Password API error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Server error resetting password.' });
-  }
-});
-
-// 4. Staff Self-Service Password Change (Requires current password verification)
-app.post('/api/auth/change-password', (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
-    const { emailOrId, currentPassword, newPassword } = req.body || {};
-    if (!emailOrId || !currentPassword || !newPassword) {
-      return res.status(400).json({
-        success: false,
-        error: 'Email/username, current password, and new password are all required.',
-      });
-    }
-
-    if (newPassword.trim().length < 8) {
-      return res.status(400).json({
-        success: false,
-        error: 'New password must be at least 8 characters in length.',
-      });
-    }
-
-    const result = executeSelfServicePasswordChange(emailOrId, currentPassword, newPassword);
-    if (!result.success) {
-      return res.status(400).json({
-        success: false,
-        error: result.error || 'Password update failed.',
-      });
-    }
-
-    return res.json({
-      success: true,
-      message: 'Password successfully changed and committed to cryptographic authentication store.',
-    });
-  } catch (err: any) {
-    console.error('Change Password API error:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Server error changing password.' });
-  }
-});
+// Password reset / change now run on Supabase Auth (email recovery link and supabase.auth.updateUser). The legacy
+// /api/auth/forgot-password, verify-token, reset-password and change-password routes were removed in Phase 1:
+// forgot-password returned the reset token in its response, which allowed account takeover by email address.
 
 // Ensure any unhandled /api/* route returns a JSON 404 error instead of falling through to Vite's index.html
 app.all('/api/*', (req, res) => {
