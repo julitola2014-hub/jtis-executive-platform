@@ -1,11 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl =
-  (import.meta.env && import.meta.env.VITE_SUPABASE_URL) ||
-  'https://hstorceusyyensfhqmao.supabase.co';
+// Supabase is the single identity and database layer. No URL or key is hardcoded: set them in .env (see .env.example).
+// The anon / publishable key is designed to be public, but it is only safe together with strict Row Level Security
+// (see supabase/migrations/20261124_tighten_rls.sql).
+const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL as string | undefined;
+const supabaseAnonKey = import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-const supabaseAnonKey =
-  (import.meta.env && import.meta.env.VITE_SUPABASE_ANON_KEY) ||
-  'sb_publishable_Ppm1MvX-W7mFMfsuEd7YiA_Hn5fgu5z';
+if (!supabaseUrl || !supabaseAnonKey) {
+  // Fail loudly instead of silently talking to somebody else's project.
+  throw new Error('Supabase is not configured: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.');
+}
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+});

@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { sendTermiiSms } from './termiiClient';
 dotenv.config();
 
 export interface EmergencyRecipient {
@@ -16,11 +17,13 @@ export interface SmsDispatchLog {
   role: string;
   phoneNumber: string;
   carrier: string;
-  status: 'DELIVERED' | 'SUPPRESSED_PLACEHOLDER' | 'QUEUED' | 'TRANSMITTING';
+  /** SENT = accepted by Termii (not a handset receipt). DELIVERED is reserved for a real delivery receipt. */
+  status: 'SENT' | 'FAILED' | 'NOT_CONFIGURED' | 'DELIVERED' | 'SUPPRESSED_PLACEHOLDER' | 'QUEUED' | 'TRANSMITTING';
   messageId: string;
   timestamp: string;
   payloadText: string;
   safeguardNote?: string;
+  providerMessageId?: string;
 }
 
 /**
@@ -186,20 +189,21 @@ export async function dispatchCrisisSmsAlert(params: {
       continue;
     }
 
-    // Live carrier dispatch simulation / modem relay
-    console.log(
-      `[SMS Gateway] Transmitting emergency broadcast payload to verified destination: ${recipient.role} -> ${validation.sanitized} via ${recipient.carrier}`
-    );
+    // Real transmission through the server-side Termii gateway. The status reflects what actually happened.
+    const result = await sendTermiiSms({ to: validation.sanitized, sms: payloadText, channel: 'generic' });
+    console.log(`[SMS Gateway] ${recipient.role} -> ${validation.sanitized}: ${result.status}${result.error ? ` (${result.error})` : ''}`);
 
     dispatches.push({
       recipientName: recipient.name,
       role: recipient.role,
       phoneNumber: validation.sanitized,
       carrier: recipient.carrier,
-      status: 'DELIVERED',
-      messageId: msgId,
+      status: result.status,
+      messageId: result.messageId || msgId,
+      providerMessageId: result.messageId,
       timestamp: timestampStr,
       payloadText,
+      safeguardNote: result.status === 'SENT' ? undefined : result.error,
     });
   }
 

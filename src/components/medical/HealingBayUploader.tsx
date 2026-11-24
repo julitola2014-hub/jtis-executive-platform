@@ -163,7 +163,7 @@ export const HealingBayUploader: React.FC<HealingBayUploaderProps> = ({
         );
       }, 1600);
 
-      const response = await fetch('/api/medical-records/upload', {
+      const response = await appFetch('/api/medical-records/upload', {
         method: 'POST',
         headers: {
           'x-user-role': currentUser.role,

@@ -38,10 +38,10 @@ import {
 import {
   sendBulkStaffSMS,
   sendStaffWelcomeSMS,
-  getTermiiConfig,
   formatNigerianPhoneNumber,
   StaffWelcomeBatchResult,
 } from '../../utils/smsService';
+import { useSmsGatewayStatus } from '../../utils/useSmsGatewayStatus';
 import { sendWhatsAppRedirect } from '../../utils/whatsappService';
 
 interface BulkStaffRegisterImportProps {
@@ -95,7 +95,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
   }, [dbSyncNotice]);
 
   // Termii SMS Gateway Integration State
-  const termiiConfig = getTermiiConfig();
+  const termiiConfig = { isConfigured: useSmsGatewayStatus(), senderId: 'JuliTola' };
   const [isSmsSending, setIsSmsSending] = useState(false);
   const [smsBatchResult, setSmsBatchResult] = useState<StaffWelcomeBatchResult | null>(null);
   const [autoSmsEnabled, setAutoSmsEnabled] = useState(true);

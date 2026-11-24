@@ -26,6 +26,7 @@ import {
   COMPLIANCE_MAX_FILE_SIZE_BYTES,
   COMPLIANCE_ALLOWED_EXTENSIONS,
 } from '../../services/complianceStorage';
+import { downloadAuthenticatedFile } from '../../utils/apiResolution';
 
 export const AuditLogModule: React.FC = () => {
   const { auditLogs } = useSchool();
@@ -402,14 +403,16 @@ export const AuditLogModule: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <a
-                          href={`/api/compliance/download/${log.file_path}`}
-                          download={log.file_path}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            downloadAuthenticatedFile(`/api/compliance/download/${encodeURIComponent(log.file_path)}`, log.file_path).catch((e) => window.alert(e?.message || 'Download failed.'));
+                          }}
                           className="px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 rounded border border-indigo-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Download className="w-3 h-3" />
                           <span>Download</span>
-                        </a>
+                        </button>
                       </td>
                     </tr>
                   ))

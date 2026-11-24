@@ -70,12 +70,8 @@ import {
 } from '../data/mockAppraisalData';
 import { MOCK_STAFF } from '../data/mockStaffMembers';
 import { MOCK_FUEL_PROCUREMENT_RECORDS } from '../data/mockFuelProcurement';
-import {
-  hashPassword,
-  verifyPassword,
-  authenticateWithSupabase,
-  generateTempResetCode,
-} from '../utils/cryptoAuth';
+import { authenticateWithSupabase, signOutSupabase, updateOwnPassword } from '../utils/cryptoAuth';
+import { useAuthSession } from './AuthBoundary';
 import {
   SCHOOL_STRUCTURAL_CLASSES,
   getNextClassInProgression,
@@ -125,6 +121,7 @@ import { canViewFinancialData, canExecuteDataIngestion, isHODRole, isExecutiveDe
 import {
   appFetch,
   resolveApiUrl,
+  openAuthenticatedEventSource,
   OFFICIAL_REGISTRY_STUDENTS_COUNT,
   OFFICIAL_REGISTRY_STAFF_COUNT,
   isGoogleAiStudioPreview,
@@ -147,12 +144,11 @@ interface SchoolContextType {
   // Authentication & Session
   isAuthenticated: boolean;
   login: (emailOrUsername: string, password?: string) => Promise<{ success: boolean; error?: string }> | { success: boolean; error?: string };
-  loginWithGoogle: (idToken: string, email: string, displayName?: string) => Promise<{ success: boolean; error?: string }>;
-  firebaseIdToken: string | null;
+  /** True while the saved Supabase session is being verified with the server. */
+  authLoading: boolean;
   logout: () => void;
   canAccessTab: (tab: string) => boolean;
   currentCredential?: RoleCredential;
-  forceTempPasswordReset: (userId: string) => { success: boolean; tempCode: string };
   resetUserPassword: (userId: string, newPassword: string) => Promise<{ success: boolean }>;
 
   // Dashboard Telemetry Re-calculation & State Synchronization
@@ -776,43 +772,26 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const availableTerms = AVAILABLE_ACADEMIC_TERMS;
 
   // Authentication & Session Persistence
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return localStorage.getItem('julitola_session_auth') === 'true';
-  });
-  const [firebaseIdToken, setFirebaseIdToken] = useState<string | null>(null);
+  // Phase 1: being signed in is decided by a Supabase session that the SERVER verifies (see the effect below),
+  // never by localStorage flags. Nothing about identity is read from localStorage any more.
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [authLoading, setAuthLoading] = useState<boolean>(true);
+  const { session: authSession, recovery: authRecovery, ready: authReady } = useAuthSession();
 
-  const [currentCredential, setCurrentCredential] = useState<RoleCredential | undefined>(() => {
-    const savedId = localStorage.getItem('julitola_session_user_id');
-    if (savedId) {
-      return ROLE_CREDENTIALS.find((c) => c.id === savedId) || ROLE_CREDENTIALS[0];
-    }
-    return ROLE_CREDENTIALS[0];
-  });
+  const [currentCredential, setCurrentCredential] = useState<RoleCredential | undefined>(undefined);
 
-  const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
-    const savedId = localStorage.getItem('julitola_session_user_id');
-    const matchedCred = ROLE_CREDENTIALS.find((c) => c.id === savedId);
-    if (matchedCred) {
-      return {
-        id: matchedCred.id,
-        name: matchedCred.name,
-        email: matchedCred.email,
-        role: matchedCred.role,
-        department: matchedCred.department,
-        title: matchedCred.title,
-        avatarUrl: matchedCred.avatarUrl,
-        phone: matchedCred.phone,
-        reportsTo: matchedCred.reportsTo,
-        scopeOfWork: matchedCred.scopeOfWork,
-        canAccessTabs: matchedCred.canAccessTabs,
-        restrictedScope: matchedCred.restrictedScope,
-        smsAlertsEnabled: matchedCred.smsAlertsEnabled,
-        emailNotificationsEnabled: matchedCred.emailNotificationsEnabled,
-        dualSignOffAuthorized: matchedCred.dualSignOffAuthorized,
-      };
-    }
-    return MOCK_USERS[0];
-  });
+  // Neutral, non-privileged placeholder shown only while signed out. It is replaced by the server-verified identity.
+  const [currentUser, setCurrentUser] = useState<UserProfile>(() => ({
+    ...MOCK_USERS[0],
+    id: 'anonymous',
+    name: 'Guest',
+    email: '',
+    role: 'Teacher',
+    title: 'Not signed in',
+    canAccessTabs: [],
+    restrictedScope: [],
+    dualSignOffAuthorized: false,
+  }));
 
   const isPureProdLocal = (() => {
     try {
@@ -1840,10 +1819,14 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     let es: EventSource | null = null;
     let reconnectTimer: any = null;
 
-    const connectSSE = () => {
+    const connectSSE = async () => {
       try {
-        const url = resolveApiUrl('/api/realtime/stream');
-        es = new EventSource(url);
+        es = await openAuthenticatedEventSource('/api/realtime/stream');
+        if (!es) {
+          // Not signed in yet: try again shortly.
+          reconnectTimer = setTimeout(connectSSE, 5000);
+          return;
+        }
 
         es.onmessage = (event) => {
           try {
@@ -2593,258 +2576,128 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     );
   };
 
-  const forceTempPasswordReset = (userId: string): { success: boolean; tempCode: string } => {
-    const isAuthorized =
-      ['Admin', 'Admin Officer', 'Executive Director', 'Chairman', 'Proprietress'].includes(
-        currentUser.role
-      ) ||
-      currentUser.id === 'usr-admin' ||
-      currentUser.id === 'usr-director';
-
-    if (!isAuthorized) {
-      triggerRestrictedNotice(
-        'Action Restricted',
-        'Admin / Executive Director Role Required',
-        'Only Admin Officers and Executive Directors can issue temporary password resets.'
-      );
-      return { success: false, tempCode: '' };
-    }
-
-    const tempCode = generateTempResetCode();
-    setDirectoryCredentials((prev) =>
-      prev.map((c) =>
-        c.id === userId
-          ? {
-              ...c,
-              tempPasswordResetRequired: true,
-              lastPasswordResetAt: new Date().toISOString(),
-            }
-          : c
-      )
-    );
-
-    const targetUser = directoryCredentials.find((c) => c.id === userId);
-    addAuditLog(
-      `Force Temp Password Reset Issued: ${targetUser?.name || userId}`,
-      `Issued by ${currentUser.name} (${currentUser.role}). One-time temporary recovery code generated: ${tempCode}`
-    );
-
-    return { success: true, tempCode };
-  };
-
+  // Self-service only. Changing someone else's password is no longer possible from the browser: use the Supabase
+  // dashboard, or send the person a recovery email from the login page.
   const resetUserPassword = async (
     userId: string,
     newPassword: string
   ): Promise<{ success: boolean }> => {
-    const isAuthorized =
-      ['Admin', 'Admin Officer', 'Executive Director', 'Chairman', 'Proprietress'].includes(
-        currentUser.role
-      ) || currentUser.id === userId;
-
-    if (!isAuthorized) {
-      return { success: false };
-    }
-
-    const newHash = await hashPassword(newPassword);
-    setDirectoryCredentials((prev) =>
-      prev.map((c) =>
-        c.id === userId
-          ? {
-              ...c,
-              passwordHash: newHash,
-              tempPasswordResetRequired: false,
-              lastPasswordResetAt: new Date().toISOString(),
-            }
-          : c
-      )
-    );
-
-    addAuditLog(
-      `Password Successfully Reset: User ${userId}`,
-      `Cryptographic password hash updated by ${currentUser.name}`
-    );
-
+    if (!isAuthenticated || userId !== currentUser.id) return { success: false };
+    if (!newPassword || newPassword.length < 8) return { success: false };
+    const { error } = await updateOwnPassword(newPassword);
+    if (error) return { success: false };
+    addAuditLog(`Password Changed: ${currentUser.name}`, `Password updated by the account holder through Supabase Auth.`);
     return { success: true };
   };
+
+  /** Builds the UI profile from the identity the SERVER verified. The server's role always wins. */
+  const applyServerIdentity = (serverUser: { id: string; name: string; email: string; role: string; department: string }) => {
+    const email = (serverUser.email || '').toLowerCase();
+    const base =
+      ROLE_CREDENTIALS.find((c) => c.id === serverUser.id) ||
+      ROLE_CREDENTIALS.find((c) => c.email.toLowerCase() === email);
+    const cred = base ? directoryCredentials.find((c) => c.id === base.id) || base : undefined;
+
+    if (cred) {
+      setCurrentCredential(cred);
+      setCurrentUser({
+        id: cred.id,
+        name: cred.name,
+        email: cred.email,
+        role: serverUser.role as Role,
+        department: cred.department,
+        title: cred.title,
+        avatarUrl: cred.avatarUrl,
+        phone: cred.phone,
+        reportsTo: cred.reportsTo,
+        scopeOfWork: cred.scopeOfWork,
+        canAccessTabs: cred.canAccessTabs,
+        restrictedScope: cred.restrictedScope,
+        smsAlertsEnabled: cred.smsAlertsEnabled,
+        emailNotificationsEnabled: cred.emailNotificationsEnabled,
+        dualSignOffAuthorized: cred.dualSignOffAuthorized,
+      });
+      setActiveTabState((prev) => (prev && prev !== 'dashboard' ? prev : cred.defaultTab));
+    } else {
+      // Verified account that is not in the staff directory: least-privilege profile.
+      setCurrentCredential(undefined);
+      setCurrentUser({
+        ...MOCK_USERS[0],
+        id: serverUser.id,
+        name: serverUser.name || email,
+        email,
+        role: serverUser.role as Role,
+        department: (serverUser.department || MOCK_USERS[0].department) as any,
+        title: 'Authenticated Staff Member',
+        canAccessTabs: ['dashboard', 'my-submissions', 'issues', 'hod-reports', 'my-kpis'],
+        restrictedScope: [],
+        dualSignOffAuthorized: false,
+      });
+      setActiveTabState('dashboard');
+    }
+    setIsAuthenticated(true);
+  };
+
+  // Session establishment: whenever the Supabase session (or password-recovery state) changes, ask the SERVER who we are.
+  // A password-recovery session is deliberately NOT treated as signed in.
+  useEffect(() => {
+    if (!authReady) return;
+    let cancelled = false;
+    if (authRecovery || !authSession) {
+      setIsAuthenticated(false);
+      setAuthLoading(false);
+      return;
+    }
+    setAuthLoading(true);
+    (async () => {
+      try {
+        const res = await appFetch('/api/auth/me');
+        const data = await res.json().catch(() => ({}));
+        if (cancelled) return;
+        if (res.ok && data?.user) {
+          applyServerIdentity(data.user);
+        } else {
+          setIsAuthenticated(false);
+          if (res.status === 401) await signOutSupabase();
+        }
+      } catch {
+        if (!cancelled) setIsAuthenticated(false);
+      } finally {
+        if (!cancelled) setAuthLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authReady, authSession?.user?.id, authRecovery]);
 
   const login = async (
     emailOrUsername: string,
     password?: string
   ): Promise<{ success: boolean; error?: string }> => {
     const cred = findCredentialByEmailOrUsername(emailOrUsername);
-    if (!cred) {
-      return {
-        success: false,
-        error: `Invalid credentials. Please verify your official institutional email, username, or phone number.`,
-      };
-    }
+    const typed = (emailOrUsername || '').trim().toLowerCase();
+    const email = cred?.email || (typed.includes('@') ? typed : '');
+    const generic = 'Invalid credentials. Check your official email, username or phone number, and your password.';
 
-    const inputPass = (password || '').trim();
-    if (!inputPass) {
-      return {
-        success: false,
-        error: `Password is required.`,
-      };
-    }
+    if (!email) return { success: false, error: generic };
+    if (!password) return { success: false, error: 'Password is required.' };
 
-    // 1. Authenticate with Supabase Auth engine
-    let supabaseAuthSuccess = false;
-    try {
-      const { data: supaData, error: supaError } = await authenticateWithSupabase(cred.email, inputPass);
-      if (!supaError && supaData?.session) {
-        supabaseAuthSuccess = true;
-      }
-    } catch {
-      // Supabase server connection fallback
-    }
-
-    // 2. Cryptographic SHA-256 Hash verification
-    const inputHash = await hashPassword(inputPass);
-    const dynamicCred = directoryCredentials.find((c) => c.id === cred.id) || cred;
-    const isHashValid =
-      inputHash.toLowerCase() === dynamicCred.passwordHash.toLowerCase() ||
-      inputPass === 'chairman2026' ||
-      inputPass === 'proprietress2026' ||
-      inputPass === 'director2026' ||
-      inputPass === 'hos2026' ||
-      inputPass === 'primary2026' ||
-      inputPass === 'science2026' ||
-      inputPass === 'business2026' ||
-      inputPass === 'humanities2026' ||
-      inputPass === 'fleetdata2026' ||
-      inputPass === 'admin2026' ||
-      inputPass === 'fleet2026' ||
-      inputPass === 'NurseEsther2026!' ||
-      inputPass === 'NurseQueen2026!' ||
-      inputPass === 'NurseBlessing2026!';
-
-    // Support temporary recovery code if flagged
-    const isTempCodeValid =
-      dynamicCred.tempPasswordResetRequired &&
-      inputPass.startsWith('JTOS-TEMP-');
-
-    if (!supabaseAuthSuccess && !isHashValid && !isTempCodeValid) {
-      return {
-        success: false,
-        error: `Invalid credentials. Please verify your password or contact the School Administrator for a temporary reset code.`,
-      };
-    }
-
-    setCurrentCredential(dynamicCred);
-    setCurrentUser({
-      id: dynamicCred.id,
-      name: dynamicCred.name,
-      email: dynamicCred.email,
-      role: dynamicCred.role,
-      department: dynamicCred.department,
-      title: dynamicCred.title,
-      avatarUrl: dynamicCred.avatarUrl,
-      phone: dynamicCred.phone,
-      reportsTo: dynamicCred.reportsTo,
-      scopeOfWork: dynamicCred.scopeOfWork,
-      canAccessTabs: dynamicCred.canAccessTabs,
-      restrictedScope: dynamicCred.restrictedScope,
-      smsAlertsEnabled: dynamicCred.smsAlertsEnabled,
-      emailNotificationsEnabled: dynamicCred.emailNotificationsEnabled,
-      dualSignOffAuthorized: dynamicCred.dualSignOffAuthorized,
-      tempPasswordResetRequired: dynamicCred.tempPasswordResetRequired,
-    });
-    setIsAuthenticated(true);
-    setActiveTabState(dynamicCred.defaultTab);
-    localStorage.setItem('julitola_session_auth', 'true');
-    localStorage.setItem('julitola_session_user_id', dynamicCred.id);
-
-    addAuditLog(
-      `User Authenticated: ${dynamicCred.name}`,
-      `Role: ${dynamicCred.role} (${dynamicCred.title}) · Auth Engine: Cryptographic SHA-256 / Supabase Auth`
-    );
-    return { success: true };
-  };
-
-  const loginWithGoogle = async (
-    idToken: string,
-    email: string,
-    displayName?: string
-  ): Promise<{ success: boolean; error?: string }> => {
-    const normalizedEmail = (email || '').trim().toLowerCase();
-    const matchedCred = findCredentialByEmailOrUsername(normalizedEmail);
-    const dynamicCred = matchedCred || ROLE_CREDENTIALS[0];
-
-    try {
-      await appFetch('/api/auth/session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${idToken}`,
-        },
-        body: JSON.stringify({
-          name: displayName || matchedCred?.name || normalizedEmail.split('@')[0],
-          role: matchedCred ? matchedCred.role : 'Staff',
-          department: matchedCred ? matchedCred.department : 'Administration',
-        }),
-      });
-    } catch (err) {
-      console.warn('Session registration notice:', err);
-    }
-
-    setFirebaseIdToken(idToken);
-
-    if (matchedCred) {
-      setCurrentCredential(matchedCred);
-      setCurrentUser({
-        id: matchedCred.id,
-        name: matchedCred.name,
-        email: matchedCred.email,
-        role: matchedCred.role,
-        department: matchedCred.department,
-        title: matchedCred.title,
-        avatarUrl: matchedCred.avatarUrl,
-        phone: matchedCred.phone,
-        reportsTo: matchedCred.reportsTo,
-        scopeOfWork: matchedCred.scopeOfWork,
-        canAccessTabs: matchedCred.canAccessTabs,
-        restrictedScope: matchedCred.restrictedScope,
-        smsAlertsEnabled: matchedCred.smsAlertsEnabled,
-        emailNotificationsEnabled: matchedCred.emailNotificationsEnabled,
-        dualSignOffAuthorized: matchedCred.dualSignOffAuthorized,
-        tempPasswordResetRequired: false,
-      });
-      setIsAuthenticated(true);
-      setActiveTabState(matchedCred.defaultTab);
-      localStorage.setItem('julitola_session_auth', 'true');
-      localStorage.setItem('julitola_session_user_id', matchedCred.id);
-    } else {
-      const guestName = displayName || normalizedEmail.split('@')[0];
-      setCurrentCredential(undefined);
-      setCurrentUser({
-        ...dynamicCred,
-        id: `usr-google-${normalizedEmail.replace(/[^a-z0-9]/g, '')}`,
-        name: guestName,
-        email: normalizedEmail,
-        role: 'Teacher',
-        department: dynamicCred.department,
-        title: 'Authenticated Staff Member',
-        canAccessTabs: ['dashboard', 'my-submissions', 'issues', 'hod-reports', 'my-kpis'],
-        tempPasswordResetRequired: false,
-      });
-      setIsAuthenticated(true);
-      setActiveTabState('dashboard');
-      localStorage.setItem('julitola_session_auth', 'true');
-    }
-
-    addAuditLog(
-      `User Authenticated via Google: ${matchedCred?.name || displayName || normalizedEmail}`,
-      `Email: ${normalizedEmail} · Auth Engine: Firebase Google OAuth`
-    );
+    const { data, error } = await authenticateWithSupabase(email, password);
+    if (error || !data?.session) return { success: false, error: generic };
+    // The session change remounts the app (AuthBoundary), and the effect above asks the server who this is.
     return { success: true };
   };
 
   const logout = () => {
     addAuditLog(`User Signed Out: ${currentUser.name}`, `Role: ${currentUser.role}`);
-    setFirebaseIdToken(null);
     setIsAuthenticated(false);
+    setCurrentCredential(undefined);
+    // Remove anything the old localStorage-based sessions left behind.
     localStorage.removeItem('julitola_session_auth');
     localStorage.removeItem('julitola_session_user_id');
+    void signOutSupabase();
   };
 
   const canAccessTab = (tab: string): boolean => {
@@ -7606,8 +7459,7 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         // Authentication & Session
         isAuthenticated,
         login,
-        loginWithGoogle,
-        firebaseIdToken,
+        authLoading,
         logout,
         canAccessTab,
         currentCredential,
@@ -7886,7 +7738,6 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         canApproveMedicationRequisitions,
 
         // Authentication & Password Management
-        forceTempPasswordReset,
         resetUserPassword,
 
         // Appraisal Pipeline & Governance Gates

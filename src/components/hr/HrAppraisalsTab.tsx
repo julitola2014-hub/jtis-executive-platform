@@ -5,6 +5,7 @@ import {
   HrPersonnelItem,
   buildHrHeaders,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrAppraisalsTabProps {
   personnel: HrPersonnelItem[];
@@ -45,7 +46,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
     if (!staffId) return;
     setIsSaving(true);
     try {
-      const res = await fetch('/api/hr/appraisals', {
+      const res = await appFetch('/api/hr/appraisals', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -87,7 +88,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
 
   const handleRatify = async (appraisal: HrPerformanceReview) => {
     try {
-      const res = await fetch(`/api/hr/appraisals/${encodeURIComponent(appraisal.id)}`, {
+      const res = await appFetch(`/api/hr/appraisals/${encodeURIComponent(appraisal.id)}`, {
         method: 'PUT',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({ status: 'RATIFIED' }),

@@ -12,7 +12,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { ACTIVE_DASHBOARD_DATE_VARIABLE } from '../../utils/executiveBriefingGenerator';
-import { appFetch, resolveApiUrl } from '../../utils/apiResolution';
+import { appFetch } from '../../utils/apiResolution';
 
 export const BoardBriefingPdfExportControl: React.FC<{
   sessionDate?: string;
@@ -41,8 +41,8 @@ export const BoardBriefingPdfExportControl: React.FC<{
       setLastDownloadedAt(new Date().toLocaleTimeString());
     } catch (err: any) {
       console.error('PDF export error:', err);
-      // Fallback: direct window location trigger resolved to application domain host
-      window.location.href = resolveApiUrl(pdfUrl);
+      // No unauthenticated fallback: a plain navigation cannot carry the session token and would only be refused.
+      window.alert(err?.message || 'The board briefing PDF could not be generated. Please sign in again and retry.');
     } finally {
       setIsExporting(false);
     }

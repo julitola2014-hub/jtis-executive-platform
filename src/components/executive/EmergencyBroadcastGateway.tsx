@@ -26,7 +26,7 @@ export interface SmsDispatchItem {
   role: string;
   phoneNumber: string;
   carrier: string;
-  status: 'DELIVERED' | 'TRANSMITTING' | 'QUEUED' | 'SUPPRESSED_PLACEHOLDER';
+  status: 'SENT' | 'FAILED' | 'NOT_CONFIGURED' | 'DELIVERED' | 'TRANSMITTING' | 'QUEUED' | 'SUPPRESSED_PLACEHOLDER';
   messageId: string;
   timestamp: string;
   payloadText: string;

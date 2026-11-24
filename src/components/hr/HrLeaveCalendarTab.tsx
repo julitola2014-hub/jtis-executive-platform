@@ -15,6 +15,7 @@ import {
   buildHrHeaders,
   formatNaira,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrLeaveCalendarTabProps {
   personnel: HrPersonnelItem[];
@@ -96,7 +97,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
     }
     setIsSavingCal(true);
     try {
-      const res = await fetch('/api/hr/calendar', {
+      const res = await appFetch('/api/hr/calendar', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -124,7 +125,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
 
   const handleDeleteCalendarPeriod = async (id: string) => {
     try {
-      const res = await fetch(`/api/hr/calendar/${encodeURIComponent(id)}`, {
+      const res = await appFetch(`/api/hr/calendar/${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: buildHrHeaders(currentUser),
       });
@@ -146,7 +147,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
     const sub = personnel.find((p) => p.staffId === substituteId);
     setIsSubmittingLeave(true);
     try {
-      const res = await fetch('/api/staff-leave', {
+      const res = await appFetch('/api/staff-leave', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -182,7 +183,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
 
   const handleUpdateLeaveApproval = async (id: string, status: 'APPROVED' | 'REJECTED') => {
     try {
-      const res = await fetch(`/api/staff-leave/${encodeURIComponent(id)}`, {
+      const res = await appFetch(`/api/staff-leave/${encodeURIComponent(id)}`, {
         method: 'PUT',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({ approvalStatus: status }),
@@ -202,7 +203,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
     const sub = personnel.find((p) => p.staffId === draft.substituteStaffId);
     setSavingCoverageId(lv.id);
     try {
-      const res = await fetch(`/api/hr/leaves/${encodeURIComponent(lv.id)}/coverage`, {
+      const res = await appFetch(`/api/hr/leaves/${encodeURIComponent(lv.id)}/coverage`, {
         method: 'PATCH',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({

@@ -12,7 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
-import { appFetch } from '../../utils/apiResolution';
+import { authenticateWithSupabase } from '../../utils/cryptoAuth';
 
 interface ChangePasswordProps {
   isOpen: boolean;
@@ -98,31 +98,23 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
     setIsLoading(true);
 
     try {
-      // 1. Submit to backend API pipeline
-      const res = await appFetch('/api/auth/change-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          emailOrId: currentUser.email || currentUser.id,
-          currentPassword,
-          newPassword,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        setErrorMessage(data.error || 'Failed to update credentials. Please check your current password.');
+      // 1. Re-check the current password with Supabase (proves the person at the keyboard knows it)
+      const { data: reauth, error: reauthError } = await authenticateWithSupabase(currentUser.email, currentPassword);
+      if (reauthError || !reauth?.session) {
+        setErrorMessage('Your current password is not correct.');
         setIsLoading(false);
         return;
       }
 
-      // 2. Synchronize in local application context
-      if (resetUserPassword) {
-        await resetUserPassword(currentUser.id, newPassword);
+      // 2. Set the new password through Supabase Auth
+      const result = resetUserPassword ? await resetUserPassword(currentUser.id, newPassword) : { success: false };
+      if (!result.success) {
+        setErrorMessage('Failed to update your password. Please try again.');
+        setIsLoading(false);
+        return;
       }
 
-      setSuccessMessage('Password successfully updated and committed to the cryptographic ledger.');
+      setSuccessMessage('Password successfully updated.');
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');

@@ -15,6 +15,7 @@ import {
   buildHrHeaders,
   formatNaira,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrRecruitmentOnboardingTabProps {
   requisitions: RecruitmentRequisition[];
@@ -55,7 +56,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
     if (!reqTitle.trim()) return;
     setIsAddingReq(true);
     try {
-      const res = await fetch('/api/hr/recruitment/requisitions', {
+      const res = await appFetch('/api/hr/recruitment/requisitions', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -85,7 +86,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
     }
     setIsAddingCand(true);
     try {
-      const res = await fetch('/api/hr/recruitment/candidates', {
+      const res = await appFetch('/api/hr/recruitment/candidates', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -116,7 +117,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
 
   const patchCandidate = async (id: string, patch: any) => {
     try {
-      const res = await fetch(`/api/hr/recruitment/candidates/${encodeURIComponent(id)}`, {
+      const res = await appFetch(`/api/hr/recruitment/candidates/${encodeURIComponent(id)}`, {
         method: 'PATCH',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify(patch),
@@ -131,7 +132,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
   const handleCompleteOnboard = async (cand: RecruitmentCandidate) => {
     setOnboardingId(cand.id);
     try {
-      const res = await fetch(`/api/hr/recruitment/candidates/${encodeURIComponent(cand.id)}/onboard`, {
+      const res = await appFetch(`/api/hr/recruitment/candidates/${encodeURIComponent(cand.id)}/onboard`, {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({}),

@@ -91,25 +91,18 @@ export function formatNigerianPhoneNumber(phone: string): string | null {
 }
 
 /**
- * Retrieves Termii configuration from environment variables.
+ * Asks the SERVER whether the Termii gateway is configured. The browser never sees the API key
+ * (it used to read VITE_TERMII_API_KEY, which was inlined into the public bundle).
  */
-export function getTermiiConfig() {
-  const env = (typeof import.meta !== 'undefined' && import.meta.env) ? import.meta.env : ({} as any);
-  const apiKey = (env.VITE_TERMII_API_KEY || '').trim();
-  const senderId = (env.VITE_TERMII_SENDER_ID || 'JuliTola').trim();
-
-  const isConfigured = Boolean(
-    apiKey &&
-    apiKey !== 'MY_TERMII_API_KEY' &&
-    !apiKey.includes('YOUR_') &&
-    apiKey.length >= 8
-  );
-
-  return {
-    apiKey,
-    senderId: senderId || 'JuliTola',
-    isConfigured,
-  };
+export async function fetchSmsGatewayStatus(): Promise<{ isConfigured: boolean }> {
+  try {
+    const res = await appFetch('/api/sms/status');
+    if (!res.ok) return { isConfigured: false };
+    const data = await res.json();
+    return { isConfigured: Boolean(data?.configured) };
+  } catch {
+    return { isConfigured: false };
+  }
 }
 
 /**
@@ -124,8 +117,6 @@ export async function sendBulkStaffSMS(
   message: string,
   options?: TermiiOptions
 ): Promise<TermiiSMSResponse> {
-  const { apiKey, senderId: defaultSender, isConfigured } = getTermiiConfig();
-  const senderId = options?.senderId || defaultSender || 'JuliTola';
   const channel = options?.channel || 'generic';
   const type = options?.type || 'plain';
 
@@ -148,135 +139,49 @@ export async function sendBulkStaffSMS(
     return {
       success: false,
       message: 'No valid Nigerian telephone numbers provided for SMS delivery.',
-      simulated: !isConfigured,
+      simulated: false,
       recipientCount: 0,
       validRecipients: [],
       invalidRecipients,
     };
   }
 
-  // Simulation Mode if Termii API Key is not yet configured in environment variables
-  if (!isConfigured) {
-    const simId = `sim_termii_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-    console.info(
-      `[Termii Gateway Simulation] VITE_TERMII_API_KEY is not set or using placeholder.\n` +
-      `Simulating SMS dispatch to ${validRecipients.length} numbers:\n` +
-      `Recipients: ${validRecipients.join(', ')}\n` +
-      `Sender ID: ${senderId} | Channel: ${channel}\n` +
-      `Message: "${message}"`
-    );
-
-    return {
-      success: true,
-      messageId: simId,
-      code: 'simulated_ok',
-      message: `Termii simulation: SMS successfully broadcast to ${validRecipients.length} phone numbers. (To send live SMS, set your VITE_TERMII_API_KEY in .env).`,
-      simulated: true,
-      recipientCount: validRecipients.length,
-      validRecipients,
-      invalidRecipients,
-    };
-  }
-
-  // Attempt 1: Call local Express backend proxy route to bypass potential browser CORS
+  // All sending goes through the server (/api/sms/bulk). The server holds the Termii key, decides whether the
+  // gateway is live or simulated, enforces who may send, and reports the real outcome.
   try {
-    const proxyRes = await appFetch('/api/sms/bulk', {
+    const res = await appFetch('/api/sms/bulk', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        to: validRecipients,
-        from: senderId,
-        sms: message,
-        channel,
-        type,
-        apiKey,
-      }),
+      body: JSON.stringify({ to: validRecipients, sms: message, channel, type }),
     });
-
-    if (proxyRes.ok) {
-      const data = await proxyRes.json();
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
       return {
         success: data.success ?? true,
-        messageId: data.message_id || data.data?.message_id || `tmi_${Date.now()}`,
+        messageId: data.messageId || data.message_id || `tmi_${Date.now()}`,
         code: data.code || '200',
         message: data.message || `Dispatched to ${validRecipients.length} recipients via Termii.`,
-        simulated: data.simulated ?? false,
+        simulated: Boolean(data.simulated),
         recipientCount: validRecipients.length,
         validRecipients,
         invalidRecipients,
         rawResponse: data,
       };
     }
-  } catch (proxyErr) {
-    console.warn('Backend proxy /api/sms/bulk unreachable, trying direct Termii API fetch:', proxyErr);
-  }
-
-  // Attempt 2: Direct call to Termii API endpoint (https://api.ng.termii.com)
-  try {
-    const isSingle = validRecipients.length === 1;
-    const url = isSingle
-      ? 'https://api.ng.termii.com/api/sms/send'
-      : 'https://api.ng.termii.com/api/sms/send/bulk';
-
-    const payload = isSingle
-      ? {
-          to: validRecipients[0],
-          from: senderId,
-          sms: message,
-          type,
-          channel,
-          api_key: apiKey,
-        }
-      : {
-          to: validRecipients,
-          from: senderId,
-          sms: message,
-          type,
-          channel,
-          api_key: apiKey,
-        };
-
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (response.ok && (result.code === 'ok' || result.message_id || result.status === 200 || result.message?.toLowerCase().includes('success'))) {
-      return {
-        success: true,
-        messageId: result.message_id || `tmi_${Date.now()}`,
-        code: result.code || 'ok',
-        message: result.message || `Successfully sent via Termii to ${validRecipients.length} recipients.`,
-        simulated: false,
-        recipientCount: validRecipients.length,
-        validRecipients,
-        invalidRecipients,
-        rawResponse: result,
-      };
-    } else {
-      const errorMsg = result.message || result.error || response.statusText || 'Termii SMS API error';
-      console.error('Termii API responded with error:', result);
-      return {
-        success: false,
-        code: String(response.status),
-        message: `Termii dispatch failed: ${errorMsg}`,
-        simulated: false,
-        recipientCount: 0,
-        validRecipients,
-        invalidRecipients,
-        rawResponse: result,
-      };
-    }
-  } catch (directErr: any) {
-    console.error('Failed to communicate with Termii API:', directErr);
     return {
       success: false,
-      message: `Network error connecting to Termii: ${directErr?.message || 'Check internet connection and CORS settings'}`,
+      code: String(res.status),
+      message: data.error || data.message || `SMS gateway error (HTTP ${res.status}).`,
+      simulated: false,
+      recipientCount: 0,
+      validRecipients,
+      invalidRecipients,
+      rawResponse: data,
+    };
+  } catch (err: any) {
+    return {
+      success: false,
+      message: `Could not reach the SMS gateway: ${err?.message || 'check your connection'}`,
       simulated: false,
       recipientCount: 0,
       validRecipients,
@@ -296,7 +201,6 @@ export async function sendStaffWelcomeSMS(
   staffMembers: Array<{ fullName?: string; name?: string; phone: string; email?: string }>,
   customTemplate?: string
 ): Promise<StaffWelcomeBatchResult> {
-  const { isConfigured } = getTermiiConfig();
   const template = customTemplate || 'Welcome [Name] to the Julitola International Schools (JTIS) Portal powered by JTOS. Your account is active.';
   const recipients: StaffWelcomeRecipient[] = [];
   let totalSent = 0;
@@ -314,7 +218,7 @@ export async function sendStaffWelcomeSMS(
         formattedPhone: null,
         message: personalizedMessage,
         success: false,
-        simulated: !isConfigured,
+        simulated: false,
         error: 'Invalid or missing telephone number',
       });
       continue;
@@ -351,14 +255,14 @@ export async function sendStaffWelcomeSMS(
         formattedPhone,
         message: personalizedMessage,
         success: false,
-        simulated: !isConfigured,
+        simulated: false,
         error: err?.message || 'Dispatch error',
       });
     }
   }
 
   const allSuccess = recipients.length > 0 && totalSent === recipients.filter((r) => r.formattedPhone).length;
-  const simulated = !isConfigured || recipients.some((r) => r.simulated);
+  const simulated = recipients.some((r) => r.simulated);
 
   return {
     success: allSuccess || totalSent > 0,

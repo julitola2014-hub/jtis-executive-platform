@@ -14,6 +14,7 @@ import {
   buildHrHeaders,
   formatNaira,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrSelfServiceTabProps {
   personnel: HrPersonnelItem[];
@@ -63,7 +64,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
     if (!selectedStaffId) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/hr/self-service?staffId=${encodeURIComponent(selectedStaffId)}`, {
+      const res = await appFetch(`/api/hr/self-service?staffId=${encodeURIComponent(selectedStaffId)}`, {
         headers: buildHrHeaders(currentUser),
       });
       const data = await res.json();
@@ -92,7 +93,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
     if (!selectedStaffId) return;
     setIsSavingInfo(true);
     try {
-      const res = await fetch('/api/hr/self-service/profile', {
+      const res = await appFetch('/api/hr/self-service/profile', {
         method: 'PUT',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -123,7 +124,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
     const sub = personnel.find((p) => p.staffId === suggestedSubId);
     setIsSubmittingLeave(true);
     try {
-      const res = await fetch('/api/staff-leave', {
+      const res = await appFetch('/api/staff-leave', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -155,7 +156,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
   const handleAckPolicy = async (policy: SchoolPolicyDoc) => {
     if (!portalData?.staff) return;
     try {
-      const res = await fetch('/api/hr/self-service/acknowledge-policy', {
+      const res = await appFetch('/api/hr/self-service/acknowledge-policy', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({

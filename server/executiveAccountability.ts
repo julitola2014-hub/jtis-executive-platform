@@ -605,7 +605,7 @@ export interface CrisisAlertRecord {
     role: string;
     phoneNumber: string;
     carrier: 'MTN-NIGERIA-CORP' | 'AIRTEL-ENTERPRISE' | 'GLO-EXECUTIVE' | string;
-    status: 'DELIVERED' | 'TRANSMITTING' | 'QUEUED' | 'SUPPRESSED_PLACEHOLDER';
+    status: 'SENT' | 'FAILED' | 'NOT_CONFIGURED' | 'DELIVERED' | 'TRANSMITTING' | 'QUEUED' | 'SUPPRESSED_PLACEHOLDER';
     messageId: string;
     timestamp: string;
     payloadText: string;
@@ -614,7 +614,7 @@ export interface CrisisAlertRecord {
   resolutionRemarks?: string;
 }
 
-import { getEmergencyRoutingDirectives, validateDestinationPhone } from './services/smsGateway';
+import { getEmergencyRoutingDirectives, validateDestinationPhone, dispatchCrisisSmsAlert } from './services/smsGateway';
 
 export const EXECUTIVE_EMERGENCY_ROUTING = getEmergencyRoutingDirectives();
 export function getActiveEmergencyRouting() {
@@ -704,7 +704,8 @@ export function triggerCrisisAlert(params: {
       role: recipient.role,
       phoneNumber: validation.isValid ? validation.sanitized : (recipient.phoneNumber || 'NOT_CONFIGURED'),
       carrier: recipient.carrier,
-      status: (validation.isValid ? 'DELIVERED' : 'QUEUED') as 'DELIVERED' | 'TRANSMITTING' | 'QUEUED',
+      // Honest initial state: nothing has been sent yet. The real Termii result is written back by deliverCrisisSms().
+      status: (validation.isValid ? 'QUEUED' : 'SUPPRESSED_PLACEHOLDER') as 'QUEUED' | 'SUPPRESSED_PLACEHOLDER',
       messageId: msgId,
       timestamp: timestampStr,
       payloadText,
@@ -729,7 +730,39 @@ export function triggerCrisisAlert(params: {
   state.activeCrisis = crisis;
   state.history.unshift(crisis);
   writeCrisisState(state);
+
+  // Transmit for real (server-side Termii) and record the true outcome on the crisis record when it is known.
+  void deliverCrisisSms(crisis.id, params);
   return crisis;
+}
+
+/** Sends the crisis SMS through the Termii gateway, then writes the real per-recipient status back to the crisis record. */
+export async function deliverCrisisSms(
+  crisisId: string,
+  params: { title: string; department: string; breachedVariable: string; severity?: 'HIGH' | 'CRITICAL' }
+): Promise<void> {
+  try {
+    const logs = await dispatchCrisisSmsAlert(params);
+    const state = readCrisisState();
+    const merge = (rec: CrisisAlertRecord | null | undefined) => {
+      if (!rec || rec.id !== crisisId) return;
+      rec.smsDispatches = logs.map((l) => ({
+        recipientName: l.recipientName,
+        role: l.role,
+        phoneNumber: l.phoneNumber,
+        carrier: l.carrier,
+        status: l.status as any,
+        messageId: l.messageId,
+        timestamp: l.timestamp,
+        payloadText: l.payloadText,
+      }));
+    };
+    merge(state.activeCrisis);
+    for (const h of state.history) merge(h);
+    writeCrisisState(state);
+  } catch (err) {
+    console.error('[Crisis Dispatch] SMS delivery step failed:', err);
+  }
 }
 
 export function resolveCrisisAlert(crisisId: string, remarks: string): CrisisAlertRecord | null {

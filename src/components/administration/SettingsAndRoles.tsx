@@ -42,10 +42,10 @@ import {
 } from 'lucide-react';
 import { ChangePassword } from '../auth/ChangePassword';
 import {
-  getTermiiConfig,
   sendSingleStaffSMS,
   formatNigerianPhoneNumber,
 } from '../../utils/smsService';
+import { useSmsGatewayStatus } from '../../utils/useSmsGatewayStatus';
 import { WhatsAppSandbox } from './WhatsAppSandbox';
 import {
   sendWhatsAppRedirect,
@@ -107,7 +107,7 @@ export const SettingsAndRoles: React.FC = () => {
   } | null>(null);
 
   // Termii SMS Gateway Configuration State
-  const termiiConfig = getTermiiConfig();
+  const termiiConfig = { isConfigured: useSmsGatewayStatus(), senderId: 'JuliTola' };
   const [isSendingTestSms, setIsSendingTestSms] = useState(false);
   const [testSmsStatus, setTestSmsStatus] = useState<string | null>(null);
 
@@ -1173,14 +1173,9 @@ export const SettingsAndRoles: React.FC = () => {
                 </p>
               </div>
 
-              <a
-                href="/api/export-code?format=zip"
-                download="julitola-omnischool-source.zip"
-                className="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
-              >
-                <Download className="w-4 h-4 text-amber-300" />
-                <span>Download Project ZIP</span>
-              </a>
+              <button type="button" disabled aria-disabled="true" title="Disabled for security: the export bundled environment files and institutional records. Use git." className="w-full py-2.5 px-4 rounded-lg bg-indigo-600  text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 opacity-50 cursor-not-allowed">
+                <span>Disabled for security: use git</span>
+              </button>
             </div>
 
             {/* TAR.GZ Download Card */}
@@ -1198,14 +1193,9 @@ export const SettingsAndRoles: React.FC = () => {
                 </p>
               </div>
 
-              <a
-                href="/api/export-code?format=tar"
-                download="julitola-omnischool-source.tar.gz"
-                className="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
-              >
-                <Download className="w-4 h-4 text-slate-300" />
-                <span>Download Tarball</span>
-              </a>
+              <button type="button" disabled aria-disabled="true" title="Disabled for security: the export bundled environment files and institutional records. Use git." className="w-full py-2.5 px-4 rounded-lg bg-slate-900  text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 opacity-50 cursor-not-allowed">
+                <span>Disabled for security: use git</span>
+              </button>
             </div>
           </div>
 

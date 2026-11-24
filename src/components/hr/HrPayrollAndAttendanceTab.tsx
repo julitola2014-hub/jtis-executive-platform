@@ -18,6 +18,7 @@ import {
   buildHrHeaders,
   formatNaira,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrPayrollAndAttendanceTabProps {
   periodMonth: string;
@@ -93,7 +94,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
     if (!adjStaffId) return;
     setIsLoggingAdj(true);
     try {
-      const res = await fetch('/api/hr/time-adjustments', {
+      const res = await appFetch('/api/hr/time-adjustments', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -119,7 +120,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
 
   const handleDeleteAdjustment = async (id: string) => {
     try {
-      await fetch(`/api/hr/time-adjustments/${encodeURIComponent(id)}`, {
+      await appFetch(`/api/hr/time-adjustments/${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: buildHrHeaders(currentUser),
       });
@@ -133,7 +134,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
   const handleFinalizePayrollRun = async () => {
     setIsFinalizingRun(true);
     try {
-      const res = await fetch('/api/hr/payroll/run', {
+      const res = await appFetch('/api/hr/payroll/run', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({

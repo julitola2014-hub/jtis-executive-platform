@@ -48,6 +48,7 @@ import {
 } from './server/services/weeklyDigestGenerator';
 import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth';
 import { authenticate, requireVerifiedIdentity, requireRoles } from './server/auth/identity';
+import { sendTermiiSms, sendTermiiBulk, getTermiiServerConfig, type TermiiSendResult } from './server/services/termiiClient';
 
 // Whole-institution authority. Used to gate the most sensitive operational endpoints.
 const TOP_TIER_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)', 'Proprietress'] as const;
@@ -157,6 +158,9 @@ import {
   updateBoardMeeting,
   updateMemberAttendance,
   ratifyBoardMeeting,
+  BoardGovernanceError,
+  BOARD_ACCESS_ROLES,
+  BOARD_RATIFIER_ROLES,
 } from './server/boardGovernanceStore';
 import {
   JTOS_INSTITUTIONAL_STANDARDS,
@@ -1530,81 +1534,52 @@ app.post('/api/governance/execute-decision', (req, res) => {
 });
 
 // Termii SMS Gateway Proxy Endpoints (Nigeria)
-app.post('/api/sms/send', async (req, res) => {
-  const { to, sms, from, channel = 'generic', type = 'plain', apiKey: clientKey } = req.body;
-  const apiKey = clientKey || process.env.VITE_TERMII_API_KEY || process.env.TERMII_API_KEY;
-  const senderId = from || process.env.VITE_TERMII_SENDER_ID || process.env.TERMII_SENDER_ID || 'JuliTola';
+// SMS gateway (server-side Termii). The API key and sender ID come from the server environment only:
+// a client-supplied apiKey / from is ignored. Only admin-level roles may send, to stop the school's SMS credit
+// being used by any signed-in account.
+const SMS_SENDER_ROLES = [
+  'Admin', 'Admin Officer', 'Administrator',
+  'Executive Director', 'Executive Director (ED)', 'Chairman', 'Proprietress', 'Head of School',
+] as const;
+const SMS_MAX_RECIPIENTS = 500;
+const SMS_MAX_LENGTH = 1000;
 
-  if (!apiKey || apiKey === 'MY_TERMII_API_KEY' || apiKey.length < 8) {
-    return res.json({
-      success: true,
-      simulated: true,
-      code: 'simulated_ok',
-      message: 'Termii API Key not configured; SMS simulated.',
-      recipient: to,
-    });
+function smsResponse(res: express.Response, result: TermiiSendResult, extra: Record<string, any> = {}) {
+  if (result.status === 'NOT_CONFIGURED') {
+    return res.json({ success: true, simulated: true, code: 'simulated_ok', message: 'Termii API key not configured on the server; SMS simulated, nothing was sent.', ...extra });
   }
+  return res.status(result.status === 'SENT' ? 200 : 502).json({
+    success: result.status === 'SENT',
+    simulated: false,
+    status: result.status,
+    messageId: result.messageId,
+    message: result.providerMessage || result.error,
+    ...(result.raw || {}),
+    ...extra,
+  });
+}
 
-  try {
-    const termiiRes = await fetch('https://api.ng.termii.com/api/sms/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        to,
-        from: senderId,
-        sms,
-        type,
-        channel,
-        api_key: apiKey,
-      }),
-    });
-    const data = await termiiRes.json();
-    return res.json({ success: termiiRes.ok, ...data, simulated: false });
-  } catch (err: any) {
-    console.error('Termii send proxy error:', err);
-    return res.status(500).json({ success: false, error: err.message });
-  }
+app.get('/api/sms/status', (_req, res) => {
+  res.json({ success: true, configured: getTermiiServerConfig().isConfigured });
 });
 
-app.post('/api/sms/bulk', async (req, res) => {
-  const { to, sms, from, channel = 'generic', type = 'plain', apiKey: clientKey } = req.body;
-  const apiKey = clientKey || process.env.VITE_TERMII_API_KEY || process.env.TERMII_API_KEY;
-  const senderId = from || process.env.VITE_TERMII_SENDER_ID || process.env.TERMII_SENDER_ID || 'JuliTola';
-
-  const recipients = Array.isArray(to) ? to : [to];
-
-  if (!apiKey || apiKey === 'MY_TERMII_API_KEY' || apiKey.length < 8) {
-    return res.json({
-      success: true,
-      simulated: true,
-      code: 'simulated_ok',
-      message: 'Termii API Key not configured; SMS simulated.',
-      recipientCount: recipients.length,
-      recipients,
-    });
+app.post('/api/sms/send', requireRoles(SMS_SENDER_ROLES), async (req, res) => {
+  const { to, sms, channel = 'generic', type = 'plain' } = req.body || {};
+  if (typeof to !== 'string' || !to.trim() || typeof sms !== 'string' || !sms.trim() || sms.length > SMS_MAX_LENGTH) {
+    return res.status(400).json({ success: false, error: `A recipient and a message of at most ${SMS_MAX_LENGTH} characters are required.` });
   }
+  const result = await sendTermiiSms({ to: to.trim(), sms, channel, type });
+  return smsResponse(res, result, { recipient: to });
+});
 
-  try {
-    const isSingle = recipients.length === 1;
-    const endpoint = isSingle
-      ? 'https://api.ng.termii.com/api/sms/send'
-      : 'https://api.ng.termii.com/api/sms/send/bulk';
-
-    const payload = isSingle
-      ? { to: recipients[0], from: senderId, sms, type, channel, api_key: apiKey }
-      : { to: recipients, from: senderId, sms, type, channel, api_key: apiKey };
-
-    const termiiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await termiiRes.json();
-    return res.json({ success: termiiRes.ok, ...data, simulated: false });
-  } catch (err: any) {
-    console.error('Termii bulk proxy error:', err);
-    return res.status(500).json({ success: false, error: err.message });
+app.post('/api/sms/bulk', requireRoles(SMS_SENDER_ROLES), async (req, res) => {
+  const { to, sms, channel = 'generic', type = 'plain' } = req.body || {};
+  const recipients: string[] = (Array.isArray(to) ? to : [to]).filter((n: any) => typeof n === 'string' && n.trim()).map((n: string) => n.trim());
+  if (!recipients.length || recipients.length > SMS_MAX_RECIPIENTS || typeof sms !== 'string' || !sms.trim() || sms.length > SMS_MAX_LENGTH) {
+    return res.status(400).json({ success: false, error: `Between 1 and ${SMS_MAX_RECIPIENTS} recipients and a message of at most ${SMS_MAX_LENGTH} characters are required.` });
   }
+  const result = await sendTermiiBulk({ to: recipients, sms, channel, type });
+  return smsResponse(res, result, { recipientCount: recipients.length, recipients });
 });
 
 // =========================================================================
@@ -2101,7 +2076,7 @@ app.post('/api/compliance/recovery-checkpoint', (req, res) => {
 });
 
 // GET /api/compliance/download/:fileName - Download archived compliance file
-app.get('/api/compliance/download/:fileName', (req, res) => {
+app.get('/api/compliance/download/:fileName', requireExecutiveIngestionAuthority, (req, res) => {
   try {
     const fileName = req.params.fileName;
     const { buffer, exists } = getComplianceArchiveFile(fileName);
@@ -2110,7 +2085,7 @@ app.get('/api/compliance/download/:fileName', (req, res) => {
     }
     const mime = resolveComplianceMimeType(fileName);
     res.setHeader('Content-Type', mime);
-    res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    res.setHeader('Content-Disposition', `attachment; filename="${fileName.replace(/[^A-Za-z0-9._-]/g, '_')}"`);
     return res.send(buffer);
   } catch (err: any) {
     return res.status(500).json({ success: false, error: err?.message });
@@ -7976,83 +7951,69 @@ app.post('/api/notifications/crisis/resolve', (req, res) => {
 });
 
 // Strategic Board Governance & Meetings Endpoints
-app.get('/api/governance/board-meetings', (_req, res) => {
+// Board dockets are confidential: every route requires a board-access role (verified server-side).
+function boardErrorResponse(res: express.Response, err: any) {
+  if (err instanceof BoardGovernanceError) {
+    const status = err.code === 'NOT_FOUND' ? 404 : err.code === 'ROLE_NOT_AUTHORIZED' ? 403 : 409;
+    return res.status(status).json({ success: false, error: err.message, code: err.code, detail: err.detail });
+  }
+  return res.status(500).json({ success: false, error: err?.message || 'Board governance error.' });
+}
+
+app.get('/api/governance/board-meetings', requireRoles(BOARD_ACCESS_ROLES), (_req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
-    const meetings = readBoardMeetings();
-    return res.json({ success: true, meetings });
+    return res.json({ success: true, meetings: readBoardMeetings() });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return boardErrorResponse(res, err);
   }
 });
 
-app.post('/api/governance/board-meetings', (req, res) => {
+app.post('/api/governance/board-meetings', requireRoles(BOARD_ACCESS_ROLES), (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
     const created = createBoardMeeting(req.body);
-    return res.status(201).json({
-      success: true,
-      meeting: created,
-      message: 'Board meeting successfully scheduled and docket registered.',
-    });
+    return res.status(201).json({ success: true, meeting: created, message: 'Board meeting successfully scheduled and docket registered.' });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return boardErrorResponse(res, err);
   }
 });
 
-app.put('/api/governance/board-meetings/:id', (req, res) => {
+app.put('/api/governance/board-meetings/:id', requireRoles(BOARD_ACCESS_ROLES), (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
     const updated = updateBoardMeeting(req.params.id, req.body);
-    if (!updated) {
-      return res.status(404).json({ success: false, error: 'Board meeting not found.' });
-    }
-    return res.json({
-      success: true,
-      meeting: updated,
-      message: 'Board meeting details updated successfully.',
-    });
+    if (!updated) return res.status(404).json({ success: false, error: 'Board meeting not found.' });
+    return res.json({ success: true, meeting: updated, message: 'Board meeting details updated successfully.' });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return boardErrorResponse(res, err);
   }
 });
 
-app.post('/api/governance/board-meetings/:id/attendance', (req, res) => {
+app.post('/api/governance/board-meetings/:id/attendance', requireRoles(BOARD_ACCESS_ROLES), (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
-    const { memberId, status, notes } = req.body;
+    const { memberId, status, notes } = req.body || {};
     if (!memberId || !status) {
       return res.status(400).json({ success: false, error: 'memberId and status are required.' });
     }
     const updated = updateMemberAttendance(req.params.id, memberId, status, notes);
-    if (!updated) {
-      return res.status(404).json({ success: false, error: 'Board meeting or member not found.' });
-    }
-    return res.json({
-      success: true,
-      meeting: updated,
-      message: 'Member attendance logged successfully.',
-    });
+    if (!updated) return res.status(404).json({ success: false, error: 'Board meeting or member not found.' });
+    return res.json({ success: true, meeting: updated, message: 'Member attendance logged successfully.' });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return boardErrorResponse(res, err);
   }
 });
 
-app.post('/api/governance/board-meetings/:id/ratify', (req, res) => {
+// Ratification: verified role must be a ratifier AND quorum must be met. ratifiedBy is taken from the session, not the body.
+app.post('/api/governance/board-meetings/:id/ratify', requireRoles(BOARD_RATIFIER_ROLES), (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
-    const { ratifiedBy, digitalSealSeed } = req.body;
-    const ratified = ratifyBoardMeeting(req.params.id, ratifiedBy, digitalSealSeed);
-    if (!ratified) {
-      return res.status(404).json({ success: false, error: 'Board meeting not found.' });
-    }
-    return res.json({
-      success: true,
-      meeting: ratified,
-      message: 'Board meeting minutes sealed and ratified with digital cryptographic stamp.',
-    });
+    const who = req.verifiedIdentity!;
+    const ratified = ratifyBoardMeeting(req.params.id, { name: who.name, role: who.role }, req.body?.digitalSealSeed);
+    return res.json({ success: true, meeting: ratified, message: 'Board meeting minutes sealed and ratified with digital cryptographic stamp.' });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    return boardErrorResponse(res, err);
   }
 });
 

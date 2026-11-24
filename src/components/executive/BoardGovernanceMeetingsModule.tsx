@@ -284,37 +284,23 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
   const handleRatifyMinutes = async () => {
     if (!selectedMeeting) return;
 
-    const certRef = `GOV-CERT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const sealHash = `SEAL-SHA256-${Math.random().toString(36).substring(2, 15)}${Date.now().toString(36)}`;
-    const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
-
-    const updatedMeeting: BoardMeeting = {
-      ...selectedMeeting,
-      status: 'Minutes Ratified',
-      ratification: {
-        isRatified: true,
-        ratifiedBy: currentExecutiveUser || 'Mr. Ajayi J. Bamidele (Chairman of the Board)',
-        ratifiedDate: timestamp,
-        digitalSealHash: sealHash,
-        certificateRef: certRef,
-      },
-      updatedAt: new Date().toISOString(),
-    };
-
-    setMeetings((prev) => prev.map((m) => (m.id === selectedMeeting.id ? updatedMeeting : m)));
-
+    // The server is the only authority on ratification (role + quorum are enforced there, and the seal and
+    // certificate reference are issued there). Nothing is shown as ratified unless the server accepted it.
     try {
-      await appFetch(`/api/governance/board-meetings/${selectedMeeting.id}/ratify`, {
+      const res = await appFetch(`/api/governance/board-meetings/${selectedMeeting.id}/ratify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ratifiedBy: currentExecutiveUser,
-          digitalSealSeed: `${selectedMeeting.code}-${Date.now()}`,
-        }),
+        body: JSON.stringify({ digitalSealSeed: `${selectedMeeting.code}-${Date.now()}` }),
       });
-      showNotification('success', 'Minutes cryptographically sealed and ratified by Chairman & Secretary.');
-    } catch (e) {
-      showNotification('success', 'Minutes sealed and ratified in offline register.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.success || !data?.meeting) {
+        showNotification('error', data?.error || `Ratification was refused by the server (HTTP ${res.status}).`);
+        return;
+      }
+      setMeetings((prev) => prev.map((m) => (m.id === selectedMeeting.id ? (data.meeting as BoardMeeting) : m)));
+      showNotification('success', 'Minutes cryptographically sealed and ratified.');
+    } catch {
+      showNotification('error', 'Could not reach the server, so the minutes were NOT ratified. Try again when you are online.');
     }
   };
 

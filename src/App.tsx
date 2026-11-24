@@ -52,6 +52,7 @@ import { DailyBriefingSummary } from './components/executive/DailyBriefingSummar
 import { WeeklyBriefingCenter } from './components/executive/WeeklyBriefingCenter';
 import { StudentResultInsightsModule } from './components/academic/StudentResultInsightsModule';
 import { LoginPage } from './components/auth/LoginPage';
+import { AuthBoundary } from './context/AuthBoundary';
 import { UnifiedApprovalDesk } from './components/executive/UnifiedApprovalDesk';
 import { MySubmissionsPanel } from './components/staff/MySubmissionsPanel';
 import { DailyRosterInput } from './components/admin/DailyRosterInput';
@@ -366,7 +367,15 @@ const MainLayout: React.FC = () => {
 };
 
 const AppContent: React.FC = () => {
-  const { isAuthenticated } = useSchool();
+  const { isAuthenticated, authLoading } = useSchool();
+
+  if (authLoading) {
+    return (
+      <div role="status" aria-live="polite" className="min-h-screen grid place-items-center text-sm text-slate-600">
+        Verifying your session…
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return <LoginPage />;
@@ -377,9 +386,11 @@ const AppContent: React.FC = () => {
 
 export function App() {
   return (
-    <SchoolProvider>
-      <AppContent />
-    </SchoolProvider>
+    <AuthBoundary>
+      <SchoolProvider>
+        <AppContent />
+      </SchoolProvider>
+    </AuthBoundary>
   );
 }
 

@@ -185,8 +185,14 @@ export function saveComplianceArchiveFile(fileName: string, buffer: Buffer): str
  */
 export function getComplianceArchiveFile(fileName: string): { buffer: Buffer; exists: boolean } {
   ensureDirectories();
-  const filePath = path.resolve(ARCHIVES_DIR, fileName);
-  if (fs.existsSync(filePath)) {
+  // Path-traversal guard: only a bare file name inside ARCHIVES_DIR is ever served ("../" and encoded variants are refused).
+  const safeName = path.basename(String(fileName || ''));
+  const root = path.resolve(ARCHIVES_DIR);
+  const filePath = path.resolve(root, safeName);
+  if (!safeName || safeName !== fileName || !filePath.startsWith(root + path.sep)) {
+    return { buffer: Buffer.alloc(0), exists: false };
+  }
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     return { buffer: fs.readFileSync(filePath), exists: true };
   }
   return { buffer: Buffer.alloc(0), exists: false };

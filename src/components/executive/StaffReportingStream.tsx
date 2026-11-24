@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { formatOrdinalDate, getCurrentWatDate } from '../../utils/executiveBriefingGenerator';
+import { openAuthenticatedEventSource } from '../../utils/apiResolution';
 
 export interface ReportingStreamItem {
   id: string;
@@ -106,10 +107,9 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
 
     // Subscribe to real-time Server-Sent Events (SSE)
     let eventSource: EventSource | null = null;
-    try {
-      eventSource = new EventSource('/api/broadcast/stream');
-
-      eventSource.onmessage = (event) => {
+    let disposed = false;
+    const onMessageFactory = () => {
+      const onMessage = (event: MessageEvent) => {
         try {
           if (!event.data || event.data.startsWith(':')) return;
           const parsed = JSON.parse(event.data);
@@ -146,11 +146,25 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
           console.warn('[StaffReportingStream] SSE parsing error:', e);
         }
       };
-    } catch (sseErr) {
-      console.warn('[StaffReportingStream] SSE connection fallback:', sseErr);
-    }
+      return onMessage;
+    };
+    // EventSource cannot send headers: the stream carries the Supabase token as ?access_token= (allowed for this route only).
+    openAuthenticatedEventSource('/api/broadcast/stream')
+      .then((es) => {
+        if (!es) return;
+        if (disposed) {
+          es.close();
+          return;
+        }
+        eventSource = es;
+        es.onmessage = onMessageFactory();
+      })
+      .catch((sseErr) => {
+        console.warn('[StaffReportingStream] SSE connection fallback:', sseErr);
+      });
 
     return () => {
+      disposed = true;
       if (eventSource) {
         eventSource.close();
       }

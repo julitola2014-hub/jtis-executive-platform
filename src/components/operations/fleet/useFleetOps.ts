@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { appFetch } from '../../../utils/apiResolution';
 
 export type Coll = 'vehicles' | 'fuel' | 'plans' | 'maintenance' | 'repairs' | 'inspections';
 export interface Vehicle {
@@ -30,7 +31,7 @@ export function useFleetOps() {
 
   const refresh = useCallback(async () => {
     try {
-      const r = await fetch('/api/fleet-ops/state');
+      const r = await appFetch('/api/fleet-ops/state');
       const j = await r.json();
       if (j?.success && j.state) { setState({ ...emptyState(), ...j.state }); setOnline(true); }
       else setOnline(false);
@@ -40,7 +41,7 @@ export function useFleetOps() {
 
   const send = async (method: string, url: string, body?: any) => {
     try {
-      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      const r = await appFetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
       setOnline(r.ok); return r.ok;
     } catch { setOnline(false); return false; }
   };

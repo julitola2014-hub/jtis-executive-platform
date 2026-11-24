@@ -23,12 +23,12 @@ import {
   Clock,
   Ticket,
 } from 'lucide-react';
-import { appFetch } from '../../utils/apiResolution';
-import { signInWithPopup } from 'firebase/auth';
-import { auth, googleAuthProvider } from '../../lib/firebase';
+import { signInWithGoogle, requestPasswordResetEmail, updateOwnPassword } from '../../utils/cryptoAuth';
+import { useAuthSession } from '../../context/AuthBoundary';
 
 export const LoginPage: React.FC = () => {
-  const { login, loginWithGoogle, academicSession, resetUserPassword } = useSchool();
+  const { login, academicSession } = useSchool();
+  const { recovery, finishRecovery } = useAuthSession();
 
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
@@ -42,20 +42,19 @@ export const LoginPage: React.FC = () => {
   const [recoveryEmail, setRecoveryEmail] = useState<string>('');
   const [isRequestingTicket, setIsRequestingTicket] = useState<boolean>(false);
   const [recoveryError, setRecoveryError] = useState<string | null>(null);
-  const [generatedTicket, setGeneratedTicket] = useState<{
-    ticketRef: string;
-    resetToken: string;
-    expiresAt: string;
-    staff: { id?: string; name: string; email: string; role: string };
-  } | null>(null);
+  const [emailSent, setEmailSent] = useState<boolean>(false);
 
-  // Token Reset Phase
-  const [resetTokenInput, setResetTokenInput] = useState<string>('');
+  // New-password phase (reached from the emailed recovery link)
   const [newPasswordInput, setNewPasswordInput] = useState<string>('');
   const [confirmPasswordInput, setConfirmPasswordInput] = useState<string>('');
   const [showNewPassword, setShowNewPassword] = useState<boolean>(false);
   const [isExecutingReset, setIsExecutingReset] = useState<boolean>(false);
   const [resetSuccessMessage, setResetSuccessMessage] = useState<string | null>(null);
+
+  // Arriving from the recovery email opens the new-password form.
+  useEffect(() => {
+    if (recovery) setIsRecoveryMode(true);
+  }, [recovery]);
 
   // Real-time dark / light mode toggle state
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -120,26 +119,17 @@ export const LoginPage: React.FC = () => {
     setErrorMessage(null);
     setIsLoading(true);
     try {
-      const result = await signInWithPopup(auth, googleAuthProvider);
-      const idToken = await result.user.getIdToken();
-      const res = await loginWithGoogle(
-        idToken,
-        result.user.email || '',
-        result.user.displayName || undefined
-      );
-      if (!res.success) {
-        setErrorMessage(res.error || 'Google authentication failed.');
-      }
+      // Redirects to Google and back. The session is then verified by the server, which decides the role.
+      const { error } = await signInWithGoogle();
+      if (error) setErrorMessage(error.message || 'Unable to start Google Sign-In. Please try again.');
     } catch (err: any) {
-      if (err?.code !== 'auth/popup-closed-by-user') {
-        setErrorMessage(err?.message || 'Unable to complete Google Sign-In. Please try again.');
-      }
+      setErrorMessage(err?.message || 'Unable to start Google Sign-In. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Automated Reset Ticket Generation
+  // Step 1: email a recovery link. The answer is deliberately the same whether or not the address has an account.
   const handleRequestResetTicket = async (e: React.FormEvent) => {
     e.preventDefault();
     setRecoveryError(null);
@@ -147,57 +137,34 @@ export const LoginPage: React.FC = () => {
 
     const email = recoveryEmail.trim();
     if (!email) {
-      setRecoveryError('Please enter your verified official staff email address.');
+      setRecoveryError('Please enter your official staff email address.');
       return;
     }
 
     setIsRequestingTicket(true);
     try {
-      const res = await appFetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setRecoveryError(
-          data.error ||
-            'No matching staff member found. Please enter your verified school email (e.g. staff@julitola.edu.ng).'
-        );
-        setIsRequestingTicket(false);
+      const { error } = await requestPasswordResetEmail(email);
+      if (error && /rate|too many|seconds/i.test(error.message || '')) {
+        setRecoveryError('Too many requests. Please wait a minute and try again.');
         return;
       }
-
-      setGeneratedTicket({
-        ticketRef: data.ticketRef,
-        resetToken: data.resetToken,
-        expiresAt: data.expiresAt,
-        staff: data.staff,
-      });
-      setResetTokenInput(data.resetToken);
-    } catch (err: any) {
-      setRecoveryError('Unable to connect to credential recovery engine. Please try again.');
+      setEmailSent(true);
+    } catch {
+      setRecoveryError('Unable to reach the recovery service. Please try again.');
     } finally {
       setIsRequestingTicket(false);
     }
   };
 
-  // Complete Password Reset with Verification Token
+  // Step 2 (after the user opens the emailed link): choose a new password.
   const handleCompleteReset = async (e: React.FormEvent) => {
     e.preventDefault();
     setRecoveryError(null);
-
-    if (!resetTokenInput.trim()) {
-      setRecoveryError('Please provide the valid recovery verification token.');
-      return;
-    }
 
     if (newPasswordInput.length < 8) {
       setRecoveryError('The new password must be at least 8 characters long.');
       return;
     }
-
     if (newPasswordInput !== confirmPasswordInput) {
       setRecoveryError('New password and confirmation inputs do not match.');
       return;
@@ -205,36 +172,14 @@ export const LoginPage: React.FC = () => {
 
     setIsExecutingReset(true);
     try {
-      const res = await appFetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          token: resetTokenInput.trim(),
-          newPassword: newPasswordInput,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setRecoveryError(data.error || 'Password reset failed. Verification token may be expired.');
-        setIsExecutingReset(false);
+      const { error } = await updateOwnPassword(newPasswordInput);
+      if (error) {
+        setRecoveryError(error.message || 'Password reset failed. Request a new recovery link and try again.');
         return;
       }
-
-      // Synchronize in local context if staff record matches
-      if (generatedTicket?.staff?.id && resetUserPassword) {
-        await resetUserPassword(generatedTicket.staff.id, newPasswordInput);
-      }
-
-      setResetSuccessMessage('Password successfully updated and sealed! You can now sign in.');
-      setTimeout(() => {
-        setIsRecoveryMode(false);
-        setGeneratedTicket(null);
-        setResetSuccessMessage(null);
-        setEmailInput(generatedTicket?.staff.email || recoveryEmail);
-        setPasswordInput('');
-      }, 2500);
-    } catch (err: any) {
+      setResetSuccessMessage('Password updated. Signing you in…');
+      setTimeout(() => finishRecovery(), 1200);
+    } catch {
       setRecoveryError('Communication error resetting credentials. Please try again.');
     } finally {
       setIsExecutingReset(false);
@@ -394,7 +339,7 @@ export const LoginPage: React.FC = () => {
                       onClick={() => {
                         setIsRecoveryMode(true);
                         setRecoveryError(null);
-                        setGeneratedTicket(null);
+                        setEmailSent(false);
                       }}
                       className="font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer hover:underline"
                     >
@@ -461,7 +406,7 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     onClick={() => {
                       setIsRecoveryMode(false);
-                      setGeneratedTicket(null);
+                      setEmailSent(false);
                       setRecoveryError(null);
                     }}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
@@ -499,16 +444,84 @@ export const LoginPage: React.FC = () => {
                   </div>
                 )}
 
-                {!generatedTicket ? (
-                  /* STEP 1: Ask for verified staff email */
+                {recovery ? (
+                  /* Arrived from the emailed link: choose a new password */
+                  <form onSubmit={handleCompleteReset} className="space-y-3 text-xs">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Your recovery link is verified. Choose a new password for your account.
+                    </p>
+                    <div>
+                      <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                        New Password (Min. 8 characters) *
+                      </label>
+                      <div className="relative">
+                        <input
+                          type={showNewPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="new-password"
+                          value={newPasswordInput}
+                          onChange={(e) => setNewPasswordInput(e.target.value)}
+                          placeholder="Enter new password"
+                          className="w-full pr-10 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+                        />
+                        <button
+                          type="button"
+                          aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                          onClick={() => setShowNewPassword((p) => !p)}
+                          className="absolute right-3 top-2.5 text-slate-400"
+                        >
+                          {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Confirm New Password *</label>
+                      <input
+                        type="password"
+                        required
+                        autoComplete="new-password"
+                        value={confirmPasswordInput}
+                        onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                        placeholder="Re-type new password"
+                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={isExecutingReset}
+                      className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                    >
+                      {isExecutingReset ? (
+                        <>
+                          <RefreshCw className="w-4 h-4 animate-spin" />
+                          <span>Updating Credentials...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="w-4 h-4" />
+                          <span>Set New Password</span>
+                        </>
+                      )}
+                    </button>
+                  </form>
+                ) : emailSent ? (
+                  <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl border border-emerald-200 dark:border-emerald-800 text-xs space-y-2 text-emerald-900 dark:text-emerald-200" role="status">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <span>Check your email</span>
+                    </div>
+                    <p className="leading-relaxed">
+                      If that address belongs to a JTIS account, a password-recovery link is on its way. Open it on this device to choose a new password. The link expires, so use it soon.
+                    </p>
+                  </div>
+                ) : (
                   <form onSubmit={handleRequestResetTicket} className="space-y-4">
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Enter your verified staff email address registered in the JTIS directory to automatically generate an authorized verification recovery ticket.
+                      Enter your official staff email address. We will email you a secure link to choose a new password.
                     </p>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                        Verified Staff Email Address *
+                        Official Staff Email Address *
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -519,131 +532,29 @@ export const LoginPage: React.FC = () => {
                           required
                           value={recoveryEmail}
                           onChange={(e) => setRecoveryEmail(e.target.value)}
-                          placeholder="e.g. ed@julitola.edu.ng or chairman@julitola.edu.ng"
-                          className="w-full text-xs pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 font-medium"
+                          placeholder="e.g. ed@julitola.edu.ng"
+                          className="w-full text-xs pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white"
                         />
                       </div>
                     </div>
-
                     <button
                       type="submit"
                       disabled={isRequestingTicket}
-                      className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                     >
                       {isRequestingTicket ? (
                         <>
                           <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Generating Verification Ticket...</span>
+                          <span>Sending Recovery Link...</span>
                         </>
                       ) : (
                         <>
-                          <Ticket className="w-4 h-4" />
-                          <span>Generate Recovery Ticket</span>
+                          <Mail className="w-4 h-4" />
+                          <span>Email Me a Recovery Link</span>
                         </>
                       )}
                     </button>
                   </form>
-                ) : (
-                  /* STEP 2: Token Generated & Complete Reset */
-                  <div className="space-y-4">
-                    {/* Ticket Summary Box */}
-                    <div className="p-3.5 bg-indigo-50/80 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-800 text-xs space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 text-indigo-900 dark:text-indigo-200 font-bold">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                          <span>Reset Ticket Generated</span>
-                        </div>
-                        <span className="font-mono text-[10px] text-indigo-700 dark:text-indigo-300 font-bold">
-                          {generatedTicket.ticketRef}
-                        </span>
-                      </div>
-
-                      <div className="text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5">
-                        <div>Staff: <strong>{generatedTicket.staff.name}</strong> ({generatedTicket.staff.role})</div>
-                        <div>Email: <span className="font-mono">{generatedTicket.staff.email}</span></div>
-                        <div className="flex items-center gap-1 text-slate-500 pt-1">
-                          <Clock className="w-3 h-3 text-amber-500" />
-                          <span>15-Minute Expiration Window</span>
-                        </div>
-                      </div>
-
-                      <div className="p-2 bg-white dark:bg-slate-900 rounded-lg border border-indigo-200 dark:border-indigo-800 flex items-center justify-between text-xs font-mono">
-                        <span className="text-slate-400">Token:</span>
-                        <strong className="text-indigo-700 dark:text-indigo-300 text-sm">{generatedTicket.resetToken}</strong>
-                      </div>
-                    </div>
-
-                    {/* Reset Form */}
-                    <form onSubmit={handleCompleteReset} className="space-y-3 text-xs">
-                      <div>
-                        <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                          Recovery Verification Token *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={resetTokenInput}
-                          onChange={(e) => setResetTokenInput(e.target.value)}
-                          className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs uppercase"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                          New Target Password (Min. 8 characters) *
-                        </label>
-                        <div className="relative">
-                          <input
-                            type={showNewPassword ? 'text' : 'password'}
-                            required
-                            value={newPasswordInput}
-                            onChange={(e) => setNewPasswordInput(e.target.value)}
-                            placeholder="Enter new password"
-                            className="w-full pr-10 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShowNewPassword((p) => !p)}
-                            className="absolute right-3 top-2.5 text-slate-400"
-                          >
-                            {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                          </button>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                          Confirm New Password *
-                        </label>
-                        <input
-                          type="password"
-                          required
-                          value={confirmPasswordInput}
-                          onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                          placeholder="Re-type new password"
-                          className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs"
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={isExecutingReset}
-                        className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                      >
-                        {isExecutingReset ? (
-                          <>
-                            <RefreshCw className="w-4 h-4 animate-spin" />
-                            <span>Updating Credentials...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="w-4 h-4" />
-                            <span>Complete Password Reset</span>
-                          </>
-                        )}
-                      </button>
-                    </form>
-                  </div>
                 )}
               </div>
             )}
@@ -656,7 +567,7 @@ export const LoginPage: React.FC = () => {
               <span>Julitola International Schools (JTIS) · Security Architecture</span>
             </div>
             <p className="text-[10px]">
-              SHA-256 Hashed Passwords · Tokenized Recovery Vectors · JTOS Enterprise Governance Engine
+              Supabase Auth · Server-Verified Sessions · Emailed Recovery Links · JTOS Governance Engine
             </p>
           </div>
         </div>

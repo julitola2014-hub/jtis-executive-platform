@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { Bell, Check, AlertCircle, X, Sparkles, RefreshCw, Briefcase } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
-import { appFetch, resolveApiUrl } from '../../utils/apiResolution';
+import { appFetch, openAuthenticatedEventSource } from '../../utils/apiResolution';
 
 export interface NotificationItem {
   id: string;
@@ -167,25 +167,35 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     const interval = setInterval(fetchActiveNotifications, 30000);
 
     let eventSource: EventSource | null = null;
-    try {
-      if (typeof EventSource !== 'undefined') {
-        eventSource = new EventSource(resolveApiUrl('/api/realtime/stream'));
-        eventSource.onmessage = (event) => {
-          try {
-            const parsed = JSON.parse(event.data);
-            if (parsed?.type && STREAM_REFRESH_EVENTS.has(parsed.type)) {
-              fetchActiveNotifications();
-            }
-          } catch {
-            // ignore keepalive/unparsed lines
+    let disposed = false;
+    if (typeof EventSource !== 'undefined') {
+      // EventSource cannot send headers, so the stream carries the Supabase token as ?access_token= (server allows this for the stream route only).
+      openAuthenticatedEventSource('/api/realtime/stream')
+        .then((es) => {
+          if (!es) return;
+          if (disposed) {
+            es.close();
+            return;
           }
-        };
-      }
-    } catch {
-      // non-fatal if SSE unsupported
+          eventSource = es;
+          es.onmessage = (event) => {
+            try {
+              const parsed = JSON.parse(event.data);
+              if (parsed?.type && STREAM_REFRESH_EVENTS.has(parsed.type)) {
+                fetchActiveNotifications();
+              }
+            } catch {
+              // ignore keepalive/unparsed lines
+            }
+          };
+        })
+        .catch(() => {
+          // non-fatal if SSE unsupported
+        });
     }
 
     return () => {
+      disposed = true;
       clearInterval(interval);
       if (eventSource) {
         eventSource.close();

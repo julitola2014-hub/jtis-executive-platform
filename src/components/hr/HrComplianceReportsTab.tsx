@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ShieldCheck, Download, Printer, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { buildHrHeaders, formatNaira } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrComplianceReportsTabProps {
   periodMonth: string;
@@ -17,7 +18,7 @@ export const HrComplianceReportsTab: React.FC<HrComplianceReportsTabProps> = ({
   const loadReport = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/hr/compliance-report?periodMonth=${encodeURIComponent(periodMonth)}`, {
+      const res = await appFetch(`/api/hr/compliance-report?periodMonth=${encodeURIComponent(periodMonth)}`, {
         headers: buildHrHeaders(currentUser),
       });
       const data = await res.json();

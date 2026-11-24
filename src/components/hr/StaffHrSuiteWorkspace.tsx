@@ -21,6 +21,7 @@ import { HrRecruitmentOnboardingTab } from './HrRecruitmentOnboardingTab';
 import { HrAppraisalsTab } from './HrAppraisalsTab';
 import { HrSelfServiceTab } from './HrSelfServiceTab';
 import { HrComplianceReportsTab } from './HrComplianceReportsTab';
+import { appFetch } from '../../utils/apiResolution';
 
 export type HrSuiteModuleTab =
   | 'directory'
@@ -71,7 +72,7 @@ export const StaffHrSuiteWorkspace: React.FC<StaffHrSuiteWorkspaceProps> = ({
   const fetchOverview = useCallback(async () => {
     setLoading((prev) => (overview ? prev : true));
     try {
-      const res = await fetch(`/api/hr/overview?periodMonth=${encodeURIComponent(periodMonth)}`, {
+      const res = await appFetch(`/api/hr/overview?periodMonth=${encodeURIComponent(periodMonth)}`, {
         headers: buildHrHeaders(currentUser),
       });
       const data = await res.json();

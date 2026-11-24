@@ -4,9 +4,6 @@ export interface RoleCredential {
   id: string;
   name: string;
   email: string;
-  passwordHash: string; // Cryptographically hashed SHA-256 (no cleartext passwords stored)
-  tempPasswordResetRequired?: boolean;
-  lastPasswordResetAt?: string;
   role: Role;
   department: DepartmentName;
   title: string;
@@ -30,7 +27,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-chairman',
     name: 'Mr. Ajayi J. Bamidele',
     email: 'chairman@julitola.edu.ng',
-    passwordHash: '30f046891280ccfc763f42ea158908e87f24e4a21048492d5135d5ad65dc8a3d',
     role: 'Chairman',
     department: 'Administrative & Secretarial',
     title: 'Chairman, Board of Governors',
@@ -93,7 +89,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-proprietress',
     name: 'Mrs. Grace T. Bamidele',
     email: 'proprietress@julitola.edu.ng',
-    passwordHash: '52ec12bad909b019ba73025bf4d3a86d9e18d635321b4100703387b211de13f7',
     role: 'Proprietress',
     department: 'Administrative & Secretarial',
     title: 'Proprietress & Co-Founder',
@@ -156,7 +151,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-director',
     name: 'Oluwaseun Bamidele',
     email: 'director@julitola.edu.ng',
-    passwordHash: '0f3ce7e0089c456192433848162239c5bb386bcadf3c3e2bdb53915a0e5cc6fe',
     role: 'Executive Director',
     department: 'Administrative & Secretarial',
     title: 'Executive Director',
@@ -219,7 +213,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-hos',
     name: 'ADEDAYO ADEWUNMI',
     email: 'hos@julitola.edu.ng',
-    passwordHash: '431def8a2c221075f2edefab1f491b089313f1887ccf425bbe5a096ffe2cd362',
     role: 'Head of School',
     department: 'Academic Quality & Records',
     title: 'Head of School (HOS)',
@@ -276,7 +269,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-hod-primary',
     name: 'AIYEJUGBAGBE GRACE',
     email: 'primary.hod@julitola.edu.ng',
-    passwordHash: 'faf1f41511565c8c06ffc544a442037c79ac0c2183fb5bc721fd9de7c143abdc',
     role: 'HOD',
     department: 'Primary School',
     title: 'Head Primary (HOP)',
@@ -325,7 +317,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-hod-science',
     name: 'SHEIDU OKEHI MOHAMMED',
     email: 'science.hod@julitola.edu.ng',
-    passwordHash: 'caa005a0bc1ea422553c3ac1a97329491ac04a2746412f5d5a871b3c1ff23150',
     role: 'HOD',
     department: 'Science Department',
     title: 'Head of Department, Science',
@@ -370,7 +361,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-hod-business',
     name: 'OLUMORIN FOLASHADE ESTHER',
     email: 'business.hod@julitola.edu.ng',
-    passwordHash: 'bf62f258b2f4b3a46972ec471e74f4c529a0be7a29953e3cf62efd7b2c0bb0f5',
     role: 'HOD',
     department: 'Business Studies',
     title: 'Head of Department, Business',
@@ -415,7 +405,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-hod-humanities',
     name: 'AKINOLA PECULIAR MARY',
     email: 'humanities.hod@julitola.edu.ng',
-    passwordHash: '78054a8608ef274c146d3ad701ac601678921fc9b885751d97bb69cd35b93ed0',
     role: 'HOD',
     department: 'Humanities Department',
     title: 'Head of Department, Humanities',
@@ -460,7 +449,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-fleet-data',
     name: 'DUROWAIYE SHOLA SAMUEL',
     email: 'entrepreneur.fleet@julitola.edu.ng',
-    passwordHash: '1f10a9ac97def1b4d791fb2447bbffea9295370ec8b05217015e3edecd4be43a',
     role: 'HOD',
     department: 'Entrepreneurship & Tech',
     title: 'HOD Entrepreneur, Logistics Data Officer & Clinic Supervisor (Mr. Shola Durowaiye)',
@@ -509,7 +497,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-admin',
     name: 'Ms. Damilola Sikirullahi',
     email: 'admin@julitola.edu.ng',
-    passwordHash: '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
     role: 'Admin Officer',
     department: 'Administrative & Secretarial',
     title: 'School Administrative Officer',
@@ -555,7 +542,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-fleet-coord',
     name: 'Mrs. Victoria Adeyemi',
     email: 'fleet.coord@julitola.edu.ng',
-    passwordHash: 'fe7abee0c8659626e15a830d6e58b5055c680567bf3423e83eb8dfa394a803f2',
     role: 'Fleet Coordinator',
     department: 'Transport & Fleet Logistics',
     title: 'Logistics Procurement & Fuel Coordinator',
@@ -585,7 +571,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-nurse-esther',
     name: 'James Esther Ifeoluwa',
     email: 'esther.james@julitola.edu.ng',
-    passwordHash: '0224312de157afeee556af5dd22404e943326aca7d73b662c0ccdd982580dcbd',
     role: 'Nurse',
     department: 'Operations & Student Support',
     title: 'Registered School Nurse & Health Officer (Nurse 1)',
@@ -615,7 +600,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-nurse-queen',
     name: 'Suleiman Queen Esther',
     email: 'queen.suleiman@julitola.edu.ng',
-    passwordHash: '9e82bd2ce46af5ae627fe22b37f662632d5e7c608062d41c17ba89add53a8641',
     role: 'Nurse',
     department: 'Operations & Student Support',
     title: 'Registered School Nurse & Health Officer (Nurse 2)',
@@ -645,7 +629,6 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     id: 'usr-nurse-blessing',
     name: 'Yusuf Blessing Adomu',
     email: 'blessing.yusuf@julitola.edu.ng',
-    passwordHash: 'e0d9278bb787a4c1097a30b14bd70479fc37d3818e8c0073dbc860baa08bca2b',
     role: 'Nurse',
     department: 'Operations & Student Support',
     title: 'Registered School Nurse & Health Officer (Nurse 3)',

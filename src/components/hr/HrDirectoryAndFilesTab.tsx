@@ -22,6 +22,7 @@ import {
   buildHrHeaders,
   formatNaira,
 } from './hrTypes';
+import { appFetch } from '../../utils/apiResolution';
 
 interface HrDirectoryAndFilesTabProps {
   personnel: HrPersonnelItem[];
@@ -139,7 +140,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
     if (!editingStaff || !dossierForm) return;
     setIsSavingDossier(true);
     try {
-      const res = await fetch(`/api/hr/personnel/${encodeURIComponent(editingStaff.staffId)}`, {
+      const res = await appFetch(`/api/hr/personnel/${encodeURIComponent(editingStaff.staffId)}`, {
         method: 'PUT',
         headers: buildHrHeaders(currentUser),
         body: JSON.stringify({
@@ -166,7 +167,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
   const handleSyncRoster = async () => {
     setIsSyncing(true);
     try {
-      const res = await fetch('/api/hr/staff/sync-registry', {
+      const res = await appFetch('/api/hr/staff/sync-registry', {
         method: 'POST',
         headers: buildHrHeaders(currentUser),
       });
