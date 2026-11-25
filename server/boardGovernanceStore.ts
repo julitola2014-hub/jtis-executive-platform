@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
-import { BoardMeeting, BoardAttendanceStatus } from '../src/types/boardGovernance';
+import { BoardMeeting, BoardAttendanceStatus } from '../shared/boardGovernance';
 import { INITIAL_BOARD_MEETINGS } from '../src/data/mockBoardMeetings';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -48,8 +48,8 @@ export function writeBoardMeetings(meetings: BoardMeeting[]): void {
 // ---------------------------------------------------------------------------------------------
 // Governance policy (enforced server-side; the client cannot override it)
 // ---------------------------------------------------------------------------------------------
-/** Who may ratify minutes. ASSUMPTION: the Chairman only. Confirm with the Board and edit this list if policy differs. */
-export const BOARD_RATIFIER_ROLES = ['Chairman'] as const;
+/** Who may ratify minutes (Board decision, Phase 2): the Chairman and the Executive Director. Quorum is still required. */
+export const BOARD_RATIFIER_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)'] as const;
 /** Who may read or work with board dockets (they are marked "Strictly Confidential - Board Only"). */
 export const BOARD_ACCESS_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)', 'Proprietress', 'Head of School'] as const;
 

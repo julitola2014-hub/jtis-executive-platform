@@ -40,7 +40,7 @@ import {
   BoardResolution,
   BoardActionItem,
   OFFICIAL_BOARD_MEMBERS,
-} from '../../types/boardGovernance';
+} from '../../../shared/boardGovernance';
 import { INITIAL_BOARD_MEETINGS } from '../../data/mockBoardMeetings';
 import { appFetch } from '../../utils/apiResolution';
 

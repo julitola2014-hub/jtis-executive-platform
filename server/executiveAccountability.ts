@@ -13,7 +13,7 @@ import {
   ReviewCadence,
   ACCOUNTABLE_OPERATIONAL_METRICS_CATALOG,
   getActiveWATDate,
-} from './kpiSchema';
+} from '../shared/kpiSchema';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

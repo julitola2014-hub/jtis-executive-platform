@@ -78,7 +78,7 @@ export const EXECUTIVE_RECIPIENTS: ExecutiveRecipient[] = [
   },
   {
     name: 'Oluwaseun Bamidele (Executive Director)',
-    email: process.env.DIRECTOR_ALERT_EMAIL || 'director@julitola.edu.ng',
+    email: process.env.DIRECTOR_ALERT_EMAIL || 'julitola2014@gmail.com',
     role: 'Executive Director',
   },
 ];

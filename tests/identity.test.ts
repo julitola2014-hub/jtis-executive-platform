@@ -20,6 +20,8 @@ const JWT = (n: string) => `aaa.${n}.zzz`;
 const TOKENS: Record<string, any> = {
   [JWT('teacher')]: { id: 'uid-teacher', email: 'random.teacher@example.com', emailConfirmed: true, appMetadata: {} },
   [JWT('chair')]: { id: 'uid-chair', email: 'chairman@julitola.edu.ng', emailConfirmed: true, appMetadata: {} },
+  [JWT('ed')]: { id: 'uid-ed', email: 'julitola2014@gmail.com', emailConfirmed: true, appMetadata: { role: 'Executive Director' } },
+  [JWT('ed-nometa')]: { id: 'uid-ed2', email: 'JULITOLA2014@gmail.com', emailConfirmed: true, appMetadata: {} },
   [JWT('unconfirmed-chair')]: { id: 'uid-fake', email: 'chairman@julitola.edu.ng', emailConfirmed: false, appMetadata: {} },
   [JWT('metarole')]: { id: 'uid-meta', email: 'someone@example.com', emailConfirmed: true, appMetadata: { role: 'Admin Officer' } },
 };
@@ -88,6 +90,15 @@ test('directory role is applied only for a verified, CONFIRMED email', async () 
   assert.equal(ok.overseer, true);
   const fake: any = await (await call('/api/whoami', bearer(JWT('unconfirmed-chair')))).json();
   assert.equal(fake.role, DEFAULT_VERIFIED_ROLE, 'an unconfirmed address must not inherit the Chairman role');
+});
+
+test('the Executive Director account resolves to the directory entry (usr-director) with or without app_metadata', () => {
+  for (const t of ['ed', 'ed-nometa']) {
+    const id = resolveIdentityFromTokenUser(TOKENS[JWT(t)]);
+    assert.equal(id.role, 'Executive Director');
+    assert.equal(id.userId, 'usr-director');
+    assert.equal(id.email, 'julitola2014@gmail.com');
+  }
 });
 
 test('app_metadata.role is trusted (only the service role can write it)', async () => {

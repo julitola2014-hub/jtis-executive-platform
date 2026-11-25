@@ -150,7 +150,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
   {
     id: 'usr-director',
     name: 'Oluwaseun Bamidele',
-    email: 'director@julitola.edu.ng',
+    email: 'julitola2014@gmail.com',
     role: 'Executive Director',
     department: 'Administrative & Secretarial',
     title: 'Executive Director',

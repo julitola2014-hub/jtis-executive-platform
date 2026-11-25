@@ -12,6 +12,7 @@ const store = await import('../server/boardGovernanceStore');
 const { createBoardMeeting, updateBoardMeeting, updateMemberAttendance, ratifyBoardMeeting, evaluateQuorum, BoardGovernanceError } = store;
 
 const chair = { name: 'Mr. Ajayi J. Bamidele', role: 'Chairman' };
+const ed = { name: 'Executive Director', role: 'Executive Director' };
 const att = (id: string, status: string, voting = true) => ({ memberId: id, memberName: id, title: 't', isVotingMember: voting, status: status as any });
 
 function meetingWithPresent(n: number, extra: Record<string, any> = {}) {
@@ -47,9 +48,9 @@ test('ratification is refused without quorum, and nothing is written', () => {
   assert.notEqual(fresh.status, 'Minutes Ratified');
 });
 
-test('ratification is refused for any role except the Chairman', () => {
+test('ratification is refused for every role except the Chairman and the Executive Director', () => {
   const m = meetingWithPresent(5);
-  for (const role of ['Teacher', 'Staff', 'Executive Director', 'Admin Officer', 'Head of School', '']) {
+  for (const role of ['Teacher', 'Staff', 'Proprietress', 'Admin Officer', 'Head of School', '']) {
     assert.equal(code(() => ratifyBoardMeeting(m.id, { name: 'x', role })), 'ROLE_NOT_AUTHORIZED', role || '(empty)');
   }
 });
@@ -62,6 +63,13 @@ test('with quorum and the Chairman: sealed, with a GOV-CERT reference; ratifiedB
   assert.match(r.ratification.certificateRef!, /^GOV-CERT-\d{4}-\d{4}$/);
   assert.match(r.ratification.digitalSealHash!, /^SEAL-SHA256-[0-9a-f]{32}$/);
   assert.equal(r.ratification.ratifiedBy, 'Mr. Ajayi J. Bamidele (Chairman)');
+});
+
+test('the Executive Director can ratify too, but still needs quorum', () => {
+  assert.equal(code(() => ratifyBoardMeeting(meetingWithPresent(2).id, ed)), 'QUORUM_NOT_MET');
+  const r = ratifyBoardMeeting(meetingWithPresent(4).id, { name: 'Oluwaseun Bamidele', role: 'Executive Director' });
+  assert.equal(r.status, 'Minutes Ratified');
+  assert.equal(r.ratification.ratifiedBy, 'Oluwaseun Bamidele (Executive Director)');
 });
 
 test('cannot ratify twice, and an unknown meeting is NOT_FOUND', () => {

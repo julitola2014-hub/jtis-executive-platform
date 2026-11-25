@@ -1,4 +1,4 @@
-import { BoardMeeting, OFFICIAL_BOARD_MEMBERS } from '../types/boardGovernance';
+import { BoardMeeting, OFFICIAL_BOARD_MEMBERS } from '../../shared/boardGovernance';
 
 export const INITIAL_BOARD_MEETINGS: BoardMeeting[] = [
   {

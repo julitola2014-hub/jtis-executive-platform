@@ -25,6 +25,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src/**/*", "server/**/*", "server.ts", "vite.config.ts", "scripts/**/*", "tests/**/*"],
+  "include": ["src/**/*", "server/**/*", "server.ts", "shared/**/*", "vite.config.ts", "scripts/**/*", "tests/**/*"],
   "exclude": ["node_modules", "dist", "public"]
 }

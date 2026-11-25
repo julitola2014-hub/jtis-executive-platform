@@ -123,7 +123,7 @@ export type AccountableMetric = z.infer<typeof AccountableMetricSchema>;
 /**
  * Mongoose Schema Definition Descriptor for MongoDB / Mongoose ODM environments
  */
-export const AccountableMetricMongooseSchemaDefinition = {
+export const AccountableMetricRecordDefinition = {
   metricKey: { type: String, required: true, index: true },
   metricLabel: { type: String, required: true },
   currentValue: { type: Number, required: true },

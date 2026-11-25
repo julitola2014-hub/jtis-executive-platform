@@ -86,7 +86,7 @@ export const MOCK_USERS: UserProfile[] = [
   {
     id: 'usr-director',
     name: 'Oluwaseun Bamidele',
-    email: 'director@julitola.edu.ng',
+    email: 'julitola2014@gmail.com',
     role: 'Executive Director',
     department: 'Administrative & Secretarial',
     title: 'Executive Director',
@@ -370,7 +370,7 @@ export const DEPARTMENTS: {
   {
     name: 'Operations & Student Support',
     hod: 'Position Vacant (Overseen by Director & Admin)',
-    hodEmail: 'director@julitola.edu.ng',
+    hodEmail: 'julitola2014@gmail.com',
     staffCount: 2,
     studentCount: 301,
     pendingIssuesCount: 1,

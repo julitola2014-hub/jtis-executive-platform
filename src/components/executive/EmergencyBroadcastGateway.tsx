@@ -169,7 +169,7 @@ export const EmergencyBroadcastGateway: React.FC<{
     // If active logged-in user is Executive Director, take direct session context
     const isEdSession =
       currentUser?.role === 'Executive Director' ||
-      currentUser?.email?.toLowerCase() === 'director@julitola.edu.ng';
+      currentUser?.email?.toLowerCase() === 'julitola2014@gmail.com';
 
     const realName = isEdSession && currentUser?.name ? currentUser.name : 'Oluwaseun Bamidele';
     const realRole = isEdSession && currentUser?.role ? currentUser.role : 'Executive Director';
@@ -180,7 +180,7 @@ export const EmergencyBroadcastGateway: React.FC<{
     return {
       name: realName,
       role: realRole,
-      email: isEdSession && currentUser?.email ? currentUser.email : 'director@julitola.edu.ng',
+      email: isEdSession && currentUser?.email ? currentUser.email : 'julitola2014@gmail.com',
       phoneNumber: phoneIsPlaceholder ? 'Direct Mobile Endpoint Registered' : rawPhone,
       hasRealPhone: !phoneIsPlaceholder,
       carrier: serverEd?.carrier || 'MTN-NIGERIA-CORP',

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useSchool } from '../../context/SchoolContext';
 import { StaffClassification, TeacherAppointment, DepartmentName, StaffMember } from '../../types';
-import { mapStaffProfileToKpiTrackingMetrics, StaffKpiTrackingMetrics } from '../../types/kpiSchema';
+import { mapStaffProfileToKpiTrackingMetrics, StaffKpiTrackingMetrics } from '../../../shared/kpiSchema';
 import {
   UserPlus,
   ShieldCheck,

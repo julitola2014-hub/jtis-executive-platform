@@ -92,7 +92,7 @@ export async function dispatchFormSubmissionAlert(payload: {
   const recipients = [
     process.env.CHAIRMAN_ALERT_EMAIL || 'chairman@julitola.edu.ng',
     'engrbamz@gmail.com',
-    process.env.DIRECTOR_ALERT_EMAIL || 'director@julitola.edu.ng',
+    process.env.DIRECTOR_ALERT_EMAIL || 'julitola2014@gmail.com',
     'julitola2014@gmail.com',
   ];
 

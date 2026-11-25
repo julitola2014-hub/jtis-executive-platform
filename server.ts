@@ -197,7 +197,7 @@ import {
   calculateMasterPerformanceIndex,
   mapStaffProfileToKpiTrackingMetrics,
   StaffProfileKpiSchema,
-} from './server/kpiSchema';
+} from './shared/kpiSchema';
 import {
   readAuditLedger,
   sealValidatedLogSubmission,

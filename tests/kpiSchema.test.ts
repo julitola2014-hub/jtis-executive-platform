@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   calculateMasterPerformanceIndex,
   validateAndScoreAdministrativeLog,
-} from '../server/kpiSchema';
+} from '../shared/kpiSchema';
 
 // Master Performance Index = 40% daily KPI + 40% observation rubrics (5-pt scores are normalized to 100) + 20% compliance timeline.
 test('MPI: perfect inputs score 100 / Exemplary, with the 40/40/20 split', () => {
