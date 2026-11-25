@@ -400,7 +400,7 @@ export const MasterPurgeDashboard: React.FC = () => {
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
           This administrative control plane provides irreversible database reset capabilities. Access is strictly restricted to the <strong>Chairman (Mr. Ajayi J. Bamidele)</strong> and <strong>Executive Director (Oluwaseun Bamidele)</strong> per institutional governance charter.
         </p>
-        <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-slate-500 font-mono text-center">
+        <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-slate-500 text-center">
           Active Session: {currentUser.name} · Role: {currentUser.role}
         </div>
       </div>
@@ -457,7 +457,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                 <Lock className="w-3.5 h-3.5" />
                 Authorized Overseer:
               </span>
-              <span className="bg-slate-800/80 px-2.5 py-1 rounded border border-slate-700 font-mono text-[11px] text-white">
+              <span className="bg-slate-800/80 px-2.5 py-1 rounded border border-slate-700 text-[11px] text-white">
                 {currentUser.name} ({currentUser.role})
               </span>
             </div>
@@ -593,7 +593,7 @@ export const MasterPurgeDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsDocumentUploadModalOpen(true)}
-                className="px-3 py-2 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3 py-2 bg-white hover:bg-jtis-50 text-jtis-700 border border-jtis-200 font-bold text-[11px] rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <UploadCloud className="w-3.5 h-3.5" />
                 <span>Upload Head/HOD Reports</span>
@@ -647,7 +647,7 @@ export const MasterPurgeDashboard: React.FC = () => {
         <div className="p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <MessageSquarePlus className="w-5 h-5 text-indigo-600" />
+              <MessageSquarePlus className="w-5 h-5 text-jtis-600" />
               Head of School & HOD Report Follow-Up Desk
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -721,14 +721,14 @@ export const MasterPurgeDashboard: React.FC = () => {
                                 ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                                 : task.followUpStatus === 'ESCALATED'
                                 ? 'bg-rose-100 text-rose-800 border-rose-300'
-                                : 'bg-indigo-100 text-indigo-800 border-indigo-300'
+                                : 'bg-jtis-100 text-jtis-800 border-jtis-300'
                             }`}
                           >
                             Follow-Up: {task.followUpStatus}
                           </span>
                         )}
                         {task.fileName && (
-                          <span className="text-[11px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                          <span className="text-[11px] font-mono text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200">
                             {task.fileName}
                           </span>
                         )}
@@ -774,7 +774,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                             <span className="font-bold text-slate-900">
                               {entry.actorName} ({entry.actorRole})
                             </span>
-                            <span className="text-[10px] font-mono text-slate-500">
+                            <span className="text-[10px] text-slate-500">
                               {entry.status} · {entry.watTimestamp}
                             </span>
                           </div>
@@ -793,7 +793,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                         setNoteDrafts((prev) => ({ ...prev, [task.id]: e.target.value }))
                       }
                       placeholder="Log executive follow-up directive (e.g., Bus axle repair confirmed, court order update)..."
-                      className="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-jtis-500"
                     />
                     <select
                       value={statusVal}
@@ -803,7 +803,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                           [task.id]: e.target.value as 'IN_PROGRESS' | 'ESCALATED' | 'RESOLVED',
                         }))
                       }
-                      className="px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-jtis-500"
                     >
                       <option value="IN_PROGRESS">In Progress</option>
                       <option value="ESCALATED">Escalate</option>
@@ -813,7 +813,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                       type="button"
                       onClick={() => handleSubmitFollowUp(task.id)}
                       disabled={isSaving}
-                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2 bg-jtis-600 hover:bg-jtis-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>{isSaving ? 'Saving...' : 'Save Follow-Up'}</span>
@@ -856,7 +856,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px] text-emerald-300">
                   <span className="font-semibold text-white">Records Permanently Eradicated:</span>
-                  <span className="px-2 py-0.5 bg-emerald-900 rounded font-mono font-bold text-white">
+                  <span className="px-2 py-0.5 bg-emerald-900 rounded font-bold text-white">
                     {emptyDatabaseNotice.recordsPurged} entries
                   </span>
                 </div>
@@ -886,7 +886,7 @@ export const MasterPurgeDashboard: React.FC = () => {
               Two-step cryptographic verification enforced on every departmental clearing action to prevent accidental data loss
             </p>
           </div>
-          <span className="px-3 py-1 text-xs font-mono font-bold bg-rose-50 text-rose-700 rounded-lg border border-rose-200">
+          <span className="px-3 py-1 text-xs font-bold bg-rose-50 text-rose-700 rounded-lg border border-rose-200">
             Strict 2-Click Authorization
           </span>
         </div>
@@ -941,7 +941,7 @@ export const MasterPurgeDashboard: React.FC = () => {
 
                     <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
                       <span className="font-semibold text-slate-700">Scope:</span>
-                      <span className="font-mono text-slate-600">{dept.scope}</span>
+                      <span className="text-slate-600">{dept.scope}</span>
                     </div>
                   </div>
 
@@ -1003,7 +1003,7 @@ export const MasterPurgeDashboard: React.FC = () => {
                           Are you absolutely sure you want to permanently delete Julitola's current records? This cannot be undone.
                         </p>
                         <p className="text-[11px] text-rose-800 mt-0.5">
-                          Target Endpoint: <code className="bg-rose-200/80 px-1 py-0.5 rounded font-mono text-[10px]">DELETE /api/executive/delete/{dept.departmentKey}</code>
+                          Target Endpoint: <code className="bg-rose-200/80 px-1 py-0.5 rounded text-[10px]">DELETE /api/executive/delete/{dept.departmentKey}</code>
                         </p>
                       </div>
                     </div>

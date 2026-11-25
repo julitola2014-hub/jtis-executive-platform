@@ -3,9 +3,9 @@
 
 /* ==========================================================================
    JTOS DESIGN SYSTEM  ·  "Crest & Campus"
-   Palette is lifted from the school crest: leaf-green shield, laurel gold →
-   ember gradient, plum crown. Every screen in the app already uses Tailwind
-   colour utilities, so remapping the tokens below re-skins the whole platform.
+   Palette is lifted from the school crest: institutional dark green and laurel gold.
+   Every screen uses Tailwind colour utilities, so the tokens below re-skin the platform.
+   Type: Fraunces (display) + Plus Jakarta Sans (body). Monospace is reserved for figures, dates and reference codes.
    ========================================================================== */
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -25,18 +25,41 @@
   --color-slate-900: #14211a;
   --color-slate-950: #0a140e;
 
-  /* Primary action colour: crown plum-violet (was indigo) */
-  --color-indigo-50: #f7f0ff;
-  --color-indigo-100: #eedcff;
-  --color-indigo-200: #ddbcff;
-  --color-indigo-300: #c78dfb;
-  --color-indigo-400: #ab5ff0;
-  --color-indigo-500: #9340e0;
-  --color-indigo-600: #7c2fc4;
-  --color-indigo-700: #6625a3;
-  --color-indigo-800: #521f82;
-  --color-indigo-900: #3f1a63;
-  --color-indigo-950: #260e40;
+  /* ---- JTIS institutional palette -----------------------------------------------------------
+     jtis  = institutional dark green. 800 and 900 are the brand greens (#064e3b, #0a3a26).
+             Steps 500 and up keep at least the contrast of the indigo steps they replaced
+             (500 = 4.8:1, 600 = 6.6:1, 700 = 8.8:1 on white), so existing text/background pairs stay legible.
+     gold  = warm laurel gold for accents and secondary badges. 600+ is dark enough for text on white
+             (600 = 5.0:1, 700 = 7.2:1); use 300-400 as fills with jtis-900 text (7.6:1 on gold-300).
+     The default violet-family palettes are switched off, so nobody can reintroduce them by accident. */
+  --color-indigo-*: initial;
+  --color-purple-*: initial;
+  --color-violet-*: initial;
+  --color-fuchsia-*: initial;
+
+  --color-jtis-50: #f1f8f4;
+  --color-jtis-100: #dff0e6;
+  --color-jtis-200: #bfe0cd;
+  --color-jtis-300: #92c8aa;
+  --color-jtis-400: #5da983;
+  --color-jtis-500: #2b8162;
+  --color-jtis-600: #19694d;
+  --color-jtis-700: #0c553d;
+  --color-jtis-800: #064e3b;
+  --color-jtis-900: #0a3a26;
+  --color-jtis-950: #05261a;
+
+  --color-gold-50: #fdf8e9;
+  --color-gold-100: #faeec6;
+  --color-gold-200: #f5dc90;
+  --color-gold-300: #edc352;
+  --color-gold-400: #dca528;
+  --color-gold-500: #b58214;
+  --color-gold-600: #966608;
+  --color-gold-700: #794e05;
+  --color-gold-800: #664005;
+  --color-gold-900: #563407;
+  --color-gold-950: #321d05;
 
   /* Success / "all clear": slightly cooler than the brand green so they never blur together */
   --color-emerald-50: #ecfdf6;
@@ -78,7 +101,7 @@
   --color-lime-crest: #8cc63f;
   --color-gold-crest: #f7b32b;
   --color-ember-crest: #ee6a2b;
-  --color-crown: #9b3d9a;
+  --color-crown: #966608;
   --color-forest: #0a3a26;
   --color-forest-deep: #062a1b;
 
@@ -120,11 +143,6 @@
     font-family: var(--font-sans);
     color: var(--color-slate-900);
     background-color: #f3f7f1;
-    background-image:
-      radial-gradient(1000px 520px at 108% -10%, rgb(140 198 63 / 0.16), transparent 62%),
-      radial-gradient(820px 460px at -8% 6%, rgb(247 179 43 / 0.11), transparent 60%),
-      radial-gradient(900px 560px at 62% 118%, rgb(155 61 154 / 0.07), transparent 62%);
-    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -153,7 +171,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-indigo-500);
+    outline: 2px solid var(--color-jtis-500);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -168,21 +186,22 @@
   *::-webkit-scrollbar-thumb:hover { background: var(--color-slate-400); background-clip: content-box; border: 2px solid transparent; }
 
   table { font-variant-numeric: tabular-nums; }
+
+  /* Monospace is for figures, dates and reference codes only. Keep columns of digits aligned. */
+  .font-mono, code, kbd, samp { font-variant-numeric: tabular-nums; }
+  code, kbd, samp { font-family: var(--font-mono); }
 }
 
 @layer components {
-  /* Glass surface used by the header and floating panels */
+  /* Header and floating panels: a solid, opaque surface (no blur, no glass) */
   .jt-glass {
-    background: rgb(255 255 255 / 0.78);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    backdrop-filter: saturate(1.6) blur(14px);
+    background: rgb(255 255 255 / 0.97);
+    border-bottom: 1px solid var(--color-slate-200);
   }
   /* The crest's laurel gradient, reusable as a hairline or accent */
-  .jt-crest-line { background: linear-gradient(90deg, #1a8438, #8cc63f 28%, #f7b32b 55%, #ee6a2b 78%, #9b3d9a); }
-  .jt-text-crest {
-    background: linear-gradient(100deg, #f7d46b, #f7b32b 45%, #ee8a2b);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .jt-crest-line { background: linear-gradient(90deg, #1a8438, #8cc63f 28%, #f7b32b 55%, #ee6a2b 78%, #966608); }
+  /* Gold emphasis for text on dark green: a solid colour (no gradient text) */
+  .jt-text-crest { color: var(--color-gold-300); }
   /* Route change: content eases in once per navigation */
   .jt-page { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
   /* Light sweep across hero banners */
@@ -534,15 +553,15 @@
     height: 100% !important;
   }
 
-  .bg-purple-500,
-  .bg-purple-600 {
-    background-color: #7c3aed !important;
+  .bg-gold-500,
+  .bg-gold-600 {
+    background-color: #966608 !important;
     height: 100% !important;
   }
 
-  .bg-indigo-500,
-  .bg-indigo-600 {
-    background-color: #4f46e5 !important;
+  .bg-jtis-500,
+  .bg-jtis-600 {
+    background-color: #19694d !important;
     height: 100% !important;
   }
 
@@ -657,9 +676,9 @@
     border-color: #bfdbfe !important;
   }
 
-  .bg-purple-50,
-  .bg-purple-50\/60,
-  .bg-purple-50\/40 {
+  .bg-gold-50,
+  .bg-gold-50\/60,
+  .bg-gold-50\/40 {
     background-color: #faf5ff !important;
     border-color: #e9d5ff !important;
   }

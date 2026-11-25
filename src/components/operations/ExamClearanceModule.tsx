@@ -263,10 +263,10 @@ export const ExamClearanceModule: React.FC = () => {
           {!isAuthorizedGatekeeper && (
             <button
               onClick={() => switchUser('usr-admin')}
-              className="px-3 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3 py-2 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
               title="Switch session to Ms. Damilola Sikirullahi (Admin Officer)"
             >
-              <UserCheck className="w-3.5 h-3.5 text-indigo-600" />
+              <UserCheck className="w-3.5 h-3.5 text-jtis-600" />
               <span>Switch to Ms. Damilola (Admin)</span>
             </button>
           )}
@@ -610,7 +610,7 @@ export const ExamClearanceModule: React.FC = () => {
                       </td>
 
                       {/* Tuition Balance */}
-                      <td className="py-3 px-4 whitespace-nowrap font-mono tabular-nums">
+                      <td className="py-3 px-4 whitespace-nowrap tabular-nums">
                         {balance > 0 ? (
                           <span className="font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                             ₦{balance.toLocaleString()}
@@ -654,7 +654,7 @@ export const ExamClearanceModule: React.FC = () => {
                             : 'Partial payment recorded.'
                         )}
                         {student.lastReceiptNo && (
-                          <div className="text-[10px] text-slate-400 font-mono">
+                          <div className="text-[10px] text-slate-400 ">
                             Ref: {student.lastReceiptNo}
                           </div>
                         )}
@@ -746,7 +746,7 @@ export const ExamClearanceModule: React.FC = () => {
                   <div className="font-bold text-slate-900 text-sm">
                     {paymentModalStudent.fullName}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-mono">
+                  <div className="text-[11px] text-slate-500 ">
                     ID: {paymentModalStudent.admissionNo} · Class: {paymentModalStudent.className}
                   </div>
                 </div>
@@ -805,7 +805,7 @@ export const ExamClearanceModule: React.FC = () => {
                     value={receiptNumber}
                     onChange={(e) => setReceiptNumber(e.target.value)}
                     placeholder="e.g. RCP-2026-0881"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-slate-900 outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-slate-900 outline-none"
                   />
                 </div>
               </div>

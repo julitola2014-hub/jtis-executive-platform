@@ -424,10 +424,10 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
 
                       <td className="py-2.5 px-3">
                         <div className="font-semibold text-slate-800 flex items-center gap-1">
-                          <Award className="w-3 h-3 text-indigo-600 shrink-0" />
+                          <Award className="w-3 h-3 text-jtis-600 shrink-0" />
                           <span>{d.highestQualification || st.qualificationLevel || 'B.Sc / B.Ed'}</span>
                         </div>
-                        <div className="text-[10.5px] text-slate-500 font-mono mt-0.5">
+                        <div className="text-[10.5px] text-slate-500 mt-0.5">
                           TRCN: {d.trcnNumber || 'Not Recorded'} · {d.employmentContract.contractType.replace('_', ' ')}
                         </div>
                         <div className="text-[10px] text-slate-400">
@@ -448,7 +448,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                               : `${formatNaira(d.payConfig.baseMonthlySalary)}/mo`}
                           </div>
                         ) : (
-                          <div className="text-[10px] text-slate-400 font-mono">Restricted</div>
+                          <div className="text-[10px] text-slate-400 ">Restricted</div>
                         )}
                       </td>
 
@@ -669,7 +669,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
             <div className="px-5 py-4 border-b border-slate-200 bg-slate-900 text-white flex items-center justify-between shrink-0">
               <div>
                 <h4 className="text-sm font-bold">{editingStaff.fullName} — Digital Personnel File</h4>
-                <p className="text-[11px] text-slate-300 font-mono">
+                <p className="text-[11px] text-slate-300 ">
                   {editingStaff.staffId} · {editingStaff.department} · {editingStaff.position}
                 </p>
               </div>
@@ -714,7 +714,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                         onChange={(e) =>
                           setDossierForm({ ...dossierForm, trcnNumber: e.target.value })
                         }
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md "
                       />
                     </div>
                   </div>
@@ -847,7 +847,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                               },
                             })
                           }
-                          className="w-2/3 px-2 py-1.5 border border-slate-300 rounded-md font-mono"
+                          className="w-2/3 px-2 py-1.5 border border-slate-300 rounded-md "
                         />
                         <input
                           type="number"
@@ -894,7 +894,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                           placeholder="Phone"
                           value={contactPhone}
                           onChange={(e) => setContactPhone(e.target.value)}
-                          className="w-1/2 px-2 py-1.5 border border-slate-300 rounded-md font-mono"
+                          className="w-1/2 px-2 py-1.5 border border-slate-300 rounded-md "
                         />
                         <input
                           type="email"
@@ -957,7 +957,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                             emergencyContact: { ...dossierForm.emergencyContact, phone: e.target.value },
                           })
                         }
-                        className="w-full px-2 py-1.5 border border-slate-300 rounded-md font-mono"
+                        className="w-full px-2 py-1.5 border border-slate-300 rounded-md "
                       />
                     </div>
                   </div>
@@ -1096,7 +1096,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                               payConfig: { ...dossierForm.payConfig, accountNumber: e.target.value },
                             })
                           }
-                          className="w-1/2 px-2 py-1.5 border border-slate-300 rounded-md font-mono"
+                          className="w-1/2 px-2 py-1.5 border border-slate-300 rounded-md "
                         />
                       </div>
                     </div>
@@ -1113,7 +1113,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                             payConfig: { ...dossierForm.payConfig, taxId: e.target.value },
                           })
                         }
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md "
                       />
                     </div>
                     <div>
@@ -1129,7 +1129,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                             payConfig: { ...dossierForm.payConfig, pensionPin: e.target.value },
                           })
                         }
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md "
                       />
                     </div>
                   </div>
@@ -1180,7 +1180,7 @@ export const HrDirectoryAndFilesTab: React.FC<HrDirectoryAndFilesTabProps> = ({
                             },
                           })
                         }
-                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                        className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md "
                       />
                     </div>
                     <div>

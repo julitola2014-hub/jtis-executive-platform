@@ -57,7 +57,7 @@ export const StaffPayslipModal: React.FC<StaffPayslipModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print Payslip</span>
@@ -81,7 +81,7 @@ export const StaffPayslipModal: React.FC<StaffPayslipModalProps> = ({
             <p className="text-[11px] uppercase tracking-widest text-slate-500 font-semibold mt-0.5">
               Confidential Employee Remuneration Advice & Salary Voucher
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5 font-mono">
+            <p className="text-[10px] text-slate-400 mt-0.5 ">
               Pay Period: 01/10/2026 - 31/10/2026 · {academicSession}
             </p>
           </div>

@@ -407,13 +407,13 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
     value: number
   ) => {
     return (
-      <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-purple-300 transition-all space-y-2">
+      <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-gold-300 transition-all space-y-2">
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="text-xs font-bold text-slate-900">{label}</div>
             <div className="text-[11px] text-slate-500 leading-tight mt-0.5">{sublabel}</div>
           </div>
-          <span className="font-mono text-xs font-extrabold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200 shrink-0">
+          <span className="text-xs font-extrabold text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200 shrink-0">
             {value} / 5 Stars
           </span>
         </div>
@@ -467,7 +467,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gold-100 text-gold-800 border border-gold-200">
                 Double-Loop Teacher Appraisal System
               </span>
               <span className="text-xs text-slate-400">·</span>
@@ -475,14 +475,14 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
                 Termly Diagnostic & Re-observation Pipeline
               </span>
               {!isExecutive && (
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1">
-                  <Shield className="w-3 h-3 text-indigo-600" />
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-jtis-50 text-jtis-700 border border-jtis-200 flex items-center gap-1">
+                  <Shield className="w-3 h-3 text-jtis-600" />
                   <span>HOD Scope: {userDept}</span>
                 </span>
               )}
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-              <ClipboardCheck className="w-6 h-6 text-purple-700" />
+              <ClipboardCheck className="w-6 h-6 text-gold-700" />
               <span>Multi-Phase Classroom Observation & 4-Vector Matrix</span>
             </h1>
             <p className="text-xs text-slate-500 mt-1 max-w-3xl leading-relaxed">
@@ -493,7 +493,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
           <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center gap-4 shrink-0">
             <div>
               <div className="text-[10px] uppercase font-bold text-slate-400">Composite Matrix Score</div>
-              <div className="text-2xl font-extrabold font-mono text-purple-800 tabular-nums">
+              <div className="text-2xl font-extrabold font-mono text-gold-800 tabular-nums">
                 {currentCompositeScore} <span className="text-xs text-slate-400 font-sans">/ 5.00</span>
               </div>
             </div>
@@ -518,13 +518,13 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
               onClick={() => setActivePhase('Phase 1: Initial Observation')}
               className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                 activePhase === 'Phase 1: Initial Observation'
-                  ? 'bg-purple-50/70 border-purple-500 ring-2 ring-purple-200'
+                  ? 'bg-gold-50/70 border-gold-500 ring-2 ring-gold-200'
                   : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-purple-900">1. Phase 1: Initial Observation</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-200/80 text-purple-900 font-bold font-mono">
+                <span className="text-xs font-bold text-gold-900">1. Phase 1: Initial Observation</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-gold-200/80 text-gold-900 font-bold ">
                   Diagnostic
                 </span>
               </div>
@@ -544,7 +544,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-amber-900">2. Feedback & Coaching Window</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-bold font-mono">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-bold ">
                   14-Day Interv.
                 </span>
               </div>
@@ -564,7 +564,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-emerald-900">3. Phase 2: Tail-End Re-observation</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-900 font-bold font-mono">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-900 font-bold ">
                   Growth Delta
                 </span>
               </div>
@@ -605,7 +605,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
           <div className="space-y-1.5">
             <h4 className="text-sm font-bold text-rose-900 flex items-center gap-2">
               <span>Contextual Hard Compliance Lock Triggered</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-mono font-bold">
+              <span className="text-[10px] px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-bold">
                 AUTH RESTRICTED
               </span>
             </h4>
@@ -631,7 +631,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-purple-700" />
+            <Layers className="w-4 h-4 text-gold-700" />
             <span>Teacher Selection & Multi-Department Appointment Matrix</span>
           </h3>
 
@@ -644,7 +644,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
               <select
                 value={selectedTeacherId}
                 onChange={(e) => setSelectedTeacherId(e.target.value)}
-                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-gold-600"
               >
                 {eligibleTeachers.map((t) => {
                   const norm = userDept.toLowerCase().trim();
@@ -670,7 +670,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
               <select
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value)}
-                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-gold-600"
               >
                 {teacherAppointments.map((appt, idx) => (
                   <option key={idx} value={appt.subject}>
@@ -686,19 +686,19 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-3">
                 <span className="font-bold text-slate-700">Active Appointment Scope:</span>
-                <span className="px-2 py-0.5 rounded font-mono font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                <span className="px-2 py-0.5 rounded font-bold bg-gold-100 text-gold-800 border border-gold-200">
                   {activeAppointment.subject}
                 </span>
                 <span className="px-2 py-0.5 rounded font-medium bg-slate-200 text-slate-800">
                   {activeAppointment.section} Section
                 </span>
-                <span className="px-2 py-0.5 rounded font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="px-2 py-0.5 rounded font-medium bg-jtis-50 text-jtis-700 border border-jtis-200">
                   Gov. Dept: {activeAppointment.governingDepartment}
                 </span>
               </div>
 
               {selectedTeacher?.appointments && selectedTeacher.appointments.length > 1 && (
-                <span className="text-[11px] text-purple-700 font-semibold bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200">
+                <span className="text-[11px] text-gold-700 font-semibold bg-gold-50 px-2.5 py-1 rounded-full border border-gold-200">
                   Multi-Faculty Tutor: Spans {selectedTeacher.appointments.length} Departments
                 </span>
               )}
@@ -760,7 +760,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
             </div>
             <div className="text-right">
               <span className="text-xs font-bold text-slate-500">Live Composite:</span>{' '}
-              <span className="font-mono text-sm font-extrabold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+              <span className="font-mono text-sm font-extrabold text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
                 {currentCompositeScore} / 5.00
               </span>
             </div>
@@ -803,38 +803,38 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
 
         {/* 5. Phase 2 Growth Delta Index Preview (if in Phase 2) */}
         {activePhase === 'Phase 2: Tail-End Re-observation' && growthDeltaPreview && (
-          <div className="bg-purple-900 text-white rounded-2xl p-6 shadow-md space-y-4">
+          <div className="bg-gold-900 text-white rounded-2xl p-6 shadow-md space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-emerald-400" />
                 <h4 className="text-sm font-bold">Quantitative Growth Delta Index Calculation</h4>
               </div>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-purple-800 text-purple-200 border border-purple-700">
+              <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-gold-800 text-gold-200 border border-gold-700">
                 Double-Loop Verification
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-center">
-              <div className="bg-purple-950/60 p-4 rounded-xl border border-purple-800">
-                <div className="text-[11px] uppercase font-bold text-purple-300">Phase 1 Baseline</div>
+              <div className="bg-gold-950/60 p-4 rounded-xl border border-gold-800">
+                <div className="text-[11px] uppercase font-bold text-gold-300">Phase 1 Baseline</div>
                 <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                   {growthDeltaPreview.p1Score} / 5.00
                 </div>
-                <div className="text-[10px] text-purple-300 mt-1">Initial diagnostic score</div>
+                <div className="text-[10px] text-gold-300 mt-1">Initial diagnostic score</div>
               </div>
 
-              <div className="bg-purple-950/60 p-4 rounded-xl border border-purple-800">
-                <div className="text-[11px] uppercase font-bold text-purple-300">Phase 2 Re-Observation</div>
+              <div className="bg-gold-950/60 p-4 rounded-xl border border-gold-800">
+                <div className="text-[11px] uppercase font-bold text-gold-300">Phase 2 Re-Observation</div>
                 <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                   {growthDeltaPreview.p2Score} / 5.00
                 </div>
-                <div className="text-[10px] text-purple-300 mt-1">Current tail-end score</div>
+                <div className="text-[10px] text-gold-300 mt-1">Current tail-end score</div>
               </div>
 
-              <div className="bg-purple-950/60 p-4 rounded-xl border border-purple-800">
-                <div className="text-[11px] uppercase font-bold text-purple-300">Growth Delta Index</div>
+              <div className="bg-gold-950/60 p-4 rounded-xl border border-gold-800">
+                <div className="text-[11px] uppercase font-bold text-gold-300">Growth Delta Index</div>
                 <div
-                  className={`text-2xl font-extrabold font-mono mt-1 tabular-nums ${
+                  className={`text-2xl font-extrabold mt-1 tabular-nums ${
                     growthDeltaPreview.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'
                   }`}
                 >
@@ -851,7 +851,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
         {/* 6. Feedback & Coaching Window Fields */}
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-purple-700" />
+            <Clock className="w-4 h-4 text-gold-700" />
             <span>Feedback, Coaching Directives & Action Milestones</span>
           </h3>
 
@@ -865,7 +865,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
                 value={strengths}
                 onChange={(e) => setStrengths(e.target.value)}
                 placeholder="e.g. Lucid conceptual exposition of double-entry rules; confident classroom presence."
-                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-gold-600"
               />
             </div>
 
@@ -878,7 +878,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
                 value={areasForImprovement}
                 onChange={(e) => setAreasForImprovement(e.target.value)}
                 placeholder="e.g. Session pacing ran over 40-minute bell; question distribution needs spreading to back rows."
-                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-gold-600"
               />
             </div>
           </div>
@@ -893,7 +893,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
                 value={coachingDirectives}
                 onChange={(e) => setCoachingDirectives(e.target.value)}
                 placeholder="Actionable steps for teacher to implement during 14-day window."
-                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-gold-600"
               />
             </div>
 
@@ -906,7 +906,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
                 value={agreedMilestones}
                 onChange={(e) => setAgreedMilestones(e.target.value)}
                 placeholder="Milestones agreed with tutor."
-                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-purple-600"
+                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-gold-600"
               />
             </div>
           </div>
@@ -931,7 +931,7 @@ export const ClassroomObservationForm: React.FC<ClassroomObservationFormProps> =
           <button
             type="submit"
             disabled={!isAuthorizedToObserve || isSubmitting}
-            className="px-6 py-3 rounded-xl font-bold text-xs text-white bg-purple-700 hover:bg-purple-800 transition-all flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-3 rounded-xl font-bold text-xs text-white bg-gold-700 hover:bg-gold-800 transition-all flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>

@@ -121,13 +121,13 @@ export const AttendanceModule: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gold-100 text-gold-800 border border-gold-200">
               Attendance Monitoring & Registry
             </span>
             <span className="text-xs text-slate-400">·</span>
             {!isExecutive && (
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1">
-                <Lock className="w-3 h-3 text-purple-600" />
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-50 text-gold-700 border border-gold-200 flex items-center gap-1">
+                <Lock className="w-3 h-3 text-gold-600" />
                 <span>Contextual Hard Lock: {userDept}</span>
               </span>
             )}
@@ -140,7 +140,7 @@ export const AttendanceModule: React.FC = () => {
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-            <CalendarCheck className="w-6 h-6 text-purple-700" />
+            <CalendarCheck className="w-6 h-6 text-gold-700" />
             <span>Staff & Student Attendance Registry</span>
           </h1>
 
@@ -157,7 +157,7 @@ export const AttendanceModule: React.FC = () => {
                 onClick={() => setActiveTab(tab)}
                 className={`px-3 py-1.5 font-bold rounded-lg transition-colors cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-purple-700 text-white shadow-2xs'
+                    ? 'bg-gold-700 text-white shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -173,8 +173,8 @@ export const AttendanceModule: React.FC = () => {
                 onClick={() => setActiveTab('roster-input')}
                 className={`px-3 py-1.5 font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
                   activeTab === 'roster-input'
-                    ? 'bg-indigo-600 text-white shadow-2xs'
-                    : 'text-indigo-700 hover:bg-indigo-50'
+                    ? 'bg-jtis-600 text-white shadow-2xs'
+                    : 'text-jtis-700 hover:bg-jtis-50'
                 }`}
               >
                 <UserCheck className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export const AttendanceModule: React.FC = () => {
             <span className="text-xs font-bold text-slate-500 uppercase">
               Faculty Attendance {isExecutive ? '(All)' : `(${userDept})`}
             </span>
-            <span className="p-2 rounded-xl bg-purple-50 text-purple-700">
+            <span className="p-2 rounded-xl bg-gold-50 text-gold-700">
               <UserCheck className="w-4 h-4" />
             </span>
           </div>
@@ -243,11 +243,11 @@ export const AttendanceModule: React.FC = () => {
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase">Cross-Faculty Matrix</span>
-            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700">
+            <span className="p-2 rounded-xl bg-jtis-50 text-jtis-700">
               <Layers className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-3xl font-bold text-slate-900 font-mono tabular-nums">
+          <div className="text-3xl font-bold text-slate-900 tabular-nums">
             {resolvedStaffRoster.filter((s) => (s.appointments || []).length > 1).length} Staff
           </div>
           <div className="text-xs text-slate-500">
@@ -263,7 +263,7 @@ export const AttendanceModule: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Users className="w-4 h-4 text-purple-700" />
+                <Users className="w-4 h-4 text-gold-700" />
                 <span>
                   Scoped Faculty Attendance & Appointment Matrix ({resolvedStaffRoster.length} Teachers)
                 </span>
@@ -329,7 +329,7 @@ export const AttendanceModule: React.FC = () => {
                                 key={idx}
                                 className={`px-2 py-1 rounded-lg text-[10px] border flex items-center gap-1.5 ${
                                   isMatchingDept
-                                    ? 'bg-purple-50 text-purple-900 border-purple-200 font-bold'
+                                    ? 'bg-gold-50 text-gold-900 border-gold-200 font-bold'
                                     : 'bg-slate-50 text-slate-600 border-slate-200'
                                 }`}
                                 title={`Governed by ${appt.governingDepartment}`}
@@ -372,7 +372,7 @@ export const AttendanceModule: React.FC = () => {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
           <div className="flex items-center justify-between text-xs font-bold text-slate-900 pb-2 border-b border-slate-100">
             <span>Enrolled Pupils Active Registry (Years 1–11)</span>
-            <span className="text-slate-500 font-mono">{students.length} Learners</span>
+            <span className="text-slate-500 ">{students.length} Learners</span>
           </div>
           <div className="overflow-x-auto max-h-96">
             <table className="w-full text-left text-xs border-collapse">
@@ -434,7 +434,7 @@ export const AttendanceModule: React.FC = () => {
                       <td className="py-3 tabular-nums font-bold text-emerald-700">{sRate}%</td>
                       <td className="py-3 tabular-nums text-slate-700">{rec.staffPresent}</td>
                       <td className="py-3 tabular-nums text-rose-700">{rec.staffAbsent}</td>
-                      <td className="py-3 tabular-nums font-bold text-purple-700">{stfRate}%</td>
+                      <td className="py-3 tabular-nums font-bold text-gold-700">{stfRate}%</td>
                     </tr>
                   );
                 })}

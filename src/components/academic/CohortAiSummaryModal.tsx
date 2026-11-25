@@ -93,7 +93,7 @@ export const CohortAiSummaryModal: React.FC<CohortAiSummaryModalProps> = ({
               Academic Tier Synthesis & Executive Briefing
             </h2>
             <div className="text-xs text-slate-500 mt-0.5">
-              Scope: <strong>{selectedDepartment === 'All' ? 'Whole School' : selectedDepartment}</strong> · Class: <strong>{selectedClass}</strong> · Evaluated: <span className="font-mono font-semibold">{summary.totalEvaluated} learners</span>
+              Scope: <strong>{selectedDepartment === 'All' ? 'Whole School' : selectedDepartment}</strong> · Class: <strong>{selectedClass}</strong> · Evaluated: <span className="font-semibold">{summary.totalEvaluated} learners</span>
             </div>
           </div>
 
@@ -155,7 +155,7 @@ export const CohortAiSummaryModal: React.FC<CohortAiSummaryModalProps> = ({
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                 Green Tier (Excellence)
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-emerald-900 mt-0.5">
+              <div className="text-2xl font-bold tabular-nums text-emerald-900 mt-0.5">
                 {summary.greenCount}
               </div>
               <div className="text-[11px] text-emerald-700 mt-0.5 font-semibold">
@@ -167,7 +167,7 @@ export const CohortAiSummaryModal: React.FC<CohortAiSummaryModalProps> = ({
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-800">
                 Blue Tier (High-Potential)
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-sky-900 mt-0.5">
+              <div className="text-2xl font-bold tabular-nums text-sky-900 mt-0.5">
                 {summary.blueCount}
               </div>
               <div className="text-[11px] text-sky-700 mt-0.5 font-semibold">
@@ -179,7 +179,7 @@ export const CohortAiSummaryModal: React.FC<CohortAiSummaryModalProps> = ({
               <div className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
                 Red Tier (Intervention)
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-rose-900 mt-0.5">
+              <div className="text-2xl font-bold tabular-nums text-rose-900 mt-0.5">
                 {summary.redCount}
               </div>
               <div className="text-[11px] text-rose-700 mt-0.5 font-semibold">
@@ -191,7 +191,7 @@ export const CohortAiSummaryModal: React.FC<CohortAiSummaryModalProps> = ({
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 School Average
               </div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 mt-0.5">
+              <div className="text-2xl font-bold tabular-nums text-slate-900 mt-0.5">
                 {summary.averageSchoolScore}%
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">

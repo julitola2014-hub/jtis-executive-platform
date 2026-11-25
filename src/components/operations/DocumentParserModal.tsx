@@ -250,7 +250,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
       case 'HOS':
         return {
           label: 'Head of School (HOS) · Executive Governance',
-          color: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          color: 'bg-jtis-50 text-jtis-700 border-jtis-200',
           icon: ShieldCheck,
           ext: '.PDF',
         };
@@ -284,7 +284,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
         {/* Modal Top Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-800 text-white flex items-center justify-center shadow-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-jtis-600 to-jtis-800 text-white flex items-center justify-center shadow-sm shrink-0">
               <UploadCloud className="w-5 h-5" />
             </div>
             <div>
@@ -292,7 +292,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                 <h2 className="text-base font-bold text-slate-900">
                   Multi-Format Document Parser & Uploader
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 rounded">
+                <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-jtis-100 text-jtis-800 rounded">
                   Gemini AI Ingestion
                 </span>
               </div>
@@ -350,7 +350,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                   <div className="text-[11px] font-semibold text-slate-500">Improvements</div>
-                  <div className="text-sm font-bold text-indigo-600 mt-1">
+                  <div className="text-sm font-bold text-jtis-600 mt-1">
                     {saveSuccess.improvementsCount} Action(s)
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                 </button>
                 <button
                   onClick={handleReset}
-                  className="px-4 py-2.5 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-xs font-bold text-jtis-600 bg-jtis-50 hover:bg-jtis-100 rounded-lg transition-colors cursor-pointer"
                 >
                   + Upload Another File
                 </button>
@@ -401,8 +401,8 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
             /* Loading State ("Extracting report details...") */
             <div className="py-16 px-6 text-center max-w-md mx-auto space-y-6">
               <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
-                <div className="absolute inset-0 rounded-2xl bg-indigo-500/15 animate-ping" />
-                <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg relative">
+                <div className="absolute inset-0 rounded-2xl bg-jtis-500/15 animate-ping" />
+                <div className="w-16 h-16 rounded-2xl bg-jtis-600 text-white flex items-center justify-center shadow-lg relative">
                   <Sparkles className="w-8 h-8 animate-pulse text-amber-300" />
                 </div>
               </div>
@@ -410,13 +410,13 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                 <h3 className="text-lg font-bold text-slate-900">
                   Extracting report details...
                 </h3>
-                <p className="text-xs text-indigo-700 font-semibold">{loadingStep}</p>
+                <p className="text-xs text-jtis-700 font-semibold">{loadingStep}</p>
                 <p className="text-xs text-slate-400">
                   Gemini is parsing document narratives, attendance records, metric updates, and operational alerts.
                 </p>
               </div>
               <div className="w-48 h-1.5 bg-slate-100 rounded-full mx-auto overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-indigo-500 via-amber-400 to-emerald-500 rounded-full animate-progress" />
+                <div className="h-full bg-gradient-to-r from-jtis-500 via-amber-400 to-emerald-500 rounded-full animate-progress" />
               </div>
             </div>
           ) : !parsedResult ? (
@@ -436,7 +436,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
               {/* Source Workflow Picker */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-indigo-600" />
+                  <Layers className="w-3.5 h-3.5 text-jtis-600" />
                   <span>Designated Handling Workflow:</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -445,15 +445,15 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                     onClick={() => setSelectedWorkflow('HOS')}
                     className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                       selectedWorkflow === 'HOS'
-                        ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20 shadow-xs'
+                        ? 'border-jtis-600 bg-jtis-50/60 ring-2 ring-jtis-500/20 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/60'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-100 text-indigo-800 rounded">
+                      <span className="px-2 py-0.5 text-[10px] font-bold bg-jtis-100 text-jtis-800 rounded">
                         .PDF
                       </span>
-                      {selectedWorkflow === 'HOS' && <Check className="w-4 h-4 text-indigo-600" />}
+                      {selectedWorkflow === 'HOS' && <Check className="w-4 h-4 text-jtis-600" />}
                     </div>
                     <div className="font-bold text-xs text-slate-900 mt-2">Head of School (HOS)</div>
                     <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
@@ -514,8 +514,8 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer ${
                   dragActive
-                    ? 'border-indigo-600 bg-indigo-50/60 scale-[0.99]'
-                    : 'border-slate-300 hover:border-indigo-400 bg-slate-50/40 hover:bg-slate-50'
+                    ? 'border-jtis-600 bg-jtis-50/60 scale-[0.99]'
+                    : 'border-slate-300 hover:border-jtis-400 bg-slate-50/40 hover:bg-slate-50'
                 }`}
               >
                 <input
@@ -525,11 +525,11 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                   onChange={handleFileChange}
                   className="hidden"
                 />
-                <div className="w-14 h-14 rounded-2xl bg-white text-indigo-600 flex items-center justify-center mx-auto shadow-xs border border-slate-200 mb-4">
+                <div className="w-14 h-14 rounded-2xl bg-white text-jtis-600 flex items-center justify-center mx-auto shadow-xs border border-slate-200 mb-4">
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <h3 className="text-sm font-bold text-slate-900">
-                  Drag and drop operational report here, or <span className="text-indigo-600 underline">browse computer</span>
+                  Drag and drop operational report here, or <span className="text-jtis-600 underline">browse computer</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1.5 max-w-md mx-auto">
                   Accepts <strong>.pdf</strong> (HOS Executive Reports), <strong>.docx</strong> (Head of Primary), and <strong>.xlsx</strong> (Staff Logs) up to 20MB.
@@ -566,18 +566,18 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleLoadSample('hos-pdf')}
-                    className="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white hover:bg-indigo-50/30 text-left transition-all group cursor-pointer shadow-2xs"
+                    className="p-3 rounded-xl border border-slate-200 hover:border-jtis-400 bg-white hover:bg-jtis-50/30 text-left transition-all group cursor-pointer shadow-2xs"
                   >
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-indigo-600">
+                    <div className="flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-jtis-600">
                       <span>1. HOS Executive Report</span>
-                      <span className="px-1.5 py-0.5 text-[9px] font-bold bg-indigo-100 text-indigo-800 rounded">
+                      <span className="px-1.5 py-0.5 text-[9px] font-bold bg-jtis-100 text-jtis-800 rounded">
                         .PDF
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug">
                       Adedayo Adewunmi: Whole-school executive governance, power conditioning & borehole pump.
                     </p>
-                    <div className="mt-2 text-[10px] font-bold text-indigo-600 flex items-center gap-1">
+                    <div className="mt-2 text-[10px] font-bold text-jtis-600 flex items-center gap-1">
                       <span>Load Sample PDF</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -719,7 +719,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                       onClick={() => setActiveRightTab('report')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                         activeRightTab === 'report'
-                          ? 'bg-indigo-600 text-white shadow-2xs'
+                          ? 'bg-jtis-600 text-white shadow-2xs'
                           : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                     >
@@ -752,7 +752,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                       onClick={() => setActiveRightTab('improvements')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                         activeRightTab === 'improvements'
-                          ? 'bg-purple-600 text-white shadow-2xs'
+                          ? 'bg-gold-600 text-white shadow-2xs'
                           : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                       }`}
                     >
@@ -777,14 +777,14 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                     {/* TAB 1: Narrative Governance & Department Report */}
                     {activeRightTab === 'report' && editableReport && (
                       <div className="space-y-4">
-                        <div className="p-3 rounded-lg bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
+                        <div className="p-3 rounded-lg bg-jtis-50/70 border border-jtis-100 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-bold text-indigo-900">Destination:</span>
-                            <span className="text-[11px] text-indigo-700">
+                            <span className="text-[11px] font-bold text-jtis-900">Destination:</span>
+                            <span className="text-[11px] text-jtis-700">
                               Reports Center & HOS Daily Operations Tracker
                             </span>
                           </div>
-                          <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-200/80 text-indigo-900 rounded">
+                          <span className="px-2 py-0.5 text-[10px] font-bold bg-jtis-200/80 text-jtis-900 rounded">
                             {editableReport.code || 'REP-2026-AUTO'}
                           </span>
                         </div>
@@ -817,8 +817,8 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                             />
                           </div>
                           <div>
-                            <label className="text-[11px] font-bold text-indigo-700 block mb-1 flex items-center gap-1">
-                              <Calendar className="w-3 h-3 text-indigo-600" />
+                            <label className="text-[11px] font-bold text-jtis-700 block mb-1 flex items-center gap-1">
+                              <Calendar className="w-3 h-3 text-jtis-600" />
                               <span>Report Date:</span>
                             </label>
                             <input
@@ -827,7 +827,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                               onChange={(e) =>
                                 setEditableReport({ ...editableReport, date: e.target.value })
                               }
-                              className="w-full px-2.5 py-1.5 bg-indigo-50/50 border border-indigo-300 rounded-lg font-semibold text-indigo-900"
+                              className="w-full px-2.5 py-1.5 bg-jtis-50/50 border border-jtis-300 rounded-lg font-semibold text-jtis-900"
                             />
                           </div>
                         </div>
@@ -994,7 +994,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                         <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
                           <div className="text-xs font-bold text-slate-900 flex items-center justify-between">
                             <span>Staff Duty Attendance Metrics</span>
-                            <span className="text-indigo-700 font-bold">
+                            <span className="text-jtis-700 font-bold">
                               {(
                                 (editableAttendance.staffPresent / editableAttendance.staffTotal) *
                                 100
@@ -1014,7 +1014,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                                     staffPresent: parseInt(e.target.value) || 0,
                                   })
                                 }
-                                className="w-full text-center font-bold text-indigo-600 text-sm mt-1"
+                                className="w-full text-center font-bold text-jtis-600 text-sm mt-1"
                               />
                             </div>
                             <div className="p-2.5 bg-white rounded-lg border border-slate-200">
@@ -1130,10 +1130,10 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                     {/* TAB 4: Improvements & Achievements */}
                     {activeRightTab === 'improvements' && (
                       <div className="space-y-4">
-                        <div className="p-3 rounded-lg bg-purple-50/70 border border-purple-100 flex items-center justify-between">
+                        <div className="p-3 rounded-lg bg-gold-50/70 border border-gold-100 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-bold text-purple-900">Destination:</span>
-                            <span className="text-[11px] text-purple-800">
+                            <span className="text-[11px] font-bold text-gold-900">Destination:</span>
+                            <span className="text-[11px] text-gold-800">
                               Daily Improvements & School Achievements Modules
                             </span>
                           </div>
@@ -1320,7 +1320,7 @@ export const DocumentParserModal: React.FC<DocumentParserModalProps> = ({
                   </button>
                   <button
                     onClick={handleFinalizeSave}
-                    className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    className="px-5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Finalize & Save to Live Dashboard</span>

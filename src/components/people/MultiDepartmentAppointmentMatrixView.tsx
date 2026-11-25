@@ -96,7 +96,7 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Allocated Appointments
             </span>
-            <Layers className="w-4 h-4 text-indigo-600" />
+            <Layers className="w-4 h-4 text-jtis-600" />
           </div>
           <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
             {appointmentRows.length}
@@ -126,9 +126,9 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Multi-Dept Educators
             </span>
-            <GraduationCap className="w-4 h-4 text-purple-600" />
+            <GraduationCap className="w-4 h-4 text-gold-600" />
           </div>
-          <div className="text-2xl font-bold text-purple-700 mt-1 tabular-nums">
+          <div className="text-2xl font-bold text-gold-700 mt-1 tabular-nums">
             {new Set(appointmentRows.filter((r) => r.isMultiDept).map((r) => r.staff.id)).size}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">
@@ -199,7 +199,7 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
           <span>
             Showing <strong>{filteredRows.length}</strong> of <strong>{appointmentRows.length}</strong> academic appointments
           </span>
-          <span className="text-[11px] text-indigo-600 font-semibold">
+          <span className="text-[11px] text-jtis-600 font-semibold">
             Double-Loop Classroom Observation Ready
           </span>
         </div>
@@ -246,7 +246,7 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
                             </div>
                           </div>
                           {row.isMultiDept && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-gold-50 text-gold-700 border border-gold-200">
                               Cross-Dept ({row.totalAppointments})
                             </span>
                           )}
@@ -280,7 +280,7 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
                               : classification === 'Probationary'
                               ? 'bg-amber-50 text-amber-800 border border-amber-200'
                               : classification === 'Bank/Relief Staff'
-                              ? 'bg-purple-50 text-purple-800 border border-purple-200'
+                              ? 'bg-gold-50 text-gold-800 border border-gold-200'
                               : 'bg-blue-50 text-blue-800 border border-blue-200'
                           }`}
                         >
@@ -289,7 +289,7 @@ export const MultiDepartmentAppointmentMatrixView: React.FC<{
                       </td>
 
                       <td className="py-3 px-4 whitespace-nowrap text-center">
-                        <span className="font-mono font-bold text-xs text-indigo-700">
+                        <span className="font-mono font-bold text-xs text-jtis-700">
                           {kpiFloor}%
                         </span>
                         <span className="text-[10px] text-slate-400 block">

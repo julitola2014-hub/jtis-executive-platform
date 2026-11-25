@@ -295,7 +295,7 @@ export const StudentResultInsightsModule: React.FC = () => {
               301 Enrolled Pupils
             </span>
             {isHOD && (
-              <span className="text-xs px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-semibold border border-purple-200 flex items-center gap-1">
+              <span className="text-xs px-2 py-0.5 rounded bg-gold-50 text-gold-700 font-semibold border border-gold-200 flex items-center gap-1">
                 <Lock className="w-3 h-3" />
                 <span>HOD Scope: {currentUser.department}</span>
               </span>
@@ -363,7 +363,7 @@ export const StudentResultInsightsModule: React.FC = () => {
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <GraduationCap className="w-4 h-4 text-purple-700" />
+          <GraduationCap className="w-4 h-4 text-gold-700" />
           <span>Learner Report Cards & 3-Tier Roster</span>
         </button>
 
@@ -385,7 +385,7 @@ export const StudentResultInsightsModule: React.FC = () => {
           onClick={() => setActiveViewTab('ca1-analysis')}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
             activeViewTab === 'ca1-analysis'
-              ? 'bg-indigo-600 text-white shadow-xs'
+              ? 'bg-jtis-600 text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -419,7 +419,7 @@ export const StudentResultInsightsModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsImporterOpen(true)}
-                className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg cursor-pointer"
+                className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg cursor-pointer"
               >
                 Upload 1st CA Scores
               </button>
@@ -441,7 +441,7 @@ export const StudentResultInsightsModule: React.FC = () => {
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200 p-4">
                   <div className="text-[11px] font-bold uppercase text-slate-500">Mode</div>
-                  <div className="text-lg font-extrabold text-indigo-700 mt-1">
+                  <div className="text-lg font-extrabold text-jtis-700 mt-1">
                     {quickAnalysis.assessmentMode === 'CA1_ONLY' ? `1st CA (/${quickAnalysis.ca1MaxScore})` : 'Term Total'}
                   </div>
                   <div className="text-[11px] text-slate-500">{quickAnalysis.totalEvaluated} learners</div>
@@ -469,9 +469,9 @@ export const StudentResultInsightsModule: React.FC = () => {
               </div>
 
               {/* Actionable Executive Recommendations */}
-              <div className="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-5 space-y-3">
+              <div className="bg-jtis-50/80 border border-jtis-200 rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="text-sm font-extrabold text-indigo-950 flex items-center gap-2">
+                  <h2 className="text-sm font-extrabold text-jtis-950 flex items-center gap-2">
                     <Lightbulb className="w-4 h-4 text-amber-500" />
                     <span>Executive Academic Recommendations</span>
                   </h2>
@@ -479,7 +479,7 @@ export const StudentResultInsightsModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsImporterOpen(true)}
-                      className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg cursor-pointer flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg cursor-pointer flex items-center gap-1.5"
                     >
                       <UploadCloud className="w-3.5 h-3.5" />
                       <span>Upload New 1st CA Batch</span>
@@ -623,10 +623,10 @@ export const StudentResultInsightsModule: React.FC = () => {
           </div>
 
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-rose-900">
+            <span className="text-3xl font-bold tabular-nums text-rose-900">
               {summary.redCount}
             </span>
-            <span className="text-xs font-semibold text-rose-700 font-mono">
+            <span className="text-xs font-semibold text-rose-700 ">
               ({summary.redPercentage}%)
             </span>
           </div>
@@ -660,10 +660,10 @@ export const StudentResultInsightsModule: React.FC = () => {
           </div>
 
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-emerald-900">
+            <span className="text-3xl font-bold tabular-nums text-emerald-900">
               {summary.greenCount}
             </span>
-            <span className="text-xs font-semibold text-emerald-700 font-mono">
+            <span className="text-xs font-semibold text-emerald-700 ">
               ({summary.greenPercentage}%)
             </span>
           </div>
@@ -697,10 +697,10 @@ export const StudentResultInsightsModule: React.FC = () => {
           </div>
 
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-sky-900">
+            <span className="text-3xl font-bold tabular-nums text-sky-900">
               {summary.blueCount}
             </span>
-            <span className="text-xs font-semibold text-sky-700 font-mono">
+            <span className="text-xs font-semibold text-sky-700 ">
               ({summary.bluePercentage}%)
             </span>
           </div>
@@ -721,13 +721,13 @@ export const StudentResultInsightsModule: React.FC = () => {
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Institutional Baseline
             </span>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs text-slate-400">
               Total {summary.totalEvaluated}
             </span>
           </div>
 
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold font-mono tabular-nums text-slate-900">
+            <span className="text-3xl font-bold tabular-nums text-slate-900">
               {summary.averageSchoolScore}%
             </span>
             <span className="text-xs text-slate-500 font-semibold">School Average</span>
@@ -959,7 +959,7 @@ export const StudentResultInsightsModule: React.FC = () => {
                     </td>
 
                     {/* Final Average */}
-                    <td className="py-3 px-3 text-right font-mono tabular-nums">
+                    <td className="py-3 px-3 text-right tabular-nums">
                       <span
                         className={`text-sm font-bold ${
                           card.averageScore >= 80
@@ -1032,7 +1032,7 @@ export const StudentResultInsightsModule: React.FC = () => {
                           </span>
                         )}
                         {card.learnerTraits.creativeThinker && (
-                          <span className="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-medium">
+                          <span className="px-1.5 py-0.5 rounded bg-gold-50 text-gold-700 border border-gold-200 font-medium">
                             Creative
                           </span>
                         )}

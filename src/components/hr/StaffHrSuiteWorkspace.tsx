@@ -166,7 +166,7 @@ export const StaffHrSuiteWorkspace: React.FC<StaffHrSuiteWorkspaceProps> = ({
             <span className="text-[10px] font-bold uppercase text-slate-500 block">
               Attendance Logs Linked
             </span>
-            <span className="text-xl font-extrabold text-slate-900 font-mono tabular-nums">
+            <span className="text-xl font-extrabold text-slate-900 tabular-nums">
               {overview?.logsAnalyzed ?? 0} Day(s)
             </span>
           </div>
@@ -192,7 +192,7 @@ export const StaffHrSuiteWorkspace: React.FC<StaffHrSuiteWorkspaceProps> = ({
             <span className="text-[10px] font-bold uppercase text-slate-500 block">
               Leave Records &amp; Candidates
             </span>
-            <span className="text-lg font-extrabold text-slate-900 font-mono tabular-nums">
+            <span className="text-lg font-extrabold text-slate-900 tabular-nums">
               {overview?.leaves?.length ?? 0} Lv · {overview?.recruitmentCandidates?.length ?? 0} Cand
             </span>
           </div>
@@ -256,7 +256,7 @@ export const StaffHrSuiteWorkspace: React.FC<StaffHrSuiteWorkspaceProps> = ({
               <span>{tab.label}</span>
               {typeof tab.count === 'number' && (
                 <span
-                  className={`px-1.5 py-0.2 rounded font-mono text-[10px] ${
+                  className={`px-1.5 py-0.2 rounded text-[10px] ${
                     active ? 'bg-slate-700 text-slate-200' : 'bg-slate-100 text-slate-600'
                   }`}
                 >

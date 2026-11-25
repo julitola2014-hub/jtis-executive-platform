@@ -218,7 +218,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
               type="month"
               value={periodMonth}
               onChange={(e) => onChangePeriodMonth(e.target.value)}
-              className="mt-1 px-2.5 py-1.5 border border-slate-300 rounded-md font-mono font-semibold text-slate-900"
+              className="mt-1 px-2.5 py-1.5 border border-slate-300 rounded-md font-semibold text-slate-900"
             />
           </div>
           <div className="text-[11px] text-slate-500 border-l border-slate-200 pl-3">
@@ -373,7 +373,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
                 className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 flex items-center gap-2 text-[11px]"
               >
                 <span className="font-bold text-slate-900">{adj.staffName}</span>
-                <span className="font-mono text-slate-600">
+                <span className="text-slate-600">
                   {adj.type.includes('DEDUCTION') ? '-' : '+'}
                   {formatNaira(adj.amountNaira)}
                 </span>
@@ -400,7 +400,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
               Computed Monthly Payroll, Attendance Deductions &amp; Statutory Tax Ledger ({periodMonth})
             </h4>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="text-[11px] text-slate-500">
             {payrollPreview.items.length} Active Staff
           </span>
         </div>
@@ -434,7 +434,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
                         {item.staffId} · {item.payStructure.replace(/_/g, ' ')}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11px]">
+                    <td className="py-2.5 px-3 text-[11px]">
                       <div className="text-slate-800">
                         Present: {item.attendanceDaysPresent}/{item.attendanceDaysExpected}d
                         {item.lateArrivalsCount > 0 && (
@@ -451,7 +451,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-700">
                       {stipends > 0 ? `+${formatNaira(stipends)}` : '—'}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
                       <div>-{formatNaira(item.payeTax + item.employeePension + item.nhfDeduction)}</div>
                       <div className="text-[10px] text-slate-400">
                         PAYE {formatNaira(item.payeTax)} · Pen {formatNaira(item.employeePension)}
@@ -489,9 +489,9 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
               <div key={run.id} className="p-3 rounded-md border border-slate-200 bg-slate-50 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-900">{run.periodLabel}</span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700">{run.status}</span>
+                  <span className="text-[10px] font-bold text-emerald-700">{run.status}</span>
                 </div>
-                <div className="font-mono text-[11px] text-slate-600">
+                <div className="text-[11px] text-slate-600">
                   Net: {formatNaira(run.totalNetPayable)} · Tax: {formatNaira(run.totalPayeTax)}
                 </div>
                 <div className="text-[10px] text-slate-400">
@@ -519,7 +519,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
                   Julitola Int'l School · Official Payslip ({periodMonth})
                 </div>
                 <h4 className="text-sm font-bold text-slate-900 mt-0.5">{payslipPreview.staffName}</h4>
-                <div className="text-[11px] font-mono text-slate-500">
+                <div className="text-[11px] text-slate-500">
                   {payslipPreview.staffId} · {payslipPreview.department} · {payslipPreview.position}
                 </div>
               </div>
@@ -588,7 +588,7 @@ export const HrPayrollAndAttendanceTab: React.FC<HrPayrollAndAttendanceTabProps>
               </div>
             </div>
 
-            <div className="p-2.5 rounded bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-600 flex flex-wrap justify-between gap-2">
+            <div className="p-2.5 rounded bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex flex-wrap justify-between gap-2">
               <span>Bank: {payslipPreview.bankName} ({payslipPreview.accountNumber})</span>
               <span>Employer 10% Pension: {formatNaira(payslipPreview.employerPension)}</span>
             </div>

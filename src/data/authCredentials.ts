@@ -33,7 +33,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     avatarUrl: '/src/assets/images/avatar_chairman_1790928905303.jpg',
     phone: '+234 803 200 1199',
     reportsTo: 'Board of Governors (Apex Chair)',
-    badgeColor: 'bg-purple-700 text-white',
+    badgeColor: 'bg-gold-700 text-white',
     badgeLabel: 'Board Chairman',
     defaultTab: 'chairman-executive',
     scopeOfWork:
@@ -157,7 +157,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     avatarUrl: '/src/assets/images/avatar_director_1790928916257.jpg',
     phone: '+234 802 331 4455',
     reportsTo: 'Board of Governors / Chairman & Proprietress',
-    badgeColor: 'bg-indigo-600 text-white',
+    badgeColor: 'bg-jtis-600 text-white',
     badgeLabel: 'Executive Directorate',
     defaultTab: 'chairman-executive',
     scopeOfWork:
@@ -410,7 +410,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'Head of Department, Humanities',
     phone: '+234 807 552 1109',
     reportsTo: 'ADEDAYO ADEWUNMI (Head of School)',
-    badgeColor: 'bg-purple-700 text-white',
+    badgeColor: 'bg-gold-700 text-white',
     badgeLabel: 'HOD Humanities',
     defaultTab: 'departments',
     scopeOfWork:

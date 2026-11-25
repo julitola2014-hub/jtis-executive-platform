@@ -387,7 +387,7 @@ export const StudentsModule: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-800 bg-purple-50 rounded border border-purple-200">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-800 bg-gold-50 rounded border border-gold-200">
               Official Learner & Historical Register
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -395,7 +395,7 @@ export const StudentsModule: React.FC = () => {
             {isHOD && (
               <>
                 <span className="text-xs text-slate-400">·</span>
-                <span className="px-2 py-0.5 text-[10px] font-bold text-purple-700 bg-purple-50 rounded border border-purple-200 flex items-center gap-1">
+                <span className="px-2 py-0.5 text-[10px] font-bold text-gold-700 bg-gold-50 rounded border border-gold-200 flex items-center gap-1">
                   <Lock className="w-3 h-3" />
                   <span>HOD Scope: {hodDepartment}</span>
                 </span>
@@ -423,7 +423,7 @@ export const StudentsModule: React.FC = () => {
           {canEnrollStudents && (
             <button
               onClick={() => setIsEnrollModalOpen(true)}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer ring-1 ring-indigo-500/30"
+              className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer ring-1 ring-jtis-500/30"
             >
               <UserPlus className="w-4 h-4" />
               <span>+ Enroll Student / Pupil</span>
@@ -452,8 +452,8 @@ export const StudentsModule: React.FC = () => {
               onClick={() => setIsPromotionModalOpen(true)}
               className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer ${
                 hasPromotedCurrentSession
-                  ? 'bg-purple-100 text-purple-900 border border-purple-300'
-                  : 'bg-purple-600 hover:bg-purple-700 text-white'
+                  ? 'bg-gold-100 text-gold-900 border border-gold-300'
+                  : 'bg-gold-600 hover:bg-gold-700 text-white'
               }`}
             >
               <ArrowUpCircle className="w-4 h-4" />
@@ -482,9 +482,9 @@ export const StudentsModule: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('retention-analytics')}
-            className="px-3.5 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs"
+            className="px-3.5 py-2 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs"
           >
-            <TrendingUp className="w-3.5 h-3.5 text-indigo-600" />
+            <TrendingUp className="w-3.5 h-3.5 text-jtis-600" />
             <span>Retention Rate: 97.3%</span>
           </button>
 
@@ -492,7 +492,7 @@ export const StudentsModule: React.FC = () => {
             onClick={handleExportCSV}
             className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-purple-600" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-gold-600" />
             <span>Export CSV</span>
           </button>
         </div>
@@ -516,21 +516,21 @@ export const StudentsModule: React.FC = () => {
 
       {/* Database Management Notice for Authorized Roles */}
       {canManageStudentDatabase && (
-        <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 text-xs text-indigo-950 flex items-start justify-between gap-3 shadow-2xs">
+        <div className="bg-jtis-50/60 border border-jtis-200 rounded-xl p-3.5 text-xs text-jtis-950 flex items-start justify-between gap-3 shadow-2xs">
           <div className="flex items-start gap-2.5">
-            <Sliders className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+            <Sliders className="w-4 h-4 text-jtis-600 shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold text-indigo-900">
+              <span className="font-bold text-jtis-900">
                 Authorized Lead Controls: Ms. Damilola Sikirullahi, Oluwaseun Bamidele, Chairman, & Proprietress
               </span>
-              <p className="text-indigo-900/80 mt-0.5">
+              <p className="text-jtis-900/80 mt-0.5">
                 You can <strong>edit student profiles</strong> directly using the "Edit Profile" button beside each student name, or <strong>toggle student status</strong> (Active, Inactive / Left School, Graduated, Transferred). Inactive learners are automatically removed from active classroom registers while safely preserved in historical records.
               </p>
             </div>
           </div>
           <button
             onClick={() => setActiveTab('settings')}
-            className="px-2.5 py-1 text-[11px] font-bold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-100 rounded-lg shrink-0 transition-colors cursor-pointer"
+            className="px-2.5 py-1 text-[11px] font-bold bg-white text-jtis-700 border border-jtis-200 hover:bg-jtis-100 rounded-lg shrink-0 transition-colors cursor-pointer"
           >
             Global Wipe Settings &rarr;
           </button>
@@ -600,7 +600,7 @@ export const StudentsModule: React.FC = () => {
                 <div className="flex items-center justify-center gap-3 pt-1">
                   <button
                     onClick={() => setIsEnrollModalOpen(true)}
-                    className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>+ Enroll Individual Student</span>
@@ -675,17 +675,17 @@ export const StudentsModule: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-purple-200 bg-purple-50/30 shadow-2xs">
+        <div className="bg-white p-4 rounded-xl border border-gold-200 bg-gold-50/30 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gold-700">
               Graduated Alumni (Year 12)
             </span>
-            <GraduationCap className="w-4 h-4 text-purple-600" />
+            <GraduationCap className="w-4 h-4 text-gold-600" />
           </div>
-          <div className="text-2xl font-bold text-purple-900 mt-1 tabular-nums">
+          <div className="text-2xl font-bold text-gold-900 mt-1 tabular-nums">
             {graduatedStudentsCount}
           </div>
-          <div className="text-[11px] text-purple-700 mt-1 font-semibold">
+          <div className="text-[11px] text-gold-700 mt-1 font-semibold">
             Class of 2026 · Alumni Archive
           </div>
         </div>
@@ -708,8 +708,8 @@ export const StudentsModule: React.FC = () => {
 
       {/* Executive Financial Dashboard (Strictly restricted to Admin, ED, Chairman, HOS, Proprietress) */}
       {canViewFinancialColumns && financialMetrics && (
-        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl p-4 sm:p-5 shadow-sm border border-indigo-900/40">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-indigo-800/60 mb-4">
+        <div className="bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 text-white rounded-xl p-4 sm:p-5 shadow-sm border border-jtis-900/40">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-jtis-800/60 mb-4">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 <DollarSign className="w-4 h-4" />
@@ -717,7 +717,7 @@ export const StudentsModule: React.FC = () => {
               <div>
                 <h3 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
                   <span>Executive Financial Overview (Fees & Collection Ledger)</span>
-                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+                  <span className="text-[10px] uppercase px-2 py-0.5 rounded bg-jtis-500/30 text-jtis-200 border border-jtis-400/30">
                     {currentUser.role}
                   </span>
                 </h3>
@@ -769,17 +769,17 @@ export const StudentsModule: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-xs rounded-lg p-3 border border-indigo-400/30">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300 block">
+            <div className="bg-white/5 backdrop-blur-xs rounded-lg p-3 border border-jtis-400/30">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-jtis-300 block">
                 Collection %
               </span>
-              <div className="text-xl sm:text-2xl font-mono font-bold text-indigo-300 mt-1 flex items-baseline gap-2">
+              <div className="text-xl sm:text-2xl font-bold text-jtis-300 mt-1 flex items-baseline gap-2">
                 <span>{financialMetrics.collectionPct}%</span>
                 <span className="text-xs font-normal text-slate-400">efficiency</span>
               </div>
               <div className="w-full bg-slate-700/60 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div
-                  className="bg-indigo-400 h-full rounded-full transition-all duration-500"
+                  className="bg-jtis-400 h-full rounded-full transition-all duration-500"
                   style={{ width: `${Math.min(100, financialMetrics.collectionPct)}%` }}
                 />
               </div>
@@ -818,8 +818,8 @@ export const StudentsModule: React.FC = () => {
           onClick={() => setStatusFilter('GRADUATED')}
           className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
             statusFilter === 'GRADUATED'
-              ? 'bg-purple-900 text-white font-bold shadow-2xs'
-              : 'text-purple-700 hover:text-purple-900'
+              ? 'bg-gold-900 text-white font-bold shadow-2xs'
+              : 'text-gold-700 hover:text-gold-900'
           }`}
         >
           <GraduationCap className="w-3.5 h-3.5" />
@@ -962,7 +962,7 @@ export const StudentsModule: React.FC = () => {
                     {/* Student Name with Edit Profile button next to each student's name */}
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-900 group-hover:text-purple-700">
+                        <span className="font-semibold text-slate-900 group-hover:text-gold-700">
                           {student.fullName}
                         </span>
 
@@ -974,7 +974,7 @@ export const StudentsModule: React.FC = () => {
                               e.stopPropagation();
                               handleOpenEditStudent(student);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded transition-colors shadow-2xs cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded transition-colors shadow-2xs cursor-pointer"
                             title="Edit student profile, class, or details"
                           >
                             <Edit2 className="w-3 h-3" />
@@ -994,7 +994,7 @@ export const StudentsModule: React.FC = () => {
                         <span
                           className={`px-2 py-0.5 rounded font-bold ${
                             student.status === 'GRADUATED'
-                              ? 'bg-purple-100 text-purple-900'
+                              ? 'bg-gold-100 text-gold-900'
                               : isInactive
                               ? 'bg-rose-100 text-rose-900'
                               : 'bg-slate-100 text-slate-800'
@@ -1004,7 +1004,7 @@ export const StudentsModule: React.FC = () => {
                         </span>
                         {student.previousClass && (
                           <span
-                            className="text-[9px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-1.5 py-0.2 rounded"
+                            className="text-[9px] font-semibold text-gold-700 bg-gold-50 border border-gold-200 px-1.5 py-0.2 rounded"
                             title={`Promoted from ${student.previousClass}`}
                           >
                             &uarr; {student.previousClass}
@@ -1028,7 +1028,7 @@ export const StudentsModule: React.FC = () => {
                             isInactive
                               ? 'bg-rose-50 text-rose-800 border-rose-300'
                               : student.status === 'GRADUATED'
-                              ? 'bg-purple-50 text-purple-800 border-purple-300'
+                              ? 'bg-gold-50 text-gold-800 border-gold-300'
                               : 'bg-emerald-50 text-emerald-800 border-emerald-300'
                           }`}
                           title="Change student status"
@@ -1045,8 +1045,8 @@ export const StudentsModule: React.FC = () => {
                             <span>Inactive / Left School</span>
                           </span>
                         ) : student.status === 'GRADUATED' ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-900 border border-purple-300">
-                            <GraduationCap className="w-3 h-3 text-purple-700" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gold-100 text-gold-900 border border-gold-300">
+                            <GraduationCap className="w-3 h-3 text-gold-700" />
                             <span>Graduated (2026)</span>
                           </span>
                         ) : (
@@ -1095,7 +1095,7 @@ export const StudentsModule: React.FC = () => {
                         <td className="py-3 px-4 text-right font-mono font-semibold text-emerald-700 whitespace-nowrap">
                           ₦{(student.amountPaid !== undefined ? student.amountPaid : student.tuitionPaid || 0).toLocaleString()}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono font-bold whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-bold whitespace-nowrap">
                           {(student.balance !== undefined ? student.balance : student.tuitionBalance || 0) > 0 ? (
                             <span className="text-amber-700">
                               ₦{(student.balance !== undefined ? student.balance : student.tuitionBalance || 0).toLocaleString()}
@@ -1115,7 +1115,7 @@ export const StudentsModule: React.FC = () => {
                                   pct >= 100
                                     ? 'bg-emerald-100 text-emerald-800'
                                     : pct >= 70
-                                    ? 'bg-indigo-100 text-indigo-800'
+                                    ? 'bg-jtis-100 text-jtis-800'
                                     : 'bg-amber-100 text-amber-800'
                                 }`}
                               >
@@ -1160,7 +1160,7 @@ export const StudentsModule: React.FC = () => {
                       {student.department}
                     </td>
 
-                    <td className="py-3 px-4 tabular-nums font-semibold text-purple-700 whitespace-nowrap">
+                    <td className="py-3 px-4 tabular-nums font-semibold text-gold-700 whitespace-nowrap">
                       {student.academicAverage}%
                     </td>
 
@@ -1173,7 +1173,7 @@ export const StudentsModule: React.FC = () => {
                               e.stopPropagation();
                               handleOpenEditStudent(student);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 rounded transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-jtis-700 hover:text-jtis-900 hover:bg-jtis-50 rounded transition-colors cursor-pointer"
                           >
                             <Edit2 className="w-3 h-3" />
                             <span>Edit</span>
@@ -1186,7 +1186,7 @@ export const StudentsModule: React.FC = () => {
                             e.stopPropagation();
                             setSelectedStudent(student);
                           }}
-                          className="text-xs font-semibold text-purple-600 hover:text-purple-800 px-2 py-1 hover:bg-purple-50 rounded cursor-pointer"
+                          className="text-xs font-semibold text-gold-600 hover:text-gold-800 px-2 py-1 hover:bg-gold-50 rounded cursor-pointer"
                         >
                           View Profile
                         </button>
@@ -1237,8 +1237,8 @@ export const StudentsModule: React.FC = () => {
                       <span>Inactive / Left School</span>
                     </span>
                   ) : selectedStudent.status === 'GRADUATED' ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-300">
-                      <GraduationCap className="w-3 h-3 text-purple-700" />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-900 border border-gold-300">
+                      <GraduationCap className="w-3 h-3 text-gold-700" />
                       <span>Graduated Alumni · {selectedStudent.graduationYear || 'Class of 2026'}</span>
                     </span>
                   ) : (
@@ -1276,7 +1276,7 @@ export const StudentsModule: React.FC = () => {
             <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                  <Sliders className="w-3.5 h-3.5 text-jtis-600" />
                   <span>Student Status Toggle (Active / Inactive)</span>
                 </span>
                 {canManageStudentDatabase ? (
@@ -1302,7 +1302,7 @@ export const StudentsModule: React.FC = () => {
                       selectedStudent.status === 'INACTIVE' || selectedStudent.status === 'LEFT'
                         ? 'bg-rose-50 text-rose-900 border-rose-300'
                         : selectedStudent.status === 'GRADUATED'
-                        ? 'bg-purple-50 text-purple-900 border-purple-300'
+                        ? 'bg-gold-50 text-gold-900 border-gold-300'
                         : 'bg-emerald-50 text-emerald-900 border-emerald-300'
                     }`}
                   >
@@ -1340,8 +1340,8 @@ export const StudentsModule: React.FC = () => {
 
             {/* Graduation Banner in Drawer */}
             {selectedStudent.status === 'GRADUATED' && (
-              <div className="bg-purple-50 rounded-xl p-3.5 border border-purple-200 text-xs text-purple-900 flex items-start gap-2.5">
-                <Sparkles className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+              <div className="bg-gold-50 rounded-xl p-3.5 border border-gold-200 text-xs text-gold-900 flex items-start gap-2.5">
+                <Sparkles className="w-4 h-4 text-gold-600 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block font-bold">Official Alumni Record</strong>
                   <span>
@@ -1357,20 +1357,20 @@ export const StudentsModule: React.FC = () => {
               selectedStudent.textBook ||
               selectedStudent.noteBook ||
               selectedStudent.returningOrNew) && (
-              <div className="p-3.5 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-2 text-xs">
+              <div className="p-3.5 bg-jtis-50/50 rounded-xl border border-jtis-100 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-indigo-950 flex items-center gap-1.5">
-                    <FileSpreadsheet className="w-4 h-4 text-indigo-600" />
+                  <h4 className="font-bold text-jtis-950 flex items-center gap-1.5">
+                    <FileSpreadsheet className="w-4 h-4 text-jtis-600" />
                     <span>Spreadsheet Register Ledger</span>
                   </h4>
                   {selectedStudent.returningOrNew && (
-                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-indigo-800 border border-indigo-200">
+                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-jtis-100 text-jtis-800 border border-jtis-200">
                       {selectedStudent.returningOrNew}
                     </span>
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-indigo-100/70">
+                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-jtis-100/70">
                   {selectedStudent.location && (
                     <div className="bg-white p-2 rounded-lg border border-slate-100">
                       <span className="text-slate-400 block text-[10px] uppercase font-semibold">Location / Route</span>
@@ -1401,7 +1401,7 @@ export const StudentsModule: React.FC = () => {
 
             {/* Financial Ledger Breakdown in Drawer - Strictly restricted to authorized roles */}
             {canViewFinancialColumns ? (
-              <div className="p-3.5 bg-slate-900 text-white rounded-xl border border-indigo-900/60 space-y-2.5 text-xs">
+              <div className="p-3.5 bg-slate-900 text-white rounded-xl border border-jtis-900/60 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
                   <div className="flex items-center gap-1.5 font-bold text-slate-100">
                     <DollarSign className="w-4 h-4 text-emerald-400" />
@@ -1433,8 +1433,8 @@ export const StudentsModule: React.FC = () => {
                         <span className="text-sm font-mono font-bold text-amber-400">₦{bal.toLocaleString()}</span>
                       </div>
                       <div className="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/80">
-                        <span className="text-indigo-300 block text-[10px] uppercase font-semibold">Collection %</span>
-                        <span className="text-sm font-mono font-bold text-indigo-300">{pct}%</span>
+                        <span className="text-jtis-300 block text-[10px] uppercase font-semibold">Collection %</span>
+                        <span className="text-sm font-mono font-bold text-jtis-300">{pct}%</span>
                       </div>
                     </div>
                   );
@@ -1455,7 +1455,7 @@ export const StudentsModule: React.FC = () => {
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-500 uppercase font-semibold">Cumulative Academic Score</span>
-                <div className="text-lg font-bold text-purple-700 mt-0.5">{selectedStudent.academicAverage}%</div>
+                <div className="text-lg font-bold text-gold-700 mt-0.5">{selectedStudent.academicAverage}%</div>
                 <div className="text-[10px] text-slate-400 mt-0.5">Benchmark: 70%+</div>
               </div>
             </div>
@@ -1482,7 +1482,7 @@ export const StudentsModule: React.FC = () => {
                   onClick={() => {
                     handleOpenEditStudent(selectedStudent);
                   }}
-                  className="px-3.5 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit Full Profile</span>
@@ -1597,7 +1597,7 @@ export const StudentsModule: React.FC = () => {
             <div className="flex items-start justify-between pb-3 border-b border-slate-100">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 uppercase">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-jtis-100 text-jtis-800 uppercase">
                     Database Management Tool
                   </span>
                   <span className="text-xs text-slate-400">&bull;</span>
@@ -1629,7 +1629,7 @@ export const StudentsModule: React.FC = () => {
                     required
                     value={editFullName}
                     onChange={(e) => setEditFullName(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-indigo-500 font-semibold"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-jtis-500 font-semibold"
                   />
                 </div>
 
@@ -1640,7 +1640,7 @@ export const StudentsModule: React.FC = () => {
                     required
                     value={editAdmissionNo}
                     onChange={(e) => setEditAdmissionNo(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-indigo-500 font-mono"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-jtis-500 "
                   />
                 </div>
 
@@ -1762,7 +1762,7 @@ export const StudentsModule: React.FC = () => {
                       editStatus === 'INACTIVE' || editStatus === 'LEFT'
                         ? 'bg-rose-50 text-rose-900 border-rose-300'
                         : editStatus === 'GRADUATED'
-                        ? 'bg-purple-50 text-purple-900 border-purple-300'
+                        ? 'bg-gold-50 text-gold-900 border-gold-300'
                         : 'bg-emerald-50 text-emerald-900 border-emerald-300'
                     }`}
                   >
@@ -1794,7 +1794,7 @@ export const StudentsModule: React.FC = () => {
                     type="text"
                     value={editParentName}
                     onChange={(e) => setEditParentName(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-jtis-500"
                   />
                 </div>
 
@@ -1804,7 +1804,7 @@ export const StudentsModule: React.FC = () => {
                     type="text"
                     value={editParentPhone}
                     onChange={(e) => setEditParentPhone(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none font-mono"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none "
                   />
                 </div>
 
@@ -1853,7 +1853,7 @@ export const StudentsModule: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Save Profile Updates</span>

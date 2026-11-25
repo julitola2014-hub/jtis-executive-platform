@@ -405,7 +405,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllAsRead}
-                  className="text-xs text-indigo-600 hover:text-indigo-800 font-bold transition-colors cursor-pointer"
+                  className="text-xs text-jtis-600 hover:text-jtis-800 font-bold transition-colors cursor-pointer"
                 >
                   Mark all read
                 </button>
@@ -415,7 +415,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 title="Sync latest staff work notifications"
                 className="text-slate-400 hover:text-slate-700 p-1 rounded transition-colors cursor-pointer"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-indigo-600' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-jtis-600' : ''}`} />
               </button>
             </div>
           </div>
@@ -475,11 +475,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   key={notif.id}
                   onClick={(e) => handleMarkAsRead(notif, e)}
                   className={`p-3.5 hover:bg-slate-50 transition-colors cursor-pointer text-left relative group ${
-                    !notif.read ? 'bg-indigo-50/30' : 'bg-white'
+                    !notif.read ? 'bg-jtis-50/30' : 'bg-white'
                   }`}
                 >
                   {!notif.read && (
-                    <span className="absolute left-0 top-3 bottom-3 w-1 bg-indigo-600 rounded-r" />
+                    <span className="absolute left-0 top-3 bottom-3 w-1 bg-jtis-600 rounded-r" />
                   )}
 
                   <div className="flex items-start justify-between gap-2">
@@ -530,7 +530,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                     </div>
 
                     {!notif.read ? (
-                      <span className="text-indigo-600 font-semibold group-hover:underline shrink-0">
+                      <span className="text-jtis-600 font-semibold group-hover:underline shrink-0">
                         Open & mark read
                       </span>
                     ) : (

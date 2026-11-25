@@ -67,8 +67,8 @@ export const StatusBadge: React.FC<{ status: IssueStatus | ReportStatus | string
         };
       case 'Returned for Correction':
         return {
-          bg: 'bg-purple-50 text-purple-700 border-purple-200',
-          dot: 'bg-purple-500',
+          bg: 'bg-gold-50 text-gold-700 border-gold-200',
+          dot: 'bg-gold-500',
         };
       default:
         return {

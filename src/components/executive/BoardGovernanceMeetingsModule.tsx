@@ -482,7 +482,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
         <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-semibold text-slate-600">Total Board Sittings</span>
-            <Building className="w-4 h-4 text-purple-600" />
+            <Building className="w-4 h-4 text-gold-600" />
           </div>
           <div className="text-2xl font-bold text-slate-900">{meetings.length}</div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
@@ -493,9 +493,9 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
         <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 mb-2">
             <span className="text-xs font-semibold text-slate-600">Quorum Attainment</span>
-            <Users className="w-4 h-4 text-indigo-600" />
+            <Users className="w-4 h-4 text-jtis-600" />
           </div>
-          <div className="text-2xl font-bold text-indigo-900">
+          <div className="text-2xl font-bold text-jtis-900">
             {quorumStats.pct}%
           </div>
           <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
@@ -556,7 +556,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
               </div>
               <button
                 onClick={() => setIsScheduleModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Schedule Meeting</span>
@@ -572,7 +572,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                   placeholder="Search dockets, venues, codes..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-jtis-500"
                 />
               </div>
 
@@ -612,12 +612,12 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       onClick={() => setSelectedMeetingId(mtg.id)}
                       className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
                         isSelected
-                          ? 'bg-indigo-50/60 border-indigo-300 ring-1 ring-indigo-200 shadow-2xs'
+                          ? 'bg-jtis-50/60 border-jtis-300 ring-1 ring-jtis-200 shadow-2xs'
                           : 'bg-white border-slate-200/90 hover:bg-slate-50/80 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1">
-                        <span className="font-mono font-semibold text-indigo-700">{mtg.code}</span>
+                        <span className="font-mono font-semibold text-jtis-700">{mtg.code}</span>
                         <div className="flex items-center gap-1.5">
                           {mtg.status === 'Minutes Ratified' && (
                             <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
@@ -675,7 +675,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 mb-1">
-                      <span className="font-mono font-bold text-indigo-700">{selectedMeeting.code}</span>
+                      <span className="font-mono font-bold text-jtis-700">{selectedMeeting.code}</span>
                       <span>·</span>
                       <span>{selectedMeeting.meetingType}</span>
                       <span>·</span>
@@ -875,7 +875,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
 
                         {item.deliberationNotes && (
                           <div className="ml-7 p-2.5 bg-white rounded-lg border border-slate-200 text-[11px] text-slate-700">
-                            <strong className="text-indigo-900">Recorded Deliberation:</strong>{' '}
+                            <strong className="text-jtis-900">Recorded Deliberation:</strong>{' '}
                             {item.deliberationNotes}
                           </div>
                         )}
@@ -901,7 +901,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handleMarkAllVotingPresent}
-                        className="px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1"
+                        className="px-2.5 py-1.5 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>Mark All Voting Present</span>
@@ -946,7 +946,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                 <div className="flex items-center gap-1.5">
                                   <span>{rec.isVotingMember ? 'Voting Governor' : 'Officer In Attendance'}</span>
                                   {rec.isVotingMember && (
-                                    <span className="text-[9px] font-bold uppercase text-purple-700 bg-purple-50 px-1.5 py-0.2 rounded border border-purple-200">
+                                    <span className="text-[9px] font-bold uppercase text-gold-700 bg-gold-50 px-1.5 py-0.2 rounded border border-gold-200">
                                       Quorum
                                     </span>
                                   )}
@@ -959,7 +959,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                     rec.status === 'present_in_person'
                                       ? 'text-emerald-700'
                                       : rec.status === 'present_virtual'
-                                      ? 'text-indigo-700'
+                                      ? 'text-jtis-700'
                                       : rec.status === 'apology_excused'
                                       ? 'text-amber-700'
                                       : 'text-rose-700'
@@ -997,7 +997,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                     title="Mark Present Virtually"
                                     className={`px-2 py-1 rounded transition-colors ${
                                       rec.status === 'present_virtual'
-                                        ? 'bg-indigo-600 text-white font-bold shadow-2xs'
+                                        ? 'bg-jtis-600 text-white font-bold shadow-2xs'
                                         : 'text-slate-600 hover:text-slate-900'
                                     }`}
                                   >
@@ -1049,7 +1049,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                           </button>
                           <button
                             onClick={handleSaveMinutes}
-                            className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1"
+                            className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Save Minutes Draft</span>
@@ -1058,7 +1058,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       ) : (
                         <button
                           onClick={() => setIsEditingMinutes(true)}
-                          className="px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1"
+                          className="px-3 py-1.5 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>Edit Minutes Docket</span>
@@ -1078,7 +1078,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         value={summaryDraft}
                         onChange={(e) => setSummaryDraft(e.target.value)}
                         placeholder="Enter concise executive summary of this stated sitting..."
-                        className="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                        className="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500 bg-white"
                       />
                     ) : (
                       <p className="text-xs text-slate-700 leading-relaxed">
@@ -1108,10 +1108,10 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         value={minutesDraft}
                         onChange={(e) => setMinutesDraft(e.target.value)}
                         placeholder="Draft the official proceedings, items arising, member contributions, and formal motions..."
-                        className="w-full p-3 font-mono text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"
+                        className="w-full p-3 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500 leading-relaxed"
                       />
                     ) : (
-                      <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed max-h-[380px] overflow-y-auto">
+                      <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 text-xs text-slate-800 whitespace-pre-wrap leading-relaxed max-h-[380px] overflow-y-auto">
                         {selectedMeeting.minutesBody || (
                           <span className="italic text-slate-400 font-sans">
                             Minutes have not yet been transcribed. Click 'Edit Minutes Docket' to record session proceedings.
@@ -1138,7 +1138,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
 
                     <button
                       onClick={() => setIsNewResolutionModalOpen(true)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Log Board Resolution</span>
@@ -1158,7 +1158,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-indigo-700">{res.code}</span>
+                              <span className="font-mono font-bold text-jtis-700">{res.code}</span>
                               <span className="text-slate-300">·</span>
                               <h4 className="font-bold text-slate-900 text-sm">{res.title}</h4>
                             </div>
@@ -1175,7 +1175,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                               >
                                 {res.outcome}
                               </span>
-                              <span className="text-[10px] text-slate-500 font-mono">
+                              <span className="text-[10px] text-slate-500 ">
                                 ({res.voteBreakdown.yes} For / {res.voteBreakdown.no} Against)
                               </span>
                             </div>
@@ -1197,7 +1197,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                             </div>
                             <div>
                               <span className="text-slate-400">Accountable Lead: </span>
-                              <strong className="text-indigo-800">{res.accountableExecutive}</strong>
+                              <strong className="text-jtis-800">{res.accountableExecutive}</strong>
                             </div>
                           </div>
                         </div>
@@ -1222,7 +1222,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
 
                     <button
                       onClick={() => setIsNewActionModalOpen(true)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors shadow-2xs flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Assign Directive</span>
@@ -1283,7 +1283,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                   act.status === st
                                     ? st === 'Completed'
                                       ? 'bg-emerald-600 text-white font-bold'
-                                      : 'bg-indigo-600 text-white font-bold'
+                                      : 'bg-jtis-600 text-white font-bold'
                                     : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                                 }`}
                               >
@@ -1311,7 +1311,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                   </div>
 
                   {selectedMeeting.ratification.isRatified ? (
-                    <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-700/60 shadow-md space-y-4">
+                    <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-jtis-950 to-slate-900 text-white border border-slate-700/60 shadow-md space-y-4">
                       <div className="flex items-center justify-between border-b border-slate-700/60 pb-3">
                         <div className="flex items-center gap-2">
                           <Award className="w-6 h-6 text-emerald-400" />
@@ -1344,7 +1344,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         </div>
                       </div>
 
-                      <div className="p-3 bg-black/40 rounded-xl border border-slate-700/80 font-mono text-[10px] text-slate-300 break-all space-y-1">
+                      <div className="p-3 bg-black/40 rounded-xl border border-slate-700/80 text-[10px] text-slate-300 break-all space-y-1">
                         <div className="text-slate-400 font-sans font-medium">Digital Cryptographic Seal:</div>
                         <div className="text-emerald-400">{selectedMeeting.ratification.digitalSealHash}</div>
                       </div>
@@ -1361,7 +1361,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     </div>
                   ) : (
                     <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-center">
-                      <div className="w-12 h-12 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center mx-auto">
+                      <div className="w-12 h-12 rounded-full bg-jtis-50 border border-jtis-200 text-jtis-700 flex items-center justify-center mx-auto">
                         <Lock className="w-6 h-6" />
                       </div>
                       <div className="max-w-md mx-auto">
@@ -1376,7 +1376,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <div className="pt-2">
                         <button
                           onClick={handleRatifyMinutes}
-                          className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm inline-flex items-center gap-2"
+                          className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors shadow-sm inline-flex items-center gap-2"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           <span>Ratify & Seal Minutes as Official Record</span>
@@ -1517,7 +1517,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Q2 2026 Comprehensive Strategic Oversight Session"
-              className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
             />
           </div>
 
@@ -1527,7 +1527,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
               <select
                 value={meetingType}
                 onChange={(e) => setMeetingType(e.target.value as any)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500 bg-white"
               >
                 <option value="Regular Board Session">Regular Board Session</option>
                 <option value="Emergency Executive Session">Emergency Executive Session</option>
@@ -1544,7 +1544,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
             </div>
           </div>
@@ -1557,7 +1557,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
                 placeholder="10:00 AM"
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
             </div>
             <div>
@@ -1567,7 +1567,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
                 placeholder="01:30 PM"
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
             </div>
           </div>
@@ -1578,7 +1578,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
               type="text"
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
-              className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
             />
           </div>
 
@@ -1589,7 +1589,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
                 type="text"
                 value={presidingChair}
                 onChange={(e) => setPresidingChair(e.target.value)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
             </div>
             <div>
@@ -1600,7 +1600,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
                 max={6}
                 value={quorumRequired}
                 onChange={(e) => setQuorumRequired(parseInt(e.target.value) || 4)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
             </div>
           </div>
@@ -1633,7 +1633,7 @@ const ScheduleMeetingModal: React.FC<ScheduleMeetingModalProps> = ({ onClose, on
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm"
+              className="px-4 py-2 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm"
             >
               Issue Notice & Schedule Sitting
             </button>
@@ -1710,7 +1710,7 @@ const NewResolutionModal: React.FC<NewResolutionModalProps> = ({ onClose, onSubm
                 required
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                className="w-full p-2.5 rounded-lg border border-slate-300 font-mono"
+                className="w-full p-2.5 rounded-lg border border-slate-300 "
               />
             </div>
             <div>
@@ -1837,7 +1837,7 @@ const NewResolutionModal: React.FC<NewResolutionModalProps> = ({ onClose, onSubm
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm"
+              className="px-4 py-2 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm"
             >
               Log Resolution
             </button>
@@ -1967,7 +1967,7 @@ const NewActionModal: React.FC<NewActionModalProps> = ({ onClose, onSubmit }) =>
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm"
+              className="px-4 py-2 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm"
             >
               Assign Directive
             </button>

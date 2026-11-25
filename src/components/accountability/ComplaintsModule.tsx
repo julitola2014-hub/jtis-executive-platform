@@ -336,7 +336,7 @@ export const ComplaintsModule: React.FC = () => {
                 onClick={() => setPurgeMode('mock-only')}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                   purgeMode === 'mock-only'
-                    ? 'border-indigo-600 bg-indigo-50/50 shadow-2xs'
+                    ? 'border-jtis-600 bg-jtis-50/50 shadow-2xs'
                     : 'border-slate-200 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -345,7 +345,7 @@ export const ComplaintsModule: React.FC = () => {
                   name="purgeModeComplaints"
                   checked={purgeMode === 'mock-only'}
                   onChange={() => setPurgeMode('mock-only')}
-                  className="mt-0.5 text-indigo-600"
+                  className="mt-0.5 text-jtis-600"
                 />
                 <div className="text-xs">
                   <span className="font-bold text-slate-900 block">

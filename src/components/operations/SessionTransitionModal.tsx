@@ -108,17 +108,17 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full overflow-hidden text-left my-8 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white shrink-0">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-slate-900 to-jtis-950 text-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shrink-0">
-              <Calendar className="w-5 h-5 text-indigo-300" />
+            <div className="w-10 h-10 rounded-xl bg-jtis-500/20 border border-jtis-400/30 text-jtis-300 flex items-center justify-center shrink-0">
+              <Calendar className="w-5 h-5 text-jtis-300" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-base font-bold text-white tracking-tight">
                   Academic Session Transition & Archival Gateway
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 rounded uppercase font-mono">
+                <span className="px-2 py-0.5 text-[10px] font-extrabold bg-jtis-500/20 text-jtis-300 border border-jtis-400/30 rounded uppercase ">
                   SessionManager
                 </span>
               </div>
@@ -143,18 +143,18 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
             onClick={() => setActiveTab('configure')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'configure'
-                ? 'border-indigo-600 text-indigo-600 font-bold bg-white'
+                ? 'border-jtis-600 text-jtis-600 font-bold bg-white'
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-indigo-500" />
+            <Sparkles className="w-4 h-4 text-jtis-500" />
             <span>Session Rollover Configuration</span>
           </button>
           <button
             onClick={() => setActiveTab('history')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'history'
-                ? 'border-indigo-600 text-indigo-600 font-bold bg-white'
+                ? 'border-jtis-600 text-jtis-600 font-bold bg-white'
                 : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -195,7 +195,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                   <span className="text-sm font-extrabold text-slate-900 mt-0.5 block">
                     {successResult.promotedCount ?? 'All Active'} Learners
                   </span>
-                  <span className="text-[10px] text-indigo-600 font-medium">
+                  <span className="text-[10px] text-jtis-600 font-medium">
                     Graduated: {successResult.graduatedCount ?? 0}
                   </span>
                 </div>
@@ -203,7 +203,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                 <div className="p-3 rounded-xl bg-white border border-emerald-200 shadow-2xs">
                   <span className="text-[10px] font-bold text-slate-400 uppercase block">Audit Ledger Status</span>
                   <span className="text-sm font-extrabold text-emerald-800 mt-0.5 block">Archived & Sealed</span>
-                  <span className="text-[10px] font-mono text-slate-500 truncate block">Ref: {successResult.archiveId}</span>
+                  <span className="text-[10px] text-slate-500 truncate block">Ref: {successResult.archiveId}</span>
                 </div>
               </div>
 
@@ -227,7 +227,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
             /* Main configuration flow */
             <>
               {/* Session Migration Visualizer */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 border border-slate-200 flex items-center justify-between gap-4 flex-wrap">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-jtis-50/40 to-slate-50 border border-slate-200 flex items-center justify-between gap-4 flex-wrap">
                 <div className="flex-1 min-w-[140px]">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Closing Academic Year</span>
                   <div className="mt-1 flex items-center gap-1.5">
@@ -239,19 +239,19 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                   <span className="text-[11px] text-slate-500 mt-0.5 block">To be archived in audit log</span>
                 </div>
 
-                <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-8 h-8 rounded-full bg-jtis-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <ArrowRight className="w-4 h-4" />
                 </div>
 
                 <div className="flex-1 min-w-[140px]">
-                  <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">New Academic Year</span>
+                  <span className="text-[10px] font-bold text-jtis-600 uppercase tracking-wider block">New Academic Year</span>
                   <div className="mt-1 flex items-center gap-1.5">
-                    <span className="text-base font-extrabold text-indigo-950">{targetSession}</span>
+                    <span className="text-base font-extrabold text-jtis-950">{targetSession}</span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                       First Term
                     </span>
                   </div>
-                  <span className="text-[11px] text-indigo-600 mt-0.5 block">Incoming operational baseline</span>
+                  <span className="text-[11px] text-jtis-600 mt-0.5 block">Incoming operational baseline</span>
                 </div>
               </div>
 
@@ -259,7 +259,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                    <FileText className="w-3.5 h-3.5 text-jtis-600" />
                     <span>Statutory Metrics to be Archived into Audit Log:</span>
                   </span>
                   <span className="text-[10px] text-slate-500 font-medium">Automatic Snapshot at Execution</span>
@@ -305,7 +305,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                       value={targetSession}
                       onChange={(e) => setTargetSession(e.target.value)}
                       placeholder="e.g. Session 2027/2028"
-                      className="flex-1 px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                      className="flex-1 px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-jtis-500"
                     />
                     <select
                       value={targetSession}
@@ -331,19 +331,19 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                 </div>
 
                 {/* Cohort Promotion Toggle */}
-                <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-jtis-50/70 border border-jtis-200 flex items-start gap-3">
                   <input
                     type="checkbox"
                     id="promote-cohorts-checkbox"
                     checked={promoteCohorts}
                     onChange={(e) => setPromoteCohorts(e.target.checked)}
-                    className="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer w-4 h-4"
+                    className="mt-0.5 rounded text-jtis-600 focus:ring-jtis-500 cursor-pointer w-4 h-4"
                   />
                   <div className="text-xs">
-                    <label htmlFor="promote-cohorts-checkbox" className="font-bold text-indigo-950 cursor-pointer block">
+                    <label htmlFor="promote-cohorts-checkbox" className="font-bold text-jtis-950 cursor-pointer block">
                       Automatically Advance Learner Cohorts
                     </label>
-                    <p className="text-[11px] text-indigo-800 mt-0.5 leading-relaxed">
+                    <p className="text-[11px] text-jtis-800 mt-0.5 leading-relaxed">
                       Promote active learners to their next class progression (Year 1 → Year 2, Year 11 → Year 12).
                       Year 12 candidates are automatically archived into the Graduated Alumni ledger.
                     </p>
@@ -360,7 +360,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows={2}
-                    className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-jtis-500"
                     placeholder="Enter official executive comments for this session archival..."
                   />
                 </div>
@@ -407,7 +407,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                             {archive.previousSession}
                           </span>
                           <span className="text-slate-400">→</span>
-                          <span className="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 text-[11px]">
+                          <span className="font-bold text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200 text-[11px]">
                             {archive.newSession}
                           </span>
                           <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">
@@ -486,7 +486,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                 className={`px-5 py-2.5 text-xs font-bold text-white rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer ${
                   isProcessing || !canConfigureAcademicSession
                     ? 'bg-slate-400 cursor-not-allowed opacity-60'
-                    : 'bg-indigo-600 hover:bg-indigo-700 active:scale-98'
+                    : 'bg-jtis-600 hover:bg-jtis-700 active:scale-98'
                 }`}
               >
                 {isProcessing ? (
@@ -496,7 +496,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="w-4 h-4 text-indigo-200" />
+                    <ShieldCheck className="w-4 h-4 text-jtis-200" />
                     <span>Authorize Session Transition & Archive Metrics</span>
                   </>
                 )}
@@ -504,7 +504,7 @@ export const SessionTransitionModal: React.FC<SessionTransitionModalProps> = ({
             ) : (
               <button
                 onClick={() => setActiveTab('configure')}
-                className="px-4 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-jtis-600 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-xl transition-colors cursor-pointer"
               >
                 Return to Rollover Gateway
               </button>

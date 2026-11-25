@@ -213,7 +213,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
       <div className="bg-slate-900 text-white p-3.5 rounded-xl shadow-2xl border border-slate-700/80 text-xs space-y-2 min-w-[220px]">
         <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
           <span className="font-extrabold text-sm text-white flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+            <Calendar className="w-3.5 h-3.5 text-jtis-400" />
             {data.week}
           </span>
           <span
@@ -234,7 +234,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
         <div className="space-y-1">
           <div className="flex justify-between items-center text-slate-300">
             <span>Compliance Rate:</span>
-            <span className="font-black text-indigo-300 text-sm">{data.complianceRate}%</span>
+            <span className="font-black text-jtis-300 text-sm">{data.complianceRate}%</span>
           </div>
           <div className="flex justify-between items-center text-slate-300">
             <span>Submissions:</span>
@@ -274,7 +274,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
             cx={cx}
             cy={cy}
             r={12}
-            fill="#6366f1"
+            fill="#2b8162"
             fillOpacity={0.25}
             className="animate-pulse"
           />
@@ -283,7 +283,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
           cx={cx}
           cy={cy}
           r={isSelected ? 6.5 : 4.5}
-          fill={isSelected ? '#6366f1' : isCritical ? '#f43f5e' : isHigh ? '#f59e0b' : '#4f46e5'}
+          fill={isSelected ? '#2b8162' : isCritical ? '#f43f5e' : isHigh ? '#f59e0b' : '#19694d'}
           stroke="#ffffff"
           strokeWidth={2.5}
           cursor="pointer"
@@ -301,7 +301,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 rounded border border-indigo-200">
+            <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-jtis-700 bg-jtis-50 rounded border border-jtis-200">
               Reporting Fatigue Visualizer
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -310,7 +310,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
             </span>
           </div>
           <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <Activity className="w-5 h-5 text-indigo-600" />
+            <Activity className="w-5 h-5 text-jtis-600" />
             <span>Weekly Submission Rate Trends</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -325,7 +325,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
               onClick={() => setViewMode('rate')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'rate'
-                  ? 'bg-white text-indigo-700 shadow-2xs'
+                  ? 'bg-white text-jtis-700 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -335,7 +335,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
               onClick={() => setViewMode('volume')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 viewMode === 'volume'
-                  ? 'bg-white text-indigo-700 shadow-2xs'
+                  ? 'bg-white text-jtis-700 shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -350,7 +350,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
             className="p-2 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all cursor-pointer"
             title="Refresh trends"
           >
-            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-indigo-600' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-jtis-600' : ''}`} />
           </button>
         </div>
       </div>
@@ -373,7 +373,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
             Current Rate (Week 5)
           </span>
-          <div className="text-xl font-black text-indigo-700 mt-1">
+          <div className="text-xl font-black text-jtis-700 mt-1">
             {summary.latestRate}%
           </div>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -459,10 +459,10 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
                   type="monotone"
                   dataKey="complianceRate"
                   name="Submission Rate (%)"
-                  stroke="#4f46e5"
+                  stroke="#19694d"
                   strokeWidth={3.5}
                   dot={renderDot}
-                  activeDot={{ r: 8, stroke: '#ffffff', strokeWidth: 3, fill: '#6366f1' }}
+                  activeDot={{ r: 8, stroke: '#ffffff', strokeWidth: 3, fill: '#2b8162' }}
                 />
                 <Line
                   type="monotone"
@@ -516,7 +516,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
         {/* Legend Indicator */}
         <div className="flex items-center justify-center gap-6 mt-3 text-xs text-slate-600 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-1 bg-indigo-600 rounded-full" />
+            <span className="w-3 h-1 bg-jtis-600 rounded-full" />
             <span className="font-semibold text-slate-700">Actual Submission Rate (%)</span>
           </div>
           <div className="flex items-center gap-2">
@@ -550,7 +550,7 @@ export const WeeklyTrendsChart: React.FC<WeeklyTrendsChartProps> = ({
                 onClick={() => onSelectWeek && onSelectWeek(pt.weekNumber)}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-indigo-600 bg-indigo-50/70 shadow-xs ring-2 ring-indigo-500/20'
+                    ? 'border-jtis-600 bg-jtis-50/70 shadow-xs ring-2 ring-jtis-500/20'
                     : 'border-slate-200/90 bg-white hover:bg-slate-50 hover:border-slate-300'
                 }`}
               >
@@ -729,9 +729,9 @@ export const WeeklyBriefingCenter: React.FC = () => {
     const d = name.toLowerCase();
     if (d.includes('generator') || d.includes('power')) return <Zap className="w-4 h-4 text-amber-500" />;
     if (d.includes('infrastructure') || d.includes('facility') || d.includes('building'))
-      return <Building className="w-4 h-4 text-indigo-500" />;
+      return <Building className="w-4 h-4 text-jtis-500" />;
     if (d.includes('fleet') || d.includes('transport')) return <Bus className="w-4 h-4 text-blue-500" />;
-    if (d.includes('science')) return <Flame className="w-4 h-4 text-purple-500" />;
+    if (d.includes('science')) return <Flame className="w-4 h-4 text-gold-500" />;
     if (d.includes('primary')) return <GraduationCap className="w-4 h-4 text-emerald-500" />;
     return <FileText className="w-4 h-4 text-slate-500" />;
   };
@@ -757,7 +757,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 rounded border border-indigo-200">
+              <span className="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-jtis-700 bg-jtis-50 rounded border border-jtis-200">
                 Weekly Executive Briefing Center
               </span>
               <span className="px-2 py-0.5 text-[10px] font-bold text-slate-500 bg-slate-100 rounded">
@@ -783,7 +783,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
               <select
                 value={selectedWeek}
                 onChange={(e) => setSelectedWeek(Number(e.target.value))}
-                className="appearance-none bg-slate-50 hover:bg-slate-100 text-slate-900 font-bold text-xs pl-3.5 pr-8 py-2.5 rounded-xl border border-slate-300 shadow-2xs outline-none cursor-pointer focus:ring-2 focus:ring-indigo-500/20"
+                className="appearance-none bg-slate-50 hover:bg-slate-100 text-slate-900 font-bold text-xs pl-3.5 pr-8 py-2.5 rounded-xl border border-slate-300 shadow-2xs outline-none cursor-pointer focus:ring-2 focus:ring-jtis-500/20"
               >
                 {AVAILABLE_WEEKS.map((w) => (
                   <option key={w.value} value={w.value}>
@@ -801,7 +801,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-slate-900 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer disabled:opacity-50"
               title="Download clean Markdown dossier for offline review"
             >
-              <Download className="w-3.5 h-3.5 text-indigo-600" />
+              <Download className="w-3.5 h-3.5 text-jtis-600" />
               <span>📥 Export Weekly Dossier</span>
             </button>
 
@@ -819,7 +819,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
             <button
               onClick={handleTriggerDispatch}
               disabled={isDispatching}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50"
               title="Send weekly digest email directly to Chairman & Executive Director"
             >
               <Send className={`w-3.5 h-3.5 ${isDispatching ? 'animate-pulse' : ''}`} />
@@ -843,7 +843,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Reporting Adherence
               </span>
-              <div className="text-xl font-black text-indigo-700 mt-1">
+              <div className="text-xl font-black text-jtis-700 mt-1">
                 {dossier.complianceRatePercent}%
               </div>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -921,7 +921,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
                 placeholder="Search department or officer..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:border-indigo-400"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 outline-none focus:bg-white focus:border-jtis-400"
               />
             </div>
 
@@ -963,7 +963,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
           <div className="space-y-2 max-h-[580px] overflow-y-auto pr-1 scrollbar-thin">
             {isLoading ? (
               <div className="py-12 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                <RefreshCw className="w-4 h-4 animate-spin text-indigo-500" />
+                <RefreshCw className="w-4 h-4 animate-spin text-jtis-500" />
                 <span>Auditing department standings...</span>
               </div>
             ) : filteredStandings.length === 0 ? (
@@ -987,7 +987,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
                     }}
                     className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-2.5 ${
                       isFocused
-                        ? 'border-indigo-500 bg-indigo-50/50 shadow-xs ring-1 ring-indigo-400'
+                        ? 'border-jtis-500 bg-jtis-50/50 shadow-xs ring-1 ring-jtis-400'
                         : isSubmitted
                         ? 'border-slate-200/90 bg-white hover:bg-slate-50/80 hover:border-slate-300'
                         : 'border-rose-200 bg-rose-50/40 hover:bg-rose-50/70'
@@ -1066,7 +1066,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
             {/* Department Dossier Cards */}
             {isLoading ? (
               <div className="py-20 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                <RefreshCw className="w-5 h-5 animate-spin text-indigo-500" />
+                <RefreshCw className="w-5 h-5 animate-spin text-jtis-500" />
                 <span>Compiling executive summaries...</span>
               </div>
             ) : filteredStandings.length === 0 ? (
@@ -1132,7 +1132,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
                               {dept.reportContent}
                             </p>
                             <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-2 border-t border-slate-50">
-                              <span>Report ID: <code className="font-mono text-slate-600">{dept.reportId}</code></span>
+                              <span>Report ID: <code className="text-slate-600">{dept.reportId}</code></span>
                               <span>·</span>
                               <span>Word count: {dept.wordCount || 85} words</span>
                               <span>·</span>

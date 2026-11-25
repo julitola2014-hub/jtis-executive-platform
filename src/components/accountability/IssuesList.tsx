@@ -145,7 +145,7 @@ export const IssuesList: React.FC<{ onOpenCreateModal: () => void }> = ({
             <span className="px-2 py-0.5 text-xs font-bold text-slate-700 bg-slate-100 rounded-full tabular-nums">
               {filteredIssues.length} of {issues.length}
             </span>
-            <span className="px-2 py-0.5 text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md">
+            <span className="px-2 py-0.5 text-[10px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 rounded-md">
               {viewConfig.badge}
             </span>
           </div>
@@ -212,7 +212,7 @@ export const IssuesList: React.FC<{ onOpenCreateModal: () => void }> = ({
           {/* Upload & Extract from Report */}
           <button
             onClick={() => setIsDocumentUploadModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95"
             title="Upload and AI-extract operational issues from PDF, Word, or Excel reports"
           >
             <UploadCloud className="w-4 h-4 text-amber-300" />
@@ -522,7 +522,7 @@ export const IssuesList: React.FC<{ onOpenCreateModal: () => void }> = ({
                 onClick={() => setPurgeMode('mock-only')}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                   purgeMode === 'mock-only'
-                    ? 'border-indigo-600 bg-indigo-50/50 shadow-2xs'
+                    ? 'border-jtis-600 bg-jtis-50/50 shadow-2xs'
                     : 'border-slate-200 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -531,7 +531,7 @@ export const IssuesList: React.FC<{ onOpenCreateModal: () => void }> = ({
                   name="purgeMode"
                   checked={purgeMode === 'mock-only'}
                   onChange={() => setPurgeMode('mock-only')}
-                  className="mt-0.5 text-indigo-600"
+                  className="mt-0.5 text-jtis-600"
                 />
                 <div className="text-xs">
                   <span className="font-bold text-slate-900 block">

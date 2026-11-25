@@ -512,7 +512,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700">
+              <span className="p-2 rounded-xl bg-jtis-50 border border-jtis-200 text-jtis-700">
                 <UserCheck className="w-5 h-5" />
               </span>
               <div>
@@ -545,7 +545,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
               <select
                 value={termWeek}
                 onChange={(e) => setTermWeek(Number(e.target.value))}
-                className="bg-transparent font-bold text-indigo-700 outline-none cursor-pointer"
+                className="bg-transparent font-bold text-jtis-700 outline-none cursor-pointer"
               >
                 {Array.from({ length: 14 }).map((_, i) => (
                   <option key={i + 1} value={i + 1}>
@@ -561,7 +561,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
               className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
               title="Refresh Roster and Reset to Saved Log"
             >
-              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-indigo-600' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-jtis-600' : ''}`} />
             </button>
           </div>
         </div>
@@ -610,11 +610,11 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-800">
+          <div className="p-3 rounded-xl bg-jtis-50 border border-jtis-200">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-jtis-800">
               Compliance Rate
             </div>
-            <div className="text-lg font-black text-indigo-900 mt-0.5">
+            <div className="text-lg font-black text-jtis-900 mt-0.5">
               {metrics.overallPct}%
             </div>
           </div>
@@ -673,7 +673,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
             onClick={() => setActivePanelFilter('TEACHING')}
             className={`px-3 py-1.5 rounded-md transition-all cursor-pointer ${
               activePanelFilter === 'TEACHING'
-                ? 'bg-white text-indigo-700 shadow-2xs font-bold'
+                ? 'bg-white text-jtis-700 shadow-2xs font-bold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -710,7 +710,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
             placeholder="Search by name, ID or role..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-1 focus:ring-jtis-500"
           />
         </div>
       </div>
@@ -723,7 +723,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
           <div className="p-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                <span className="w-2.5 h-2.5 rounded-full bg-jtis-600" />
                 <h2 className="text-sm font-bold text-slate-900">
                   Panel A: Teaching Staff (Daily Weekday Check)
                 </h2>
@@ -836,7 +836,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                             value={entry.arrivalTimestamp}
                             onChange={(e) => updateArrivalTime(entry.staffId, e.target.value)}
                             disabled={isAbsent}
-                            className={`w-24 px-2 py-1 text-xs border rounded outline-none focus:ring-1 focus:ring-indigo-500 ${
+                            className={`w-24 px-2 py-1 text-xs border rounded outline-none focus:ring-1 focus:ring-jtis-500 ${
                               isAbsent
                                 ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
                                 : 'bg-white border-slate-200 text-slate-800'
@@ -849,7 +849,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                             placeholder="Log notes, gate notes, or leave remarks..."
                             value={entry.adminNotes}
                             onChange={(e) => updateMemberNotes(entry.staffId, e.target.value)}
-                            className="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white transition-colors"
+                            className="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-jtis-500 focus:bg-white transition-colors"
                           />
                         </td>
                       </tr>
@@ -946,7 +946,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                               <span className="font-bold">Outsourced Security Guard Force</span>
                             </div>
                             <div className="flex items-center gap-2 mt-1">
-                              <code className="text-[10px] font-mono text-slate-400">VENDOR-SEC-OUTSOURCED</code>
+                              <code className="text-[10px] text-slate-400">VENDOR-SEC-OUTSOURCED</code>
                               <span className="text-[10px] px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
                                 Outsourced Vendor
                               </span>
@@ -998,7 +998,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                                     max="20"
                                     value={actualHeadcountPresent}
                                     onChange={(e) => setActualHeadcountPresent(Math.max(0, parseInt(e.target.value) || 0))}
-                                    className="w-14 px-2 py-1 text-center font-black text-xs bg-white border border-slate-300 rounded-md outline-none focus:ring-1 focus:ring-indigo-500"
+                                    className="w-14 px-2 py-1 text-center font-black text-xs bg-white border border-slate-300 rounded-md outline-none focus:ring-1 focus:ring-jtis-500"
                                   />
                                   <span className="text-xs font-semibold text-slate-500">/ 5 expected</span>
                                 </div>
@@ -1039,7 +1039,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                               placeholder="Gate notes or supervisor sign-off..."
                               value={entry.adminNotes}
                               onChange={(e) => updateMemberNotes(entry.staffId, e.target.value)}
-                              className="w-full px-2.5 py-1 text-xs bg-white border border-slate-200 rounded outline-none focus:ring-1 focus:ring-indigo-500"
+                              className="w-full px-2.5 py-1 text-xs bg-white border border-slate-200 rounded outline-none focus:ring-1 focus:ring-jtis-500"
                             />
                           </td>
                         </tr>
@@ -1070,8 +1070,8 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                           <span
                             className={`px-2 py-0.5 rounded text-[10.5px] font-bold ${
                               entry.shiftSquad === 'ALPHA'
-                                ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                                : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                ? 'bg-jtis-50 text-jtis-700 border border-jtis-200'
+                                : 'bg-gold-50 text-gold-700 border border-gold-200'
                             }`}
                           >
                             Squad {entry.shiftSquad || 'ALPHA'}
@@ -1134,7 +1134,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                             placeholder="e.g. Relieved by night watch officer"
                             value={entry.adminNotes}
                             onChange={(e) => updateMemberNotes(entry.staffId, e.target.value)}
-                            className="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white"
+                            className="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-jtis-500 focus:bg-white"
                           />
                         </td>
                       </tr>
@@ -1253,7 +1253,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                             placeholder="e.g. Plumber called out for emergency pipe rupture patch at Senior Hostel"
                             value={entry.adminNotes}
                             onChange={(e) => updateMemberNotes(entry.staffId, e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white"
+                            className="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded outline-none focus:ring-1 focus:ring-jtis-500 focus:bg-white"
                           />
                         </td>
                       </tr>
@@ -1293,7 +1293,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
             type="button"
             onClick={handleFinalizeAndPost}
             disabled={isSubmitting || isLoading}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-jtis-600 hover:bg-jtis-500 active:scale-95 text-white font-bold text-xs shadow-lg shadow-jtis-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <>

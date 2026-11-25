@@ -57,7 +57,7 @@ export const StrategicGovernanceModule: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 rounded border border-indigo-200">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jtis-800 bg-jtis-50 rounded border border-jtis-200">
               Executive Director Strategic Control
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -144,11 +144,11 @@ export const StrategicGovernanceModule: React.FC = () => {
           onClick={() => setActiveTab('board-meetings')}
           className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
             activeTab === 'board-meetings'
-              ? 'bg-white text-indigo-900 shadow-2xs font-bold'
+              ? 'bg-white text-jtis-900 shadow-2xs font-bold'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Building className="w-3.5 h-3.5 text-indigo-600" />
+          <Building className="w-3.5 h-3.5 text-jtis-600" />
           <span>Board Sittings, Attendance & Minutes</span>
         </button>
       </div>
@@ -156,7 +156,7 @@ export const StrategicGovernanceModule: React.FC = () => {
       {/* TAB 1: Core 5 Principles Framework */}
       {activeTab === 'principles' && (
         <div className="space-y-4">
-          <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-slate-700/60">
+          <div className="bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-slate-700/60">
             <h2 className="text-lg font-bold text-white mb-1">
               The 5 Core Principles of Accountability (Master Prompt Section 2)
             </h2>
@@ -197,7 +197,7 @@ export const StrategicGovernanceModule: React.FC = () => {
             </div>
 
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <span className="px-2 py-0.5 bg-purple-50 text-purple-800 rounded font-bold text-[10px] uppercase">
+              <span className="px-2 py-0.5 bg-gold-50 text-gold-800 rounded font-bold text-[10px] uppercase">
                 D. Ownership
               </span>
               <h3 className="font-bold text-slate-900 text-sm">WHO IS RESPONSIBLE?</h3>
@@ -266,7 +266,7 @@ export const StrategicGovernanceModule: React.FC = () => {
                   </div>
                   <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 rounded-full transition-all"
+                      className="h-full bg-jtis-600 rounded-full transition-all"
                       style={{ width: `${goal.percentageAchieved}%` }}
                     />
                   </div>
@@ -287,7 +287,7 @@ export const StrategicGovernanceModule: React.FC = () => {
                       <strong>Identified Obstacle:</strong> {goal.obstacles}
                     </div>
                   )}
-                  <div className="text-indigo-900 font-semibold pt-1 border-t border-slate-100">
+                  <div className="text-jtis-900 font-semibold pt-1 border-t border-slate-100">
                     <strong>Next Action:</strong> {goal.nextAction}
                   </div>
                 </div>
@@ -415,7 +415,7 @@ export const StrategicGovernanceModule: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded font-bold text-[11px]">
+                    <span className="px-2.5 py-0.5 bg-jtis-50 text-jtis-700 border border-jtis-200 rounded font-bold text-[11px]">
                       Ratings: Prep {obs.preparationRating}/5 · Engagement {obs.engagementRating}/5 · Mgmt {obs.classroomManagementRating}/5
                     </span>
                     <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-bold text-[10px] uppercase">
@@ -493,7 +493,7 @@ export const StrategicGovernanceModule: React.FC = () => {
                           className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                             inq.status.includes('Admitted')
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'bg-indigo-50 text-indigo-800 border border-indigo-200'
+                              : 'bg-jtis-50 text-jtis-800 border border-jtis-200'
                           }`}
                         >
                           {inq.status}

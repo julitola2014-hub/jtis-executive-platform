@@ -179,7 +179,7 @@ export const FirstAidInventoryWidget: React.FC<FirstAidInventoryWidgetProps> = (
                       <div className="text-[10px] text-slate-500 font-medium mt-0.5">
                         {item.category} · Shelf: {item.location}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="text-[10px] text-slate-400 mt-0.5">
                         Exp: {item.expiryDate} (Min: {item.minimumThreshold} {item.unit})
                       </div>
                     </div>
@@ -203,7 +203,7 @@ export const FirstAidInventoryWidget: React.FC<FirstAidInventoryWidgetProps> = (
                         </div>
                       ) : (
                         <div className="space-y-1">
-                          <div className={`font-mono text-xs font-black ${isLow ? 'text-red-700' : 'text-slate-900'}`}>
+                          <div className={`text-xs font-black ${isLow ? 'text-red-700' : 'text-slate-900'}`}>
                             {item.currentStock} {item.unit}
                           </div>
                           <div className="flex items-center gap-1 justify-end">

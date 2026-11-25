@@ -220,7 +220,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
                       {r.department} · {r.minimumQualification} · {r.payStructure}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700">{r.status}</span>
+                  <span className="text-[10px] font-bold text-emerald-700">{r.status}</span>
                 </div>
               ))
             )}
@@ -280,7 +280,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
               placeholder="Phone Number"
               value={candPhone}
               onChange={(e) => setCandPhone(e.target.value)}
-              className="px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+              className="px-2.5 py-1.5 border border-slate-300 rounded-md "
             />
             <select
               value={candPayStructure}
@@ -322,7 +322,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
               Candidate Compliance, Safeguarding &amp; Onboarding Activation
             </h4>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">{candidates.length} Candidate(s)</span>
+          <span className="text-[11px] text-slate-500">{candidates.length} Candidate(s)</span>
         </div>
 
         <div className="divide-y divide-slate-100">
@@ -345,7 +345,7 @@ export const HrRecruitmentOnboardingTab: React.FC<HrRecruitmentOnboardingTabProp
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-sm text-slate-900">{cand.fullName}</span>
-                      <span className="text-[11px] font-mono text-slate-500">
+                      <span className="text-[11px] text-slate-500">
                         {cand.roleApplied} · {cand.department} · {formatNaira(cand.proposedMonthlySalary)}/mo
                       </span>
                       <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">

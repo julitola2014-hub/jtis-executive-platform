@@ -376,7 +376,7 @@ export const LiveAudioTranscriber: React.FC = () => {
           const gradient = canvasCtx.createLinearGradient(0, canvas.height, 0, 0);
           gradient.addColorStop(0, '#10b981');
           gradient.addColorStop(0.6, '#0ea5e9');
-          gradient.addColorStop(1, '#6366f1');
+          gradient.addColorStop(1, '#2b8162');
 
           canvasCtx.fillStyle = gradient;
           canvasCtx.fillRect(x, canvas.height - barHeight, barWidth - 1, barHeight);
@@ -625,7 +625,7 @@ export const LiveAudioTranscriber: React.FC = () => {
         const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
         gradient.addColorStop(0, '#10b981');
         gradient.addColorStop(0.5, '#0ea5e9');
-        gradient.addColorStop(1, '#6366f1');
+        gradient.addColorStop(1, '#2b8162');
         ctx.fillStyle = gradient;
         ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 2, height);
       }
@@ -1317,9 +1317,9 @@ ${sessionSummary.topicsCovered.join(', ')}`;
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 py-6 font-sans">
       {/* Top Header Card */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-jtis-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-32 -mb-16 w-48 h-48 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none" />
+        <div className="absolute bottom-0 right-32 -mb-16 w-48 h-48 rounded-full bg-jtis-500/15 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -1452,7 +1452,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
                   : 'text-slate-600 hover:text-slate-900'
               } ${isRecording ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
             >
-              <Monitor className="w-3.5 h-3.5 text-indigo-500" />
+              <Monitor className="w-3.5 h-3.5 text-jtis-500" />
               Meeting Tab / Screen
             </button>
 
@@ -1934,7 +1934,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
 
       {/* Active Recording Auto-Summarize Notification */}
       {isRecording && (
-        <div className="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-indigo-950/40 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-300">
+        <div className="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-jtis-950/40 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-300">
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -1964,13 +1964,13 @@ ${sessionSummary.topicsCovered.join(', ')}`;
 
       {/* Gemini Generating Shimmer Card */}
       {isSummarizing && (
-        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl border border-indigo-500/40 p-6 text-white shadow-xl animate-pulse">
+        <div className="bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 rounded-2xl border border-jtis-500/40 p-6 text-white shadow-xl animate-pulse">
           <div className="flex items-center gap-3">
             <RefreshCw className="w-6 h-6 text-emerald-400 animate-spin" />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white">Gemini 3.8 Flash Synthesizing Executive Summary...</h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Automated Post-Recording Engine
                 </span>
               </div>
@@ -1986,7 +1986,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
       {sessionSummary && !isSummarizing && (
         <div className="bg-white rounded-2xl border border-emerald-200/90 shadow-md overflow-hidden transition-all">
           {/* Summary Header */}
-          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-jtis-950 p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <Sparkles className="w-4 h-4" />
@@ -1997,7 +1997,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     Gemini 3.8 Flash
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-jtis-500/20 text-jtis-300 border border-jtis-500/30">
                     Tone: {sessionSummary.sentiment}
                   </span>
                 </div>
@@ -2076,15 +2076,15 @@ ${sessionSummary.topicsCovered.join(', ')}`;
                 </div>
 
                 {/* Action Items */}
-                <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 space-y-2.5">
-                  <h4 className="text-xs font-bold text-indigo-900 flex items-center gap-1.5 uppercase tracking-wider">
-                    <Zap className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="bg-jtis-50/50 border border-jtis-100 rounded-xl p-4 space-y-2.5">
+                  <h4 className="text-xs font-bold text-jtis-900 flex items-center gap-1.5 uppercase tracking-wider">
+                    <Zap className="w-3.5 h-3.5 text-jtis-600" />
                     Operational Next Steps & Directives
                   </h4>
                   <ul className="space-y-2">
                     {sessionSummary.actionItems.map((action, idx) => (
                       <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-jtis-500 mt-1.5 shrink-0" />
                         <span>{action}</span>
                       </li>
                     ))}
@@ -2207,7 +2207,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
               className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-40"
               title="Export Formal PDF Minutes"
             >
-              <FileText className="w-4 h-4 text-indigo-600" />
+              <FileText className="w-4 h-4 text-jtis-600" />
             </button>
 
             <button
@@ -2253,7 +2253,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => playFromSegment(segment)}
-                      className={`px-2 py-0.5 rounded-md font-mono text-xs font-bold border flex items-center gap-1 transition-all cursor-pointer ${
+                      className={`px-2 py-0.5 rounded-md text-xs font-bold border flex items-center gap-1 transition-all cursor-pointer ${
                         isSegmentActive
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                           : 'bg-emerald-50 text-emerald-700 border-emerald-200/60 hover:bg-emerald-100'
@@ -2314,7 +2314,7 @@ ${sessionSummary.topicsCovered.join(', ')}`;
           {/* Live Interim Speech Bubble */}
           {interimText && (
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 flex items-start gap-3 animate-pulse">
-              <div className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">
+              <div className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">
                 LIVE
               </div>
               <div className="flex-1 text-sm text-emerald-900 font-medium italic">

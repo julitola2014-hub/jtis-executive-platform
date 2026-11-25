@@ -253,7 +253,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
               >
                 <div>
                   <div className="font-bold text-slate-900">{period.title}</div>
-                  <div className="text-[11px] font-mono text-slate-500">
+                  <div className="text-[11px] text-slate-500">
                     {period.startDate} to {period.endDate} · {period.type.replace(/_/g, ' ')} ·{' '}
                     {period.countsAsWorkingSchoolDays ? 'Working Days' : 'Holiday / Break (Excluded)'}
                   </div>
@@ -454,7 +454,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
 
           <div className="px-3 py-2 rounded bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
             <span>
-              Calendar calculation: <strong className="font-mono text-slate-900">{calculatedDaysPreview.schoolDays} working school day(s)</strong>
+              Calendar calculation: <strong className="text-slate-900">{calculatedDaysPreview.schoolDays} working school day(s)</strong>
               {calculatedDaysPreview.excludedBreaks > 0 && (
                 <span className="text-emerald-700 font-semibold ml-1">
                   ({calculatedDaysPreview.excludedBreaks} break/holiday day(s) excluded)
@@ -462,7 +462,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
               )}
             </span>
             {substituteId && (
-              <span className="font-mono text-slate-800 font-semibold">
+              <span className="text-slate-800 font-semibold">
                 Est. Sub Stipend: {formatNaira(calculatedDaysPreview.schoolDays * substituteRate)}
               </span>
             )}
@@ -481,7 +481,7 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
               Approved leaves flow automatically into Attendance Exemption &amp; Substitute Stipend Payroll
             </p>
           </div>
-          <span className="font-mono text-[11px] font-bold text-slate-600">
+          <span className="text-[11px] font-bold text-slate-600">
             {leaves.length} Leave Record(s)
           </span>
         </div>
@@ -517,12 +517,12 @@ export const HrLeaveCalendarTab: React.FC<HrLeaveCalendarTabProps> = ({
                     <tr key={lv.id} className="hover:bg-slate-50">
                       <td className="py-2.5 px-3">
                         <div className="font-bold text-slate-900">{lv.staffName}</div>
-                        <div className="text-[10.5px] font-mono text-slate-500">
+                        <div className="text-[10.5px] text-slate-500">
                           {lv.staffId} · {lv.department} · {String(lv.leaveType || '').replace('_', ' ')}
                         </div>
                       </td>
 
-                      <td className="py-2.5 px-3 font-mono text-[11px]">
+                      <td className="py-2.5 px-3 text-[11px]">
                         <div className="text-slate-800">
                           {lv.startDateStr || String(lv.startDate).slice(0, 10)} →{' '}
                           {lv.endDateStr || String(lv.endDate).slice(0, 10)}

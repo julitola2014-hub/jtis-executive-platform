@@ -156,7 +156,7 @@ export const WhatsAppSandbox: React.FC<WhatsAppSandboxProps> = ({
 
               {/* Real-time 234 normalization badge */}
               {validationPreview.isValid ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
                   <span>Sanitized 234: {validationPreview.formatted} ({validationPreview.sanitized})</span>
                 </span>
@@ -175,7 +175,7 @@ export const WhatsAppSandbox: React.FC<WhatsAppSandboxProps> = ({
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="e.g. 0803 551 2299 or +234 803 551 2299"
-                className="w-full px-3.5 py-2.5 text-xs text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl outline-none font-mono transition-all shadow-2xs"
+                className="w-full px-3.5 py-2.5 text-xs text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl outline-none transition-all shadow-2xs"
                 required
               />
             </div>
@@ -326,7 +326,7 @@ export const WhatsAppSandbox: React.FC<WhatsAppSandboxProps> = ({
         <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-            <span className="font-mono text-[11px] text-slate-600">
+            <span className="text-[11px] text-slate-600">
               Protocol: <strong className="text-slate-900">https://wa.me/234XXXXXXXXXX?text=...</strong>
             </span>
           </div>

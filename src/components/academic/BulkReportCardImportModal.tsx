@@ -237,7 +237,7 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
                 <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
                 <span>Supports 1st CA Broadsheets, Flat Row Tables & Full Term Cards:</span>
               </div>
-              <p className="text-xs text-slate-600 font-mono text-[11px] leading-relaxed">
+              <p className="text-xs text-slate-600 text-[11px] leading-relaxed">
                 Wide Broadsheet (NAME · CLASS · SUBJECT COLUMNS...) OR Flat Rows (NAME · CLASS · SUBJECTS · 1ST CA · 2ND CA · EXAM)
               </p>
               <p className="text-[11px] text-slate-500">
@@ -268,7 +268,7 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
           </div>
 
           {/* 1st CA & Assessment Configuration Controls */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-indigo-50/60 border border-indigo-200/80 rounded-xl p-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-jtis-50/60 border border-jtis-200/80 rounded-xl p-3.5">
             <div>
               <label className="block text-[11px] font-bold text-slate-700 mb-1">Assessment Mode</label>
               <select
@@ -317,7 +317,7 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
                   type="checkbox"
                   checked={replaceBaselineCards}
                   onChange={(e) => setReplaceBaselineCards(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-indigo-600"
+                  className="w-4 h-4 rounded border-slate-300 text-jtis-600"
                 />
                 <span>Replace sample cards on import</span>
               </label>
@@ -431,10 +431,10 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
               </div>
 
               {parsedData.quickAnalysis && (
-                <div className="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2.5">
+                <div className="bg-jtis-50/70 border border-jtis-200 rounded-xl p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-indigo-600" />
+                    <span className="text-xs font-extrabold text-jtis-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-jtis-600" />
                       Instant {parsedData.assessmentMode === 'CA1_ONLY' ? `1st CA (/${parsedData.ca1MaxScore})` : 'Term'} Analysis & Recommendations
                     </span>
                     <div className="flex items-center gap-3 text-xs font-bold">
@@ -472,7 +472,7 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 text-[11px]">
-                        <span className="text-slate-400 font-mono">→ Normalized:</span>
+                        <span className="text-slate-400 ">→ Normalized:</span>
                         <span className="font-semibold text-emerald-700">{item.normalized}</span>
                         {item.studentId && (
                           <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px]">
@@ -571,7 +571,7 @@ export const BulkReportCardImportModal: React.FC<BulkReportCardImportModalProps>
                             <th className="py-2 px-3">COMMENT</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 font-mono text-slate-800">
+                        <tbody className="divide-y divide-slate-100 text-slate-800">
                           {selectedCard.subjects.map((s, idx) => (
                             <tr key={idx} className="hover:bg-slate-50/80">
                               <td className="py-2 px-3 font-sans font-semibold text-slate-900">

@@ -85,8 +85,8 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
               </span>
             </div>
 
-            <div className="font-mono text-xs text-slate-200 leading-relaxed bg-slate-950/70 p-3 rounded-lg border border-slate-800">
-              <span className="text-amber-400 font-bold">[JULITOLA SMS ALERT]</span> New Expense Voucher Requisition submitted: <strong className="text-white">{voucher.item}</strong> (₦{voucher.amount.toLocaleString()}) by <span className="text-indigo-300 font-semibold">{voucher.requestedBy}</span> ({voucher.department}). Urgency: <strong className="text-rose-400">{voucher.urgency}</strong>. Routed to HOS & Executive Director for dual vetting. Code: #{voucher.code}.
+            <div className="text-xs text-slate-200 leading-relaxed bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+              <span className="text-amber-400 font-bold">[JULITOLA SMS ALERT]</span> New Expense Voucher Requisition submitted: <strong className="text-white">{voucher.item}</strong> (₦{voucher.amount.toLocaleString()}) by <span className="text-jtis-300 font-semibold">{voucher.requestedBy}</span> ({voucher.department}). Urgency: <strong className="text-rose-400">{voucher.urgency}</strong>. Routed to HOS & Executive Director for dual vetting. Code: #{voucher.code}.
             </div>
 
             <div className="text-[10px] text-slate-400 flex items-center justify-between pt-1">
@@ -120,7 +120,7 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
               {/* Recipient 2: Director */}
               <div className="p-3 rounded-xl border border-slate-800 bg-slate-800/40 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wide">
+                  <span className="text-[10px] font-bold text-jtis-400 uppercase tracking-wide">
                     Stage 2: Final Executive Sign-Off
                   </span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -140,7 +140,7 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
               <span className="text-[11px] font-semibold text-slate-300">
                 Instant Dual Vetting Testing: Switch Persona
               </span>
-              <span className="text-[10px] text-slate-500 font-mono">1-Click Fast Switch</span>
+              <span className="text-[10px] text-slate-500 ">1-Click Fast Switch</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -156,7 +156,7 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
               <button
                 type="button"
                 onClick={handleSwitchToDirector}
-                className="px-3 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                className="px-3 py-2 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-500 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Switch to Executive Director</span>

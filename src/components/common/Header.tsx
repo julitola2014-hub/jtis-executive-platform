@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                     onChange={(e) => setAcademicSession(e.target.value)}
                     aria-label="Select Academic Session"
                     title="Switch Active Academic Session (Executive Authority)"
-                    className="appearance-none bg-slate-100 hover:bg-slate-200/90 text-slate-800 text-[11px] font-bold py-0.5 pl-2 pr-5 rounded border border-slate-300 outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer transition-colors shadow-2xs"
+                    className="appearance-none bg-slate-100 hover:bg-slate-200/90 text-slate-800 text-[11px] font-bold py-0.5 pl-2 pr-5 rounded border border-slate-300 outline-none focus:ring-1 focus:ring-jtis-500 cursor-pointer transition-colors shadow-2xs"
                   >
                     {availableSessions.map((sessionOption) => (
                       <option key={sessionOption} value={sessionOption}>
@@ -198,7 +198,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                     onChange={(e) => setAcademicTerm(e.target.value as any)}
                     aria-label="Select Active Academic Term"
                     title="Switch Active Academic Term (Executive Authority)"
-                    className="appearance-none bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-[11px] font-bold py-0.5 pl-2 pr-5 rounded border border-indigo-200 outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer uppercase tracking-tight transition-colors shadow-2xs"
+                    className="appearance-none bg-jtis-50 hover:bg-jtis-100 text-jtis-900 text-[11px] font-bold py-0.5 pl-2 pr-5 rounded border border-jtis-200 outline-none focus:ring-1 focus:ring-jtis-500 cursor-pointer uppercase tracking-tight transition-colors shadow-2xs"
                   >
                     {availableTerms.map((termOption) => (
                       <option key={termOption} value={termOption}>
@@ -206,7 +206,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-3 h-3 text-indigo-600 pointer-events-none absolute right-1" />
+                  <ChevronDown className="w-3 h-3 text-jtis-600 pointer-events-none absolute right-1" />
                 </div>
 
                 {/* Designated Admin Trigger: Session Rollover Gateway */}
@@ -214,9 +214,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                   type="button"
                   onClick={() => setIsSessionTransitionModalOpen(true)}
                   title="Annual Session Transition & Metrics Archival Gateway (SessionManager)"
-                  className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10.5px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded border border-indigo-200 transition-colors cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10.5px] font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 rounded border border-jtis-200 transition-colors cursor-pointer shadow-2xs"
                 >
-                  <CalendarSync className="w-3 h-3 text-indigo-600" />
+                  <CalendarSync className="w-3 h-3 text-jtis-600" />
                   <span className="hidden sm:inline">Rollover Year</span>
                 </button>
               </div>
@@ -231,7 +231,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                 </span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
                 <span
-                  className="text-[11px] font-bold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 uppercase tracking-tight shadow-2xs"
+                  className="text-[11px] font-bold text-jtis-800 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200 uppercase tracking-tight shadow-2xs"
                   title="Current Academic Term (Read-Only)"
                 >
                   {academicTerm}
@@ -306,8 +306,8 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                   {isGlobalSyncing ? 'Syncing...' : lastGlobalSyncTimestamp}
                 </span>
                 <RefreshCw
-                  className={`w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 transition-all ${
-                    isGlobalSyncing ? 'animate-spin text-indigo-600' : ''
+                  className={`w-3.5 h-3.5 text-slate-400 group-hover:text-jtis-600 transition-all ${
+                    isGlobalSyncing ? 'animate-spin text-jtis-600' : ''
                   }`}
                 />
               </button>
@@ -316,7 +316,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             {/* Ask AI Executive Assistant Button */}
             <button
               onClick={() => setIsAssistantOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-br from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 border border-indigo-800/30 rounded-lg transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-br from-jtis-500 to-jtis-700 hover:from-jtis-400 hover:to-jtis-600 border border-jtis-800/30 rounded-lg transition-all cursor-pointer shadow-sm"
               title="Open Ask AI Executive Assistant Modal Drawer"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -376,9 +376,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                         setIsActionMenuOpen(false);
                         setIsStaffOnboardModalOpen(true);
                       }}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900 rounded-lg transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-jtis-50 hover:text-jtis-900 rounded-lg transition-colors cursor-pointer text-left"
                     >
-                      <UserCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <UserCheck className="w-4 h-4 text-jtis-600 shrink-0" />
                       <div>
                         <div className="font-semibold text-slate-900">Onboard Faculty / Staff</div>
                         <div className="text-[10px] text-slate-500">Add personnel to institutional staff roster</div>
@@ -461,9 +461,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                       setIsActionMenuOpen(false);
                       setActiveTab('budget-requisitions');
                     }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-900 rounded-lg transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-gold-50 hover:text-gold-900 rounded-lg transition-colors cursor-pointer text-left"
                   >
-                    <FileText className="w-4 h-4 text-purple-600 shrink-0" />
+                    <FileText className="w-4 h-4 text-gold-600 shrink-0" />
                     <div>
                       <div className="font-semibold text-slate-900">Raise Budget Voucher</div>
                       <div className="text-[10px] text-slate-500">Departmental expenditure request</div>
@@ -544,7 +544,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                   <div className="font-bold text-slate-900 text-sm leading-tight">
                     {currentUser.name}
                   </div>
-                  <div className="text-xs text-indigo-700 font-semibold mt-0.5">
+                  <div className="text-xs text-jtis-700 font-semibold mt-0.5">
                     {currentUser.title || currentUser.role}
                   </div>
                   <div className="text-[11px] text-slate-500 truncate mt-0.5">
@@ -556,14 +556,14 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
               {/* Strict Session Lock Notice */}
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
                 <div className="flex items-center gap-1.5 text-slate-800 font-bold">
-                  <Lock className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <Lock className="w-3.5 h-3.5 text-jtis-600 shrink-0" />
                   <span>Strict Session Enforced</span>
                 </div>
                 <p className="text-[11px] text-slate-500 leading-snug">
                   You are securely locked into this workspace. Switching profiles without logging out is blocked to maintain institutional accountability.
                 </p>
                 {currentUser.phone && (
-                  <div className="pt-1 flex items-center gap-1 text-[11px] text-cyan-800 font-mono">
+                  <div className="pt-1 flex items-center gap-1 text-[11px] text-cyan-800 ">
                     <Phone className="w-3 h-3 text-cyan-600" />
                     <span>SMS Alert Route: {currentUser.phone}</span>
                   </div>
@@ -585,7 +585,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                 }}
                 className="w-full py-2 px-3 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
-                <Key className="w-3.5 h-3.5 text-indigo-600" />
+                <Key className="w-3.5 h-3.5 text-jtis-600" />
                 <span>Change Password / Security</span>
               </button>
 

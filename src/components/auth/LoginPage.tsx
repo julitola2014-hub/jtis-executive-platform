@@ -243,7 +243,7 @@ export const LoginPage: React.FC = () => {
               <>
                 {/* Logo and Headings */}
                 <div className="text-center space-y-2 mb-6">
-                  <div className="inline-block p-3 rounded-2xl bg-gradient-to-br from-leaf-50 to-amber-50 dark:from-purple-950/40 dark:to-emerald-950/40 ring-1 ring-leaf-200 dark:ring-slate-700 mx-auto shadow-xs lg:hidden">
+                  <div className="inline-block p-3 rounded-2xl bg-gradient-to-br from-leaf-50 to-amber-50 dark:from-jtis-950/40 dark:to-emerald-950/40 ring-1 ring-leaf-200 dark:ring-slate-700 mx-auto shadow-xs lg:hidden">
                     <img
                       src="/src/assets/school-logo.png"
                       onError={(e) => {
@@ -308,7 +308,7 @@ export const LoginPage: React.FC = () => {
                         onChange={(e) => setPasswordInput(e.target.value)}
                         placeholder="Enter your confidential account password"
                         autoComplete="current-password"
-                        className="w-full text-xs pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white outline-none focus:border-[#15803d] focus:ring-2 focus:ring-[#15803d]/20 transition-all font-mono"
+                        className="w-full text-xs pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white outline-none focus:border-[#15803d] focus:ring-2 focus:ring-[#15803d]/20 transition-all "
                         required
                       />
                       <button
@@ -341,7 +341,7 @@ export const LoginPage: React.FC = () => {
                         setRecoveryError(null);
                         setEmailSent(false);
                       }}
-                      className="font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer hover:underline"
+                      className="font-bold text-jtis-600 hover:text-jtis-700 dark:text-jtis-400 dark:hover:text-jtis-300 transition-colors cursor-pointer hover:underline"
                     >
                       Forgot Password?
                     </button>
@@ -387,7 +387,7 @@ export const LoginPage: React.FC = () => {
                 {/* Assistance Section */}
                 <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-xs space-y-2">
                   <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-semibold">
-                    <HelpCircle className="w-4 h-4 text-purple-700 dark:text-purple-400 shrink-0" />
+                    <HelpCircle className="w-4 h-4 text-gold-700 dark:text-gold-400 shrink-0" />
                     <span>JTIS Governance Credentials Policy</span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -414,7 +414,7 @@ export const LoginPage: React.FC = () => {
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back to Sign In</span>
                   </button>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 rounded border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-jtis-50 dark:bg-jtis-950/70 text-jtis-700 dark:text-jtis-300 rounded border border-jtis-200 dark:border-jtis-800">
                     Recovery Engine
                   </span>
                 </div>
@@ -540,7 +540,7 @@ export const LoginPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isRequestingTicket}
-                      className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                      className="w-full py-2.5 px-4 bg-jtis-600 hover:bg-jtis-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                     >
                       {isRequestingTicket ? (
                         <>

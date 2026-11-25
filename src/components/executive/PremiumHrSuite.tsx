@@ -546,7 +546,7 @@ interface MiniSparklineCardProps {
   trendBadge: string;
   trendPositive: boolean;
   data: SparklinePoint[];
-  colorTheme: 'rose' | 'emerald' | 'indigo' | 'amber';
+  colorTheme: 'rose' | 'emerald' | 'jtis' | 'amber';
   secondaryMetrics: { label: string; val: string }[];
 }
 
@@ -581,14 +581,14 @@ export const MiniSparklineCard: React.FC<MiniSparklineCardProps> = ({
       activeText: 'text-emerald-700',
       borderHover: 'hover:border-emerald-300',
     },
-    indigo: {
-      stroke: '#4f46e5',
+    jtis: {
+      stroke: '#19694d',
       fillStart: 'rgba(99, 102, 241, 0.28)',
       fillEnd: 'rgba(99, 102, 241, 0.01)',
-      dotFill: '#4338ca',
-      badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-      activeText: 'text-indigo-700',
-      borderHover: 'hover:border-indigo-300',
+      dotFill: '#0c553d',
+      badgeBg: 'bg-jtis-50 text-jtis-700 border-jtis-200',
+      activeText: 'text-jtis-700',
+      borderHover: 'hover:border-jtis-300',
     },
     amber: {
       stroke: '#d97706',
@@ -2093,7 +2093,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
           subtitle="Biometric campus presence & scheduled relief teacher continuity"
           trendBadge="+2.7% Retention"
           trendPositive={true}
-          colorTheme="indigo"
+          colorTheme="jtis"
           data={[
             { month: 'May', value: 96.8, formattedValue: '96.8%', note: 'Term 3 Baseline' },
             { month: 'Jun', value: 97.4, formattedValue: '97.4%', note: 'Exam Period' },
@@ -2699,7 +2699,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                                     : appr.status === 'Pending HOS Evaluation'
                                     ? 'bg-blue-50 text-blue-900 border-blue-300'
                                     : appr.status === 'Pending ED Evaluation'
-                                    ? 'bg-purple-50 text-purple-900 border-purple-300'
+                                    ? 'bg-gold-50 text-gold-900 border-gold-300'
                                     : 'bg-rose-50 text-rose-900 border-rose-300'
                                 }`}
                               >
@@ -2765,7 +2765,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                             )}
                             {appr.hosEvaluation?.hosRemarks && (
                               <div className="flex items-start gap-1.5">
-                                <span className="font-bold text-purple-800 shrink-0">HOS Remarks:</span>
+                                <span className="font-bold text-gold-800 shrink-0">HOS Remarks:</span>
                                 <span>{appr.hosEvaluation.hosRemarks}</span>
                               </div>
                             )}
@@ -2971,7 +2971,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                                     : query.status === 'RESOLVED'
                                     ? 'bg-blue-50 text-blue-900 border-blue-300'
                                     : query.status === 'REPLIED'
-                                    ? 'bg-purple-50 text-purple-900 border-purple-300'
+                                    ? 'bg-gold-50 text-gold-900 border-gold-300'
                                     : 'bg-amber-50 text-amber-900 border-amber-300'
                                 }`}
                               >
@@ -2996,7 +2996,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                                   Staff Written Representation:
                                 </span>
                                 {query.replyDate && (
-                                  <span className="text-[10px] text-blue-700 font-mono">
+                                  <span className="text-[10px] text-blue-700 ">
                                     Submitted: {query.replyDate}
                                   </span>
                                 )}
@@ -3666,7 +3666,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                           <div className="font-bold text-xs text-slate-900">
                             {leave.staffName}
                           </div>
-                          <code className="text-[10px] font-mono text-slate-400">
+                          <code className="text-[10px] text-slate-400">
                             {leave.staffId} · {leave.department}
                           </code>
                         </div>
@@ -3676,7 +3676,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                             leave.leaveType === 'SICK_LEAVE'
                               ? 'bg-rose-200 text-rose-900'
                               : leave.leaveType === 'MATERNITY'
-                              ? 'bg-purple-100 text-purple-900'
+                              ? 'bg-gold-100 text-gold-900'
                               : 'bg-amber-100 text-amber-900'
                           }`}
                         >
@@ -3757,12 +3757,12 @@ Exported by: ${currentUser.name} (${currentUser.role})
             <div className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
               <div className="flex items-center justify-between text-slate-500 mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Standard School Forms</span>
-                <FileCheck className="w-4 h-4 text-indigo-700" />
+                <FileCheck className="w-4 h-4 text-jtis-700" />
               </div>
               <div className="text-xl font-black text-slate-900">
                 {hrDocuments.filter((d) => d.category === 'FORM').length}
               </div>
-              <div className="text-[11px] text-indigo-600 font-semibold mt-0.5">
+              <div className="text-[11px] text-jtis-600 font-semibold mt-0.5">
                 {hrDocuments.filter((d) => d.category === 'FORM').reduce((acc, curr) => acc + curr.downloadsCount, 0)} total downloads
               </div>
             </div>
@@ -3869,8 +3869,8 @@ Exported by: ${currentUser.name} (${currentUser.role})
                 onClick={() => setDocumentFilterCategory('FORM')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   documentFilterCategory === 'FORM'
-                    ? 'bg-indigo-900 text-white shadow-2xs'
-                    : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                    ? 'bg-jtis-900 text-white shadow-2xs'
+                    : 'bg-jtis-50 text-jtis-700 hover:bg-jtis-100'
                 }`}
               >
                 <FileCheck className="w-3.5 h-3.5" />
@@ -4054,8 +4054,8 @@ Exported by: ${currentUser.name} (${currentUser.role})
                     icon: BookOpen,
                   },
                   FORM: {
-                    borderTop: 'border-t-indigo-600',
-                    badge: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+                    borderTop: 'border-t-jtis-600',
+                    badge: 'bg-jtis-50 text-jtis-800 border-jtis-200',
                     icon: FileCheck,
                   },
                   POLICY: {
@@ -4176,7 +4176,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                             </>
                           )}
                         </span>
-                        <span className="font-mono text-slate-400">
+                        <span className="text-slate-400">
                           {doc.downloadsCount} downloads
                         </span>
                       </div>
@@ -4673,7 +4673,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                     onChange={(e) =>
                       setRegisterStaffForm((prev) => ({ ...prev, staffId: e.target.value }))
                     }
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:border-rose-700 font-mono"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-hidden focus:border-rose-700 "
                   />
                 </div>
               </div>
@@ -5352,7 +5352,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                     value={uploadDocForm.referenceCode}
                     onChange={(e) => setUploadDocForm({ ...uploadDocForm, referenceCode: e.target.value })}
                     placeholder="e.g. POL-LAB-01"
-                    className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 uppercase"
+                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 uppercase"
                   />
                 </div>
               </div>
@@ -5408,7 +5408,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                     value={uploadDocForm.version}
                     onChange={(e) => setUploadDocForm({ ...uploadDocForm, version: e.target.value })}
                     placeholder="v1.0"
-                    className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
                   />
                 </div>
               </div>
@@ -5435,7 +5435,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                   value={uploadDocForm.contentSummaryText}
                   onChange={(e) => setUploadDocForm({ ...uploadDocForm, contentSummaryText: e.target.value })}
                   placeholder={"Chapter 1: Hazardous Chemical Storage & Secondary Containment\nChapter 2: Mandatory Protective Equipment & Eyewash Station Protocol\nChapter 3: Student Incident Reporting & Healing Bay Notification"}
-                  className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 resize-none"
+                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 resize-none"
                 />
               </div>
 
@@ -5934,7 +5934,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                         <GitCommit className="w-4 h-4 text-rose-800" />
                         <span>Publish New Document Revision</span>
                       </h4>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-slate-400 ">
                         Target: {selectedDocForVersionHistory.referenceCode}
                       </span>
                     </div>
@@ -5950,7 +5950,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                           value={newVersionForm.versionNumber}
                           onChange={(e) => setNewVersionForm({ ...newVersionForm, versionNumber: e.target.value })}
                           placeholder="e.g. v4.3"
-                          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono font-bold focus:outline-hidden focus:border-rose-600"
+                          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold focus:outline-hidden focus:border-rose-600"
                         />
                       </div>
 
@@ -5999,7 +5999,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                         value={newVersionForm.changesText}
                         onChange={(e) => setNewVersionForm({ ...newVersionForm, changesText: e.target.value })}
                         placeholder={"Updated duty roster allowances for weekend prep\nClarified grievance escalation timeline\nAdded secondary laboratory emergency protocol"}
-                        className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono focus:outline-hidden focus:border-rose-600 resize-none"
+                        className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-hidden focus:border-rose-600 resize-none"
                       />
                     </div>
 
@@ -6112,7 +6112,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                     const changeTypeLabels = {
                       MAJOR_REVISION: { label: 'Major Revision', bg: 'bg-rose-100 text-rose-900 border-rose-200' },
                       POLICY_AMENDMENT: { label: 'Policy Amendment', bg: 'bg-blue-100 text-blue-900 border-blue-200' },
-                      ANNUAL_UPDATE: { label: 'Annual Update', bg: 'bg-purple-100 text-purple-900 border-purple-200' },
+                      ANNUAL_UPDATE: { label: 'Annual Update', bg: 'bg-gold-100 text-gold-900 border-gold-200' },
                       ROUTINE_CORRECTION: { label: 'Routine Correction', bg: 'bg-slate-100 text-slate-700 border-slate-200' },
                     }[ver.changeType] || { label: 'Revision', bg: 'bg-slate-100 text-slate-700 border-slate-200' };
 

@@ -131,9 +131,9 @@ export const IncidentsModule: React.FC = () => {
                 <p className="text-blue-950 mt-0.5">{inc.immediateAction}</p>
               </div>
 
-              <div className="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
-                <span className="font-bold text-purple-900 text-[10px] uppercase block">Follow-up Action:</span>
-                <p className="text-purple-950 mt-0.5">{inc.followUpAction}</p>
+              <div className="p-2.5 bg-gold-50/50 rounded-lg border border-gold-100">
+                <span className="font-bold text-gold-900 text-[10px] uppercase block">Follow-up Action:</span>
+                <p className="text-gold-950 mt-0.5">{inc.followUpAction}</p>
               </div>
             </div>
 

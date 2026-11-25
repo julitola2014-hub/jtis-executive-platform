@@ -292,7 +292,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddStockModalOpen(true)}
-                  className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>+ Add Stock Item</span>
@@ -308,14 +308,14 @@ export const HOSDailyOperationsModule: React.FC = () => {
 
           {/* Role Inventory Scoping Notice */}
           {!canManageInventory ? (
-            <div className="mx-4 mt-3 p-3 rounded-lg bg-indigo-50/70 border border-indigo-200/80 text-xs flex items-center justify-between text-indigo-950">
+            <div className="mx-4 mt-3 p-3 rounded-lg bg-jtis-50/70 border border-jtis-200/80 text-xs flex items-center justify-between text-jtis-950">
               <span className="flex items-center gap-1.5 font-medium">
-                <Lock className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                <Lock className="w-3.5 h-3.5 text-jtis-600 shrink-0" />
                 <span>
                   <strong>View-Only Stock Inventory:</strong> Head of School has visibility into all operational stock balances. Stock addition, issuance, and subtraction are restricted to Administration & Executive Directorate.
                 </span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-white text-indigo-700 text-[9px] font-bold border border-indigo-200 uppercase font-mono shrink-0">
+              <span className="px-2 py-0.5 rounded bg-white text-jtis-700 text-[9px] font-bold border border-jtis-200 uppercase shrink-0">
                 View Only (No Issue / Subtract)
               </span>
             </div>
@@ -327,7 +327,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                   <strong>Stock Administration Active:</strong> You hold full custody to add new supplies, receive shipments (+), and issue stock (-) to departments with audit trails.
                 </span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-white text-emerald-800 text-[9px] font-bold border border-emerald-300 uppercase font-mono shrink-0">
+              <span className="px-2 py-0.5 rounded bg-white text-emerald-800 text-[9px] font-bold border border-emerald-300 uppercase shrink-0">
                 Authorized
               </span>
             </div>
@@ -394,7 +394,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => receiveStockItem(item.id, 20)}
-                            className="px-2 py-0.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded transition-colors cursor-pointer"
+                            className="px-2 py-0.5 text-[11px] font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded transition-colors cursor-pointer"
                             title="Restock +20 units"
                           >
                             + Restock
@@ -703,11 +703,11 @@ export const HOSDailyOperationsModule: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 bg-indigo-50/50 rounded-xl border border-indigo-200">
-              <span className="font-bold text-indigo-900 text-xs uppercase tracking-wider block mb-1">
+            <div className="p-4 bg-jtis-50/50 rounded-xl border border-jtis-200">
+              <span className="font-bold text-jtis-900 text-xs uppercase tracking-wider block mb-1">
                 Staff Development & Coaching (6 Staff)
               </span>
-              <p className="text-indigo-800 text-[11px] leading-relaxed">
+              <p className="text-jtis-800 text-[11px] leading-relaxed">
                 Enrolled in Cambridge Checkpoint instructional coaching and digital phonics assessment training under Head Primary Grace Femmy.
               </p>
             </div>
@@ -843,7 +843,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                     <div className="font-bold text-slate-900">{currentItem.item}</div>
                     <div className="text-slate-500 flex justify-between">
                       <span>Category: {currentItem.category}</span>
-                      <span className="font-mono font-bold text-indigo-700">
+                      <span className="font-bold text-jtis-700">
                         Available: {currentItem.closingBalance} {currentItem.unit}
                       </span>
                     </div>
@@ -860,7 +860,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                       required
                       value={issueQty}
                       onChange={(e) => setIssueQty(Number(e.target.value))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-jtis-500"
                     />
                   </div>
 
@@ -874,7 +874,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                       value={issueRecipient}
                       onChange={(e) => setIssueRecipient(e.target.value)}
                       placeholder="e.g. Chemistry Lab - Mr. Okehi Sheidu"
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-jtis-500"
                     />
                   </div>
 
@@ -947,7 +947,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                   value={newStockItem}
                   onChange={(e) => setNewStockItem(e.target.value)}
                   placeholder="e.g. Bunsen Burners / A4 Bond Paper"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-jtis-500"
                 />
               </div>
 
@@ -1025,7 +1025,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-2xs cursor-pointer"
+                  className="px-4 py-2 bg-jtis-600 hover:bg-jtis-700 text-white font-bold rounded-lg shadow-2xs cursor-pointer"
                 >
                   Save Stock Item
                 </button>

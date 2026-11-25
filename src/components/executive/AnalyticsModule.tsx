@@ -127,8 +127,8 @@ export const AnalyticsModule: React.FC = () => {
       </div>
 
       {/* SECTION 1: Institutional Retention Rate KPIs */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-700/60 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-jtis-950 text-white rounded-2xl p-6 shadow-md border border-slate-700/60 relative overflow-hidden">
+        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-jtis-500/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-xl">
@@ -147,7 +147,7 @@ export const AnalyticsModule: React.FC = () => {
                 onClick={() => setActiveTab('retention-analytics')}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 hover:bg-slate-100 transition-colors shadow-2xs"
               >
-                <TrendingUp className="w-3.5 h-3.5 text-indigo-600" />
+                <TrendingUp className="w-3.5 h-3.5 text-jtis-600" />
                 <span>Open Full Retention Audit & Historical Cohort Ledger</span>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
               </button>
@@ -186,7 +186,7 @@ export const AnalyticsModule: React.FC = () => {
               <div className="text-xl font-bold text-white mt-1 tabular-nums">
                 {secondaryCount}
               </div>
-              <span className="text-[11px] text-indigo-300 font-medium">
+              <span className="text-[11px] text-jtis-300 font-medium">
                 96.5% Retention
               </span>
             </div>
@@ -195,10 +195,10 @@ export const AnalyticsModule: React.FC = () => {
               <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
                 Class of 2026
               </span>
-              <div className="text-xl font-bold text-purple-300 mt-1 tabular-nums">
+              <div className="text-xl font-bold text-gold-300 mt-1 tabular-nums">
                 {graduatedCount}
               </div>
-              <span className="text-[11px] text-purple-300 font-semibold">
+              <span className="text-[11px] text-gold-300 font-semibold">
                 100% Graduated
               </span>
             </div>
@@ -217,7 +217,7 @@ export const AnalyticsModule: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-indigo-600" />
+              <Calculator className="w-4 h-4 text-jtis-600" />
               <h3 className="text-sm font-bold text-slate-900">
                 Interactive Student Retention Rate Calculator & Scenario Simulator
               </h3>
@@ -241,9 +241,9 @@ export const AnalyticsModule: React.FC = () => {
         </div>
 
         {/* Retention Formula Educational Banner */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3 text-xs text-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono">
+        <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3 text-xs text-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3 ">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-indigo-100 text-indigo-800 font-bold rounded text-[10px]">
+            <span className="px-2 py-0.5 bg-jtis-100 text-jtis-800 font-bold rounded text-[10px]">
               STANDARD FORMULA
             </span>
             <span className="font-semibold text-slate-900">
@@ -271,7 +271,7 @@ export const AnalyticsModule: React.FC = () => {
               max="350"
               value={simStartingEnrollment}
               onChange={(e) => setSimStartingEnrollment(Number(e.target.value))}
-              className="w-full accent-indigo-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+              className="w-full accent-jtis-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
             />
             <p className="text-[11px] text-slate-500">
               Active student body enrolled at start of term/session.
@@ -323,14 +323,14 @@ export const AnalyticsModule: React.FC = () => {
 
         {/* Calculated Simulator Results Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div className="p-3.5 bg-indigo-50 border border-indigo-200 rounded-xl text-xs">
-            <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider block">
+          <div className="p-3.5 bg-jtis-50 border border-jtis-200 rounded-xl text-xs">
+            <span className="text-[10px] font-bold text-jtis-700 uppercase tracking-wider block">
               Resulting Retention Rate
             </span>
-            <div className="text-2xl font-extrabold text-indigo-900 mt-1 tabular-nums">
+            <div className="text-2xl font-extrabold text-jtis-900 mt-1 tabular-nums">
               {simRetentionRate}%
             </div>
-            <div className="text-[11px] text-indigo-700 mt-0.5">
+            <div className="text-[11px] text-jtis-700 mt-0.5">
               {simRetained} of {simStartingEnrollment} retained
             </div>
           </div>
@@ -380,7 +380,7 @@ export const AnalyticsModule: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-purple-600" />
+              <Layers className="w-4 h-4 text-gold-600" />
               <h3 className="text-sm font-bold text-slate-900">
                 Cohort Progression & Grade Progression Waterfall
               </h3>
@@ -404,7 +404,7 @@ export const AnalyticsModule: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                 <h4 className="font-bold text-slate-900">Primary Division (Grades 1 to 6)</h4>
               </div>
-              <span className="font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+              <span className="font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                 {primaryCount} Pupils (97.2% Retention)
               </span>
             </div>
@@ -437,11 +437,11 @@ export const AnalyticsModule: React.FC = () => {
             </div>
 
             {/* Key Milestone 1: Primary to Secondary Transition */}
-            <div className="mt-3 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-xs text-indigo-950 flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+            <div className="mt-3 p-3 bg-jtis-50 border border-jtis-200 rounded-lg text-xs text-jtis-950 flex items-start gap-2.5">
+              <Sparkles className="w-4 h-4 text-jtis-600 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-indigo-900 font-bold">Key Transition: Primary to Year 7</strong>
-                <p className="text-[11px] text-indigo-800/90 mt-0.5">
+                <strong className="text-jtis-900 font-bold">Key Transition: Primary to Year 7</strong>
+                <p className="text-[11px] text-jtis-800/90 mt-0.5">
                   Year 6 (17 pupils) progresses to Year 7 (37 learners). This reflects 100% internal retention plus external intake expansion (+117% class cohort growth).
                 </p>
               </div>
@@ -452,10 +452,10 @@ export const AnalyticsModule: React.FC = () => {
           <div className="space-y-3 p-4 bg-slate-50/50 rounded-xl border border-slate-200/80">
             <div className="flex justify-between items-center text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                <span className="w-2.5 h-2.5 rounded-full bg-jtis-600" />
                 <h4 className="font-bold text-slate-900">Secondary Division (Years 7 to 11)</h4>
               </div>
-              <span className="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+              <span className="font-bold text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200">
                 {secondaryCount} Enrolled (96.5% Retention)
               </span>
             </div>
@@ -472,7 +472,7 @@ export const AnalyticsModule: React.FC = () => {
                   <span className="w-16 font-semibold text-slate-700 text-[11px]">{c.class}</span>
                   <div className="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 rounded-full transition-all"
+                      className="h-full bg-jtis-600 rounded-full transition-all"
                       style={{ width: `${(c.count / 40) * 100}%` }}
                     />
                   </div>
@@ -487,11 +487,11 @@ export const AnalyticsModule: React.FC = () => {
             </div>
 
             {/* Graduated Alumni Card */}
-            <div className="mt-3 p-3 bg-purple-50 border border-purple-200 rounded-lg text-xs text-purple-950 flex items-start gap-2.5">
-              <GraduationCap className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+            <div className="mt-3 p-3 bg-gold-50 border border-gold-200 rounded-lg text-xs text-gold-950 flex items-start gap-2.5">
+              <GraduationCap className="w-4 h-4 text-gold-600 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-purple-900 font-bold">Class of 2026: Year 12 Alumni (34 Students)</strong>
-                <p className="text-[11px] text-purple-800/90 mt-0.5">
+                <strong className="text-gold-900 font-bold">Class of 2026: Year 12 Alumni (34 Students)</strong>
+                <p className="text-[11px] text-gold-800/90 mt-0.5">
                   100% completed SSCE/WAEC and successfully transitioned to alumni status. Not counted in active attendance or transport tallies.
                 </p>
               </div>

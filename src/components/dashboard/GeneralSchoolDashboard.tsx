@@ -357,7 +357,7 @@ export const GeneralSchoolDashboard: React.FC<{
             {canEnrollStudents ? (
               <button
                 onClick={() => setIsEnrollModalOpen(true)}
-                className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
+                className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>+ Enroll Pupil</span>
@@ -381,7 +381,7 @@ export const GeneralSchoolDashboard: React.FC<{
             )}
             <button
               onClick={() => setIsDocumentUploadModalOpen(true)}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
+              className="px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-jtis-600 to-jtis-700 hover:from-jtis-700 hover:to-jtis-800 rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer active:scale-95"
               title="Upload and AI-parse .pdf, .docx, or .xlsx operational reports"
             >
               <UploadCloud className="w-3.5 h-3.5 text-amber-300" />
@@ -452,14 +452,14 @@ export const GeneralSchoolDashboard: React.FC<{
               onClick={() => setDashboardView('forecast')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 dashboardView === 'forecast'
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/60'
+                  ? 'bg-jtis-600 text-white shadow-2xs'
+                  : 'bg-jtis-50 text-jtis-700 hover:bg-jtis-100 border border-jtis-200/60'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>Retention Forecast (EOY)</span>
               <span className={`px-1.5 py-0.2 text-[9px] font-bold rounded uppercase ${
-                dashboardView === 'forecast' ? 'bg-indigo-700 text-white' : 'bg-indigo-200/70 text-indigo-900'
+                dashboardView === 'forecast' ? 'bg-jtis-700 text-white' : 'bg-jtis-200/70 text-jtis-900'
               }`}>
                 Predictive Model
               </span>
@@ -534,7 +534,7 @@ export const GeneralSchoolDashboard: React.FC<{
           displayValue={`${departments.length > 0 && stats.reportsReceived > 0 ? Math.round((stats.reportsReceived / departments.length) * 100) : 0}%`}
           label="HOD Reports Submitted"
           sublabel={`${stats.reportsReceived}/${departments.length} Depts`}
-          color="#4f46e5"
+          color="#19694d"
         />
         <ProgressRing
           percentage={issues.length > 0 && stats.resolvedIssuesCount > 0 ? Math.round((stats.resolvedIssuesCount / issues.length) * 100) : 0}
@@ -557,7 +557,7 @@ export const GeneralSchoolDashboard: React.FC<{
                 <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-rose-500 text-white rounded">
                   Urgent Family Contact Initiated
                 </span>
-                <span className="text-xs text-rose-300 font-mono font-bold">
+                <span className="text-xs text-rose-300 font-bold">
                   {urgentFamilyContactAlerts.length} Active Clinic Notice{urgentFamilyContactAlerts.length > 1 ? 's' : ''}
                 </span>
               </div>
@@ -595,15 +595,15 @@ export const GeneralSchoolDashboard: React.FC<{
 
       {/* EXECUTIVE RETENTION & PREDICTIVE FORECAST BANNER (Only for Executive Director / Chairman & Proprietress) */}
       {canAccessTab('retention-analytics') ? (
-        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-jtis-950 text-white rounded-2xl p-5 shadow-sm border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded">
                 Audited Retention Benchmark
               </span>
               <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs text-indigo-300 font-medium flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-indigo-400" />
+              <span className="text-xs text-jtis-300 font-medium flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-jtis-400" />
                 End-of-Year Predictive Forecast Active
               </span>
             </div>
@@ -632,7 +632,7 @@ export const GeneralSchoolDashboard: React.FC<{
               <div className="w-28 mt-1">
                 <Sparkline
                   data={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
-                  color="#818cf8"
+                  color="#5da983"
                   height={24}
                   strokeWidth={1.8}
                   showArea={true}
@@ -645,14 +645,14 @@ export const GeneralSchoolDashboard: React.FC<{
               onClick={() => setActiveTab('retention-analytics')}
               className="px-3.5 py-2 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
             >
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-600" />
+              <TrendingUp className="w-3.5 h-3.5 text-jtis-600" />
               <span>Open Retention & Forecast Suite</span>
               <ArrowRight className="w-3 h-3 text-slate-400" />
             </button>
           </div>
         </div>
       ) : currentUser.role === 'Head of School' ? (
-        <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm border border-blue-800/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-jtis-950 text-white rounded-2xl p-5 shadow-sm border border-blue-800/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded">
@@ -741,11 +741,11 @@ export const GeneralSchoolDashboard: React.FC<{
       )}
 
       {/* 4B. ACADEMIC SESSION PROMOTION & STUDENT ENROLLMENT HUB */}
-      <div className="bg-white rounded-2xl p-5 border border-indigo-100 shadow-2xs space-y-4">
+      <div className="bg-white rounded-2xl p-5 border border-jtis-100 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200">
-              <ArrowUpCircle className="w-5 h-5 text-purple-600" />
+            <div className="p-2 rounded-xl bg-gold-50 text-gold-700 border border-gold-200">
+              <ArrowUpCircle className="w-5 h-5 text-gold-600" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -766,7 +766,7 @@ export const GeneralSchoolDashboard: React.FC<{
             {canEnrollStudents ? (
               <button
                 onClick={() => setIsEnrollModalOpen(true)}
-                className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer active:scale-95 ring-1 ring-indigo-500/30"
+                className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer active:scale-95 ring-1 ring-jtis-500/30"
                 title="Open Enrollment Form"
               >
                 <UserPlus className="w-4 h-4" />
@@ -794,17 +794,17 @@ export const GeneralSchoolDashboard: React.FC<{
               className="px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Direct Email Dispatch Form (Web3Forms)"
             >
-              <Mail className="w-3.5 h-3.5 text-indigo-600" />
+              <Mail className="w-3.5 h-3.5 text-jtis-600" />
               <span>Send Direct Email</span>
             </button>
 
             {canExecuteDataIngestion && (
               <button
                 onClick={() => setIsPromotionModalOpen(true)}
-                className="px-3 py-2 text-xs font-semibold text-purple-800 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold text-gold-800 bg-gold-50 hover:bg-gold-100 border border-gold-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="View Cohort Promotion Matrix"
               >
-                <ArrowUpCircle className="w-3.5 h-3.5 text-purple-600" />
+                <ArrowUpCircle className="w-3.5 h-3.5 text-gold-600" />
                 <span>Progression Matrix</span>
               </button>
             )}
@@ -812,9 +812,9 @@ export const GeneralSchoolDashboard: React.FC<{
         </div>
 
         {/* Web3Forms Status Pill */}
-        <div className="p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80 flex items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-indigo-950">
-            <Mail className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="p-2.5 rounded-xl bg-jtis-50/80 border border-jtis-200/80 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-jtis-950">
+            <Mail className="w-4 h-4 text-jtis-600 shrink-0" />
             <span className="font-semibold">
               Web3Forms Automated Pipeline Active:
             </span>
@@ -824,7 +824,7 @@ export const GeneralSchoolDashboard: React.FC<{
           </div>
           <button
             onClick={() => setIsDirectContactOpen(true)}
-            className="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 underline shrink-0 cursor-pointer"
+            className="text-[11px] font-bold text-jtis-700 hover:text-jtis-900 underline shrink-0 cursor-pointer"
           >
             Test Email Dispatch →
           </button>
@@ -834,7 +834,7 @@ export const GeneralSchoolDashboard: React.FC<{
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-              <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold">1</span>
+              <span className="w-5 h-5 rounded-full bg-jtis-600 text-white flex items-center justify-center text-[11px] font-bold">1</span>
               <span>Click "+ Enroll Student"</span>
             </div>
             <p className="text-[11px] text-slate-600 pl-7 leading-relaxed">
@@ -844,7 +844,7 @@ export const GeneralSchoolDashboard: React.FC<{
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-              <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px] font-bold">2</span>
+              <span className="w-5 h-5 rounded-full bg-jtis-600 text-white flex items-center justify-center text-[11px] font-bold">2</span>
               <span>Fill Pupil / Student Details</span>
             </div>
             <p className="text-[11px] text-slate-600 pl-7 leading-relaxed">
@@ -925,11 +925,11 @@ export const GeneralSchoolDashboard: React.FC<{
           comparisonText={totalEnrolledLearners > 0 ? `Opt: 97.6% | ${totalEnrolledLearners} Roll` : 'Awaiting Student Intake'}
           trend={totalEnrolledLearners > 0 ? "up" : "neutral"}
           trendValue={totalEnrolledLearners > 0 ? "EOY 2026" : "0%"}
-          iconColor="text-indigo-700"
-          iconBg="bg-indigo-50"
+          iconColor="text-jtis-700"
+          iconBg="bg-jtis-50"
           highlight={totalEnrolledLearners > 0}
           sparklineData={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
-          sparklineColor="#4f46e5"
+          sparklineColor="#19694d"
           sparklineLabel="Term Trajectory"
           sparklineDelta={totalEnrolledLearners > 0 ? "+1.5% Corridor" : "0.0%"}
           sparklineHeight={28}
@@ -960,8 +960,8 @@ export const GeneralSchoolDashboard: React.FC<{
           comparisonText={`${stats.reportsReceived} of ${departments.length} depts`}
           trend={stats.reportsReceived > 0 ? "up" : "neutral"}
           trendValue={`${departments.length > 0 && stats.reportsReceived > 0 ? Math.min(100, Math.round((stats.reportsReceived / departments.length) * 100)) : 0}%`}
-          iconColor="text-indigo-700"
-          iconBg="bg-indigo-50"
+          iconColor="text-jtis-700"
+          iconBg="bg-jtis-50"
           onClick={() => setActiveTab('hod-reports')}
         />
 
@@ -1007,15 +1007,15 @@ export const GeneralSchoolDashboard: React.FC<{
       <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-50 border border-indigo-200/80 text-indigo-700 shrink-0">
-              <TrendingUp className="w-4 h-4 text-indigo-600" />
+            <div className="p-2 rounded-xl bg-jtis-50 border border-jtis-200/80 text-jtis-700 shrink-0">
+              <TrendingUp className="w-4 h-4 text-jtis-600" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-slate-900">
                   Term Performance Trajectories & Trajectory Benchmarks
                 </h3>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-100 text-indigo-800 rounded border border-indigo-200 uppercase tracking-wider">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-jtis-100 text-jtis-800 rounded border border-jtis-200 uppercase tracking-wider">
                   Session 2026/2027 · Term 1
                 </span>
               </div>
@@ -1039,7 +1039,7 @@ export const GeneralSchoolDashboard: React.FC<{
             trajectoryDelta={totalEnrolledLearners > 0 ? "+1.5% Corridor" : "0.0%"}
             trajectoryDirection={totalEnrolledLearners > 0 ? "up" : "neutral"}
             data={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
-            color="#4f46e5"
+            color="#19694d"
             height={44}
             baselineLabel={totalEnrolledLearners > 0 ? "94.9% (Stress Test)" : "0.0% Baseline"}
             targetLabel={totalEnrolledLearners > 0 ? "96.5% (Optimistic)" : "Awaiting Data"}
@@ -1066,7 +1066,7 @@ export const GeneralSchoolDashboard: React.FC<{
         <div className="space-y-3 pt-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
+              <div className="p-1.5 rounded-lg bg-jtis-50 border border-jtis-200 text-jtis-700">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
@@ -1074,7 +1074,7 @@ export const GeneralSchoolDashboard: React.FC<{
                   <h2 className="text-base font-bold text-slate-900">
                     Executive Retention Forecast & End-of-Year Predictive Engine
                   </h2>
-                  <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-100 text-indigo-800 rounded-full border border-indigo-200">
+                  <span className="px-2 py-0.5 text-[10px] font-bold bg-jtis-100 text-jtis-800 rounded-full border border-jtis-200">
                     Live Model
                   </span>
                 </div>
@@ -1094,7 +1094,7 @@ export const GeneralSchoolDashboard: React.FC<{
               </button>
               <button
                 onClick={() => setActiveTab('retention-analytics')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-jtis-600 hover:bg-jtis-700 text-white transition-colors shadow-2xs cursor-pointer"
               >
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>Export Board PDF</span>
@@ -1226,7 +1226,7 @@ export const GeneralSchoolDashboard: React.FC<{
               </div>
               <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-indigo-500 rounded-full"
+                  className="h-full bg-jtis-500 rounded-full"
                   style={{ width: stats.criticalAlertsCount === 0 ? '100%' : '94.2%' }}
                 />
               </div>
@@ -1436,7 +1436,7 @@ export const GeneralSchoolDashboard: React.FC<{
                         <div className="font-semibold text-slate-900 line-clamp-1 max-w-xs">
                           {issue.title}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[10px] text-slate-400 ">
                           {issue.code} · Assigned: {issue.assignedTo}
                         </div>
                       </td>
@@ -1555,7 +1555,7 @@ export const GeneralSchoolDashboard: React.FC<{
             </div>
 
             <div className="flex items-start gap-3 text-xs">
-              <div className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+              <div className="w-2 h-2 rounded-full bg-jtis-500 mt-1.5 shrink-0" />
               <div className="flex-1">
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold text-slate-900">
@@ -1583,24 +1583,24 @@ export const GeneralSchoolDashboard: React.FC<{
           <div className="grid grid-cols-2 gap-2 mt-4">
             <button
               onClick={() => setIsEnrollModalOpen(true)}
-              className="p-3 rounded-lg border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 hover:border-indigo-300 transition-colors text-left flex flex-col justify-between h-20 group cursor-pointer"
+              className="p-3 rounded-lg border border-jtis-200 bg-jtis-50/50 hover:bg-jtis-50 hover:border-jtis-300 transition-colors text-left flex flex-col justify-between h-20 group cursor-pointer"
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">Admissions</span>
-                <UserPlus className="w-3.5 h-3.5 text-indigo-600" />
+                <span className="text-[10px] font-bold text-jtis-700 bg-jtis-100 px-1.5 py-0.5 rounded">Admissions</span>
+                <UserPlus className="w-3.5 h-3.5 text-jtis-600" />
               </div>
-              <span className="text-xs font-bold text-indigo-900">+ Enroll New Pupil</span>
+              <span className="text-xs font-bold text-jtis-900">+ Enroll New Pupil</span>
             </button>
 
             <button
               onClick={() => setIsPromotionModalOpen(true)}
-              className="p-3 rounded-lg border border-purple-200 bg-purple-50/50 hover:bg-purple-50 hover:border-purple-300 transition-colors text-left flex flex-col justify-between h-20 group cursor-pointer"
+              className="p-3 rounded-lg border border-gold-200 bg-gold-50/50 hover:bg-gold-50 hover:border-gold-300 transition-colors text-left flex flex-col justify-between h-20 group cursor-pointer"
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">2026/2027</span>
-                <ArrowUpCircle className="w-3.5 h-3.5 text-purple-600" />
+                <span className="text-[10px] font-bold text-gold-700 bg-gold-100 px-1.5 py-0.5 rounded">2026/2027</span>
+                <ArrowUpCircle className="w-3.5 h-3.5 text-gold-600" />
               </div>
-              <span className="text-xs font-bold text-purple-900">Promote Cohorts</span>
+              <span className="text-xs font-bold text-gold-900">Promote Cohorts</span>
             </button>
 
             <button
@@ -1648,7 +1648,7 @@ export const GeneralSchoolDashboard: React.FC<{
               onClick={() => setActiveTab('issues')}
               className="p-3 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors text-left flex flex-col justify-between h-20 group"
             >
-              <Clock className="w-4 h-4 text-slate-600 group-hover:text-purple-600" />
+              <Clock className="w-4 h-4 text-slate-600 group-hover:text-gold-600" />
               <span className="text-xs font-semibold text-slate-800">Pending Issues</span>
             </button>
 
@@ -1656,7 +1656,7 @@ export const GeneralSchoolDashboard: React.FC<{
               onClick={() => setActiveTab('chairman-report')}
               className="p-3 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors text-left flex flex-col justify-between h-20 group"
             >
-              <FileCheck className="w-4 h-4 text-slate-600 group-hover:text-indigo-600" />
+              <FileCheck className="w-4 h-4 text-slate-600 group-hover:text-jtis-600" />
               <span className="text-xs font-semibold text-slate-800">Generate Report</span>
             </button>
           </div>
@@ -1801,7 +1801,7 @@ export const GeneralSchoolDashboard: React.FC<{
                     <th className="py-2 font-semibold">Status / Remarks</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                <tbody className="divide-y divide-slate-100 text-[11px]">
                   {(staff && staff.length > 0
                     ? staff.slice(0, 10).map((st, idx) => ({
                         sn: idx + 1,
@@ -1864,7 +1864,7 @@ export const GeneralSchoolDashboard: React.FC<{
                   Uniforms, books, cardigans issued to active learners
                 </p>
               </div>
-              <span className="px-2 py-0.5 text-[11px] font-bold text-indigo-800 bg-indigo-50 rounded border border-indigo-200">
+              <span className="px-2 py-0.5 text-[11px] font-bold text-jtis-800 bg-jtis-50 rounded border border-jtis-200">
                 Official Log
               </span>
             </div>
@@ -1895,7 +1895,7 @@ export const GeneralSchoolDashboard: React.FC<{
                       <td className="py-2.5 text-right tabular-nums text-slate-600">
                         {dist.socksIssued}
                       </td>
-                      <td className="py-2.5 text-right tabular-nums font-semibold text-indigo-700">
+                      <td className="py-2.5 text-right tabular-nums font-semibold text-jtis-700">
                         {dist.exerciseBooksIssued}
                       </td>
                     </tr>

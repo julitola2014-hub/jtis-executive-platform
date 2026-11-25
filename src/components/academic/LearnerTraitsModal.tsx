@@ -328,7 +328,7 @@ export const LearnerTraitsModal: React.FC<LearnerTraitsModalProps> = ({
                     Creative Thinker
                   </span>
                   {traits.creativeThinker && (
-                    <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-semibold">
+                    <span className="px-1.5 py-0.5 rounded bg-gold-100 text-gold-800 text-[10px] font-semibold">
                       High Conceptual Potential
                     </span>
                   )}
@@ -342,7 +342,7 @@ export const LearnerTraitsModal: React.FC<LearnerTraitsModalProps> = ({
                 type="button"
                 onClick={() => handleToggle('creativeThinker')}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                  traits.creativeThinker ? 'bg-purple-600' : 'bg-slate-300'
+                  traits.creativeThinker ? 'bg-gold-600' : 'bg-slate-300'
                 }`}
               >
                 <span

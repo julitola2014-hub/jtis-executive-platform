@@ -51,7 +51,7 @@ export const AccessRestrictedModal: React.FC<AccessRestrictedModalProps> = ({
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-rose-700 block font-mono">
+              <span className="text-xs font-bold uppercase tracking-wider text-rose-700 block ">
                 Access Restricted
               </span>
               <h3 className="text-sm font-bold text-slate-900 leading-tight">
@@ -76,7 +76,7 @@ export const AccessRestrictedModal: React.FC<AccessRestrictedModalProps> = ({
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500 font-medium">Authorized Roles:</span>
-              <span className="font-bold text-indigo-700">{requiredRole}</span>
+              <span className="font-bold text-jtis-700">{requiredRole}</span>
             </div>
             <div className="flex items-center justify-between pt-1 border-t border-slate-200/70">
               <span className="text-slate-500 font-medium">Active Session:</span>
@@ -99,7 +99,7 @@ export const AccessRestrictedModal: React.FC<AccessRestrictedModalProps> = ({
               <button
                 type="button"
                 onClick={handleSwitchToAdmin}
-                className="px-2.5 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                className="px-2.5 py-2 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-center"
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>Switch to Admin</span>
@@ -107,7 +107,7 @@ export const AccessRestrictedModal: React.FC<AccessRestrictedModalProps> = ({
               <button
                 type="button"
                 onClick={handleSwitchToDirector}
-                className="px-2.5 py-2 text-xs font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                className="px-2.5 py-2 text-xs font-semibold text-gold-700 bg-gold-50 hover:bg-gold-100 border border-gold-200 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-center"
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>Executive Director</span>

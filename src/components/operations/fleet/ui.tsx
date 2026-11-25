@@ -28,7 +28,7 @@ export const Modal: React.FC<{ title: string; onClose: () => void; children: Rea
 const tone: Record<string, string> = {
   green: 'bg-emerald-50 text-emerald-700 border-emerald-200', amber: 'bg-amber-50 text-amber-800 border-amber-200',
   red: 'bg-rose-50 text-rose-700 border-rose-200', slate: 'bg-slate-100 text-slate-600 border-slate-200',
-  blue: 'bg-sky-50 text-sky-700 border-sky-200', purple: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  blue: 'bg-sky-50 text-sky-700 border-sky-200', brand: 'bg-jtis-50 text-jtis-700 border-jtis-200',
 };
 export const Pill: React.FC<{ t: keyof typeof tone; children: React.ReactNode }> = ({ t, children }) => (
   <span className={`inline-block self-start px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap ${tone[t]}`}>{children}</span>

@@ -260,7 +260,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
           <h4 className="text-xs font-bold text-slate-900">
             Staff Performance Evaluations &amp; Academic Milestone Ledger
           </h4>
-          <span className="font-mono text-[11px] text-slate-500">{appraisals.length} Evaluation(s)</span>
+          <span className="text-[11px] text-slate-500">{appraisals.length} Evaluation(s)</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -287,7 +287,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
                   <tr key={apr.id} className="hover:bg-slate-50">
                     <td className="py-2.5 px-3">
                       <div className="font-bold text-slate-900">{apr.staffName}</div>
-                      <div className="text-[10.5px] font-mono text-slate-500">
+                      <div className="text-[10.5px] text-slate-500">
                         {apr.staffId} · {apr.department}
                       </div>
                     </td>
@@ -297,7 +297,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
                         By {apr.reviewerName} · {apr.reviewDate}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11px]">
+                    <td className="py-2.5 px-3 text-[11px]">
                       <div className="font-bold text-slate-900 flex items-center gap-1">
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                         <span>{apr.overallRating.toFixed(2)} / 5.00</span>
@@ -308,7 +308,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
                       </div>
                     </td>
                     <td className="py-2.5 px-3">
-                      <div className="font-mono text-slate-800">
+                      <div className="text-slate-800">
                         {apr.pdHoursCompleted} / {apr.pdHoursTarget} PD hrs
                       </div>
                       {apr.milestones?.[0] && (
@@ -321,7 +321,7 @@ export const HrAppraisalsTab: React.FC<HrAppraisalsTabProps> = ({
                       <div className="font-semibold text-slate-800">
                         {apr.meritRecommendation.replace(/_/g, ' ')}
                       </div>
-                      <div className="text-[10px] font-mono text-slate-500">{apr.status}</div>
+                      <div className="text-[10px] text-slate-500">{apr.status}</div>
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       {apr.status !== 'RATIFIED' ? (

@@ -103,7 +103,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 font-bold">
+            <div className="w-10 h-10 rounded-xl bg-jtis-50 border border-jtis-200 flex items-center justify-center text-jtis-700 font-bold">
               <UserCheck className="w-5 h-5" />
             </div>
             <div>
@@ -142,7 +142,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 font-semibold text-slate-900"
               />
             </div>
 
@@ -159,7 +159,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                   setRole(e.target.value);
                 }}
                 required
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
               />
             </div>
 
@@ -171,7 +171,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value as DepartmentName)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
               >
                 {departments.map((dept) => {
                   const dName = typeof dept === 'string' ? dept : dept.name;
@@ -194,7 +194,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                 value={qualificationLevel}
                 onChange={(e) => setQualificationLevel(e.target.value)}
                 placeholder="e.g. B.Sc (Ed) Physics, M.Sc Education"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
               />
             </div>
 
@@ -209,7 +209,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 font-mono text-slate-900"
+                  className="w-full text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                 />
               </div>
             </div>
@@ -225,7 +225,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                  className="w-full text-xs pl-8 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                 />
               </div>
             </div>
@@ -238,7 +238,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               <select
                 value={classification}
                 onChange={(e) => setClassification(e.target.value as StaffClassification)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
               >
                 <option value="Permanent Full-Time">Permanent Full-Time</option>
                 <option value="Probationary">Probationary (New Hire)</option>
@@ -255,7 +255,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as any)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white font-semibold text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white font-semibold text-slate-900"
               >
                 <option value="ACTIVE">ACTIVE (On Duty)</option>
                 <option value="On Leave">On Leave (Approved Absence)</option>
@@ -275,7 +275,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
                   type="number"
                   value={netMonthlySalary}
                   onChange={(e) => setNetMonthlySalary(Number(e.target.value))}
-                  className="w-full text-xs pl-7 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 font-mono text-slate-900"
+                  className="w-full text-xs pl-7 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 font-mono text-slate-900"
                 />
               </div>
             </div>
@@ -288,7 +288,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               <select
                 value={trcnStatus}
                 onChange={(e) => setTrcnStatus(e.target.value as any)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
               >
                 <option value="Certified">TRCN Certified Educator</option>
                 <option value="In-Progress">TRCN Registration In-Progress</option>
@@ -308,7 +308,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               value={coreJobDescription}
               onChange={(e) => setCoreJobDescription(e.target.value)}
               placeholder="Primary teaching subjects, co-curricular duties, safety assignments, and departmental obligations..."
-              className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+              className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
             />
           </div>
 
@@ -328,7 +328,7 @@ export const StaffQuickEditModal: React.FC<StaffQuickEditModalProps> = ({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-2xs"
+                className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-2xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isSaving ? 'Saving...' : 'Save Profile Changes'}</span>

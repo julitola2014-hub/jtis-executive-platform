@@ -230,7 +230,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
               </div>
 
               {slip ? (
-                <div className="space-y-2 font-mono">
+                <div className="space-y-2 ">
                   <div className="flex justify-between">
                     <span className="font-sans text-slate-600">Period / Pay Structure</span>
                     <span className="font-bold text-slate-900">
@@ -375,7 +375,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
                   placeholder="Phone Number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                  className="px-2.5 py-1.5 border border-slate-300 rounded-md "
                 />
                 <input
                   type="email"
@@ -410,14 +410,14 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
                   placeholder="Emergency Contact Phone"
                   value={emergPhone}
                   onChange={(e) => setEmergPhone(e.target.value)}
-                  className="px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                  className="px-2.5 py-1.5 border border-slate-300 rounded-md "
                 />
                 <input
                   type="text"
                   placeholder="Bank Account Number"
                   value={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
-                  className="px-2.5 py-1.5 border border-slate-300 rounded-md font-mono"
+                  className="px-2.5 py-1.5 border border-slate-300 rounded-md "
                 />
               </div>
               <div className="flex justify-end">
@@ -451,7 +451,7 @@ export const HrSelfServiceTab: React.FC<HrSelfServiceTabProps> = ({
                           {pol.code} · {pol.title}
                         </div>
                         <p className="text-[11px] text-slate-600 mt-0.5">{pol.summary}</p>
-                        <div className="text-[10px] font-mono text-slate-400 mt-0.5">
+                        <div className="text-[10px] text-slate-400 mt-0.5">
                           {pol.version} · Effective {pol.effectiveDate}
                         </div>
                       </div>

@@ -154,7 +154,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-indigo-50 text-indigo-700 rounded-xl border border-indigo-200">
+            <div className="p-2 bg-jtis-50 text-jtis-700 rounded-xl border border-jtis-200">
               <Key className="w-4 h-4" />
             </div>
             <div>
@@ -212,7 +212,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter your current password to verify identity"
-                className="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
               <button
                 type="button"
@@ -241,7 +241,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 8 characters (letters, numbers, symbols)"
-                className="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-jtis-500"
               />
               <button
                 type="button"
@@ -284,10 +284,10 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-type your new target password"
-                className={`w-full pr-10 pl-3 py-2 rounded-xl border font-mono focus:outline-none focus:ring-2 ${
+                className={`w-full pr-10 pl-3 py-2 rounded-xl border focus:outline-none focus:ring-2 ${
                   confirmPassword && !passwordsMatch
                     ? 'border-rose-300 focus:ring-rose-500 bg-rose-50/30'
-                    : 'border-slate-300 focus:ring-indigo-500'
+                    : 'border-slate-300 focus:ring-jtis-500'
                 }`}
               />
               <button
@@ -312,7 +312,7 @@ export const ChangePassword: React.FC<ChangePasswordProps> = ({
             <button
               type="submit"
               disabled={isLoading || (confirmPassword.length > 0 && !passwordsMatch)}
-              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-98 rounded-xl shadow-sm transition-all flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-98 rounded-xl shadow-sm transition-all flex items-center gap-1.5 disabled:opacity-50"
             >
               {isLoading ? (
                 <>

@@ -164,7 +164,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             <span className="font-semibold">
               {status.isEditable ? 'Active Edit Window:' : 'Integrity Window Expired:'}
             </span>
-            <span className="font-mono font-bold">
+            <span className="font-bold">
               {status.formattedTimeRemaining}
             </span>
           </div>

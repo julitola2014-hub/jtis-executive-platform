@@ -78,10 +78,10 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden space-y-6 text-left">
       {/* Forecast Header */}
-      <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white">
+      <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 text-white">
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 rounded">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-jtis-500/20 text-jtis-300 border border-jtis-400/30 rounded">
               Predictive Intelligence Engine
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -102,7 +102,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
           {onExportPdf && (
             <button
               onClick={onExportPdf}
-              className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               <FileDown className="w-3.5 h-3.5" />
               <span>Download Board PDF</span>
@@ -174,7 +174,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
           <div className="pt-2 border-t border-slate-200/70">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                <Sliders className="w-3.5 h-3.5 text-indigo-600" />
+                <Sliders className="w-3.5 h-3.5 text-jtis-600" />
                 Active Executive Interventions (Attrition Dampeners)
               </span>
               <button
@@ -192,14 +192,14 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
                 onClick={() => toggleIntervention('transportExpansion')}
                 className={`p-2.5 rounded-lg border text-left transition-all flex items-start gap-2.5 cursor-pointer ${
                   interventions.transportExpansion
-                    ? 'bg-indigo-50 border-indigo-300 ring-1 ring-indigo-400/30'
+                    ? 'bg-jtis-50 border-jtis-300 ring-1 ring-jtis-400/30'
                     : 'bg-white border-slate-200 hover:bg-slate-50'
                 }`}
               >
                 <div
                   className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 ${
                     interventions.transportExpansion
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-jtis-600 text-white'
                       : 'border border-slate-300 bg-white'
                   }`}
                 >
@@ -248,14 +248,14 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
                 onClick={() => toggleIntervention('transitionBridge')}
                 className={`p-2.5 rounded-lg border text-left transition-all flex items-start gap-2.5 cursor-pointer ${
                   interventions.transitionBridge
-                    ? 'bg-purple-50 border-purple-300 ring-1 ring-purple-400/30'
+                    ? 'bg-gold-50 border-gold-300 ring-1 ring-gold-400/30'
                     : 'bg-white border-slate-200 hover:bg-slate-50'
                 }`}
               >
                 <div
                   className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 ${
                     interventions.transitionBridge
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-gold-600 text-white'
                       : 'border border-slate-300 bg-white'
                   }`}
                 >
@@ -277,14 +277,14 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
         {/* Hero Forecast Output KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           {/* Card 1: Projected Retention */}
-          <div className="p-4 bg-gradient-to-br from-indigo-50 to-indigo-100/60 border border-indigo-200 rounded-xl relative overflow-hidden">
-            <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider block">
+          <div className="p-4 bg-gradient-to-br from-jtis-50 to-jtis-100/60 border border-jtis-200 rounded-xl relative overflow-hidden">
+            <span className="text-[10px] font-bold text-jtis-700 uppercase tracking-wider block">
               Projected EOY Retention
             </span>
-            <div className="text-3xl font-extrabold text-indigo-950 mt-1 tabular-nums">
+            <div className="text-3xl font-extrabold text-jtis-950 mt-1 tabular-nums">
               {forecast.projectedAnnualRetentionRate}%
             </div>
-            <div className="flex items-center gap-1 text-[11px] text-indigo-800 font-semibold mt-1">
+            <div className="flex items-center gap-1 text-[11px] text-jtis-800 font-semibold mt-1">
               <span>95% CI: [{forecast.confidenceInterval.min}% - {forecast.confidenceInterval.max}%]</span>
             </div>
             <span className="text-[10px] text-slate-500 block mt-0.5">
@@ -325,12 +325,12 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
           </div>
 
           {/* Card 4: Projected Year-End Active Roll Target 350 */}
-          <div className="p-4 bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-slate-200 rounded-xl relative overflow-hidden">
+          <div className="p-4 bg-gradient-to-br from-slate-50 to-jtis-50/40 border border-slate-200 rounded-xl relative overflow-hidden">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-700 uppercase tracking-wider block">
                 Projected Year-End Active Roll
               </span>
-              <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 rounded border border-indigo-200">
+              <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-jtis-100 text-jtis-800 rounded border border-jtis-200">
                 Target 350
               </span>
             </div>
@@ -338,7 +338,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
               <div className="text-3xl font-extrabold text-slate-900 tabular-nums">
                 350
               </div>
-              <span className="text-[11px] font-semibold text-indigo-700">
+              <span className="text-[11px] font-semibold text-jtis-700">
                 Learners (Target Roll)
               </span>
             </div>
@@ -347,7 +347,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
             </div>
             <div className="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
               <div
-                className="bg-indigo-600 h-full rounded-full transition-all duration-500"
+                className="bg-jtis-600 h-full rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(100, Math.round((forecast.currentEnrolled / 350) * 100))}%` }}
               />
             </div>
@@ -361,7 +361,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
         <div className="p-4 bg-white rounded-xl border border-slate-200 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-100">
             <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-indigo-600" />
+              <Calendar className="w-3.5 h-3.5 text-jtis-600" />
               Seasonal Progression Timeline & Term-over-Term Attrition Trajectory
             </span>
             <span className="text-[10px] text-slate-400">
@@ -384,45 +384,45 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
               <p className="text-[11px] text-slate-600">
                 <strong>7 confirmed exits</strong> from 255 baseline students (42.9% relocation, 28.6% commute friction). 248 continuing learners retained.
               </p>
-              <div className="text-[10px] text-slate-400 font-mono">
+              <div className="text-[10px] text-slate-400 ">
                 Historical Attrition Share: 45% of annual cycle
               </div>
             </div>
 
             {/* Step 2: Term 2 Projected */}
-            <div className="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-200 space-y-2">
+            <div className="p-3.5 bg-jtis-50/60 rounded-xl border border-jtis-200 space-y-2">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-indigo-950">TERM 2 (MID-YEAR FORECAST)</span>
-                <span className="px-1.5 py-0.5 text-[9px] font-bold bg-indigo-100 text-indigo-800 rounded">
+                <span className="font-bold text-jtis-950">TERM 2 (MID-YEAR FORECAST)</span>
+                <span className="px-1.5 py-0.5 text-[9px] font-bold bg-jtis-100 text-jtis-800 rounded">
                   Projected
                 </span>
               </div>
-              <div className="text-lg font-extrabold text-indigo-900">
+              <div className="text-lg font-extrabold text-jtis-900">
                 ~{Number((((forecast.eligibleBaseline - forecast.term1ActualExits - forecast.term2PredictedExits) / forecast.eligibleBaseline) * 100).toFixed(1))}% Retention
               </div>
-              <p className="text-[11px] text-indigo-900/90">
+              <p className="text-[11px] text-jtis-900/90">
                 Predicting <strong>+{forecast.term2PredictedExits} additional departures</strong> during the mid-session resumption, damped by proactive bus and billing plans.
               </p>
-              <div className="text-[10px] text-indigo-700 font-mono">
+              <div className="text-[10px] text-jtis-700 ">
                 Historical Attrition Share: 35% of annual cycle
               </div>
             </div>
 
             {/* Step 3: Term 3 / Year-End Closing */}
-            <div className="p-3.5 bg-purple-50/60 rounded-xl border border-purple-200 space-y-2">
+            <div className="p-3.5 bg-gold-50/60 rounded-xl border border-gold-200 space-y-2">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-purple-950">TERM 3 & YEAR-END PROMOTION</span>
-                <span className="px-1.5 py-0.5 text-[9px] font-bold bg-purple-100 text-purple-800 rounded">
+                <span className="font-bold text-gold-950">TERM 3 & YEAR-END PROMOTION</span>
+                <span className="px-1.5 py-0.5 text-[9px] font-bold bg-gold-100 text-gold-800 rounded">
                   Closing Target
                 </span>
               </div>
-              <div className="text-lg font-extrabold text-purple-900">
+              <div className="text-lg font-extrabold text-gold-900">
                 {forecast.projectedAnnualRetentionRate}% Year-End Rate
               </div>
-              <p className="text-[11px] text-purple-900/90">
+              <p className="text-[11px] text-gold-900/90">
                 Predicting <strong>+{forecast.term3PredictedExits} exits</strong> and <strong>+{forecast.predictedAnnualIntakes} pipeline intakes</strong>, yielding {forecast.projectedYearEndRoll} closing roll.
               </p>
-              <div className="text-[10px] text-purple-700 font-mono">
+              <div className="text-[10px] text-gold-700 ">
                 Historical Attrition Share: 20% of annual cycle
               </div>
             </div>
@@ -441,7 +441,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
                   Class-by-class projection based on historical attrition patterns and active interventions
                 </p>
               </div>
-              <span className="text-[11px] text-slate-500 font-mono">
+              <span className="text-[11px] text-slate-500 ">
                 11 Active Continuing Cohorts Audited
               </span>
             </div>
@@ -470,7 +470,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                             c.division === 'Primary'
                               ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                              : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                              : 'bg-jtis-50 text-jtis-700 border border-jtis-200'
                           }`}
                         >
                           {c.division}
@@ -488,7 +488,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
                       <td className="py-2.5 px-3 font-mono text-center text-emerald-700 font-semibold">
                         {c.predictedIntakes > 0 ? `+${c.predictedIntakes}` : '0'}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-center font-bold text-indigo-950">
+                      <td className="py-2.5 px-3 font-mono text-center font-bold text-jtis-950">
                         {c.projectedYearEndRoll}
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -519,7 +519,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
         {/* Financial & Board Action Insight */}
         <div className="p-4 bg-slate-900 text-white rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold text-indigo-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-jtis-400 tracking-wider block">
               Financial Impact of Predictive Retention Interventions
             </span>
             <p className="text-xs text-slate-300">
@@ -532,7 +532,7 @@ export const RetentionForecastCard: React.FC<RetentionForecastCardProps> = ({
               onClick={() => setActiveTab('retention-analytics')}
               className="px-3.5 py-2 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
             >
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-600" />
+              <TrendingUp className="w-3.5 h-3.5 text-jtis-600" />
               <span>Open Detailed Retention Audit</span>
             </button>
           </div>

@@ -190,8 +190,8 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
               3-Tier Subject Cohort Segmentation
             </span>
             {!isExecutive && (
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1">
-                <Lock className="w-3 h-3 text-purple-600" />
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gold-50 text-gold-700 border border-gold-200 flex items-center gap-1">
+                <Lock className="w-3 h-3 text-gold-600" />
                 <span>HOD Domain Lock: {hodDept}</span>
               </span>
             )}
@@ -242,7 +242,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
               <Award className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl font-bold font-mono text-emerald-900 tabular-nums">
+          <div className="text-2xl font-bold text-emerald-900 tabular-nums">
             {heatmapData.reduce((acc, h) => acc + h.highFlyersCount, 0)} <span className="text-xs font-normal text-slate-500 font-sans">Learner Entries</span>
           </div>
           <p className="text-xs text-slate-500">
@@ -258,7 +258,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
               <Users className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-2xl font-bold font-mono text-sky-900 tabular-nums">
+          <div className="text-2xl font-bold text-sky-900 tabular-nums">
             {heatmapData.reduce((acc, h) => acc + h.averageLearnersCount, 0)} <span className="text-xs font-normal text-slate-500 font-sans">Learner Entries</span>
           </div>
           <p className="text-xs text-slate-500">
@@ -274,7 +274,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
               <Flame className="w-4 h-4 fill-rose-600" />
             </span>
           </div>
-          <div className="text-2xl font-bold font-mono text-rose-900 tabular-nums">
+          <div className="text-2xl font-bold text-rose-900 tabular-nums">
             {heatmapData.reduce((acc, h) => acc + h.lowFlyersCount, 0)} <span className="text-xs font-normal text-rose-700 font-sans">Learners Flagged</span>
           </div>
           <p className="text-xs text-rose-800 font-medium">
@@ -292,7 +292,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
             placeholder="Search subject or faculty domain..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs pl-9 pr-3 py-2 bg-slate-50 rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-purple-700 focus:bg-white text-slate-900"
+            className="w-full text-xs pl-9 pr-3 py-2 bg-slate-50 rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-gold-700 focus:bg-white text-slate-900"
           />
         </div>
 
@@ -304,7 +304,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
               disabled={!isExecutive}
-              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-bold focus:ring-1 focus:ring-purple-700 cursor-pointer disabled:opacity-80 disabled:cursor-not-allowed"
+              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-bold focus:ring-1 focus:ring-gold-700 cursor-pointer disabled:opacity-80 disabled:cursor-not-allowed"
             >
               <option value="All">All Faculties (Whole School)</option>
               <option value="Science Department">Science Department</option>
@@ -321,7 +321,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
-              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-purple-700 cursor-pointer"
+              className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-gold-700 cursor-pointer"
             >
               <option value="All">All Cohorts (Year 1 - Year 12)</option>
               <option value="YEAR 7">YEAR 7</option>
@@ -342,7 +342,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
       <div className="space-y-4">
         {isLoading ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500 space-y-2">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto text-purple-600" />
+            <RefreshCw className="w-6 h-6 animate-spin mx-auto text-gold-600" />
             <div className="text-xs">Resolving subject challenge heatmaps and tier segmentations...</div>
           </div>
         ) : filteredSubjects.length === 0 ? (
@@ -398,7 +398,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
                   <div className="text-slate-500">
                     Average Score:{' '}
                     <strong
-                      className={`font-mono text-sm tabular-nums ${
+                      className={`text-sm tabular-nums ${
                         item.averageScore >= 75
                           ? 'text-emerald-700'
                           : item.averageScore < 55
@@ -409,7 +409,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
                       {item.averageScore}%
                     </strong>
                   </div>
-                  <div className="text-slate-400 font-mono text-[11px]">
+                  <div className="text-slate-400 text-[11px]">
                     {item.totalLearners} Total Enrolled
                   </div>
                 </div>
@@ -513,7 +513,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
                   <button
                     type="button"
                     onClick={() => handleOpenStudentTierModal(item, 'All')}
-                    className="text-purple-700 hover:text-purple-900 font-bold flex items-center gap-1 cursor-pointer text-[11px]"
+                    className="text-gold-700 hover:text-gold-900 font-bold flex items-center gap-1 cursor-pointer text-[11px]"
                   >
                     <span>All Learners</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -533,7 +533,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
             <div className="p-6 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
                     {modalSubject.department} · {modalSubject.section}
                   </span>
                   {modalSubject.isHighChallenge && (
@@ -545,7 +545,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-purple-700" />
+                  <BookOpen className="w-5 h-5 text-gold-700" />
                   <span>{modalSubject.subjectName} · Student Tier Manifest</span>
                 </h3>
 
@@ -626,7 +626,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
             <div className="p-6 overflow-y-auto flex-1">
               {modalLoading ? (
                 <div className="p-12 text-center text-slate-500 space-y-2">
-                  <RefreshCw className="w-6 h-6 animate-spin mx-auto text-purple-600" />
+                  <RefreshCw className="w-6 h-6 animate-spin mx-auto text-gold-600" />
                   <div className="text-xs">Loading learner scores and continuous assessment sheets...</div>
                 </div>
               ) : modalStudents.length === 0 ? (
@@ -683,7 +683,7 @@ export const SubjectChallengeHeatmapModule: React.FC<SubjectChallengeHeatmapModu
                         <td className="py-2.5 px-2 text-right font-mono tabular-nums text-slate-600">
                           {s.currentExam}
                         </td>
-                        <td className="py-2.5 px-2 text-right font-mono tabular-nums">
+                        <td className="py-2.5 px-2 text-right tabular-nums">
                           <span
                             className={`font-bold text-xs ${
                               s.finalScore >= 80

@@ -25,7 +25,7 @@ export interface SparklineProps {
 
 export const Sparkline: React.FC<SparklineProps> = ({
   data,
-  color = '#4f46e5', // indigo-600 default
+  color = '#19694d', // jtis-600 default
   fillColor,
   height = 36,
   width = '100%',

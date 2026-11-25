@@ -78,17 +78,17 @@ export const CohortPromotionModal: React.FC<CohortPromotionModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full overflow-hidden text-left my-8">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-purple-950 to-indigo-950 text-white">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-jtis-950 to-jtis-950 text-white">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-300">
-              <ArrowUpCircle className="w-5 h-5 text-purple-300" />
+            <div className="p-2 rounded-xl bg-gold-600/30 border border-gold-400/40 text-gold-300">
+              <ArrowUpCircle className="w-5 h-5 text-gold-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-base font-bold text-white">
                   Academic Session Cohort Promotion
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30 rounded uppercase font-mono">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-gold-500/20 text-gold-300 border border-gold-400/30 rounded uppercase ">
                   Session 2026/2027
                 </span>
               </div>
@@ -134,7 +134,7 @@ export const CohortPromotionModal: React.FC<CohortPromotionModalProps> = ({
           {/* Institutional Logic Notice */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 space-y-2">
             <div className="flex items-center gap-2 font-bold text-slate-900">
-              <Sparkles className="w-4 h-4 text-purple-600" />
+              <Sparkles className="w-4 h-4 text-gold-600" />
               <span>How Cohort Progression Works for This Academic Session:</span>
             </div>
             <ul className="list-disc pl-5 space-y-1 text-slate-600 leading-relaxed">
@@ -169,50 +169,50 @@ export const CohortPromotionModal: React.FC<CohortPromotionModalProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Secondary School Promotions */}
-              <div className="p-4 rounded-xl border border-indigo-100 bg-indigo-50/30 space-y-2.5">
-                <div className="flex items-center justify-between pb-2 border-b border-indigo-100">
+              <div className="p-4 rounded-xl border border-jtis-100 bg-jtis-50/30 space-y-2.5">
+                <div className="flex items-center justify-between pb-2 border-b border-jtis-100">
                   <div className="flex items-center gap-2">
-                    <Building className="w-4 h-4 text-indigo-600" />
-                    <span className="font-bold text-xs text-indigo-950">
+                    <Building className="w-4 h-4 text-jtis-600" />
+                    <span className="font-bold text-xs text-jtis-950">
                       Secondary School Cohorts
                     </span>
                   </div>
-                  <label className="flex items-center gap-1.5 text-xs text-indigo-800 cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-jtis-800 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={promoteSecondary}
                       onChange={(e) => setPromoteSecondary(e.target.checked)}
-                      className="rounded text-indigo-600 focus:ring-indigo-500"
+                      className="rounded text-jtis-600 focus:ring-jtis-500"
                     />
                     <span>Include</span>
                   </label>
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-indigo-100/70">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-jtis-100/70">
                     <span className="font-semibold text-slate-700">YEAR 11 ({cohortCounts['YEAR 11'] || 23} students)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-bold text-purple-700">Promoted to YEAR 12</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-bold text-gold-700">Promoted to YEAR 12</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-indigo-100/70">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-jtis-100/70">
                     <span className="font-semibold text-slate-700">YEAR 10 ({cohortCounts['YEAR 10'] || 32} students)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-bold text-indigo-700">Promoted to YEAR 11</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-bold text-jtis-700">Promoted to YEAR 11</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-indigo-100/70">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-jtis-100/70">
                     <span className="font-semibold text-slate-700">YEAR 9 ({cohortCounts['YEAR 9'] || 27} students)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-bold text-indigo-700">Promoted to YEAR 10</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-bold text-jtis-700">Promoted to YEAR 10</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-indigo-100/70">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-jtis-100/70">
                     <span className="font-semibold text-slate-700">YEAR 8 ({cohortCounts['YEAR 8'] || 25} students)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-bold text-indigo-700">Promoted to YEAR 9</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-bold text-jtis-700">Promoted to YEAR 9</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-indigo-100/70">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-jtis-100/70">
                     <span className="font-semibold text-slate-700">YEAR 7 ({cohortCounts['YEAR 7'] || 37} students)</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-bold text-indigo-700">Promoted to YEAR 8</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-bold text-jtis-700">Promoted to YEAR 8</span>
                   </div>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export const CohortPromotionModal: React.FC<CohortPromotionModalProps> = ({
                   <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-blue-100/70">
                     <span className="font-semibold text-slate-700">YEAR 6 ({cohortCounts['YEAR 6'] || 17} pupils)</span>
                     <ArrowRight className="w-3.5 h-3.5 text-blue-500" />
-                    <span className="font-bold text-indigo-700">Transition to YEAR 7</span>
+                    <span className="font-bold text-jtis-700">Transition to YEAR 7</span>
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-lg bg-white border border-blue-100/70">
                     <span className="font-semibold text-slate-700">YEAR 5 ({cohortCounts['YEAR 5'] || 19} pupils)</span>
@@ -293,7 +293,7 @@ export const CohortPromotionModal: React.FC<CohortPromotionModalProps> = ({
                 type="button"
                 onClick={handleExecute}
                 disabled={isProcessing || (!promotePrimary && !promoteSecondary)}
-                className="px-5 py-2 text-xs font-bold text-white bg-purple-700 hover:bg-purple-800 disabled:opacity-50 rounded-lg transition-all shadow-sm flex items-center gap-2 cursor-pointer active:scale-95"
+                className="px-5 py-2 text-xs font-bold text-white bg-gold-700 hover:bg-gold-800 disabled:opacity-50 rounded-lg transition-all shadow-sm flex items-center gap-2 cursor-pointer active:scale-95"
               >
                 {isProcessing ? (
                   <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />

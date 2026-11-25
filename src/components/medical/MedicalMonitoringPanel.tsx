@@ -339,7 +339,7 @@ export const MedicalMonitoringPanel: React.FC<MedicalMonitoringPanelProps> = ({
           {/* Refresh Lifecycle Syncer Controls */}
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             {lastRefreshedAt && (
-              <span className="text-[11px] text-slate-500 flex items-center gap-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 font-mono">
+              <span className="text-[11px] text-slate-500 flex items-center gap-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 ">
                 <Clock className="w-3 h-3 text-slate-400" />
                 Synced: {lastRefreshedAt}
               </span>

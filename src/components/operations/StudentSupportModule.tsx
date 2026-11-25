@@ -61,8 +61,8 @@ export const StudentSupportModule: React.FC = () => {
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
           <span className="text-slate-400 uppercase font-bold text-[10px] block">Boarding Satisfaction</span>
-          <div className="text-xl font-bold text-purple-700 mt-1 tabular-nums">94%</div>
-          <span className="text-[10px] text-purple-700 font-semibold">Target: ≥ 90% score</span>
+          <div className="text-xl font-bold text-gold-700 mt-1 tabular-nums">94%</div>
+          <span className="text-[10px] text-gold-700 font-semibold">Target: ≥ 90% score</span>
         </div>
       </div>
 

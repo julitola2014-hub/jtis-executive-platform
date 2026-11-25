@@ -115,7 +115,7 @@ const Overview: React.FC<P & { go: (t: Tab) => void }> = ({ state, go, vName }) 
     { l: 'Vehicles available', v: `${avail.filter((a) => a === 'Available').length}/${state.vehicles.filter((v) => v.status !== 'Retired').length}`, i: Bus, c: 'from-lime-crest to-leaf-600', t: 'vehicles' as Tab },
     { l: 'Maintenance overdue', v: overdue.length, i: CalendarClock, c: overdue.length ? 'from-rose-400 to-rose-600' : 'from-emerald-400 to-emerald-600', t: 'maintenance' as Tab },
     { l: 'Open repairs', v: openRepairs.length, i: Hammer, c: 'from-gold-crest to-ember-crest', t: 'repairs' as Tab },
-    { l: 'Spend this month', v: naira(monthSpend), i: BarChart3, c: 'from-indigo-400 to-indigo-600', t: 'costs' as Tab },
+    { l: 'Spend this month', v: naira(monthSpend), i: BarChart3, c: 'from-jtis-400 to-jtis-600', t: 'costs' as Tab },
   ];
   const alerts = [
     ...avail.map((a, i) => a === 'Out of Service' ? { t: 'red', m: `${state.vehicles[i].name} is out of service`, go: 'repairs' as Tab } : null),
@@ -163,7 +163,7 @@ const Vehicles: React.FC<P & { onSample: () => void }> = ({ state, add, update, 
             return (
               <article key={v.id} className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <div><div className="font-display font-semibold text-slate-900">{v.name}</div><div className="text-xs font-mono text-slate-500">{v.plate} · {v.type}{v.capacity ? ` · ${v.capacity} seats` : ''}</div></div>
+                  <div><div className="font-display font-semibold text-slate-900">{v.name}</div><div className="text-xs text-slate-500">{v.plate} · {v.type}{v.capacity ? ` · ${v.capacity} seats` : ''}</div></div>
                   <Pill t={av === 'Available' ? 'green' : av === 'Out of Service' ? 'red' : 'slate'}>{av}</Pill>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">

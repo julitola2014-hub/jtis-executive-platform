@@ -71,7 +71,7 @@ export const HrComplianceReportsTab: React.FC<HrComplianceReportsTabProps> = ({
             <h3 className="text-xs font-bold text-slate-900">
               Audit-Ready School Inspection, Labor &amp; Accreditation Compliance Report
             </h3>
-            <p className="text-[11px] text-slate-500 font-mono">
+            <p className="text-[11px] text-slate-500 ">
               Period: {report.periodMonth} · Generated {new Date(report.generatedAt).toLocaleString()}
             </p>
           </div>
@@ -141,7 +141,7 @@ export const HrComplianceReportsTab: React.FC<HrComplianceReportsTabProps> = ({
       </div>
 
       {/* Statutory Payroll Remittance Summary */}
-      <div className="bg-white rounded-lg border border-slate-200 p-4 grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
+      <div className="bg-white rounded-lg border border-slate-200 p-4 grid grid-cols-2 md:grid-cols-4 gap-3 ">
         <div>
           <div className="text-[10px] font-sans font-bold uppercase text-slate-500">Monthly PAYE Tax</div>
           <div className="text-sm font-bold text-slate-900 mt-0.5">{formatNaira(m.totalMonthlyPayeTax)}</div>

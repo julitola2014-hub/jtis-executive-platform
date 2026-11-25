@@ -251,7 +251,7 @@ export const StaffModule: React.FC = () => {
           {isExecutiveAuthorized ? (
             <button
               onClick={() => setIsStaffOnboardModalOpen(true)}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>➕ Onboard Staff</span>
@@ -293,9 +293,9 @@ export const StaffModule: React.FC = () => {
           {/* Quick-Action: Assign Duty */}
           <button
             onClick={() => setActiveSubView('duty-roster')}
-            className="px-3 py-2 text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="px-3 py-2 text-xs font-bold text-gold-700 bg-gold-50 hover:bg-gold-100 border border-gold-200 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-gold-600" />
             <span>Assign Duty</span>
           </button>
 
@@ -303,10 +303,10 @@ export const StaffModule: React.FC = () => {
           {canExecuteDataIngestion && (
             <button
               onClick={() => setIsBulkImportOpen(true)}
-              className="px-3 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3 py-2 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
               title="Import real staff roster via Bulk CSV / Excel file"
             >
-              <UploadCloud className="w-3.5 h-3.5 text-indigo-600" />
+              <UploadCloud className="w-3.5 h-3.5 text-jtis-600" />
               <span>Bulk Import</span>
             </button>
           )}
@@ -333,7 +333,7 @@ export const StaffModule: React.FC = () => {
         >
           <Users className="w-3.5 h-3.5" />
           <span>Faculty & Staff Roster</span>
-          <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+          <span className={`text-[10px] px-1.5 py-0.2 rounded ${
             activeSubView === 'directory' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
           }`}>
             {staff.length}
@@ -344,7 +344,7 @@ export const StaffModule: React.FC = () => {
           onClick={() => setActiveSubView('hr-suite')}
           className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
             activeSubView === 'hr-suite'
-              ? 'bg-indigo-700 text-white shadow-2xs'
+              ? 'bg-jtis-700 text-white shadow-2xs'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
@@ -362,7 +362,7 @@ export const StaffModule: React.FC = () => {
         >
           <CalendarCheck className="w-3.5 h-3.5" />
           <span>Leave & Absence Desk</span>
-          <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+          <span className={`text-[10px] px-1.5 py-0.2 rounded ${
             activeSubView === 'leave' ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200'
           }`}>
             {staffLeaves.length}
@@ -379,7 +379,7 @@ export const StaffModule: React.FC = () => {
         >
           <AlertTriangle className="w-3.5 h-3.5" />
           <span>Queries & Commendations</span>
-          <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+          <span className={`text-[10px] px-1.5 py-0.2 rounded ${
             activeSubView === 'disciplinary' ? 'bg-amber-700 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200'
           }`}>
             {staffQueries.length}
@@ -390,14 +390,14 @@ export const StaffModule: React.FC = () => {
           onClick={() => setActiveSubView('duty-roster')}
           className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
             activeSubView === 'duty-roster'
-              ? 'bg-purple-600 text-white shadow-2xs'
+              ? 'bg-gold-600 text-white shadow-2xs'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Campus Duty Roster</span>
-          <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
-            activeSubView === 'duty-roster' ? 'bg-purple-700 text-white' : 'bg-purple-50 text-purple-700 border border-purple-200'
+          <span className={`text-[10px] px-1.5 py-0.2 rounded ${
+            activeSubView === 'duty-roster' ? 'bg-gold-700 text-white' : 'bg-gold-50 text-gold-700 border border-gold-200'
           }`}>
             {staffDuties.length}
           </span>
@@ -407,7 +407,7 @@ export const StaffModule: React.FC = () => {
           onClick={() => setActiveSubView('id-studio')}
           className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
             activeSubView === 'id-studio'
-              ? 'bg-indigo-600 text-white shadow-2xs'
+              ? 'bg-jtis-600 text-white shadow-2xs'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
@@ -472,7 +472,7 @@ export const StaffModule: React.FC = () => {
           onClick={() => setActiveSubView('onboarding')}
           className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
             activeSubView === 'onboarding'
-              ? 'bg-indigo-600 text-white shadow-2xs'
+              ? 'bg-jtis-600 text-white shadow-2xs'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
@@ -526,7 +526,7 @@ export const StaffModule: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Total Institutional Faculty
                 </span>
-                <Users className="w-4 h-4 text-indigo-600" />
+                <Users className="w-4 h-4 text-jtis-600" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
                 {staff.length}
@@ -558,9 +558,9 @@ export const StaffModule: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Faculty Termly Retention
                 </span>
-                <Award className="w-4 h-4 text-purple-600" />
+                <Award className="w-4 h-4 text-gold-600" />
               </div>
-              <div className="text-2xl font-bold text-purple-700 mt-1 tabular-nums">
+              <div className="text-2xl font-bold text-gold-700 mt-1 tabular-nums">
                 97.4%
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
@@ -596,7 +596,7 @@ export const StaffModule: React.FC = () => {
                     Faculty deployment across school blocks and operations
                   </p>
                 </div>
-                <span className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
+                <span className="text-xs font-bold text-jtis-700 bg-jtis-50 px-2.5 py-1 rounded-md border border-jtis-200">
                   Live Roster ({staff.length})
                 </span>
               </div>
@@ -605,7 +605,7 @@ export const StaffModule: React.FC = () => {
                 {[
                   { dept: 'Science Department (Senior & Junior STEM)', match: 'Science Department', color: 'bg-blue-500' },
                   { dept: 'Primary School (Early Years - Basic 6)', match: 'Primary School', color: 'bg-emerald-500' },
-                  { dept: 'Humanities Department (Arts & Social Sciences)', match: 'Humanities Department', color: 'bg-purple-500' },
+                  { dept: 'Humanities Department (Arts & Social Sciences)', match: 'Humanities Department', color: 'bg-gold-500' },
                   { dept: 'Business Studies & Commercial Sciences', match: 'Business Studies', color: 'bg-amber-500' },
                 ].map((item) => {
                   const count = staff.filter((s) => s.department === item.match).length;
@@ -614,7 +614,7 @@ export const StaffModule: React.FC = () => {
                     <div key={item.dept} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-slate-800">{item.dept}</span>
-                        <span className="font-mono text-slate-600 font-bold">
+                        <span className="text-slate-600 font-bold">
                           {count} staff <span className="text-slate-400 font-normal">({pct}%)</span>
                         </span>
                       </div>
@@ -649,7 +649,7 @@ export const StaffModule: React.FC = () => {
                   <div className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
                     {permanentCount} Staff
                   </div>
-                  <div className="text-[11px] text-indigo-700 mt-0.5 font-medium">
+                  <div className="text-[11px] text-jtis-700 mt-0.5 font-medium">
                     Full-Time Academic & HODs
                   </div>
                 </div>
@@ -673,7 +673,7 @@ export const StaffModule: React.FC = () => {
                   <div className="text-xl font-bold text-slate-900 mt-1 tabular-nums">
                     {staff.filter((s) => (s.disposition || '').includes('HOSTEL')).length} Wardens
                   </div>
-                  <div className="text-[11px] text-purple-700 mt-0.5 font-medium">
+                  <div className="text-[11px] text-gold-700 mt-0.5 font-medium">
                     Dual Teaching & Hostel Duty
                   </div>
                 </div>
@@ -691,12 +691,12 @@ export const StaffModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 space-y-1">
-                <span className="font-bold flex items-center gap-1.5 text-indigo-900">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+              <div className="p-4 rounded-xl bg-jtis-50/70 border border-jtis-200 text-xs text-jtis-950 space-y-1">
+                <span className="font-bold flex items-center gap-1.5 text-jtis-900">
+                  <CheckCircle2 className="w-4 h-4 text-jtis-600" />
                   <span>Executive Governance Compliance Statement</span>
                 </span>
-                <p className="text-indigo-900/90 leading-relaxed text-[11px]">
+                <p className="text-jtis-900/90 leading-relaxed text-[11px]">
                   All {staff.length} instructional and operational personnel are officially registered under the supervision of the Executive Director, Chairman, and Proprietress. Teacher appraisal cycles follow the mandatory 5-star Double-Loop observation standard.
                 </p>
               </div>
@@ -746,7 +746,7 @@ export const StaffModule: React.FC = () => {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Active Payroll Recipients
                     </span>
-                    <UserCheck className="w-4 h-4 text-indigo-600" />
+                    <UserCheck className="w-4 h-4 text-jtis-600" />
                   </div>
                   <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
                     {activeStaffCount} of {staff.length}
@@ -950,10 +950,10 @@ export const StaffModule: React.FC = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Bank / Relief Staff
               </span>
-              <div className="text-2xl font-bold text-purple-700 mt-1 tabular-nums">
+              <div className="text-2xl font-bold text-gold-700 mt-1 tabular-nums">
                 {bankReliefCount}
               </div>
-              <div className="text-[11px] text-purple-600 mt-1 font-medium">
+              <div className="text-[11px] text-gold-600 mt-1 font-medium">
                 Attendance-Exempt Pool
               </div>
             </div>
@@ -986,7 +986,7 @@ export const StaffModule: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-900">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900">
                         Review Due: {member.probationReviewDueDate || 'Within 30 Days'}
                       </span>
                       <button
@@ -1052,7 +1052,7 @@ export const StaffModule: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Permanent Tenured
                 </span>
-                <UserCheck className="w-4 h-4 text-purple-600" />
+                <UserCheck className="w-4 h-4 text-gold-600" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">
                 {permanentCount}
@@ -1211,7 +1211,7 @@ export const StaffModule: React.FC = () => {
                     <tr>
                       <td colSpan={10} className="py-12 px-4 text-center">
                         <div className="max-w-md mx-auto space-y-3">
-                          <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                          <div className="w-12 h-12 rounded-2xl bg-jtis-50 text-jtis-600 flex items-center justify-center mx-auto">
                             <Users className="w-6 h-6" />
                           </div>
                           <div className="font-bold text-slate-900 text-sm">
@@ -1224,7 +1224,7 @@ export const StaffModule: React.FC = () => {
                             {isExecutiveAuthorized && (
                               <button
                                 onClick={() => setActiveSubView('onboarding')}
-                                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer"
                               >
                                 <UserPlus className="w-4 h-4" />
                                 <span>+ Onboard Staff Member</span>
@@ -1286,7 +1286,7 @@ export const StaffModule: React.FC = () => {
 
                           <td className="py-3 px-4 whitespace-nowrap">
                             <span className="text-[11px] font-medium text-slate-700 flex items-center gap-1">
-                              <GraduationCap className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                              <GraduationCap className="w-3.5 h-3.5 text-jtis-500 shrink-0" />
                               <span>{member.qualificationLevel || 'B.Sc / B.Ed'}</span>
                             </span>
                           </td>
@@ -1299,7 +1299,7 @@ export const StaffModule: React.FC = () => {
                                   : classification === 'Probationary'
                                   ? 'bg-amber-50 text-amber-800 border border-amber-200'
                                   : classification === 'Bank/Relief Staff'
-                                  ? 'bg-purple-50 text-purple-800 border border-purple-200'
+                                  ? 'bg-gold-50 text-gold-800 border border-gold-200'
                                   : 'bg-blue-50 text-blue-800 border border-blue-200'
                               }`}
                             >
@@ -1319,7 +1319,7 @@ export const StaffModule: React.FC = () => {
 
                           <td className="py-3 px-4 whitespace-nowrap text-center">
                             <div className="inline-flex flex-col items-center">
-                              <span className="font-mono font-bold text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                              <span className="font-mono font-bold text-xs text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200">
                                 {kpiFloor}%
                               </span>
                               <span className="text-[9px] text-slate-400 mt-0.5">
@@ -1359,10 +1359,10 @@ export const StaffModule: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setStaffForQuickEdit(member)}
-                                className="px-2 py-1 rounded bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer shadow-2xs"
+                                className="px-2 py-1 rounded bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 text-jtis-700 text-[11px] font-bold transition-colors flex items-center gap-1 cursor-pointer shadow-2xs"
                                 title="Edit staff profile, contact, salary & status"
                               >
-                                <Edit className="w-3 h-3 text-indigo-600" />
+                                <Edit className="w-3 h-3 text-jtis-600" />
                                 <span>Edit</span>
                               </button>
 
@@ -1391,12 +1391,12 @@ export const StaffModule: React.FC = () => {
                                 onClick={() => setSelectedStaffForAttachment(member)}
                                 className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer border ${
                                   member.attachments && member.attachments.length > 0
-                                    ? 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+                                    ? 'bg-jtis-50 text-jtis-800 border-jtis-200 hover:bg-jtis-100'
                                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                                 }`}
                                 title="Upload or view attached report forms and documents"
                               >
-                                <Paperclip className="w-3 h-3 text-indigo-600" />
+                                <Paperclip className="w-3 h-3 text-jtis-600" />
                                 <span>
                                   {member.attachments && member.attachments.length > 0
                                     ? `${member.attachments.length}`
@@ -1462,7 +1462,7 @@ export const StaffModule: React.FC = () => {
 
             <div className="p-6 overflow-y-auto space-y-5 text-xs">
               {/* Identity Row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-indigo-50/50 border border-indigo-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-jtis-50/50 border border-jtis-100">
                 <div>
                   <h4 className="text-base font-bold text-slate-900">
                     {selectedStaffForDetail.fullName}
@@ -1484,13 +1484,13 @@ export const StaffModule: React.FC = () => {
                         : selectedStaffForDetail.classification === 'Probationary'
                         ? 'bg-amber-100 text-amber-800 border border-amber-300'
                         : selectedStaffForDetail.classification === 'Bank/Relief Staff'
-                        ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                        ? 'bg-gold-100 text-gold-800 border border-gold-300'
                         : 'bg-blue-100 text-blue-800 border border-blue-300'
                     }`}
                   >
                     {selectedStaffForDetail.classification || 'Permanent Full-Time'}
                   </span>
-                  <div className="text-[10px] text-slate-400 mt-1 font-mono">
+                  <div className="text-[10px] text-slate-400 mt-1 ">
                     Reports to: {selectedStaffForDetail.reportsTo || 'Head of School'}
                   </div>
                 </div>
@@ -1499,7 +1499,7 @@ export const StaffModule: React.FC = () => {
               {/* Core Job Description & Duties */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
-                  <Briefcase className="w-3.5 h-3.5 text-indigo-600" />
+                  <Briefcase className="w-3.5 h-3.5 text-jtis-600" />
                   <span>Core Job Description & Duties</span>
                 </span>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans">
@@ -1512,7 +1512,7 @@ export const StaffModule: React.FC = () => {
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Base KPI Floor</span>
-                  <span className="text-lg font-bold text-indigo-700 font-mono">
+                  <span className="text-lg font-bold text-jtis-700 font-mono">
                     {selectedStaffForDetail.baseTermlyKpiComplianceFloor || selectedStaffForDetail.kpiComplianceFloor || 85}%
                   </span>
                   <span className="text-[10px] text-slate-500 block">Termly Compliance</span>
@@ -1520,7 +1520,7 @@ export const StaffModule: React.FC = () => {
 
                 <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Observation Target</span>
-                  <span className="text-lg font-bold text-indigo-700 font-mono">
+                  <span className="text-lg font-bold text-jtis-700 font-mono">
                     {(((selectedStaffForDetail.baseTermlyKpiComplianceFloor || 85) / 100) * 5.0).toFixed(2)} ★
                   </span>
                   <span className="text-[10px] text-slate-500 block">Double-Loop Threshold</span>
@@ -1528,7 +1528,7 @@ export const StaffModule: React.FC = () => {
 
                 <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Attendance Baseline</span>
-                  <span className="text-lg font-bold text-indigo-700 font-mono">
+                  <span className="text-lg font-bold text-jtis-700 font-mono">
                     {selectedStaffForDetail.isAttendanceExempt ? 'EXEMPT' : `${selectedStaffForDetail.attendanceRate || 98.5}%`}
                   </span>
                   <span className="text-[10px] text-slate-500 block">
@@ -1540,7 +1540,7 @@ export const StaffModule: React.FC = () => {
               {/* Multi-Department Appointment Matrix */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
-                  <Layers className="w-3.5 h-3.5 text-purple-600" />
+                  <Layers className="w-3.5 h-3.5 text-gold-600" />
                   <span>Assigned Appointments Matrix</span>
                 </span>
                 <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
@@ -1551,7 +1551,7 @@ export const StaffModule: React.FC = () => {
                         <span className="text-slate-500 ml-2">({appt.section})</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-medium text-indigo-900">{appt.governingDepartment}</span>
+                        <span className="font-medium text-jtis-900">{appt.governingDepartment}</span>
                       </div>
                     </div>
                   ))}

@@ -134,7 +134,7 @@ export const EmergencyHospitalReferralModal: React.FC<EmergencyHospitalReferralM
                 <span className="inline-block px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 rounded mb-1">
                   URGENT CLINICAL REFERRAL
                 </span>
-                <div className="font-mono text-[10px] text-slate-600">Ref: <strong>{referralRefId}</strong></div>
+                <div className="text-[10px] text-slate-600">Ref: <strong>{referralRefId}</strong></div>
                 <div className="text-[10px] text-slate-500">Date: {currentDate} · {currentTime}</div>
               </div>
             </div>
@@ -235,7 +235,7 @@ export const EmergencyHospitalReferralModal: React.FC<EmergencyHospitalReferralM
                       <span className="font-extrabold text-red-900">
                         ⚠️ {flag.conditionName} ({flag.severity} · {flag.conditionType})
                       </span>
-                      <span className="text-[10px] text-red-800 font-mono">Flagged: {flag.flaggedDate}</span>
+                      <span className="text-[10px] text-red-800 ">Flagged: {flag.flaggedDate}</span>
                     </div>
                     <p className="text-[11px] text-slate-800 mt-1">
                       <strong>School Protocol on Record:</strong> {flag.emergencyProtocol}

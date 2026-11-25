@@ -760,16 +760,16 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
       className={`bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden text-left ${className}`}
     >
       {/* Header */}
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-indigo-50/30">
+      <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-jtis-50/30">
         <div>
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 rounded border border-indigo-200 flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-indigo-600" />
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jtis-800 bg-jtis-50 rounded border border-jtis-200 flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-jtis-600" />
               9 Mandatory Headings Validator
             </span>
             <span className="text-xs text-slate-400">·</span>
-            <span className="px-2 py-0.5 text-[10px] font-bold text-purple-800 bg-purple-50 rounded border border-purple-200 flex items-center gap-1">
-              <RefreshCw className="w-3 h-3 text-purple-600" />
+            <span className="px-2 py-0.5 text-[10px] font-bold text-gold-800 bg-gold-50 rounded border border-gold-200 flex items-center gap-1">
+              <RefreshCw className="w-3 h-3 text-gold-600" />
               Re-upload Upsert Support
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -786,7 +786,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
             )}
           </div>
           <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-            <FileSpreadsheet className="w-5 h-5 text-indigo-600" />
+            <FileSpreadsheet className="w-5 h-5 text-jtis-600" />
             <span>Bulk Student Register Import & Dataset Upsert</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -808,9 +808,9 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
           <button
             type="button"
             onClick={handleLoadSampleData}
-            className="px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-3 py-1.5 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <Sparkles className="w-3.5 h-3.5 text-jtis-600" />
             <span>Load Sample Register</span>
           </button>
         </div>
@@ -821,7 +821,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-jtis-600" />
               9 Mandatory Headings Required:
             </span>
           </div>
@@ -833,7 +833,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
               return (
                 <span
                   key={heading}
-                  className={`px-2 py-0.5 text-[11px] font-mono font-medium rounded border transition-colors ${
+                  className={`px-2 py-0.5 text-[11px] font-medium rounded border transition-colors ${
                     isMissing
                       ? 'bg-rose-50 text-rose-700 border-rose-300 font-bold'
                       : isDetected
@@ -888,13 +888,13 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
               <div>
                 <div className="text-xs font-bold text-emerald-950 flex items-center gap-2 flex-wrap">
                   <span>Bulk Register Processing & Upsert Complete!</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono">
+                  <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 ">
                     {importStatus.count} Total Records
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-100 text-indigo-800 border border-indigo-300 font-mono">
+                  <span className="px-2 py-0.5 rounded text-[10px] bg-jtis-100 text-jtis-800 border border-jtis-300 ">
                     {importStatus.updatedCount} Updated / Blanks Filled
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-purple-100 text-purple-800 border border-purple-300 font-mono">
+                  <span className="px-2 py-0.5 rounded text-[10px] bg-gold-100 text-gold-800 border border-gold-300 ">
                     {importStatus.addedCount} New Students Appended
                   </span>
                 </div>
@@ -918,14 +918,14 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                 {importStatus.complianceArchive && (
                   <div className="mt-2.5 p-2.5 bg-white/95 border border-emerald-300 rounded-lg text-xs space-y-1 shadow-2xs">
                     <div className="flex items-center gap-2 font-bold text-emerald-950 flex-wrap">
-                      <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-jtis-600" />
                       <span>Supabase Storage Archive: &quot;{importStatus.complianceArchive.bucketName}&quot;</span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] bg-jtis-50 text-jtis-700 border border-jtis-200 ">
                         Private · Max 50MB · .csv/.xls/.xlsx
                       </span>
                     </div>
-                    <div className="text-slate-700 font-mono text-[11px] flex items-center gap-2 flex-wrap">
-                      <span>Archived File: <strong className="text-indigo-900">{importStatus.complianceArchive.filePath}</strong></span>
+                    <div className="text-slate-700 text-[11px] flex items-center gap-2 flex-wrap">
+                      <span>Archived File: <strong className="text-jtis-900">{importStatus.complianceArchive.filePath}</strong></span>
                       <span>·</span>
                       <span>Admin User ID: <strong>{importStatus.complianceArchive.adminUserId}</strong></span>
                       <span>·</span>
@@ -968,7 +968,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                   {missingHeadings.map((heading) => (
                     <span
                       key={heading}
-                      className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono text-[11px] font-bold border border-rose-300 flex items-center gap-1"
+                      className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold border border-rose-300 flex items-center gap-1"
                     >
                       <X className="w-3 h-3 text-rose-600" />
                       &quot;{heading}&quot;
@@ -995,8 +995,8 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-xl p-8 text-center transition-all cursor-pointer ${
               isDragging
-                ? 'border-indigo-500 bg-indigo-50/50 scale-[0.99]'
-                : 'border-slate-300 hover:border-indigo-400 bg-slate-50/60 hover:bg-slate-50'
+                ? 'border-jtis-500 bg-jtis-50/50 scale-[0.99]'
+                : 'border-slate-300 hover:border-jtis-400 bg-slate-50/60 hover:bg-slate-50'
             }`}
           >
             <input
@@ -1006,7 +1006,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
               className="hidden"
               onChange={handleFileChange}
             />
-            <div className="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-xl bg-jtis-100 text-jtis-600 flex items-center justify-center mx-auto mb-3">
               <UploadCloud className="w-6 h-6" />
             </div>
             <div className="text-sm font-bold text-slate-800">
@@ -1019,7 +1019,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                 Name, Gender, Returning/New, Class, Status, Location, Pay Status, Text Book, Note book
               </span>
             </p>
-            <div className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+            <div className="mt-3 flex items-center justify-center gap-2 text-xs font-semibold text-jtis-600 hover:text-jtis-800">
               <span>Or click to browse file system</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
@@ -1030,7 +1030,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 font-medium text-slate-800 flex-wrap">
-                  <FileSpreadsheet className="w-4 h-4 text-indigo-600" />
+                  <FileSpreadsheet className="w-4 h-4 text-jtis-600" />
                   <span>
                     Selected: <strong>{selectedFileName}</strong>
                   </span>
@@ -1039,8 +1039,8 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                     9/9 Mandatory Headings Validated
                   </span>
                   {detectedFinancialCols.length > 0 && (
-                    <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px] border border-purple-200 flex items-center gap-1">
-                      <DollarSign className="w-3 h-3 text-purple-600" />
+                    <span className="px-2 py-0.5 rounded bg-gold-100 text-gold-800 font-bold text-[10px] border border-gold-200 flex items-center gap-1">
+                      <DollarSign className="w-3 h-3 text-gold-600" />
                       {detectedFinancialCols.length} Financial Column(s) Detected
                     </span>
                   )}
@@ -1048,8 +1048,8 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
 
                 {additionalColumns.length > 0 && (
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                    <Layers className="w-3.5 h-3.5 text-indigo-500" />
-                    <span className="font-semibold text-indigo-700">
+                    <Layers className="w-3.5 h-3.5 text-jtis-500" />
+                    <span className="font-semibold text-jtis-700">
                       Flexibility Active:
                     </span>
                     <span>
@@ -1068,7 +1068,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                     type="checkbox"
                     checked={replaceExistingRoster}
                     onChange={(e) => setReplaceExistingRoster(e.target.checked)}
-                    className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                    className="w-4 h-4 text-jtis-600 rounded border-slate-300 focus:ring-jtis-500"
                   />
                   <span>Replace Roster (Remove previous)</span>
                 </label>
@@ -1085,7 +1085,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                     type="button"
                     disabled={isImporting}
                     onClick={handleExecuteImport}
-                    className="px-4 py-1.5 font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
+                    className="px-4 py-1.5 font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     {isImporting ? (
                       <>
@@ -1105,7 +1105,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
 
             {/* Financial Summary Dashboard for Authorized Leaders (Business Rule 2) */}
             {canViewFinances && previewFinancialSummary && previewFinancialSummary.countWithFin > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-gradient-to-r from-emerald-50/50 via-purple-50/30 to-indigo-50/50 rounded-lg border border-emerald-200">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-gradient-to-r from-emerald-50/50 via-jtis-50/30 to-jtis-50/50 rounded-lg border border-emerald-200">
                 <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
                   <div className="text-[10px] text-slate-500 uppercase font-bold">Total Invoiced</div>
                   <div className="text-sm font-bold text-slate-900 mt-0.5">
@@ -1125,9 +1125,9 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                   </div>
                 </div>
                 <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                  <div className="text-[10px] text-purple-700 uppercase font-bold">Overall Collection %</div>
-                  <div className="text-sm font-bold text-purple-900 mt-0.5 flex items-center gap-1">
-                    <TrendingUp className="w-3.5 h-3.5 text-purple-600" />
+                  <div className="text-[10px] text-gold-700 uppercase font-bold">Overall Collection %</div>
+                  <div className="text-sm font-bold text-gold-900 mt-0.5 flex items-center gap-1">
+                    <TrendingUp className="w-3.5 h-3.5 text-gold-600" />
                     <span>{formatCollectionPct(previewFinancialSummary.collectionPct)}</span>
                   </div>
                 </div>
@@ -1153,7 +1153,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                     {/* Financial Columns - Strictly hidden unless authorized role */}
                     {canViewFinances && (
                       <>
-                        <th className="py-2.5 px-3 bg-purple-50 text-purple-900 border-r border-purple-200">
+                        <th className="py-2.5 px-3 bg-gold-50 text-gold-900 border-r border-gold-200">
                           Invoice (₦)
                         </th>
                         <th className="py-2.5 px-3 bg-emerald-50 text-emerald-900 border-r border-emerald-200">
@@ -1162,7 +1162,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                         <th className="py-2.5 px-3 bg-amber-50 text-amber-900 border-r border-amber-200">
                           Balance (₦)
                         </th>
-                        <th className="py-2.5 px-3 bg-indigo-50 text-indigo-900 border-r border-indigo-200">
+                        <th className="py-2.5 px-3 bg-jtis-50 text-jtis-900 border-r border-jtis-200">
                           Collection %
                         </th>
                       </>
@@ -1209,7 +1209,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                               isReturning
-                                ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                                ? 'bg-jtis-50 text-jtis-700 border border-jtis-200'
                                 : 'bg-sky-50 text-sky-700 border border-sky-200'
                             }`}
                           >
@@ -1266,7 +1266,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                         {/* Financial Cells (Only rendered if authorized role) */}
                         {canViewFinances && (
                           <>
-                            <td className="py-2 px-3 font-mono font-bold text-purple-900 border-r border-slate-100 bg-purple-50/20 whitespace-nowrap">
+                            <td className="py-2 px-3 font-mono font-bold text-gold-900 border-r border-slate-100 bg-gold-50/20 whitespace-nowrap">
                               {row.Invoice !== undefined ? formatNaira(row.Invoice) : '—'}
                             </td>
                             <td className="py-2 px-3 font-mono font-bold text-emerald-800 border-r border-slate-100 bg-emerald-50/20 whitespace-nowrap">
@@ -1275,7 +1275,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
                             <td className="py-2 px-3 font-mono font-bold text-amber-800 border-r border-slate-100 bg-amber-50/20 whitespace-nowrap">
                               {row.Balance !== undefined ? formatNaira(row.Balance) : '—'}
                             </td>
-                            <td className="py-2 px-3 font-semibold text-indigo-900 border-r border-slate-100 bg-indigo-50/20 whitespace-nowrap">
+                            <td className="py-2 px-3 font-semibold text-jtis-900 border-r border-slate-100 bg-jtis-50/20 whitespace-nowrap">
                               {row['Collection %'] !== undefined ? formatCollectionPct(row['Collection %']) : '—'}
                             </td>
                           </>
@@ -1299,7 +1299,7 @@ export const BulkStudentRegisterImport: React.FC<BulkStudentRegisterImportProps>
             {/* Policy & Upsert Status Footer */}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600">
               <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-purple-600 shrink-0" />
+                <RefreshCw className="w-4 h-4 text-gold-600 shrink-0" />
                 <span>
                   <strong>Dataset Re-upload Supported:</strong> Profiles are upserted by Name or Admission No / ID to fill blanks. New students are seamlessly appended.
                 </span>

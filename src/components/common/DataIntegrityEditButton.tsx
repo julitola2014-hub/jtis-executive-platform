@@ -38,7 +38,7 @@ export const DataIntegrityEditButton: React.FC<DataIntegrityEditButtonProps> = (
         >
           <Edit3 className="w-3 h-3 text-emerald-600 group-hover:scale-110 transition-transform" />
           <span>Edit {recordLabel}</span>
-          <span className="inline-flex items-center gap-1 text-[9px] font-mono text-emerald-700 bg-emerald-100/80 px-1 py-0.2 rounded border border-emerald-300">
+          <span className="inline-flex items-center gap-1 text-[9px] text-emerald-700 bg-emerald-100/80 px-1 py-0.2 rounded border border-emerald-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>{status.minutesRemaining}m left</span>
           </span>

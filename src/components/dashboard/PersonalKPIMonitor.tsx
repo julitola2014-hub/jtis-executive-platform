@@ -80,7 +80,7 @@ export const PersonalKPIMonitor: React.FC = () => {
                 Private Individual Dossier
               </span>
               <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+              <span className="text-xs font-semibold text-gold-700 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
                 {academicSession} · {academicTerm}
               </span>
             </div>
@@ -139,18 +139,18 @@ export const PersonalKPIMonitor: React.FC = () => {
           </div>
           <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
             <span>Punctuality index:</span>
-            <strong className="text-slate-800 font-mono">{metrics.punctualityRate}% on-time</strong>
+            <strong className="text-slate-800 ">{metrics.punctualityRate}% on-time</strong>
           </div>
         </div>
 
         {/* Metric 2: Lesson Plan Timeliness */}
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-2 h-full bg-purple-700" />
+          <div className="absolute top-0 right-0 w-2 h-full bg-gold-700" />
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Lesson Plan Timeliness
             </span>
-            <div className="p-2 bg-purple-50 rounded-lg text-purple-700">
+            <div className="p-2 bg-gold-50 rounded-lg text-gold-700">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -158,25 +158,25 @@ export const PersonalKPIMonitor: React.FC = () => {
             <div className="text-3xl font-extrabold text-slate-900 tabular-nums">
               {metrics.lessonPlanTimeliness}%
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-purple-700 font-semibold mt-1">
+            <div className="flex items-center gap-1.5 text-xs text-gold-700 font-semibold mt-1">
               <Check className="w-3.5 h-3.5" />
               <span>Monday 7:30 AM deadline verified</span>
             </div>
           </div>
           <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
             <span>Weekly dossiers:</span>
-            <strong className="text-slate-800 font-mono">100% HOD approved</strong>
+            <strong className="text-slate-800 ">100% HOD approved</strong>
           </div>
         </div>
 
         {/* Metric 3: Syllabus Coverage Rate */}
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-2 h-full bg-indigo-600" />
+          <div className="absolute top-0 right-0 w-2 h-full bg-jtis-600" />
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Syllabus Coverage Rate
             </span>
-            <div className="p-2 bg-indigo-50 rounded-lg text-indigo-700">
+            <div className="p-2 bg-jtis-50 rounded-lg text-jtis-700">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
@@ -184,7 +184,7 @@ export const PersonalKPIMonitor: React.FC = () => {
             <div className="text-3xl font-extrabold text-slate-900 tabular-nums">
               {metrics.syllabusCoverageRate}%
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-indigo-700 font-semibold mt-1">
+            <div className="flex items-center gap-1.5 text-xs text-jtis-700 font-semibold mt-1">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>Benchmark: 90.0% (Term 1)</span>
             </div>
@@ -217,7 +217,7 @@ export const PersonalKPIMonitor: React.FC = () => {
           </div>
           <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
             <span>Pass projection:</span>
-            <strong className="text-teal-800 font-mono">{metrics.studentPassRate}% (Credit+)</strong>
+            <strong className="text-teal-800 ">{metrics.studentPassRate}% (Credit+)</strong>
           </div>
         </div>
       </div>
@@ -232,7 +232,7 @@ export const PersonalKPIMonitor: React.FC = () => {
                 Student Progress Tickers & Learning Outcomes
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] text-slate-400">
               Session 2026/2027 Active Ledger
             </span>
           </div>
@@ -244,7 +244,7 @@ export const PersonalKPIMonitor: React.FC = () => {
                 <span className="font-semibold text-slate-800">
                   Student Homework & Exercise Book Marking Rate
                 </span>
-                <span className="font-mono font-bold text-slate-900">
+                <span className="font-bold text-slate-900">
                   {metrics.caCompletionRate}% compliance
                 </span>
               </div>
@@ -265,13 +265,13 @@ export const PersonalKPIMonitor: React.FC = () => {
                 <span className="font-semibold text-slate-800">
                   Continuous Assessment (CA 1 & 2) Portal Synchronization
                 </span>
-                <span className="font-mono font-bold text-purple-700">
+                <span className="font-bold text-gold-700">
                   100% Logged
                 </span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-purple-700 rounded-full"
+                  className="h-full bg-gold-700 rounded-full"
                   style={{ width: '100%' }}
                 />
               </div>
@@ -286,13 +286,13 @@ export const PersonalKPIMonitor: React.FC = () => {
                 <span className="font-semibold text-slate-800">
                   Term End Examination Credit+ Pass Projection
                 </span>
-                <span className="font-mono font-bold text-indigo-700">
+                <span className="font-bold text-jtis-700">
                   {metrics.studentPassRate}% of cohort
                 </span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-indigo-600 rounded-full"
+                  className="h-full bg-jtis-600 rounded-full"
                   style={{ width: `${metrics.studentPassRate}%` }}
                 />
               </div>
@@ -306,7 +306,7 @@ export const PersonalKPIMonitor: React.FC = () => {
         {/* Self-Improvement & Target Commitment Panel */}
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Sparkles className="w-4 h-4 text-purple-700" />
+            <Sparkles className="w-4 h-4 text-gold-700" />
             <h3 className="text-sm font-bold text-slate-900">
               Personal Target & Action Plan
             </h3>
@@ -322,7 +322,7 @@ export const PersonalKPIMonitor: React.FC = () => {
               onChange={(e) => setActionPlan(e.target.value)}
               placeholder="e.g. Introduce interactive peer presentations in Week 6; request additional geometry models from stores..."
               rows={4}
-              className="w-full text-xs p-3 rounded-lg border border-slate-200 bg-slate-50 outline-none focus:border-purple-600 focus:bg-white transition-all resize-none"
+              className="w-full text-xs p-3 rounded-lg border border-slate-200 bg-slate-50 outline-none focus:border-gold-600 focus:bg-white transition-all resize-none"
             />
 
             <button

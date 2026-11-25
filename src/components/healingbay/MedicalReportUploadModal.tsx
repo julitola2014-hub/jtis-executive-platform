@@ -270,7 +270,7 @@ export const MedicalReportUploadModal: React.FC<MedicalReportUploadModalProps> =
                   id: 'appraisals',
                   name: 'Cohort Health Appraisal',
                   desc: 'Physical exam & screening result',
-                  icon: <Heart className="w-4 h-4 text-purple-600" />,
+                  icon: <Heart className="w-4 h-4 text-gold-600" />,
                   badge: 'Appraisal',
                 },
               ].map((item) => {
@@ -431,7 +431,7 @@ export const MedicalReportUploadModal: React.FC<MedicalReportUploadModalProps> =
                   <div className="flex items-center justify-between p-2.5 bg-rose-50/80 border border-rose-200 rounded-lg text-xs">
                     <div>
                       <div className="font-bold text-rose-950">{selectedStudent.fullName}</div>
-                      <div className="text-[11px] text-rose-800 font-mono">
+                      <div className="text-[11px] text-rose-800 ">
                         {selectedStudent.currentClass} · Admission No: {selectedStudent.admissionNumber}
                       </div>
                     </div>

@@ -204,7 +204,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 Workspace Clearance
               </span>
             </div>
-            <span className="text-[10px] font-mono text-emerald-200/70">RBAC Active</span>
+            <span className="text-[10px] text-emerald-200/70">RBAC Active</span>
           </div>
           <div className="text-sm font-display font-bold text-white truncate mt-1">
             {currentUser.name}
@@ -263,10 +263,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     className={navItemClass('daily-briefing')}
                   >
                     <div className="flex items-center gap-2.5">
-                      <ClipboardList className="w-4 h-4 text-indigo-300 shrink-0" />
+                      <ClipboardList className="w-4 h-4 text-jtis-300 shrink-0" />
                       <span>Daily Briefing Summary</span>
                     </div>
-                    <span className="text-[9px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-200">
+                    <span className="text-[9px] font-bold text-jtis-700 bg-jtis-50 px-1.5 py-0.2 rounded border border-jtis-200">
                       Standup
                     </span>
                   </button>
@@ -293,10 +293,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     className={navItemClass('unified-approvals')}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Inbox className="w-4 h-4 text-purple-300 shrink-0" />
+                      <Inbox className="w-4 h-4 text-gold-300 shrink-0" />
                       <span>Unified Approval Desk</span>
                     </div>
-                    <span className="text-[9px] font-bold text-purple-700 bg-purple-50 px-1.5 py-0.2 rounded border border-purple-200">
+                    <span className="text-[9px] font-bold text-gold-700 bg-gold-50 px-1.5 py-0.2 rounded border border-gold-200">
                       Sign-Off
                     </span>
                   </button>
@@ -308,10 +308,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     className={navItemClass('organogram')}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Network className="w-4 h-4 text-purple-300 shrink-0" />
+                      <Network className="w-4 h-4 text-gold-300 shrink-0" />
                       <span>School Organogram</span>
                     </div>
-                    <span className="text-[9px] font-bold text-purple-700 bg-purple-50 px-1 py-0.2 rounded border border-purple-200">
+                    <span className="text-[9px] font-bold text-gold-700 bg-gold-50 px-1 py-0.2 rounded border border-gold-200">
                       JTOS
                     </span>
                   </button>
@@ -335,10 +335,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                   title="Open Institutional Staff HR Suite Workspace (Executive Gateway)"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Users className="w-4 h-4 text-indigo-300 shrink-0" />
+                    <Users className="w-4 h-4 text-jtis-300 shrink-0" />
                     <span>Staff HR Suite</span>
                   </div>
-                  <span className="text-[9px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-200">
+                  <span className="text-[9px] font-bold text-jtis-700 bg-jtis-50 px-1.5 py-0.2 rounded border border-jtis-200">
                     JTOS
                   </span>
                 </button>
@@ -470,14 +470,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('hos-operations')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <ClipboardCheck className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <ClipboardCheck className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>
                           {currentUser.role === 'Admin Officer'
                             ? 'Operational Supplies & Stock'
                             : 'HOS Inspection & Stock'}
                         </span>
                       </div>
-                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded">
+                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 rounded">
                         SOPs
                       </span>
                     </button>
@@ -501,10 +501,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('budget-requisitions')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Wallet className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <Wallet className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>HOD Expense Vouchers</span>
                       </div>
-                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded">
+                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 rounded">
                         Dual Vetting
                       </span>
                     </button>
@@ -516,7 +516,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('my-submissions')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <FileText className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <FileText className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>My Submissions & Directives</span>
                       </div>
                       <span className="px-1.5 py-0.2 text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded">
@@ -691,10 +691,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                               setIsEnrollModalOpen(true);
                               onClose?.();
                             }}
-                            className="w-full flex items-center gap-2 px-2 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100 rounded-md transition-colors cursor-pointer text-left"
+                            className="w-full flex items-center gap-2 px-2 py-1 text-[11px] font-semibold text-jtis-700 bg-jtis-50/70 hover:bg-jtis-100 rounded-md transition-colors cursor-pointer text-left"
                             title="Enroll New Student or Pupil (Admin/Executive)"
                           >
-                            <UserPlus className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+                            <UserPlus className="w-3.5 h-3.5 text-jtis-300 shrink-0" />
                             <span>+ Enroll Student / Pupil</span>
                           </button>
 
@@ -704,11 +704,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                                 setIsPromotionModalOpen(true);
                                 onClose?.();
                               }}
-                              className="w-full flex items-center justify-between px-2 py-1 text-[10px] font-medium text-purple-700 bg-purple-50/50 hover:bg-purple-100/70 rounded-md transition-colors cursor-pointer text-left"
+                              className="w-full flex items-center justify-between px-2 py-1 text-[10px] font-medium text-gold-700 bg-gold-50/50 hover:bg-gold-100/70 rounded-md transition-colors cursor-pointer text-left"
                               title="View Academic Session Cohort Progression"
                             >
                               <div className="flex items-center gap-1.5 truncate">
-                                <ArrowUpCircle className="w-3 h-3 text-purple-300 shrink-0" />
+                                <ArrowUpCircle className="w-3 h-3 text-gold-300 shrink-0" />
                                 <span className="truncate">Cohort Promotion</span>
                               </div>
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
@@ -806,10 +806,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('daily-roster')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <UserCheck className="w-4 h-4 shrink-0 text-indigo-300" />
+                        <UserCheck className="w-4 h-4 shrink-0 text-jtis-300" />
                         <span>Daily Staff Roster</span>
                       </div>
-                      <span className="text-[9px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.2 rounded">
+                      <span className="text-[9px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 px-1 py-0.2 rounded">
                         INGEST
                       </span>
                     </button>
@@ -821,10 +821,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('retention-analytics')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <TrendingUp className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <TrendingUp className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>Student Retention Rate</span>
                       </div>
-                      <span className="px-1.5 py-0.2 text-[10px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-full tabular-nums">
+                      <span className="px-1.5 py-0.2 text-[10px] font-bold text-jtis-800 bg-jtis-50 border border-jtis-200 rounded-full tabular-nums">
                         97.3%
                       </span>
                     </button>
@@ -893,10 +893,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('chairman-report')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <FileSpreadsheet className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <FileSpreadsheet className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>Chairman Official Report</span>
                       </div>
-                      <span className="text-[9px] font-bold uppercase text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.2 rounded">
+                      <span className="text-[9px] font-bold uppercase text-jtis-700 bg-jtis-50 border border-jtis-200 px-1 py-0.2 rounded">
                         PDF
                       </span>
                     </button>
@@ -920,7 +920,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('analytics')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <BarChart3 className="w-4 h-4 shrink-0 text-indigo-300" />
+                        <BarChart3 className="w-4 h-4 shrink-0 text-jtis-300" />
                         <span>Analytics & Trends</span>
                       </div>
                     </button>
@@ -932,10 +932,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('strategic-goals')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Target className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <Target className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>Strategic Goals & SOPs</span>
                       </div>
-                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded">
+                      <span className="px-1.5 py-0.2 text-[9px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 rounded">
                         Board
                       </span>
                     </button>
@@ -947,7 +947,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('classroom-obs')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Eye className="w-4 h-4 text-purple-300 shrink-0" />
+                        <Eye className="w-4 h-4 text-gold-300 shrink-0" />
                         <span>Classroom Observations</span>
                       </div>
                     </button>
@@ -1030,7 +1030,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       className={navItemClass('budget-requisitions')}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Wallet className="w-4 h-4 text-indigo-300 shrink-0" />
+                        <Wallet className="w-4 h-4 text-jtis-300 shrink-0" />
                         <span>Department Budget Requests</span>
                       </div>
                     </button>
@@ -1081,10 +1081,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                         className={navItemClass('weekly-briefing')}
                       >
                         <div className="flex items-center gap-2.5">
-                          <Calendar className="w-4 h-4 shrink-0 text-indigo-300" />
+                          <Calendar className="w-4 h-4 shrink-0 text-jtis-300" />
                           <span>Weekly Briefing Center</span>
                         </div>
-                        <span className="text-[9px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.2 rounded">
+                        <span className="text-[9px] font-bold text-jtis-700 bg-jtis-50 border border-jtis-200 px-1 py-0.2 rounded">
                           DOSSIER
                         </span>
                       </button>
@@ -1163,7 +1163,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 <span>{isGlobalSyncing ? 'Syncing...' : 'Sync'}</span>
               </button>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-white/50 font-mono">
+            <div className="flex items-center justify-between text-[10px] text-white/50 ">
               <span>WAT Active</span>
               <span className="truncate max-w-[120px]">{lastGlobalSyncTimestamp}</span>
             </div>
@@ -1172,13 +1172,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           {currentUser.role !== 'Nurse' && (
             <button
               onClick={() => setIsAssistantOpen(true)}
-              className="w-full p-2.5 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 text-white transition-all text-left flex items-center gap-2.5 shadow-md cursor-pointer"
+              className="w-full p-2.5 rounded-lg bg-gradient-to-br from-jtis-500 to-jtis-700 hover:from-jtis-400 hover:to-jtis-600 text-white transition-all text-left flex items-center gap-2.5 shadow-md cursor-pointer"
               title="Open Ask AI Executive Assistant Drawer"
             >
               <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-bold leading-tight truncate">Ask AI Executive Assistant</div>
-                <div className="text-[10px] text-indigo-100 font-medium truncate">Analytics, fees & roster metrics</div>
+                <div className="text-[10px] text-jtis-100 font-medium truncate">Analytics, fees & roster metrics</div>
               </div>
             </button>
           )}

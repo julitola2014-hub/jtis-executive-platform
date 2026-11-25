@@ -189,7 +189,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-all shadow-2xs cursor-pointer active:scale-95"
               title="Annual Academic Session Transition Gateway (SessionManager)"
             >
-              <CalendarSync className="w-4 h-4 text-indigo-600" />
+              <CalendarSync className="w-4 h-4 text-jtis-600" />
               <span>Session Rollover ({academicSession})</span>
             </button>
             <button
@@ -202,7 +202,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
             </button>
             <button
               onClick={() => setIsDocumentUploadModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95"
               title="Upload and AI-parse .pdf, .docx, or .xlsx operational reports"
             >
               <UploadCloud className="w-4 h-4 text-amber-300" />
@@ -264,7 +264,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
                 <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-rose-500 text-white rounded">
                   Urgent Family Contact Initiated
                 </span>
-                <span className="text-xs text-rose-300 font-mono font-bold">
+                <span className="text-xs text-rose-300 font-bold">
                   {urgentFamilyContactAlerts.length} Active Notice{urgentFamilyContactAlerts.length > 1 ? 's' : ''}
                 </span>
               </div>
@@ -315,11 +315,11 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
           comparisonText={stats.totalStudents > 0 ? `Opt: 97.6% | ${stats.totalStudents} Roll` : 'Awaiting Student Intake'}
           trend="up"
           trendValue="EOY 2026"
-          iconColor="text-indigo-700"
-          iconBg="bg-indigo-50"
+          iconColor="text-jtis-700"
+          iconBg="bg-jtis-50"
           highlight={true}
           sparklineData={RETENTION_FORECAST_TRAJECTORY}
-          sparklineColor="#4f46e5"
+          sparklineColor="#19694d"
           sparklineLabel="Term Trajectory"
           sparklineDelta="+1.5% Corridor"
           sparklineHeight={28}
@@ -350,8 +350,8 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
           comparisonText="↑ 12% this week"
           trend="up"
           trendValue="+3"
-          iconColor="text-indigo-700"
-          iconBg="bg-indigo-50"
+          iconColor="text-jtis-700"
+          iconBg="bg-jtis-50"
           onClick={() => setActiveTab('hod-reports')}
         />
 
@@ -394,7 +394,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
       </div>
 
       {/* EXECUTIVE RETENTION FORECAST & ATTRITION RISK SUMMARY */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl p-5 shadow-2xs border border-slate-800">
+      <div className="bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 text-white rounded-xl p-5 shadow-2xs border border-slate-800">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2">
@@ -402,8 +402,8 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
                 Board Strategic Briefing
               </span>
               <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs text-indigo-300 font-medium flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-indigo-400" />
+              <span className="text-xs text-jtis-300 font-medium flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-jtis-400" />
                 End-of-Year Retention Forecast
               </span>
             </div>
@@ -426,7 +426,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
               onClick={() => setActiveTab('retention-analytics')}
               className="px-3.5 py-1.5 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-600" />
+              <TrendingUp className="w-3.5 h-3.5 text-jtis-600" />
               <span>Open Retention Suite & PDF</span>
             </button>
           </div>
@@ -462,8 +462,8 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
             <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
               Projected Year-End Active Roll
             </span>
-            <div className="text-lg font-extrabold text-indigo-300 mt-0.5 tabular-nums">350 Learners</div>
-            <span className="text-[10px] text-indigo-200">Board Expansion Target (Current: {stats.totalStudents})</span>
+            <div className="text-lg font-extrabold text-jtis-300 mt-0.5 tabular-nums">350 Learners</div>
+            <span className="text-[10px] text-jtis-200">Board Expansion Target (Current: {stats.totalStudents})</span>
           </div>
         </div>
       </div>
@@ -629,7 +629,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Clinic Visits
               </span>
-              <Activity className="w-4 h-4 text-indigo-600" />
+              <Activity className="w-4 h-4 text-jtis-600" />
             </div>
             <div className="text-xl font-extrabold text-slate-900 mt-1 tabular-nums">
               {healingBayVisits.length}
@@ -761,7 +761,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
           <div className="p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Pill className="w-3.5 h-3.5 text-indigo-600" />
+                <Pill className="w-3.5 h-3.5 text-jtis-600" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
                   Medication Requisitions & Supervisor Sign-Off
                 </h3>
@@ -782,7 +782,7 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-[11px] font-bold text-indigo-700">
+                        <span className="font-mono text-[11px] font-bold text-jtis-700">
                           {req.code}
                         </span>
                         <span className="font-bold text-slate-900">{req.itemRequested}</span>

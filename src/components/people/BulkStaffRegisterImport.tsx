@@ -680,7 +680,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
       {/* Header */}
       <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-600 text-white shadow-xs">
+          <div className="p-2.5 rounded-xl bg-jtis-600 text-white shadow-xs">
             <UploadCloud className="w-5 h-5" />
           </div>
           <div>
@@ -694,7 +694,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              Import authentic faculty records directly into the live database <code className="text-indigo-600 font-mono">staff</code> table
+              Import authentic faculty records directly into the live database <code className="text-jtis-600 ">staff</code> table
             </p>
           </div>
         </div>
@@ -713,14 +713,14 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {/* Streaming Progress / Live Sync Indicator */}
           {streamStatus === 'streaming' && (
-            <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 flex items-center gap-3 animate-pulse">
-              <Loader2 className="w-5 h-5 text-indigo-600 animate-spin shrink-0" />
+            <div className="p-3.5 rounded-xl bg-jtis-50 border border-jtis-200 text-jtis-950 flex items-center gap-3 animate-pulse">
+              <Loader2 className="w-5 h-5 text-jtis-600 animate-spin shrink-0" />
               <div>
                 <strong className="block text-xs font-bold">
                   Streaming Roster to Supabase 'staff' Table...
                 </strong>
-                <p className="text-[11px] text-indigo-800">
-                  Processing row items and executing live database <code className="font-mono bg-indigo-100 px-1 rounded">.insert()</code> queries (names, emails, roles, departments).
+                <p className="text-[11px] text-jtis-800">
+                  Processing row items and executing live database <code className="bg-jtis-100 px-1 rounded">.insert()</code> queries (names, emails, roles, departments).
                 </p>
               </div>
             </div>
@@ -752,10 +752,10 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
               <div className="flex items-center gap-2">
                 <Database className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
-                  <strong>Supabase Live Insert:</strong> {dbSyncedCount} record{dbSyncedCount > 1 ? 's' : ''} pushed into the <code className="font-mono bg-emerald-100 px-1 py-0.5 rounded text-emerald-800">staff</code> table.
+                  <strong>Supabase Live Insert:</strong> {dbSyncedCount} record{dbSyncedCount > 1 ? 's' : ''} pushed into the <code className="bg-emerald-100 px-1 py-0.5 rounded text-emerald-800">staff</code> table.
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">
+              <span className="text-[10px] text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">
                 Live DB
               </span>
             </div>
@@ -794,14 +794,14 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
               {complianceArchiveResult && (
                 <div className="p-2.5 bg-white/95 border border-emerald-300 rounded-lg text-xs space-y-1 shadow-2xs mt-2 text-left">
                   <div className="flex items-center gap-2 font-bold text-emerald-950 flex-wrap">
-                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-jtis-600" />
                     <span>Supabase Storage Archive: &quot;{complianceArchiveResult.bucketName}&quot;</span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-jtis-50 text-jtis-700 border border-jtis-200 ">
                       Private · Max 50MB · .csv/.xls/.xlsx
                     </span>
                   </div>
-                  <div className="text-slate-700 font-mono text-[11px] flex items-center gap-2 flex-wrap">
-                    <span>Archived File: <strong className="text-indigo-900">{complianceArchiveResult.filePath}</strong></span>
+                  <div className="text-slate-700 text-[11px] flex items-center gap-2 flex-wrap">
+                    <span>Archived File: <strong className="text-jtis-900">{complianceArchiveResult.filePath}</strong></span>
                     <span>·</span>
                     <span>Admin User ID: <strong>{complianceArchiveResult.adminUserId}</strong></span>
                     <span>·</span>
@@ -817,9 +817,9 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
           )}
 
           {/* Action Bar: Template Download & Sample Data */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-indigo-50/70 border border-indigo-200/80 rounded-xl">
-            <div className="flex items-center gap-2 text-xs text-indigo-950 font-medium">
-              <FileSpreadsheet className="w-4 h-4 text-indigo-700 shrink-0" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-jtis-50/70 border border-jtis-200/80 rounded-xl">
+            <div className="flex items-center gap-2 text-xs text-jtis-950 font-medium">
+              <FileSpreadsheet className="w-4 h-4 text-jtis-700 shrink-0" />
               <span>Supported Formats: <strong>.csv, .xlsx, .xls</strong> with column headers</span>
             </div>
 
@@ -827,7 +827,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
               <button
                 type="button"
                 onClick={downloadSampleTemplate}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-300 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-jtis-700 bg-white hover:bg-jtis-50 border border-jtis-300 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Staff CSV Template</span>
@@ -856,8 +856,8 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all ${
                 isDragging
-                  ? 'border-indigo-600 bg-indigo-50/60 scale-[1.01]'
-                  : 'border-slate-300 hover:border-indigo-400 bg-slate-50/50 hover:bg-indigo-50/20'
+                  ? 'border-jtis-600 bg-jtis-50/60 scale-[1.01]'
+                  : 'border-slate-300 hover:border-jtis-400 bg-slate-50/50 hover:bg-jtis-50/20'
               }`}
             >
               <input
@@ -868,7 +868,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                 className="hidden"
               />
 
-              <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-jtis-100 text-jtis-700 flex items-center justify-center mx-auto mb-3">
                 <UploadCloud className="w-6 h-6" />
               </div>
 
@@ -918,10 +918,10 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
 
           {/* Termii SMS Gateway Automation Section */}
           {parsedStaff.length > 0 && (
-            <div className="rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50/80 via-slate-50 to-blue-50/70 p-4 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-100 pb-2.5">
+            <div className="rounded-xl border border-jtis-200 bg-gradient-to-r from-jtis-50/80 via-slate-50 to-blue-50/70 p-4 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-jtis-100 pb-2.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-2xs">
+                  <div className="p-2 rounded-xl bg-jtis-600 text-white shadow-2xs">
                     <Smartphone className="w-4 h-4" />
                   </div>
                   <div>
@@ -945,7 +945,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500">
-                      Approved Sender ID: <code className="font-mono font-semibold text-indigo-700">{termiiConfig.senderId}</code> · Automated Welcome Dispatch on Upload
+                      Approved Sender ID: <code className="font-mono font-semibold text-jtis-700">{termiiConfig.senderId}</code> · Automated Welcome Dispatch on Upload
                     </p>
                   </div>
                 </div>
@@ -956,7 +956,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                       type="checkbox"
                       checked={autoSmsEnabled}
                       onChange={(e) => setAutoSmsEnabled(e.target.checked)}
-                      className="w-3.5 h-3.5 text-indigo-600 rounded"
+                      className="w-3.5 h-3.5 text-jtis-600 rounded"
                     />
                     <span className="text-[11px] font-medium">Auto-Send Welcome SMS</span>
                   </label>
@@ -965,16 +965,16 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                     type="button"
                     disabled={isSmsSending || parsedStaff.length === 0}
                     onClick={handleTriggerWelcomeSMS}
-                    className="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 rounded-lg shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer transition-colors"
+                    className="px-2.5 py-1 text-xs font-semibold text-jtis-700 bg-white hover:bg-jtis-50 border border-jtis-200 rounded-lg shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer transition-colors"
                   >
                     {isSmsSending ? (
                       <>
-                        <Loader2 className="w-3 h-3 animate-spin text-indigo-600" />
+                        <Loader2 className="w-3 h-3 animate-spin text-jtis-600" />
                         <span>Sending SMS...</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-3 h-3 text-indigo-600" />
+                        <Send className="w-3 h-3 text-jtis-600" />
                         <span>{smsBatchResult ? 'Resend Welcome SMS' : 'Dispatch Welcome SMS'}</span>
                       </>
                     )}
@@ -984,8 +984,8 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
 
               {/* In-Flight Sending Indicator */}
               {isSmsSending && (
-                <div className="flex items-center gap-2 text-xs text-indigo-900 bg-white/90 p-2.5 rounded-lg border border-indigo-200 animate-pulse">
-                  <Loader2 className="w-4 h-4 animate-spin text-indigo-600 shrink-0" />
+                <div className="flex items-center gap-2 text-xs text-jtis-900 bg-white/90 p-2.5 rounded-lg border border-jtis-200 animate-pulse">
+                  <Loader2 className="w-4 h-4 animate-spin text-jtis-600 shrink-0" />
                   <span>
                     Formatting Nigerian phone numbers and triggering Termii SMS Gateway API (<strong>{parsedStaff.length} recipients</strong>)...
                   </span>
@@ -1012,13 +1012,13 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                         <div className="font-bold flex items-center gap-2 flex-wrap">
                           <span>{smsBatchResult.message}</span>
                           {smsBatchResult.simulated && (
-                            <span className="text-[10px] font-mono bg-amber-200/90 text-amber-900 px-1.5 py-0.2 rounded font-semibold">
+                            <span className="text-[10px] bg-amber-200/90 text-amber-900 px-1.5 py-0.2 rounded font-semibold">
                               Gateway Simulated
                             </span>
                           )}
                         </div>
                         <div className="text-[11px] text-slate-600 mt-0.5">
-                          Standard Text Template: <code className="bg-white/80 px-1 py-0.5 rounded border border-slate-200 font-mono text-indigo-700">"Welcome [Name] to the Julitola International Schools Portal. Your account is active."</code>
+                          Standard Text Template: <code className="bg-white/80 px-1 py-0.5 rounded border border-slate-200 text-jtis-700">"Welcome [Name] to the Julitola International Schools Portal. Your account is active."</code>
                         </div>
                       </div>
                     </div>
@@ -1026,7 +1026,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                     <button
                       type="button"
                       onClick={() => setShowSmsRecipientLog(!showSmsRecipientLog)}
-                      className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 flex items-center gap-1 cursor-pointer shrink-0 bg-white px-2.5 py-1 rounded-lg border border-indigo-200 shadow-2xs"
+                      className="text-xs font-semibold text-jtis-700 hover:text-jtis-900 flex items-center gap-1 cursor-pointer shrink-0 bg-white px-2.5 py-1 rounded-lg border border-jtis-200 shadow-2xs"
                     >
                       <span>
                         {showSmsRecipientLog
@@ -1050,13 +1050,13 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                       {smsBatchResult.recipients.map((rec, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 border border-slate-100 hover:bg-indigo-50/50 transition-colors"
+                          className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 border border-slate-100 hover:bg-jtis-50/50 transition-colors"
                         >
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-slate-900">{rec.name}</span>
                             <span className="text-[11px] font-mono text-slate-500">{rec.phone}</span>
                             {rec.formattedPhone && (
-                              <span className="text-[10px] font-mono bg-indigo-50 text-indigo-700 px-1.5 py-0.2 rounded border border-indigo-200">
+                              <span className="text-[10px] bg-jtis-50 text-jtis-700 px-1.5 py-0.2 rounded border border-jtis-200">
                                 Termii: +{rec.formattedPhone}
                               </span>
                             )}
@@ -1098,10 +1098,10 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                   <span className="flex items-center gap-1.5">
                     <Info className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>
-                      Termii API key placeholder active. Input your <code className="font-mono bg-white px-1 py-0.5 rounded">VITE_TERMII_API_KEY</code> and <code className="font-mono bg-white px-1 py-0.5 rounded">VITE_TERMII_SENDER_ID</code> in environment secrets to dispatch real SMS across MTN, Airtel, Glo, and 9mobile.
+                      Termii API key placeholder active. Input your <code className="bg-white px-1 py-0.5 rounded">VITE_TERMII_API_KEY</code> and <code className="bg-white px-1 py-0.5 rounded">VITE_TERMII_SENDER_ID</code> in environment secrets to dispatch real SMS across MTN, Airtel, Glo, and 9mobile.
                     </span>
                   </span>
-                  <span className="text-[10px] font-mono font-bold bg-white text-amber-900 px-2 py-0.5 rounded border border-amber-300 shrink-0">
+                  <span className="text-[10px] font-bold bg-white text-amber-900 px-2 py-0.5 rounded border border-amber-300 shrink-0">
                     Ready For Key
                   </span>
                 </div>
@@ -1114,7 +1114,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-indigo-600" />
+                  <Users className="w-4 h-4 text-jtis-600" />
                   <span className="text-xs font-bold text-slate-900">
                     Previewing {parsedStaff.length} Staff Records
                   </span>
@@ -1126,7 +1126,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                     type="checkbox"
                     checked={replaceExisting}
                     onChange={(e) => setReplaceExisting(e.target.checked)}
-                    className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                    className="w-4 h-4 rounded text-jtis-600 focus:ring-jtis-500"
                   />
                   <span>
                     Replace existing dummy staff roster with this file
@@ -1154,7 +1154,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                         <td className="py-2 px-3 text-slate-400 font-mono text-[11px]">
                           {idx + 1}
                         </td>
-                        <td className="py-2 px-3 font-mono font-bold text-indigo-900">
+                        <td className="py-2 px-3 font-mono font-bold text-jtis-900">
                           {staff.staffId}
                         </td>
                         <td className="py-2 px-3 font-semibold text-slate-900">
@@ -1165,7 +1165,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
                         <td className="py-2 px-3 text-slate-800 font-medium">
                           {staff.position}
                         </td>
-                        <td className="py-2 px-3 font-mono text-[11px] text-slate-600">
+                        <td className="py-2 px-3 text-[11px] text-slate-600">
                           <div className="flex items-center gap-1.5">
                             <span>{staff.phone}</span>
                             {formatNigerianPhoneNumber(staff.phone) ? (
@@ -1224,7 +1224,7 @@ export const BulkStaffRegisterImport: React.FC<BulkStaffRegisterImportProps> = (
             type="button"
             disabled={parsedStaff.length === 0 || isSuccess}
             onClick={handleExecuteImport}
-            className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
+            className="px-5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
           >
             <Check className="w-4 h-4" />
             <span>

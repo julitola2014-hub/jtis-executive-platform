@@ -290,7 +290,7 @@ export const HealthAppraisalsTab: React.FC<HealthAppraisalsTabProps> = ({
 
             <div className="flex items-center gap-2 text-[11px] text-slate-500">
               <span className="font-semibold text-slate-700">7 Core Vaccines Monitored:</span>
-              <span className="hidden md:inline font-mono">BCG · OPV/Polio · Pentavalent · Measles · Yellow Fever · Meningococcal · Tetanus</span>
+              <span className="hidden md:inline ">BCG · OPV/Polio · Pentavalent · Measles · Yellow Fever · Meningococcal · Tetanus</span>
             </div>
           </div>
 
@@ -384,7 +384,7 @@ export const HealthAppraisalsTab: React.FC<HealthAppraisalsTabProps> = ({
                           : rec.verificationStatus === 'Partially Verified'
                           ? 'bg-amber-100 text-amber-800 border border-amber-300'
                           : rec.verificationStatus === 'Medical Exemption'
-                          ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                          ? 'bg-gold-100 text-gold-800 border border-gold-300'
                           : 'bg-blue-100 text-blue-800 border border-blue-300'
                       }`}>
                         {rec.verificationStatus}
@@ -526,7 +526,7 @@ export const HealthAppraisalsTab: React.FC<HealthAppraisalsTabProps> = ({
                               type="text"
                               value={entry.visionLeft}
                               onChange={(e) => handleBatchInputChange(st.id, 'visionLeft', e.target.value)}
-                              className="w-full p-1.5 border border-slate-200 rounded text-xs font-mono text-center"
+                              className="w-full p-1.5 border border-slate-200 rounded text-xs text-center"
                               placeholder="6/6"
                             />
                           </td>
@@ -535,7 +535,7 @@ export const HealthAppraisalsTab: React.FC<HealthAppraisalsTabProps> = ({
                               type="text"
                               value={entry.visionRight}
                               onChange={(e) => handleBatchInputChange(st.id, 'visionRight', e.target.value)}
-                              className="w-full p-1.5 border border-slate-200 rounded text-xs font-mono text-center"
+                              className="w-full p-1.5 border border-slate-200 rounded text-xs text-center"
                               placeholder="6/6"
                             />
                           </td>
@@ -588,7 +588,7 @@ export const HealthAppraisalsTab: React.FC<HealthAppraisalsTabProps> = ({
               </h3>
               <p className="text-[10px] text-slate-500">Historical pediatric screening metrics</p>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Total Recorded: {healthAppraisals.length}
             </span>
           </div>

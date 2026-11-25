@@ -80,9 +80,9 @@ export const BoardBriefingPdfExportControl: React.FC<{
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-2xs transition-colors cursor-pointer"
         >
           {isExporting ? (
-            <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+            <RefreshCw className="w-3.5 h-3.5 animate-spin text-jtis-600" />
           ) : (
-            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+            <FileText className="w-3.5 h-3.5 text-jtis-600" />
           )}
           <span>One-Click Board Briefing (PDF)</span>
         </button>
@@ -91,7 +91,7 @@ export const BoardBriefingPdfExportControl: React.FC<{
   }
 
   return (
-    <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800">
+    <div className="bg-gradient-to-br from-slate-900 to-jtis-950 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-400/30 flex items-center justify-center shrink-0">
@@ -154,7 +154,7 @@ export const BoardBriefingPdfExportControl: React.FC<{
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80">
-          <div className="flex items-center gap-1.5 text-indigo-400 font-bold mb-1">
+          <div className="flex items-center gap-1.5 text-jtis-400 font-bold mb-1">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Gemini Remedial Directives</span>
           </div>

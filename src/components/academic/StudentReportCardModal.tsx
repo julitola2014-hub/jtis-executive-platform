@@ -255,7 +255,7 @@ export const StudentReportCardModal: React.FC<StudentReportCardModalProps> = ({
                     Session {reportCard.academicSession}
                   </div>
                   <div className="text-slate-600 font-semibold">{reportCard.term}</div>
-                  <div className="text-slate-500 font-mono text-[11px]">
+                  <div className="text-slate-500 text-[11px]">
                     Adm Ref: {reportCard.admissionNo}
                   </div>
                 </div>
@@ -342,7 +342,7 @@ export const StudentReportCardModal: React.FC<StudentReportCardModalProps> = ({
                         <th className="py-2.5 px-3">COMMENT</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-mono text-slate-800">
+                    <tbody className="divide-y divide-slate-100 text-slate-800">
                       {reportCard.subjects.map((s, idx) => (
                         <tr
                           key={idx}
@@ -412,7 +412,7 @@ export const StudentReportCardModal: React.FC<StudentReportCardModalProps> = ({
                       <span className="text-slate-700">Exam Friction: <strong>{reportCard.learnerTraits.strugglesWithExamExecution ? 'Yes' : 'No'}</strong></span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className={`w-2 h-2 rounded-full ${reportCard.learnerTraits.creativeThinker ? 'bg-purple-600' : 'bg-slate-300'}`} />
+                      <span className={`w-2 h-2 rounded-full ${reportCard.learnerTraits.creativeThinker ? 'bg-gold-600' : 'bg-slate-300'}`} />
                       <span className="text-slate-700">Creative Thinker: <strong>{reportCard.learnerTraits.creativeThinker ? 'Yes' : 'No'}</strong></span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -656,7 +656,7 @@ export const StudentReportCardModal: React.FC<StudentReportCardModalProps> = ({
                         <td className="py-2 px-2 text-right font-mono font-bold tabular-nums">
                           {s.currentTermTotal}
                         </td>
-                        <td className="py-2 px-2 text-center font-bold font-mono">
+                        <td className="py-2 px-2 text-center font-bold ">
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] ${
                               s.grade === 'A1'

@@ -160,7 +160,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Total Recorded Memos
             </span>
-            <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-jtis-50 text-jtis-600 flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
           </div>
@@ -233,7 +233,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
             placeholder="Search memo subject, staff member, department..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full text-xs pl-9 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+            className="w-full text-xs pl-9 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
           />
         </div>
 
@@ -256,7 +256,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
 
           <button
             onClick={() => setIsIssueModalOpen(true)}
-            className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Issue Memo / Commendation</span>
@@ -275,7 +275,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
               Official institutional memos, staff written representations, and ratified executive verdicts
             </p>
           </div>
-          <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-200">
+          <span className="text-[10px] font-bold text-jtis-700 uppercase tracking-wider bg-jtis-50 px-2.5 py-0.5 rounded border border-jtis-200">
             Due Process Enforced
           </span>
         </div>
@@ -363,7 +363,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                               q.executiveVerdict === 'Exonerated'
                                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                 : q.executiveVerdict === 'Commendation Bonus'
-                                ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                                ? 'bg-gold-50 text-gold-700 border border-gold-200'
                                 : 'bg-rose-50 text-rose-700 border border-rose-200'
                             }`}
                           >
@@ -400,7 +400,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                               setSelectedQueryForVerdict(q);
                               setVerdictRemarks('');
                             }}
-                            className="px-2 py-1 text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded transition-colors cursor-pointer"
+                            className="px-2 py-1 text-[11px] font-bold text-gold-700 bg-gold-50 hover:bg-gold-100 border border-gold-200 rounded transition-colors cursor-pointer"
                             title="Pass executive verdict"
                           >
                             Verdict
@@ -436,7 +436,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-jtis-50 text-jtis-700 flex items-center justify-center">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
@@ -463,7 +463,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   value={staffId}
                   onChange={(e) => setStaffId(e.target.value)}
                   required
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white font-medium text-slate-900"
                 >
                   <option value="">— Select Real Staff Member —</option>
                   {staff.map((s) => (
@@ -482,7 +482,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   <select
                     value={actionType}
                     onChange={(e) => setActionType(e.target.value as any)}
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
                   >
                     <option value="QUERY">Formal Query Memo</option>
                     <option value="WARNING">Official Written Caution</option>
@@ -498,7 +498,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   <select
                     value={severity}
                     onChange={(e) => setSeverity(e.target.value as any)}
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
                   >
                     <option value="LOW">Low (Minor Advisory)</option>
                     <option value="MODERATE">Moderate (Standard Formal)</option>
@@ -518,7 +518,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   onChange={(e) => setSubject(e.target.value)}
                   required
                   placeholder="e.g. Query on Unapproved Absence / Commendation for Science Fair"
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                 />
               </div>
 
@@ -532,7 +532,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   onChange={(e) => setDescription(e.target.value)}
                   required
                   placeholder="State dates, incidents, classroom periods, or commendatory achievements in detail..."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
 
@@ -546,7 +546,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                     value={responseDeadline}
                     onChange={(e) => setResponseDeadline(e.target.value)}
                     required
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                   />
                 </div>
               )}
@@ -563,7 +563,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Logging...' : 'Dispatch & Record Memo'}</span>
@@ -617,7 +617,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   onChange={(e) => setStaffExplanation(e.target.value)}
                   required
                   placeholder="Transcribe or paste the formal explanation submitted by the faculty member..."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
 
@@ -656,7 +656,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-gold-50 text-gold-700 flex items-center justify-center">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -684,7 +684,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                 <select
                   value={verdictType}
                   onChange={(e) => setVerdictType(e.target.value as any)}
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white font-semibold text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white font-semibold text-slate-900"
                 >
                   <option value="Exonerated">Exonerated (Explanation Accepted / No Fault)</option>
                   <option value="Formal Written Caution">Formal Written Caution (Placed on Dossier)</option>
@@ -704,7 +704,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                   onChange={(e) => setVerdictRemarks(e.target.value)}
                   required
                   placeholder="Detail the management ruling, corrective measures, or commendation instructions..."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
 
@@ -720,7 +720,7 @@ export const StaffDisciplinaryDesk: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-bold text-white bg-gold-600 hover:bg-gold-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Submitting...' : 'Ratify Verdict'}</span>

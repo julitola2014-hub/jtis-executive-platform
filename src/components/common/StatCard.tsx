@@ -13,8 +13,8 @@ const ACCENTS: Record<string, string> = {
   orange: 'from-gold-crest to-ember-crest',
   rose: 'from-rose-400 to-rose-600',
   red: 'from-rose-400 to-rose-600',
-  purple: 'from-indigo-400 to-indigo-600',
-  indigo: 'from-indigo-400 to-indigo-600',
+  jtis: 'from-jtis-400 to-jtis-600',
+  gold: 'from-gold-300 to-gold-600',
   teal: 'from-emerald-400 to-sky-500',
   slate: 'from-leaf-400 to-leaf-700',
 };
@@ -61,7 +61,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       onClick={onClick}
       className={`group relative overflow-hidden bg-white rounded-2xl border p-4 sm:p-5 shadow-xs transition-all duration-200 flex flex-col justify-between ${
         highlight
-          ? 'border-indigo-300 ring-2 ring-indigo-200'
+          ? 'border-jtis-300 ring-2 ring-jtis-200'
           : 'border-slate-200/80 hover:border-slate-300'
       } ${onClick ? 'cursor-pointer hover:shadow-md hover:-translate-y-0.5' : ''}`}
     >
@@ -95,7 +95,7 @@ export const StatCard: React.FC<StatCardProps> = ({
             </div>
             <Sparkline
               data={sparklineData}
-              color={sparklineColor || (trend === 'up' ? '#4f46e5' : '#059669')}
+              color={sparklineColor || (trend === 'up' ? '#19694d' : '#059669')}
               height={sparklineHeight}
               strokeWidth={1.8}
               showArea={true}

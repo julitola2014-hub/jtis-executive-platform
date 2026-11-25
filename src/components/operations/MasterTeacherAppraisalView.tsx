@@ -90,7 +90,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gold-100 text-gold-800 border border-gold-200">
               Executive Governance Roster
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -104,7 +104,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
-            <Award className="w-7 h-7 text-purple-700" />
+            <Award className="w-7 h-7 text-gold-700" />
             <span>Master Growth Appraisal & Multi-Department Matrix</span>
           </h1>
 
@@ -120,7 +120,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             <select
               value={selectedTeacherId}
               onChange={(e) => setSelectedTeacherId(e.target.value)}
-              className="text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-purple-600 cursor-pointer"
+              className="text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-gold-600 cursor-pointer"
             >
               {masterTeacherAppraisals.map((m) => (
                 <option key={m.teacherId} value={m.teacherId}>
@@ -142,11 +142,11 @@ export const MasterTeacherAppraisalView: React.FC = () => {
       </div>
 
       {/* 2. Educator Overview & Overall Growth Metrics Card */}
-      <div className="bg-linear-to-br from-slate-900 via-purple-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-purple-800/60">
+      <div className="bg-linear-to-br from-slate-900 via-jtis-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gold-800/60">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-700/80 text-purple-200 border border-purple-600">
+              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-gold-700/80 text-gold-200 border border-gold-600">
                 STAFF ID: {activeMaster.staffId}
               </span>
               <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -158,27 +158,27 @@ export const MasterTeacherAppraisalView: React.FC = () => {
               {activeMaster.teacherName}
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-purple-200/90 pt-1">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-gold-200/90 pt-1">
               <span className="flex items-center gap-1.5">
-                <Briefcase className="w-4 h-4 text-purple-400" />
+                <Briefcase className="w-4 h-4 text-gold-400" />
                 <span>Faculties Covered: <strong>{activeMaster.departmentsCovered.join(' & ')}</strong></span>
               </span>
               <span>·</span>
               <span className="flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-purple-400" />
+                <Layers className="w-4 h-4 text-gold-400" />
                 <span>Assigned Appointments: <strong>{activeMaster.appointments.length} Subjects</strong></span>
               </span>
             </div>
           </div>
 
           {/* Overall Master Growth Delta Badge */}
-          <div className="bg-purple-950/80 border border-purple-700/80 rounded-2xl p-5 text-right min-w-[240px]">
-            <div className="text-[11px] uppercase tracking-wider text-purple-300 font-bold">
+          <div className="bg-gold-950/80 border border-gold-700/80 rounded-2xl p-5 text-right min-w-[240px]">
+            <div className="text-[11px] uppercase tracking-wider text-gold-300 font-bold">
               Master Growth Delta Index
             </div>
             <div className="flex items-baseline justify-end gap-2 mt-1">
               <span
-                className={`text-4xl font-extrabold font-mono tabular-nums ${
+                className={`text-4xl font-extrabold tabular-nums ${
                   (activeMaster.overallGrowthDeltaIndex ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'
                 }`}
               >
@@ -188,7 +188,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                     : activeMaster.overallGrowthDeltaIndex.toFixed(2)
                   : 'N/A'}
               </span>
-              <span className="text-xs text-purple-300 font-sans">Delta</span>
+              <span className="text-xs text-gold-300 font-sans">Delta</span>
             </div>
             <div className="mt-2">
               <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 uppercase tracking-wide">
@@ -201,51 +201,51 @@ export const MasterTeacherAppraisalView: React.FC = () => {
         {/* Proportional Aggregation Stat Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div className="text-[11px] font-semibold text-purple-300">Phase 1 Diagnostic Composite</div>
+            <div className="text-[11px] font-semibold text-gold-300">Phase 1 Diagnostic Composite</div>
             <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
-              {activeMaster.compositePhase1Score} <span className="text-xs font-normal text-purple-300">/ 5.00</span>
+              {activeMaster.compositePhase1Score} <span className="text-xs font-normal text-gold-300">/ 5.00</span>
             </div>
-            <div className="text-[10px] text-purple-300 mt-1">Weighted baseline across HODs</div>
+            <div className="text-[10px] text-gold-300 mt-1">Weighted baseline across HODs</div>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div className="text-[11px] font-semibold text-purple-300">Phase 2 Re-Observation Composite</div>
+            <div className="text-[11px] font-semibold text-gold-300">Phase 2 Re-Observation Composite</div>
             <div className="text-2xl font-bold font-mono text-emerald-300 mt-1 tabular-nums">
-              {activeMaster.compositePhase2Score} <span className="text-xs font-normal text-purple-300">/ 5.00</span>
+              {activeMaster.compositePhase2Score} <span className="text-xs font-normal text-gold-300">/ 5.00</span>
             </div>
-            <div className="text-[10px] text-purple-300 mt-1">Verified post-coaching score</div>
+            <div className="text-[10px] text-gold-300 mt-1">Verified post-coaching score</div>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div className="text-[11px] font-semibold text-purple-300">Supervising HODs Engaged</div>
+            <div className="text-[11px] font-semibold text-gold-300">Supervising HODs Engaged</div>
             <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
               {activeMaster.supervisingHODs.length}
             </div>
-            <div className="text-[10px] text-purple-300 mt-1 truncate" title={activeMaster.supervisingHODs.join(', ')}>
+            <div className="text-[10px] text-gold-300 mt-1 truncate" title={activeMaster.supervisingHODs.join(', ')}>
               {activeMaster.supervisingHODs.map((h) => h.split(' ')[0]).join(', ')}
             </div>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div className="text-[11px] font-semibold text-purple-300">Executive Endorsement</div>
+            <div className="text-[11px] font-semibold text-gold-300">Executive Endorsement</div>
             <div className="text-lg font-bold text-emerald-300 mt-1">
               RATIFIED & UNIFIED
             </div>
-            <div className="text-[10px] text-purple-300 mt-1">Ready for Board Review</div>
+            <div className="text-[10px] text-gold-300 mt-1">Ready for Board Review</div>
           </div>
         </div>
 
         {/* Live Multi-Section Appraisal Hook: Master Performance Index (MPI) */}
-        <div className="bg-slate-950/70 border border-purple-500/30 rounded-2xl p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-purple-800/40">
+        <div className="bg-slate-950/70 border border-gold-500/30 rounded-2xl p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gold-800/40">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-300">
+              <div className="p-2 rounded-xl bg-gold-500/20 border border-gold-400/30 text-gold-300">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs uppercase font-extrabold tracking-wider text-purple-300 flex items-center gap-1.5">
+                <div className="text-xs uppercase font-extrabold tracking-wider text-gold-300 flex items-center gap-1.5">
                   <span>Authoritative Master Performance Index (MPI)</span>
-                  <span className="px-2 py-0.2 rounded-full text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+                  <span className="px-2 py-0.2 rounded-full text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 ">
                     UNALTERABLE
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             </div>
 
             <div className="flex items-baseline gap-2 shrink-0">
-              <span className="text-3xl font-extrabold font-mono text-purple-200 tabular-nums">
+              <span className="text-3xl font-extrabold font-mono text-gold-200 tabular-nums">
                 {activeMaster.masterPerformanceIndex !== undefined
                   ? activeMaster.masterPerformanceIndex.toFixed(2)
                   : (
@@ -265,7 +265,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                       96.0 * 0.20
                     ).toFixed(2)}%
               </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-600/30 text-purple-200 border border-purple-400/40 uppercase">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gold-600/30 text-gold-200 border border-gold-400/40 uppercase">
                 {activeMaster.masterPerformanceBreakdown?.ratingBand?.replace(/_/g, ' ') || 'EXEMPLARY COMPLIANCE'}
               </span>
             </div>
@@ -276,19 +276,19 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             <div className="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
               <div className="flex items-center justify-between text-slate-300 font-semibold text-[11px]">
                 <span>1. Daily KPI Tracking (40%)</span>
-                <span className="font-mono font-bold text-indigo-300">
+                <span className="font-mono font-bold text-jtis-300">
                   {activeMaster.masterPerformanceBreakdown?.dailyKpiScore ?? 94.5}%
                 </span>
               </div>
               <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="bg-indigo-400 h-full rounded-full"
+                  className="bg-jtis-400 h-full rounded-full"
                   style={{ width: `${activeMaster.masterPerformanceBreakdown?.dailyKpiScore ?? 94.5}%` }}
                 />
               </div>
               <div className="text-[10px] text-slate-400 flex justify-between">
                 <span>Weighted contribution:</span>
-                <span className="font-mono font-bold text-white">
+                <span className="font-bold text-white">
                   +{((activeMaster.masterPerformanceBreakdown?.dailyKpiScore ?? 94.5) * 0.4).toFixed(2)} pts
                 </span>
               </div>
@@ -298,14 +298,14 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             <div className="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1">
               <div className="flex items-center justify-between text-slate-300 font-semibold text-[11px]">
                 <span>2. Observation Rubrics (40%)</span>
-                <span className="font-mono font-bold text-purple-300">
+                <span className="font-mono font-bold text-gold-300">
                   {activeMaster.masterPerformanceBreakdown?.observationRubricsScore ??
                     +(((activeMaster.compositePhase2Score || activeMaster.compositePhase1Score || 4.2) / 5.0) * 100).toFixed(1)}%
                 </span>
               </div>
               <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="bg-purple-400 h-full rounded-full"
+                  className="bg-gold-400 h-full rounded-full"
                   style={{
                     width: `${
                       activeMaster.masterPerformanceBreakdown?.observationRubricsScore ??
@@ -316,7 +316,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
               </div>
               <div className="text-[10px] text-slate-400 flex justify-between">
                 <span>Weighted contribution:</span>
-                <span className="font-mono font-bold text-white">
+                <span className="font-bold text-white">
                   +{(
                     (activeMaster.masterPerformanceBreakdown?.observationRubricsScore ??
                       ((activeMaster.compositePhase2Score || activeMaster.compositePhase1Score || 4.2) / 5.0) * 100) *
@@ -342,14 +342,14 @@ export const MasterTeacherAppraisalView: React.FC = () => {
               </div>
               <div className="text-[10px] text-slate-400 flex justify-between">
                 <span>Weighted contribution:</span>
-                <span className="font-mono font-bold text-white">
+                <span className="font-bold text-white">
                   +{((activeMaster.masterPerformanceBreakdown?.complianceTimelineScore ?? 96.0) * 0.2).toFixed(2)} pts
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="text-[10px] font-mono text-purple-300/80 flex items-center justify-between pt-1">
+          <div className="text-[10px] text-gold-300/80 flex items-center justify-between pt-1">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>SHA-256 Ledger Stamp: {activeMaster.masterPerformanceBreakdown?.integrityChecksum?.slice(0, 24) || 'e3b0c44200fc1c149afbf4c8'}... (Immutable)</span>
@@ -364,14 +364,14 @@ export const MasterTeacherAppraisalView: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Layers className="w-5 h-5 text-purple-700" />
+              <Layers className="w-5 h-5 text-gold-700" />
               <span>Multi-Department Proportional Breakdown Across Assigned Subjects</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Each supervising HOD evaluated the educator during independent observation windows for their governing department.
             </p>
           </div>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs text-slate-400">
             {activeMaster.subjectScorecards.length} Scored Subjects
           </span>
         </div>
@@ -384,7 +384,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             return (
               <div
                 key={card.id || idx}
-                className="rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-purple-300"
+                className="rounded-2xl border border-slate-200 overflow-hidden transition-all hover:border-gold-300"
               >
                 {/* Header bar of subject scorecard */}
                 <div
@@ -393,10 +393,10 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-purple-900">
+                      <span className="text-xs font-bold text-gold-900">
                         Subject #{idx + 1}: {card.subject}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-100 text-purple-800 border border-purple-200">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gold-100 text-gold-800 border border-gold-200">
                         {weightPercent}% Weight
                       </span>
                       <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-200 text-slate-700">
@@ -423,7 +423,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                     <div className="text-right pl-3 border-l border-slate-200">
                       <div className="text-[10px] uppercase font-bold text-slate-400">Growth Delta</div>
                       <div
-                        className={`text-base font-extrabold font-mono tabular-nums ${
+                        className={`text-base font-extrabold tabular-nums ${
                           card.growthDeltaIndex !== undefined && card.growthDeltaIndex >= 0
                             ? 'text-emerald-700'
                             : 'text-rose-700'
@@ -457,7 +457,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                           <div className="text-[11px] font-bold text-slate-700">1. Time Management</div>
                           <div className="flex items-baseline justify-between mt-2 font-mono text-xs">
                             <span className="text-slate-500">P1: {card.phase1?.vectors.timeManagement}/5</span>
-                            <span className="font-bold text-purple-700">P2: {card.phase2?.vectors.timeManagement || '-'}/5</span>
+                            <span className="font-bold text-gold-700">P2: {card.phase2?.vectors.timeManagement || '-'}/5</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">Pacing & start punctuality</div>
                         </div>
@@ -467,7 +467,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                           <div className="text-[11px] font-bold text-slate-700">2. Instructional Rigour</div>
                           <div className="flex items-baseline justify-between mt-2 font-mono text-xs">
                             <span className="text-slate-500">P1: {card.phase1?.vectors.instructionalRigour}/5</span>
-                            <span className="font-bold text-purple-700">P2: {card.phase2?.vectors.instructionalRigour || '-'}/5</span>
+                            <span className="font-bold text-gold-700">P2: {card.phase2?.vectors.instructionalRigour || '-'}/5</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">Curriculum depth & mastery</div>
                         </div>
@@ -477,7 +477,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                           <div className="text-[11px] font-bold text-slate-700">3. Assessment & Feedback</div>
                           <div className="flex items-baseline justify-between mt-2 font-mono text-xs">
                             <span className="text-slate-500">P1: {card.phase1?.vectors.assessmentFeedback}/5</span>
-                            <span className="font-bold text-purple-700">P2: {card.phase2?.vectors.assessmentFeedback || '-'}/5</span>
+                            <span className="font-bold text-gold-700">P2: {card.phase2?.vectors.assessmentFeedback || '-'}/5</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">Formative questioning checks</div>
                         </div>
@@ -487,7 +487,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                           <div className="text-[11px] font-bold text-slate-700">4. Classroom Control</div>
                           <div className="flex items-baseline justify-between mt-2 font-mono text-xs">
                             <span className="text-slate-500">P1: {card.phase1?.vectors.classroomControl}/5</span>
-                            <span className="font-bold text-purple-700">P2: {card.phase2?.vectors.classroomControl || '-'}/5</span>
+                            <span className="font-bold text-gold-700">P2: {card.phase2?.vectors.classroomControl || '-'}/5</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">Engagement & order</div>
                         </div>
@@ -533,7 +533,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
                           {card.phase2?.strengths || 'Tail-end observation completed with verified milestones.'}
                         </p>
                         {card.phase2?.qualitativeNotes && (
-                          <p className="text-purple-700 font-medium mt-1">
+                          <p className="text-gold-700 font-medium mt-1">
                             Conclusion: {card.phase2?.qualitativeNotes}
                           </p>
                         )}
@@ -566,7 +566,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             <p className="text-slate-600 leading-relaxed">
               "Unified growth delta confirmed across both faculties. Time management pacing milestones verified."
             </p>
-            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 font-mono">
+            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 ">
               Signed: ADEDAYO ADEWUNMI (HOS)
             </div>
           </div>
@@ -582,7 +582,7 @@ export const MasterTeacherAppraisalView: React.FC = () => {
             <p className="text-slate-600 leading-relaxed">
               "Recommending contract renewal with 10% annual merit increment based on Exemplary Acceleration Index (+{(activeMaster.overallGrowthDeltaIndex ?? 0).toFixed(2)})."
             </p>
-            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 font-mono">
+            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 ">
               Signed: Oluwaseun Bamidele (ED)
             </div>
           </div>
@@ -591,14 +591,14 @@ export const MasterTeacherAppraisalView: React.FC = () => {
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900">Chairman & Proprietress</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gold-100 text-gold-800">
                 BOARD RATIFIED
               </span>
             </div>
             <p className="text-slate-600 leading-relaxed">
               "Approved for Senior Faculty Standing. Commended for dual-department excellence across humanities and commercial subjects."
             </p>
-            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 font-mono">
+            <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-400 ">
               Ratified: Executive Council
             </div>
           </div>

@@ -221,7 +221,7 @@ export const StaffLeaveDesk: React.FC = () => {
               placeholder="Search faculty name, department, leave reason..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full text-xs pl-9 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+              className="w-full text-xs pl-9 pr-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
             />
           </div>
         </div>
@@ -246,7 +246,7 @@ export const StaffLeaveDesk: React.FC = () => {
 
           <button
             onClick={() => setIsApplyModalOpen(true)}
-            className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Apply for Leave</span>
@@ -294,7 +294,7 @@ export const StaffLeaveDesk: React.FC = () => {
                   <tr key={l.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="px-4 py-3 font-semibold text-slate-900">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-[10px] shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-jtis-100 text-jtis-700 font-bold flex items-center justify-center text-[10px] shrink-0">
                           {l.staffName.charAt(0)}
                         </div>
                         <div>
@@ -312,7 +312,7 @@ export const StaffLeaveDesk: React.FC = () => {
                             : l.leaveType === 'SICK'
                             ? 'bg-rose-50 text-rose-700 border border-rose-200'
                             : l.leaveType === 'MATERNITY'
-                            ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                            ? 'bg-gold-50 text-gold-700 border border-gold-200'
                             : 'bg-slate-100 text-slate-700 border border-slate-200'
                         }`}
                       >
@@ -417,7 +417,7 @@ export const StaffLeaveDesk: React.FC = () => {
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-jtis-50 text-jtis-700 flex items-center justify-center">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
@@ -444,7 +444,7 @@ export const StaffLeaveDesk: React.FC = () => {
                     setSelectedStaffId(e.target.value);
                   }}
                   required
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white font-medium text-slate-900"
                 >
                   <option value="">— Select Real Staff Member —</option>
                   {staff.map((s) => (
@@ -463,7 +463,7 @@ export const StaffLeaveDesk: React.FC = () => {
                   <select
                     value={leaveType}
                     onChange={(e) => setLeaveType(e.target.value as any)}
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
                   >
                     <option value="CASUAL">Casual Leave</option>
                     <option value="ANNUAL">Annual Leave</option>
@@ -485,7 +485,7 @@ export const StaffLeaveDesk: React.FC = () => {
                     value={daysCount}
                     onChange={(e) => setDaysCount(Number(e.target.value))}
                     required
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 font-mono text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 font-mono text-slate-900"
                   />
                 </div>
               </div>
@@ -500,7 +500,7 @@ export const StaffLeaveDesk: React.FC = () => {
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     required
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                   />
                 </div>
 
@@ -513,7 +513,7 @@ export const StaffLeaveDesk: React.FC = () => {
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                     required
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900"
                   />
                 </div>
               </div>
@@ -525,7 +525,7 @@ export const StaffLeaveDesk: React.FC = () => {
                 <select
                   value={reliefStaffName}
                   onChange={(e) => setReliefStaffName(e.target.value)}
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 bg-white text-slate-900"
                 >
                   <option value="">— Select Designated Relief Teacher —</option>
                   {staff.map((s) => (
@@ -546,7 +546,7 @@ export const StaffLeaveDesk: React.FC = () => {
                   onChange={(e) => setReason(e.target.value)}
                   required
                   placeholder="State operational reason, medical reason, or family circumstance..."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
 
@@ -559,7 +559,7 @@ export const StaffLeaveDesk: React.FC = () => {
                   value={coverageNotes}
                   onChange={(e) => setCoverageNotes(e.target.value)}
                   placeholder="Detail lesson notes, test assignments, or supervision handover..."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
 
@@ -575,7 +575,7 @@ export const StaffLeaveDesk: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg flex items-center gap-1.5 shadow-2xs cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Submitting...' : 'Submit Application'}</span>
@@ -642,7 +642,7 @@ export const StaffLeaveDesk: React.FC = () => {
                       ? 'Approved subject to relief faculty coverage...'
                       : 'State reason for decline (e.g., examination period, pending syllabus)...'
                   }
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-slate-900 resize-none"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-jtis-500 text-slate-900 resize-none"
                 />
               </div>
             )}

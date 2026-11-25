@@ -369,7 +369,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
             <div>
               <span className="font-bold text-slate-500 uppercase tracking-wider">Document Reference:</span>{' '}
-              <strong className="font-mono text-slate-900">JTOS/EXEC-DOSSIER/2026/W{academicWeek}-DAILY</strong>
+              <strong className="text-slate-900">JTOS/EXEC-DOSSIER/2026/W{academicWeek}-DAILY</strong>
             </div>
             <div>
               <span className="font-bold text-slate-500 uppercase tracking-wider">Accreditation:</span>{' '}
@@ -388,12 +388,12 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             </div>
             <div>
               <span className="text-slate-500">Roll Capacity:</span>{' '}
-              <strong className="text-slate-900 font-mono">{effectiveTotalLearners} Learners</strong>{' '}
+              <strong className="text-slate-900 ">{effectiveTotalLearners} Learners</strong>{' '}
               <span className="text-slate-500">(Target: 350 Benchmark · {((effectiveTotalLearners / 350) * 100).toFixed(1)}% Capacity)</span>
             </div>
             <div>
               <span className="text-slate-500">Board Health Score:</span>{' '}
-              <strong className={`font-mono font-bold ${healthStatus.color}`}>{healthIndex}/100 [{healthStatus.label}]</strong>
+              <strong className={`font-bold ${healthStatus.color}`}>{healthIndex}/100 [{healthStatus.label}]</strong>
             </div>
           </div>
         </div>
@@ -430,7 +430,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   Learner Census & Attendance
                 </td>
                 <td className="py-2 px-3">
-                  <span className="font-mono font-bold text-slate-900">{studentPresent} Present</span>
+                  <span className="font-bold text-slate-900">{studentPresent} Present</span>
                   <span className="text-slate-500"> · {studentAbsent} Absent · {studentLate} Late ({studentAttRate}% Turnout)</span>
                 </td>
                 <td className="py-2 px-3 text-slate-600">
@@ -446,7 +446,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   Faculty & Staff Duty Roster
                 </td>
                 <td className="py-2 px-3">
-                  <span className="font-mono font-bold text-slate-900">{staffPresent} on Duty</span>
+                  <span className="font-bold text-slate-900">{staffPresent} on Duty</span>
                   <span className="text-slate-500"> · {activeStaffLeaves.length} on Approved Leave · {staffAbsent} Away ({staffAttRate}% Turnout)</span>
                 </td>
                 <td className="py-2 px-3 text-slate-600">
@@ -468,7 +468,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <td className="py-2 px-3 text-slate-600">
                   Dual Apex Sign-Off Gate (Chairman & Proprietress) · {feeClearancePct}% Fees Cleared
                 </td>
-                <td className="py-2 px-3 text-right font-bold text-indigo-800">
+                <td className="py-2 px-3 text-right font-bold text-jtis-800">
                   CONTROLLED
                 </td>
               </tr>
@@ -523,7 +523,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                     <td className="py-2 px-3 text-slate-600">
                       {item.subtitle}
                     </td>
-                    <td className="py-2 px-3 font-mono font-bold">
+                    <td className="py-2 px-3 font-bold">
                       <span className={`px-1.5 py-0.5 rounded text-[8.5px] uppercase ${
                         item.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-800' : item.severity === 'HIGH' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-800'
                       }`}>
@@ -552,7 +552,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-300 rounded">
             <div className="font-bold text-slate-500 uppercase">Student Retention Trajectory</div>
-            <div className="font-bold text-indigo-900 mt-0.5">97.3% Term 1 Retention</div>
+            <div className="font-bold text-jtis-900 mt-0.5">97.3% Term 1 Retention</div>
             <div className="text-slate-500 text-[9px]">Target: &gt;96.5% session survival</div>
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-300 rounded">
@@ -603,12 +603,12 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               </div>
               <div className="text-[9.5px] font-bold text-slate-900">Mr. Adedayo Adewunmi</div>
               <div className="text-[8px] text-slate-500 uppercase tracking-tight">Head of School & CAO</div>
-              <div className="text-[7.5px] text-indigo-800 font-bold uppercase">Operational Execution & Academic Leadership</div>
+              <div className="text-[7.5px] text-jtis-800 font-bold uppercase">Operational Execution & Academic Leadership</div>
             </div>
           </div>
 
           {/* Digital Certification Seal & Hash */}
-          <div className="flex items-center justify-between text-[8px] text-slate-500 pt-1 font-mono">
+          <div className="flex items-center justify-between text-[8px] text-slate-500 pt-1 ">
             <span>Official Certification Seal: CERT-JTOS-{currentDateStr.replace(/[^0-9]/g, '').slice(0, 8) || '20261104'}-VERIFIED</span>
             <span>Accredited Academic Session 2026/2027</span>
           </div>
@@ -623,7 +623,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
   return (
     <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden text-left relative">
       {/* 1. EXECUTIVE BRIEFING BANNER HEADER */}
-      <div className="p-5 lg:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white">
+      <div className="p-5 lg:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-jtis-950 text-white">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap text-slate-300 text-xs">
@@ -657,7 +657,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               className="px-3 py-1.5 text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               title="Force real-time resync with all institutional data stores"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-indigo-400 ${isSyncing || isGlobalSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-jtis-400 ${isSyncing || isGlobalSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing || isGlobalSyncing ? 'Syncing...' : 'Sync Live'}</span>
             </button>
 
@@ -692,7 +692,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             {/* Print to PDF Utility Button */}
             <button
               onClick={handlePrintToPdf}
-              className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 border border-indigo-500 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+              className="px-3.5 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 border border-jtis-500 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
               title="Print to PDF: Generates a formal board-ready document framed with PrintExecutiveHeader and PrintExecutiveFooter"
             >
               <Printer className="w-3.5 h-3.5 text-amber-300" />
@@ -773,8 +773,8 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <div className="text-xs text-slate-500">Daily Attendance Rate</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-emerald-700 font-mono">{studentPresent} Present</div>
-                <div className="text-slate-400 font-mono">{studentAbsent} Absent · {studentLate} Late</div>
+                <div className="font-semibold text-emerald-700 ">{studentPresent} Present</div>
+                <div className="text-slate-400 ">{studentAbsent} Absent · {studentLate} Late</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -800,8 +800,8 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <div className="text-xs text-slate-500">Personnel on Duty</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-emerald-700 font-mono">{staffPresent} Active</div>
-                <div className="text-slate-400 font-mono">{activeStaffLeaves.length} on Leave · {staffAbsent} Away</div>
+                <div className="font-semibold text-emerald-700 ">{staffPresent} Active</div>
+                <div className="text-slate-400 ">{activeStaffLeaves.length} on Leave · {staffAbsent} Away</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -827,24 +827,24 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <div className="text-xs text-slate-500">Pending Expenditure</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-amber-700 font-mono">{highUrgencyVouchers.length} High Urgency</div>
+                <div className="font-semibold text-amber-700 ">{highUrgencyVouchers.length} High Urgency</div>
                 <div className="text-slate-400">Dual Sign-Off Gate</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
               <span>Term Fee Clearance</span>
-              <span className="font-semibold text-slate-700 font-mono">{feeClearancePct}% Cleared</span>
+              <span className="font-semibold text-slate-700 ">{feeClearancePct}% Cleared</span>
             </div>
           </div>
 
           {/* Card D: Safety, Clinic & Fleet Readiness */}
-          <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 hover:border-purple-300 transition-colors">
+          <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 hover:border-gold-300 transition-colors">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-gold-600" />
                 Safety & Health Bay
               </span>
-              <span className="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-1.5 py-0.2 rounded">
+              <span className="text-[10px] font-bold text-gold-700 bg-gold-50 border border-gold-200 px-1.5 py-0.2 rounded">
                 Transit & Care
               </span>
             </div>
@@ -854,13 +854,13 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <div className="text-xs text-slate-500">Active Bus Fleet (1 Maint.)</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-purple-700 font-mono">{clinicVisitsToday.length} Clinic Visits</div>
-                <div className="text-slate-400 font-mono">{activeHealthFlagsCount} Active Flags</div>
+                <div className="font-semibold text-gold-700 ">{clinicVisitsToday.length} Clinic Visits</div>
+                <div className="text-slate-400 ">{activeHealthFlagsCount} Active Flags</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
               <span>Critical Incidents</span>
-              <span className={`font-semibold font-mono ${criticalIssues.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
+              <span className={`font-semibold ${criticalIssues.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`}>
                 {criticalIssues.length} Escalations
               </span>
             </div>
@@ -873,7 +873,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-              <CheckSquare className="w-4 h-4 text-indigo-600" />
+              <CheckSquare className="w-4 h-4 text-jtis-600" />
               Executive Action Desk · Priority Sign-Offs & Decisions
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -917,7 +917,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                         ? 'bg-rose-50 text-rose-600 border border-rose-200'
                         : item.severity === 'HIGH'
                         ? 'bg-amber-50 text-amber-600 border border-amber-200'
-                        : 'bg-indigo-50 text-indigo-600 border border-indigo-200'
+                        : 'bg-jtis-50 text-jtis-600 border border-jtis-200'
                     }`}
                   >
                     {item.category === 'Voucher' && <DollarSign className="w-4 h-4" />}
@@ -1035,7 +1035,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-xs text-slate-500 font-medium">Session Retention</div>
-                  <div className="text-xl font-bold font-mono text-indigo-700 mt-1">97.3% Audited</div>
+                  <div className="text-xl font-bold text-jtis-700 mt-1">97.3% Audited</div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Target: &gt;96.5% session survival</div>
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
@@ -1045,7 +1045,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-xs text-slate-500 font-medium">Classroom Observations</div>
-                  <div className="text-xl font-bold font-mono text-blue-700 mt-1">12 Conducted</div>
+                  <div className="text-xl font-bold text-blue-700 mt-1">12 Conducted</div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Double-loop appraisals on schedule</div>
                 </div>
               </div>
@@ -1061,7 +1061,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 </h4>
                 <button
                   onClick={() => handleNavigate('students')}
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                  className="text-xs font-semibold text-jtis-600 hover:text-jtis-800 flex items-center gap-1"
                 >
                   <span>Open Students Directory</span>
                   <ExternalLink className="w-3 h-3" />
@@ -1097,7 +1097,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 </span>
                 <button
                   onClick={() => handleNavigate('daily-roster')}
-                  className="font-semibold text-indigo-600 hover:underline cursor-pointer"
+                  className="font-semibold text-jtis-600 hover:underline cursor-pointer"
                 >
                   View Staff Attendance Roster &rarr;
                 </button>
@@ -1114,7 +1114,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 </h4>
                 <button
                   onClick={() => handleNavigate('unified-approvals')}
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                  className="text-xs font-semibold text-jtis-600 hover:text-jtis-800 flex items-center gap-1"
                 >
                   <span>Open Approvals Desk</span>
                   <ExternalLink className="w-3 h-3" />
@@ -1156,7 +1156,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                           <td className="py-2.5 px-3 text-right">
                             <button
                               onClick={() => handleNavigate('unified-approvals')}
-                              className="px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:text-white hover:bg-indigo-600 border border-indigo-200 rounded transition-colors"
+                              className="px-2.5 py-1 text-xs font-semibold text-jtis-700 hover:text-white hover:bg-jtis-600 border border-jtis-200 rounded transition-colors"
                             >
                               Sign Off
                             </button>
@@ -1180,7 +1180,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => handleNavigate('healing-bay')}
-                    className="text-xs font-semibold text-purple-600 hover:underline flex items-center gap-1"
+                    className="text-xs font-semibold text-gold-600 hover:underline flex items-center gap-1"
                   >
                     <span>Healing Bay Log</span>
                     <ExternalLink className="w-3 h-3" />
@@ -1196,10 +1196,10 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-3.5 bg-purple-50/50 rounded-xl border border-purple-100 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-purple-900">
+                <div className="p-3.5 bg-gold-50/50 rounded-xl border border-gold-100 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-gold-900">
                     <span className="flex items-center gap-1.5">
-                      <Heart className="w-4 h-4 text-purple-600" />
+                      <Heart className="w-4 h-4 text-gold-600" />
                       Healing Bay Admissions Today
                     </span>
                     <span className="font-mono">{clinicVisitsToday.length} Cases</span>
@@ -1209,7 +1209,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   ) : (
                     <ul className="text-xs text-slate-700 space-y-1">
                       {clinicVisitsToday.slice(0, 3).map((v, i) => (
-                        <li key={i} className="flex items-center justify-between border-b border-purple-100/60 pb-1">
+                        <li key={i} className="flex items-center justify-between border-b border-gold-100/60 pb-1">
                           <span>{v.studentName || 'Student'} ({v.className || 'Primary'})</span>
                           <span className="text-slate-500">{v.symptoms || 'General Checkup'}</span>
                         </li>
@@ -1259,7 +1259,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             {/* Modal Control Header */}
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">
+                <div className="w-8 h-8 rounded-lg bg-jtis-600 flex items-center justify-center text-white font-bold">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
@@ -1275,7 +1275,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrintToPdf}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
                   title="Trigger print to PDF dialog"
                 >
                   <Printer className="w-4 h-4 text-amber-300" />

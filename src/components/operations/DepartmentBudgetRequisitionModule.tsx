@@ -246,7 +246,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 rounded border border-indigo-200">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jtis-800 bg-jtis-50 rounded border border-jtis-200">
               Institutional Control #1
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -284,7 +284,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
 
           <button
             onClick={handleOpenCreateModal}
-            className="px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+            className="px-4 py-2.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>+ Request Funds (Raise Voucher)</span>
@@ -309,17 +309,17 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white border border-purple-200 bg-purple-50/20 shadow-2xs">
+        <div className="p-4 rounded-xl bg-white border border-gold-200 bg-gold-50/20 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 font-mono">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gold-700 ">
               &gt; ₦500k Co-Approval Gate
             </span>
-            <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-gold-600 animate-pulse" />
           </div>
-          <div className="text-2xl font-extrabold text-purple-800 mt-1 tabular-nums">
+          <div className="text-2xl font-extrabold text-gold-800 mt-1 tabular-nums">
             {over500kCount} Vouchers
           </div>
-          <div className="text-[11px] text-purple-700 mt-0.5 font-medium">
+          <div className="text-[11px] text-gold-700 mt-0.5 font-medium">
             Strict Co-Approval: ED + Chairman/Proprietress
           </div>
         </div>
@@ -359,7 +359,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
       {/* Reviewer Persona Fast Switcher (Testing Aid) */}
       <div className="bg-slate-900 text-white rounded-xl p-3.5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center border border-indigo-500/30">
+          <div className="w-7 h-7 rounded-lg bg-jtis-500/20 text-jtis-300 flex items-center justify-center border border-jtis-500/30">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div>
@@ -412,8 +412,8 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
             onClick={() => switchUser('usr-director')}
             className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1 ${
               currentUser.id === 'usr-director'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-slate-800 text-indigo-300 hover:text-white hover:bg-slate-700'
+                ? 'bg-jtis-600 text-white shadow-xs'
+                : 'bg-slate-800 text-jtis-300 hover:text-white hover:bg-slate-700'
             }`}
           >
             <ShieldCheck className="w-3 h-3" />
@@ -455,7 +455,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by item, code, department, or requester..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
           />
         </div>
 
@@ -510,8 +510,8 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
               {filteredVouchers.length} Vouchers
             </span>
           </div>
-          <span className="text-xs text-slate-500 font-mono">
-            Total Cost Volume: <strong className="text-indigo-600">₦{totalVolume.toLocaleString()}</strong>
+          <span className="text-xs text-slate-500 ">
+            Total Cost Volume: <strong className="text-jtis-600">₦{totalVolume.toLocaleString()}</strong>
           </span>
         </div>
 
@@ -581,8 +581,8 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                       </div>
                       <div className="mt-1">
                         {exceeds500k ? (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-100 text-purple-900 border border-purple-300">
-                            <ShieldCheck className="w-2.5 h-2.5 text-purple-700" />
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-gold-100 text-gold-900 border border-gold-300">
+                            <ShieldCheck className="w-2.5 h-2.5 text-gold-700" />
                             <span>&gt;₦500k Dual Co-Approval</span>
                           </span>
                         ) : (
@@ -614,7 +614,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                                 ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                                 : voucher.status === 'Pending Board Co-Approval (>₦500k)' ||
                                   voucher.status === 'Pending ED Co-Approval (>₦500k)'
-                                ? 'bg-purple-50 text-purple-800 border-purple-200'
+                                ? 'bg-gold-50 text-gold-800 border-gold-200'
                                 : voucher.status === 'Rejected'
                                 ? 'bg-rose-50 text-rose-800 border-rose-200'
                                 : 'bg-amber-50 text-amber-800 border-amber-200'
@@ -698,7 +698,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                             type="button"
                             onClick={() => openSmsSimulationModal(voucher)}
                             title="View Live Simulated SMS Notification"
-                            className="p-1.5 text-slate-500 hover:text-purple-600 hover:bg-purple-50 rounded-md transition-colors cursor-pointer border border-slate-200"
+                            className="p-1.5 text-slate-500 hover:text-gold-600 hover:bg-gold-50 rounded-md transition-colors cursor-pointer border border-slate-200"
                           >
                             <Smartphone className="w-3.5 h-3.5" />
                           </button>
@@ -804,7 +804,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden text-left my-8">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-jtis-100 text-jtis-700 flex items-center justify-center">
                   <Wallet className="w-4 h-4" />
                 </div>
                 <div>
@@ -834,7 +834,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   <select
                     value={department}
                     onChange={(e) => setDepartment(e.target.value as DepartmentName)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden font-medium"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden font-medium"
                   >
                     <option value="Primary School">Primary School (Aiyejugbagbe Grace)</option>
                     <option value="Science Department">Science Department (Sheidu Okehi)</option>
@@ -854,7 +854,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   <select
                     value={urgency}
                     onChange={(e) => setUrgency(e.target.value as VoucherUrgency)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden font-bold"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden font-bold"
                   >
                     <option value="Normal">Normal Urgency</option>
                     <option value="High">High Urgency</option>
@@ -874,7 +874,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   value={item}
                   onChange={(e) => setItem(e.target.value)}
                   placeholder="e.g. WAEC Mock Titration Acids, Phonics Workbooks, Continuous Assessment Printing"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                 />
               </div>
 
@@ -895,7 +895,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
                       placeholder="e.g. 185000 or 650000"
-                      className="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden font-mono font-bold tabular-nums"
+                      className="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden font-mono font-bold tabular-nums"
                     />
                   </div>
                 </div>
@@ -907,7 +907,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                   >
                     <option value="Classroom Supplies">Classroom Supplies</option>
                     <option value="Lab Chemicals & Equipment">Lab Chemicals & Equipment</option>
@@ -925,11 +925,11 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                 <div
                   className={`p-3 rounded-xl border text-[11px] flex items-start gap-2 ${
                     parseFloat(amount) > 500000
-                      ? 'bg-purple-50 border-purple-200 text-purple-900'
+                      ? 'bg-gold-50 border-gold-200 text-gold-900'
                       : 'bg-blue-50 border-blue-200 text-blue-900'
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-purple-600" />
+                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-gold-600" />
                   <div>
                     {parseFloat(amount) > 500000 ? (
                       <div>
@@ -955,7 +955,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   value={justification}
                   onChange={(e) => setJustification(e.target.value)}
                   placeholder="Explain why this expenditure is required for syllabus pacing or school operations..."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden resize-none"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden resize-none"
                 />
               </div>
 
@@ -970,7 +970,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-2 font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Submitting...' : 'Submit & Trigger SMS Alert'}</span>
@@ -1000,7 +1000,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   <h3 className="text-sm font-bold text-slate-900">
                     {reviewDecision === 'Approved' ? 'Approve Voucher Requisition' : 'Reject Voucher Requisition'}
                   </h3>
-                  <span className="text-[10px] font-mono text-slate-500">
+                  <span className="text-[10px] text-slate-500">
                     Reviewer: <strong>{currentUser.name}</strong> ({currentUser.role})
                   </span>
                 </div>
@@ -1021,7 +1021,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500">
                   <span>#{reviewTarget.code}</span>
-                  <span className="text-indigo-700 font-bold text-sm">₦{reviewTarget.amount.toLocaleString()}</span>
+                  <span className="text-jtis-700 font-bold text-sm">₦{reviewTarget.amount.toLocaleString()}</span>
                 </div>
                 <div className="font-bold text-slate-900">{reviewTarget.item}</div>
                 <div className="text-[11px] text-slate-600">
@@ -1029,7 +1029,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                 </div>
                 <div className="mt-1">
                   {reviewTarget.amount > 500000 ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-purple-800 bg-purple-100/80 px-1.5 py-0.5 rounded border border-purple-200">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-gold-800 bg-gold-100/80 px-1.5 py-0.5 rounded border border-gold-200">
                       <ShieldCheck className="w-3 h-3" />
                       <span>&gt;₦500k Tier: Dual Co-Approval (ED + Chairman/Proprietress Required)</span>
                     </span>
@@ -1063,7 +1063,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   className={`w-full px-3 py-2 border rounded-lg focus:outline-hidden resize-none ${
                     notesError
                       ? 'border-rose-500 ring-2 ring-rose-200'
-                      : 'border-slate-300 focus:ring-2 focus:ring-indigo-500'
+                      : 'border-slate-300 focus:ring-2 focus:ring-jtis-500'
                   }`}
                 />
                 {notesError && (
@@ -1075,8 +1075,8 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
               </div>
 
               {/* Live SMS dispatch notice */}
-              <div className="p-3 bg-indigo-50/70 border border-indigo-200/80 rounded-xl text-[11px] text-indigo-900 flex items-start gap-2">
-                <Smartphone className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-jtis-50/70 border border-jtis-200/80 rounded-xl text-[11px] text-jtis-900 flex items-start gap-2">
+                <Smartphone className="w-4 h-4 text-jtis-600 shrink-0 mt-0.5" />
                 <p>
                   Upon confirmation, an automated simulated SMS will be dispatched immediately to the applicant (<strong>{reviewTarget.requestedBy}</strong>) containing your review notes and updated disbursement status.
                 </p>
@@ -1152,7 +1152,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                 onClick={() => setPurgeMode('mock-only')}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                   purgeMode === 'mock-only'
-                    ? 'border-indigo-600 bg-indigo-50/50 shadow-2xs'
+                    ? 'border-jtis-600 bg-jtis-50/50 shadow-2xs'
                     : 'border-slate-200 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -1161,7 +1161,7 @@ export const DepartmentBudgetRequisitionModule: React.FC = () => {
                   name="purgeModeVouchers"
                   checked={purgeMode === 'mock-only'}
                   onChange={() => setPurgeMode('mock-only')}
-                  className="mt-0.5 text-indigo-600"
+                  className="mt-0.5 text-jtis-600"
                 />
                 <div className="text-xs">
                   <span className="font-bold text-slate-900 block">

@@ -122,7 +122,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-jtis-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
               {staff.fullName.charAt(0)}
             </div>
             <div>
@@ -162,10 +162,10 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
           )}
 
           {/* Upload Form Box */}
-          <div className="p-4 bg-indigo-50/50 border border-indigo-200 rounded-2xl space-y-3">
+          <div className="p-4 bg-jtis-50/50 border border-jtis-200 rounded-2xl space-y-3">
             <div className="flex items-center gap-2">
-              <Paperclip className="w-4 h-4 text-indigo-700" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-950">
+              <Paperclip className="w-4 h-4 text-jtis-700" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-jtis-950">
                 Attach Report Form or Official Record to Profile
               </h4>
             </div>
@@ -182,7 +182,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value as any)}
-                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-indigo-600 font-medium"
+                    className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-jtis-600 font-medium"
                   >
                     <option value="Appraisal Report">Performance Appraisal Report</option>
                     <option value="Lesson Plan Review">Lesson Plan & Scheme Review</option>
@@ -203,7 +203,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                     required
                     accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.jpg,.jpeg,.png"
                     onChange={handleFileSelect}
-                    className="w-full text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 border border-slate-300 bg-white rounded-lg p-1 cursor-pointer"
+                    className="w-full text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-jtis-600 file:text-white hover:file:bg-jtis-700 border border-slate-300 bg-white rounded-lg p-1 cursor-pointer"
                   />
                 </div>
               </div>
@@ -217,7 +217,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                   value={attachmentNotes}
                   onChange={(e) => setAttachmentNotes(e.target.value)}
                   placeholder="e.g. Approved 1st Term lesson observation with satisfactory rating."
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-indigo-600"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white outline-none focus:border-jtis-600"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                 <button
                   type="submit"
                   disabled={!selectedFile || isUploading}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <UploadCloud className="w-3.5 h-3.5" />
                   <span>{isUploading ? 'Attaching Document...' : 'Upload & Attach Report Form'}</span>
@@ -261,13 +261,13 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                     className="p-3.5 bg-white hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-indigo-50 text-indigo-700 shrink-0 mt-0.5">
+                      <div className="p-2 rounded-lg bg-jtis-50 text-jtis-700 shrink-0 mt-0.5">
                         <FileText className="w-4 h-4" />
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-bold text-slate-900">{att.fileName}</span>
-                          <span className="px-2 py-0.2 rounded text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                          <span className="px-2 py-0.2 rounded text-[10px] font-bold bg-jtis-50 text-jtis-800 border border-jtis-200">
                             {att.category}
                           </span>
                           {att.fileSize && (
@@ -295,7 +295,7 @@ export const StaffDetailAttachmentModal: React.FC<StaffDetailAttachmentModalProp
                       <button
                         type="button"
                         onClick={() => handleDownloadAttachment(att)}
-                        className="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 text-[11px] font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 rounded border border-jtis-200 transition-colors flex items-center gap-1 cursor-pointer"
                         title="Download or preview file"
                       >
                         <Download className="w-3 h-3" />

@@ -392,7 +392,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
         <div className="pt-3 border-t border-slate-100 space-y-1.5">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span className="font-semibold text-slate-700">Live Punctuality Spectrum</span>
-            <span className="font-mono text-[11px]">Click segment to cross-filter</span>
+            <span className="text-[11px]">Click segment to cross-filter</span>
           </div>
           <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex cursor-pointer shadow-inner">
             <div
@@ -507,7 +507,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
                     {secShortfallReason || 'No formal written justification logged by security vendor at morning shift transition.'}
                   </span>
                 </div>
-                <div className="text-[11px] font-mono font-black text-rose-800 shrink-0">
+                <div className="text-[11px] font-black text-rose-800 shrink-0">
                   Headcount Deficit: -{5 - secHeadcount} Personnel
                 </div>
               </div>
@@ -607,7 +607,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
               Detailed Late-Coming Log ({filteredEntries.length} Incidents)
             </h2>
           </div>
-          <span className="text-[11px] font-mono text-slate-500">
+          <span className="text-[11px] text-slate-500">
             Standard Morning Bell: 07:30 AM WAT
           </span>
         </div>
@@ -771,7 +771,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Recorded Arrival:</span>
-                  <span className="font-mono font-bold text-rose-700">{activeCautionItem.arrivalTimestamp} (+{activeCautionItem.minutesLate} mins late)</span>
+                  <span className="font-bold text-rose-700">{activeCautionItem.arrivalTimestamp} (+{activeCautionItem.minutesLate} mins late)</span>
                 </div>
               </div>
 

@@ -25,7 +25,7 @@ export const SchoolOrganogram: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-800 bg-purple-50 rounded border border-purple-200">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-800 bg-gold-50 rounded border border-gold-200">
               Institutional Governance
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -60,7 +60,7 @@ export const SchoolOrganogram: React.FC = () => {
             onClick={() => setSelectedNode('Chairman')}
             className={`cursor-pointer inline-flex items-center gap-3 px-5 py-3.5 rounded-xl border-2 transition-all ${
               selectedNode === 'Chairman'
-                ? 'bg-purple-950 text-white border-purple-500 shadow-md ring-4 ring-purple-100'
+                ? 'bg-gold-950 text-white border-gold-500 shadow-md ring-4 ring-gold-100'
                 : 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
             }`}
           >
@@ -123,8 +123,8 @@ export const SchoolOrganogram: React.FC = () => {
               <span className="font-bold block text-[10px] uppercase text-blue-700">Advisory</span>
               <span>Year Tutors & Pastoral</span>
             </div>
-            <div className="p-2.5 bg-indigo-50 rounded-lg border border-indigo-200 text-indigo-900 shadow-2xs">
-              <span className="font-bold block text-[10px] uppercase text-indigo-700">Publicity</span>
+            <div className="p-2.5 bg-jtis-50 rounded-lg border border-jtis-200 text-jtis-900 shadow-2xs">
+              <span className="font-bold block text-[10px] uppercase text-jtis-700">Publicity</span>
               <span>IT / Social Media Team</span>
             </div>
           </div>
@@ -196,24 +196,24 @@ export const SchoolOrganogram: React.FC = () => {
             <div>
               <div
                 onClick={() => setSelectedNode('HOS')}
-                className="p-3 bg-indigo-900 text-white rounded-lg cursor-pointer hover:bg-indigo-800 transition-colors shadow-2xs"
+                className="p-3 bg-jtis-900 text-white rounded-lg cursor-pointer hover:bg-jtis-800 transition-colors shadow-2xs"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-200 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-jtis-200 block">
                   Pillar 2
                 </span>
                 <div className="text-xs font-bold leading-tight mt-0.5">
                   Head of School (HOS)
                 </div>
-                <div className="text-[11px] text-indigo-100 font-semibold mt-1">
+                <div className="text-[11px] text-jtis-100 font-semibold mt-1">
                   Adedayo Adewunmi
                 </div>
               </div>
 
               {/* Subordinate Academic Roles */}
               <div className="mt-3 space-y-1.5 text-xs text-slate-700">
-                <div className="p-2 bg-white rounded border border-slate-200/80 text-purple-900 font-semibold flex items-center justify-between">
+                <div className="p-2 bg-white rounded border border-slate-200/80 text-gold-900 font-semibold flex items-center justify-between">
                   <span>Academic Lead (Vacant)</span>
-                  <BookOpen className="w-3.5 h-3.5 text-purple-600" />
+                  <BookOpen className="w-3.5 h-3.5 text-gold-600" />
                 </div>
                 <div className="p-2 bg-white rounded border border-slate-200/80">
                   Guidance & Counseling Coordinator
@@ -225,8 +225,8 @@ export const SchoolOrganogram: React.FC = () => {
                   School Librarian
                 </div>
                 {/* 4 HODs + Entrepreneur */}
-                <div className="p-2.5 bg-indigo-50/70 rounded-lg border border-indigo-200 space-y-1">
-                  <span className="font-bold text-[10px] uppercase text-indigo-900 block">Heads of Department (Faculty Leads):</span>
+                <div className="p-2.5 bg-jtis-50/70 rounded-lg border border-jtis-200 space-y-1">
+                  <span className="font-bold text-[10px] uppercase text-jtis-900 block">Heads of Department (Faculty Leads):</span>
                   <div className="text-[11px]">Primary: <strong>AIYEJUGBAGBE GRACE</strong></div>
                   <div className="text-[11px]">Science: <strong>SHEIDU OKEHI MOHAMMED</strong></div>
                   <div className="text-[11px]">Humanities: <strong>AKINOLA PECULIAR MARY</strong></div>

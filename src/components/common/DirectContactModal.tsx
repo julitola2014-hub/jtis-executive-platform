@@ -158,7 +158,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
             </div>
             <div className="flex-1 pr-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider font-mono">
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider ">
                   {toast.title}
                 </span>
                 <span className="px-1.5 py-0.2 text-[9px] font-bold bg-white/10 text-slate-300 rounded">
@@ -189,15 +189,15 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden text-left my-8 animate-in zoom-in-95 duration-150">
             {/* Header */}
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-950 via-jtis-950 to-slate-900 text-white">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-indigo-600/30 border border-indigo-400/40 text-indigo-300">
-                  <Mail className="w-5 h-5 text-indigo-300" />
+                <div className="p-2 rounded-xl bg-jtis-600/30 border border-jtis-400/40 text-jtis-300">
+                  <Mail className="w-5 h-5 text-jtis-300" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-base font-bold text-white">Direct Email Dispatcher</span>
-                    <span className="px-2 py-0.5 text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded uppercase font-mono">
+                    <span className="px-2 py-0.5 text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded uppercase ">
                       Web3Forms Active
                     </span>
                   </div>
@@ -221,13 +221,13 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                 <span className="text-[11px] font-medium text-slate-600 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   <span>
-                    Recipient: <strong className="text-indigo-900">{ADMIN_NOTIFICATION_EMAIL}</strong>
+                    Recipient: <strong className="text-jtis-900">{ADMIN_NOTIFICATION_EMAIL}</strong>
                   </span>
                 </span>
                 <button
                   type="button"
                   onClick={handleFastFill}
-                  className="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md transition-colors cursor-pointer flex items-center gap-1"
+                  className="px-2.5 py-1 text-[11px] font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-md transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <Sparkles className="w-3 h-3 text-amber-500" />
                   <span>Fill Test Message</span>
@@ -313,7 +313,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="px-4 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Send Another Email</span>
@@ -336,14 +336,14 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
 
                 {/* Logged in User Context Indicator */}
                 {currentUser && (
-                  <div className="flex items-center justify-between text-[11px] bg-indigo-50/70 border border-indigo-100 rounded-lg px-3 py-2 text-indigo-950">
+                  <div className="flex items-center justify-between text-[11px] bg-jtis-50/70 border border-jtis-100 rounded-lg px-3 py-2 text-jtis-950">
                     <span className="flex items-center gap-1.5 font-medium truncate">
-                      <UserCheck className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <UserCheck className="w-3.5 h-3.5 text-jtis-600 shrink-0" />
                       <span>
-                        Logged in as: <strong className="text-indigo-900">{currentUser.name}</strong>
+                        Logged in as: <strong className="text-jtis-900">{currentUser.name}</strong>
                       </span>
                     </span>
-                    <span className="px-2 py-0.5 text-[9px] font-bold bg-white text-indigo-700 border border-indigo-200 rounded uppercase font-mono shrink-0 ml-2">
+                    <span className="px-2 py-0.5 text-[9px] font-bold bg-white text-jtis-700 border border-jtis-200 rounded uppercase shrink-0 ml-2">
                       {currentUser.role}
                     </span>
                   </div>
@@ -368,7 +368,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Engr. Bamz / Head of School / Parent"
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                   />
                 </div>
 
@@ -391,7 +391,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={`e.g. ${ADMIN_NOTIFICATION_EMAIL}`}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                   />
                 </div>
 
@@ -405,7 +405,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="e.g. Inquiries, Suggestions, or Urgent Request"
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                   />
                 </div>
 
@@ -420,13 +420,13 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={`Type your message or inquiry here. It will be emailed to ${ADMIN_NOTIFICATION_EMAIL}...`}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden resize-none"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden resize-none"
                   />
                 </div>
 
                 <div className="pt-2 flex items-center justify-between">
                   <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-indigo-600" />
+                    <Mail className="w-3 h-3 text-jtis-600" />
                     <span>Sends to {ADMIN_NOTIFICATION_EMAIL}</span>
                   </span>
 
@@ -441,7 +441,7 @@ export const DirectContactModal: React.FC<DirectContactModalProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+                      className="px-5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 disabled:opacity-50 rounded-lg transition-all flex items-center gap-2 shadow-xs cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

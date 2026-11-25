@@ -448,7 +448,7 @@ export const HodReportsManager: React.FC = () => {
                 <p className="text-xs leading-relaxed">{alert.message}</p>
 
                 {alert.details && alert.details.length > 0 && (
-                  <div className="mt-2 text-[11px] font-mono bg-white/70 p-2.5 rounded-lg border border-slate-200/60 max-h-36 overflow-y-auto space-y-1">
+                  <div className="mt-2 text-[11px] bg-white/70 p-2.5 rounded-lg border border-slate-200/60 max-h-36 overflow-y-auto space-y-1">
                     {alert.details.map((detail, idx) => (
                       <div key={idx}>{detail}</div>
                     ))}
@@ -511,7 +511,7 @@ export const HodReportsManager: React.FC = () => {
           {isExecutiveAuthorized && reports.length === 0 && (
             <button
               onClick={handleRestoreBaseline}
-              className="px-3 py-2 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors cursor-pointer"
+              className="px-3 py-2 text-xs font-medium text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors cursor-pointer"
             >
               🔄 Seed Baseline Reports
             </button>
@@ -615,7 +615,7 @@ export const HodReportsManager: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setPreviewReport(report)}
-                          className="mt-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                          className="mt-1 text-[11px] font-medium text-jtis-600 hover:text-jtis-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3 h-3" />
                           <span>View Full Text</span>

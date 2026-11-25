@@ -135,17 +135,17 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-7xl w-full max-h-[94vh] flex flex-col overflow-hidden text-left my-4 relative">
         {/* Workspace Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-slate-950 via-jtis-950 to-slate-900 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-600/30 border border-indigo-400/40 text-indigo-300">
-              <Users className="w-5 h-5 text-indigo-300" />
+            <div className="p-2.5 rounded-xl bg-jtis-600/30 border border-jtis-400/40 text-jtis-300">
+              <Users className="w-5 h-5 text-jtis-300" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-base sm:text-lg font-bold text-white tracking-tight">
                   Institutional Staff HR Suite Workspace
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 rounded uppercase font-mono">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-jtis-500/30 text-jtis-300 border border-jtis-400/30 rounded uppercase ">
                   Executive Governance
                 </span>
                 <span className="text-[10px] font-bold text-amber-300 bg-amber-500/20 px-1.5 py-0.2 rounded border border-amber-400/30">
@@ -223,7 +223,7 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
           >
             <Users className="w-3.5 h-3.5" />
             <span>Complete HR Suite &amp; Directory</span>
-            <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+            <span className={`text-[10px] px-1.5 py-0.2 rounded ${
               activeTab === 'directory' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
             }`}>
               {staff.length}
@@ -234,7 +234,7 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
             onClick={() => setActiveTab('onboarding')}
             className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'onboarding'
-                ? 'bg-indigo-600 text-white shadow-2xs'
+                ? 'bg-jtis-600 text-white shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -252,7 +252,7 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
           >
             <CalendarCheck className="w-3.5 h-3.5" />
             <span>Leave &amp; Absence Desk</span>
-            <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+            <span className={`text-[10px] px-1.5 py-0.2 rounded ${
               activeTab === 'leave' ? 'bg-blue-700 text-white' : 'bg-blue-50 text-blue-700'
             }`}>
               {staffLeaves.length}
@@ -269,7 +269,7 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             <span>Queries &amp; Memos</span>
-            <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+            <span className={`text-[10px] px-1.5 py-0.2 rounded ${
               activeTab === 'disciplinary' ? 'bg-amber-700 text-white' : 'bg-amber-50 text-amber-800'
             }`}>
               {staffQueries.length}
@@ -280,14 +280,14 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
             onClick={() => setActiveTab('duty-roster')}
             className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'duty-roster'
-                ? 'bg-purple-600 text-white shadow-2xs'
+                ? 'bg-gold-600 text-white shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Campus Duty Roster</span>
-            <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
-              activeTab === 'duty-roster' ? 'bg-purple-700 text-white' : 'bg-purple-50 text-purple-700'
+            <span className={`text-[10px] px-1.5 py-0.2 rounded ${
+              activeTab === 'duty-roster' ? 'bg-gold-700 text-white' : 'bg-gold-50 text-gold-700'
             }`}>
               {staffDuties.length}
             </span>
@@ -297,7 +297,7 @@ export const StaffHRSuiteModal: React.FC<StaffHRSuiteModalProps> = ({
             onClick={() => setActiveTab('id-studio')}
             className={`px-3.5 py-2 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'id-studio'
-                ? 'bg-indigo-600 text-white shadow-2xs'
+                ? 'bg-jtis-600 text-white shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >

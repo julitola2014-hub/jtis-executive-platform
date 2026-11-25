@@ -238,7 +238,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
       <div className="relative flex items-center w-full transition-all duration-200">
         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
           {isLoading ? (
-            <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
+            <Loader2 className="w-4 h-4 text-jtis-600 animate-spin" />
           ) : (
             <Search className="w-4 h-4 text-slate-400" />
           )}
@@ -254,7 +254,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
           }}
           placeholder={placeholder}
           aria-label="Executive Global Search Bar"
-          className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm font-medium text-slate-900 bg-white placeholder-slate-400 rounded-xl border border-slate-200 shadow-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+          className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm font-medium text-slate-900 bg-white placeholder-slate-400 rounded-xl border border-slate-200 shadow-xs outline-none focus:border-jtis-500 focus:ring-2 focus:ring-jtis-500/20 transition-all"
         />
 
         {query && (
@@ -281,9 +281,9 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
           <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
-                <Sparkles className="w-3 h-3 text-indigo-600" /> Executive Query Engine
+                <Sparkles className="w-3 h-3 text-jtis-600" /> Executive Query Engine
               </span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold bg-jtis-50 text-jtis-700 border border-jtis-200">
                 {results.length} {results.length === 1 ? 'match' : 'matches'}
               </span>
             </div>
@@ -329,15 +329,15 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                         <div
                           key={`voucher-${item.id}`}
                           onClick={() => handleSelectItem(item)}
-                          className="group p-2.5 rounded-xl hover:bg-indigo-50/70 border border-transparent hover:border-indigo-100 transition-all cursor-pointer flex items-start justify-between gap-3"
+                          className="group p-2.5 rounded-xl hover:bg-jtis-50/70 border border-transparent hover:border-jtis-100 transition-all cursor-pointer flex items-start justify-between gap-3"
                         >
                           <div className="flex items-start gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 mt-0.5 group-hover:bg-indigo-100 group-hover:text-indigo-800 group-hover:border-indigo-200 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 mt-0.5 group-hover:bg-jtis-100 group-hover:text-jtis-800 group-hover:border-jtis-200 transition-colors">
                               <Receipt className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-extrabold text-xs text-slate-900 group-hover:text-indigo-900">
+                                <span className="font-extrabold text-xs text-slate-900 group-hover:text-jtis-900">
                                   {item.title}
                                 </span>
                                 <span className="text-[10px] font-medium text-slate-500">
@@ -364,7 +364,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                                 {item.statusTag}
                               </span>
                             )}
-                            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-jtis-600 group-hover:translate-x-0.5 transition-all" />
                           </div>
                         </div>
                       ))}
@@ -433,7 +433,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
             <span>Click any item for spot screen review & editing</span>
             <button
               onClick={() => setActiveTab('unified-approvals')}
-              className="font-bold text-indigo-700 hover:text-indigo-800 transition-colors cursor-pointer"
+              className="font-bold text-jtis-700 hover:text-jtis-800 transition-colors cursor-pointer"
             >
               Unified Approvals Desk →
             </button>
@@ -526,7 +526,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                     </div>
                     <div>
                       <span className="text-slate-400 font-semibold block text-[10px] uppercase">Requested Amount</span>
-                      <span className="text-base font-black text-indigo-700">
+                      <span className="text-base font-black text-jtis-700">
                         ₦{Number(selectedItem.details?.amount || 0).toLocaleString()}
                       </span>
                     </div>
@@ -570,7 +570,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                       value={executiveNotes}
                       onChange={(e) => setExecutiveNotes(e.target.value)}
                       placeholder="Add executive vetting instructions, approval terms, or audit feedback..."
-                      className="w-full p-3 text-xs text-slate-800 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-mono"
+                      className="w-full p-3 text-xs text-slate-800 bg-white border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-jtis-500/20 focus:border-jtis-500 transition-all "
                     />
                   </div>
 
@@ -589,7 +589,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                         type="button"
                         onClick={() => handleSaveVoucherFeedback()}
                         disabled={isUpdatingRecord}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                       >
                         <span>Update Notes</span>
                       </button>
@@ -635,7 +635,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                     </div>
                     <div>
                       <span className="text-slate-400 font-semibold block text-[10px] uppercase">Admission No.</span>
-                      <span className="font-mono font-bold text-slate-800">
+                      <span className="font-bold text-slate-800">
                         {selectedItem.details?.admissionNo || 'JT/2026/ROSTER'}
                       </span>
                     </div>

@@ -164,7 +164,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
   if (loading && queue.length === 0) {
     return (
       <div className="p-8 text-center bg-white border border-gray-100 rounded-xl shadow-sm">
-        <div className="animate-spin inline-block w-6 h-6 border-[3px] border-current border-t-transparent text-indigo-600 rounded-full mb-2"></div>
+        <div className="animate-spin inline-block w-6 h-6 border-[3px] border-current border-t-transparent text-jtis-600 rounded-full mb-2"></div>
         <p className="text-xs text-gray-500 font-medium">Synchronizing cross-departmental submission pipelines...</p>
       </div>
     );
@@ -210,7 +210,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
           {onOpenUploadModal && (
             <button
               onClick={onOpenUploadModal}
-              className="text-xs font-semibold px-3 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors cursor-pointer"
+              className="text-xs font-semibold px-3 py-2 bg-jtis-50 text-jtis-700 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors cursor-pointer"
             >
               📄 Upload Log
             </button>
@@ -246,11 +246,11 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
 
       {/* Standard Feedback Alert */}
       {alert && !toastMessage && (
-        <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs font-medium text-indigo-700 flex justify-between items-center">
+        <div className="p-3 bg-jtis-50 border border-jtis-100 rounded-xl text-xs font-medium text-jtis-700 flex justify-between items-center">
           <span>{alert}</span>
           <button
             onClick={() => setAlert(null)}
-            className="text-indigo-400 hover:text-indigo-600 font-bold cursor-pointer text-sm"
+            className="text-jtis-400 hover:text-jtis-600 font-bold cursor-pointer text-sm"
           >
             ✕
           </button>
@@ -368,7 +368,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
                       value={feedbackNotes[item.id] || ''}
                       onChange={(e) => setFeedbackNotes({ ...feedbackNotes, [item.id]: e.target.value })}
                       placeholder="Type official directives or structural feedback here. These notes will post instantly to the staff member's portal dashboard account..."
-                      className="w-full text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-colors text-gray-800"
+                      className="w-full text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-none transition-colors text-gray-800"
                     />
                   </div>
 

@@ -115,7 +115,7 @@ export const generateRetentionBoardPdf = (
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(79, 70, 229); // indigo-600
+  doc.setTextColor(25, 105, 77); // jtis-600
   doc.text('CERTIFIED INSTITUTIONAL RETENTION BENCHMARK', margin + 6, yPos + 7);
 
   doc.setFont('helvetica', 'bold');

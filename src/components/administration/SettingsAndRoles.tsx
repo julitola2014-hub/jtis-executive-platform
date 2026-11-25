@@ -402,11 +402,11 @@ export const SettingsAndRoles: React.FC = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Modernized Page Header & Section Navigation */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md space-y-4">
+      <div className="bg-gradient-to-r from-slate-900 via-jtis-950 to-slate-900 rounded-2xl border border-slate-800 p-6 text-white shadow-md space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="p-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10 text-indigo-400">
+              <div className="p-2 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10 text-jtis-400">
                 <Settings className="w-5 h-5" />
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -432,7 +432,7 @@ export const SettingsAndRoles: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsChangePasswordOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1.5 shadow-sm text-xs cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-jtis-600 hover:bg-jtis-700 text-white font-semibold flex items-center gap-1.5 shadow-sm text-xs cursor-pointer transition-colors"
             >
               <Key className="w-3.5 h-3.5" />
               <span>Modify Password</span>
@@ -448,16 +448,16 @@ export const SettingsAndRoles: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsChangePasswordOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 transition-colors shrink-0 flex items-center gap-1.5 font-medium cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-jtis-500/20 hover:bg-jtis-500/30 text-jtis-200 border border-jtis-500/30 transition-colors shrink-0 flex items-center gap-1.5 font-medium cursor-pointer"
           >
-            <Key className="w-3.5 h-3.5 text-indigo-400" />
+            <Key className="w-3.5 h-3.5 text-jtis-400" />
             <span>Password Self-Service</span>
           </button>
           <a
             href="#directory-section"
             className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors shrink-0 flex items-center gap-1.5 font-medium"
           >
-            <Users className="w-3.5 h-3.5 text-indigo-400" />
+            <Users className="w-3.5 h-3.5 text-jtis-400" />
             <span>11-Person Directory ({directoryCredentials.length})</span>
           </a>
           <a
@@ -471,14 +471,14 @@ export const SettingsAndRoles: React.FC = () => {
             href="#messaging-gateways-section"
             className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors shrink-0 flex items-center gap-1.5 font-medium"
           >
-            <Smartphone className="w-3.5 h-3.5 text-indigo-400" />
+            <Smartphone className="w-3.5 h-3.5 text-jtis-400" />
             <span>Termii SMS Gateway</span>
           </a>
           <a
             href="#rbac-matrix-section"
             className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition-colors shrink-0 flex items-center gap-1.5 font-medium"
           >
-            <Shield className="w-3.5 h-3.5 text-indigo-400" />
+            <Shield className="w-3.5 h-3.5 text-jtis-400" />
             <span>RBAC Matrix</span>
           </a>
           <a
@@ -508,7 +508,7 @@ export const SettingsAndRoles: React.FC = () => {
               ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
               : actionNotice.type === 'warning'
               ? 'bg-amber-50 border-amber-300 text-amber-950'
-              : 'bg-indigo-50 border-indigo-300 text-indigo-950'
+              : 'bg-jtis-50 border-jtis-300 text-jtis-950'
           }`}
         >
           <div className="flex items-start gap-2.5">
@@ -517,7 +517,7 @@ export const SettingsAndRoles: React.FC = () => {
             ) : actionNotice.type === 'success' ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             ) : (
-              <Info className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-jtis-600 shrink-0 mt-0.5" />
             )}
             <div className="space-y-0.5">
               <strong className="block font-bold text-sm tracking-tight">{actionNotice.title}</strong>
@@ -557,8 +557,8 @@ export const SettingsAndRoles: React.FC = () => {
 
           <div className="p-3.5 bg-slate-50 hover:bg-white rounded-xl border border-slate-200/90 transition-all shadow-2xs">
             <span className="text-slate-400 font-bold uppercase text-[10px] block">Current Term</span>
-            <span className="text-base font-extrabold text-indigo-900 mt-0.5 block">{academicTerm}</span>
-            <span className="text-[10px] text-indigo-500">Continuous Assessment Phase</span>
+            <span className="text-base font-extrabold text-jtis-900 mt-0.5 block">{academicTerm}</span>
+            <span className="text-[10px] text-jtis-500">Continuous Assessment Phase</span>
           </div>
 
           <div className="p-3.5 bg-slate-50 hover:bg-white rounded-xl border border-slate-200/90 transition-all shadow-2xs">
@@ -575,14 +575,14 @@ export const SettingsAndRoles: React.FC = () => {
         </div>
 
         {/* Designated Admin Trigger: SessionManager Rollover & Metrics Archival */}
-        <div className="pt-4 border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-xl bg-gradient-to-r from-indigo-50/80 via-slate-50 to-indigo-50/50 border border-indigo-100">
+        <div className="pt-4 border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 rounded-xl bg-gradient-to-r from-jtis-50/80 via-slate-50 to-jtis-50/50 border border-jtis-100">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <CalendarSync className="w-4 h-4 text-indigo-600" />
+                <CalendarSync className="w-4 h-4 text-jtis-600" />
                 <span>Annual Session Rollover & Archival Gateway (SessionManager)</span>
               </span>
-              <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full border border-indigo-200">
+              <span className="text-[10px] font-bold text-jtis-700 bg-jtis-100 px-2 py-0.5 rounded-full border border-jtis-200">
                 Active: {academicSession}
               </span>
               {archivedSessions.length > 0 && (
@@ -599,9 +599,9 @@ export const SettingsAndRoles: React.FC = () => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setIsSessionTransitionModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-all shadow-sm cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-xl transition-all shadow-sm cursor-pointer active:scale-95"
             >
-              <CalendarSync className="w-4 h-4 text-indigo-200" />
+              <CalendarSync className="w-4 h-4 text-jtis-200" />
               <span>Transition to New Academic Year</span>
             </button>
           </div>
@@ -615,7 +615,7 @@ export const SettingsAndRoles: React.FC = () => {
           {/* Termii SMS Provider Card */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-jtis-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
                 <Smartphone className="w-5 h-5" />
               </div>
               <div>
@@ -637,7 +637,7 @@ export const SettingsAndRoles: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Automated GSM carrier delivery for Nigerian networks (MTN, Airtel, Glo, 9mobile) via <a href="https://termii.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline font-medium">Termii API</a>.
+                  Automated GSM carrier delivery for Nigerian networks (MTN, Airtel, Glo, 9mobile) via <a href="https://termii.com" target="_blank" rel="noopener noreferrer" className="text-jtis-600 hover:underline font-medium">Termii API</a>.
                 </p>
               </div>
             </div>
@@ -645,7 +645,7 @@ export const SettingsAndRoles: React.FC = () => {
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
               <div className="flex justify-between items-center text-[11px]">
                 <span className="text-slate-500 font-medium">Approved Sender ID:</span>
-                <span className="font-mono font-bold text-indigo-700 bg-white px-1.5 py-0.5 rounded border border-slate-200">
+                <span className="font-mono font-bold text-jtis-700 bg-white px-1.5 py-0.5 rounded border border-slate-200">
                   {termiiConfig.senderId}
                 </span>
               </div>
@@ -663,28 +663,28 @@ export const SettingsAndRoles: React.FC = () => {
               type="button"
               disabled={isSendingTestSms}
               onClick={handleSendTestSms}
-              className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 shadow-2xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer transition-colors"
+              className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 shadow-2xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer transition-colors"
             >
               {isSendingTestSms ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-jtis-600" />
                   <span>Sending Test SMS via Termii...</span>
                 </>
               ) : (
                 <>
-                  <Send className="w-3.5 h-3.5 text-indigo-600" />
+                  <Send className="w-3.5 h-3.5 text-jtis-600" />
                   <span>Test Termii SMS ({currentUser.phone})</span>
                 </>
               )}
             </button>
 
             {testSmsStatus && (
-              <div className="p-2.5 bg-indigo-50/90 border border-indigo-200 rounded-xl text-xs text-indigo-950 flex items-start justify-between gap-2">
+              <div className="p-2.5 bg-jtis-50/90 border border-jtis-200 rounded-xl text-xs text-jtis-950 flex items-start justify-between gap-2">
                 <span>{testSmsStatus}</span>
                 <button
                   type="button"
                   onClick={() => setTestSmsStatus(null)}
-                  className="text-indigo-600 hover:text-indigo-900 cursor-pointer shrink-0"
+                  className="text-jtis-600 hover:text-jtis-900 cursor-pointer shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -696,12 +696,12 @@ export const SettingsAndRoles: React.FC = () => {
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-indigo-600" />
+                <Users className="w-4 h-4 text-jtis-600" />
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   Bulk Communication Queue
                 </h4>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-jtis-50 text-jtis-800 border border-jtis-200">
                 {staff.length} Staff in Roster
               </span>
             </div>
@@ -734,7 +734,7 @@ export const SettingsAndRoles: React.FC = () => {
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
           <div>
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700">
+              <div className="p-1.5 rounded-lg bg-jtis-100 text-jtis-700">
                 <Users className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-slate-900">
@@ -765,7 +765,7 @@ export const SettingsAndRoles: React.FC = () => {
                 value={directorySearch}
                 onChange={(e) => setDirectorySearch(e.target.value)}
                 placeholder="Search staff by name, role, department, phone, email..."
-                className="w-full pl-9 pr-8 py-2 text-xs bg-white text-slate-900 border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl outline-none shadow-2xs transition-all"
+                className="w-full pl-9 pr-8 py-2 text-xs bg-white text-slate-900 border border-slate-300 focus:border-jtis-500 focus:ring-2 focus:ring-jtis-500/20 rounded-xl outline-none shadow-2xs transition-all"
               />
               {directorySearch && (
                 <button
@@ -785,7 +785,7 @@ export const SettingsAndRoles: React.FC = () => {
                 <select
                   value={directoryRoleFilter}
                   onChange={(e) => setDirectoryRoleFilter(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white text-slate-800 border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl outline-none shadow-2xs transition-all cursor-pointer font-medium"
+                  className="w-full px-3 py-2 text-xs bg-white text-slate-800 border border-slate-300 focus:border-jtis-500 focus:ring-2 focus:ring-jtis-500/20 rounded-xl outline-none shadow-2xs transition-all cursor-pointer font-medium"
                 >
                   <option value="All">All Roles / Designations</option>
                   {availableRoles.map((role) => (
@@ -803,7 +803,7 @@ export const SettingsAndRoles: React.FC = () => {
                 <select
                   value={directoryDeptFilter}
                   onChange={(e) => setDirectoryDeptFilter(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white text-slate-800 border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl outline-none shadow-2xs transition-all cursor-pointer font-medium"
+                  className="w-full px-3 py-2 text-xs bg-white text-slate-800 border border-slate-300 focus:border-jtis-500 focus:ring-2 focus:ring-jtis-500/20 rounded-xl outline-none shadow-2xs transition-all cursor-pointer font-medium"
                 >
                   <option value="All">All Departments</option>
                   {availableDepartments.map((dept) => (
@@ -860,8 +860,8 @@ export const SettingsAndRoles: React.FC = () => {
                 onClick={() => setDirectoryCategoryPill('ops')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
                   directoryCategoryPill === 'ops'
-                    ? 'bg-indigo-600 text-white shadow-2xs'
-                    : 'bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200'
+                    ? 'bg-jtis-600 text-white shadow-2xs'
+                    : 'bg-white hover:bg-jtis-50 text-slate-700 border border-slate-200'
                 }`}
               >
                 Operations & Fleet (3)
@@ -907,7 +907,7 @@ export const SettingsAndRoles: React.FC = () => {
                   setDirectoryDeptFilter('All');
                   setDirectoryCategoryPill('all');
                 }}
-                className="px-4 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl border border-indigo-200 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 rounded-xl border border-jtis-200 transition-colors cursor-pointer"
               >
                 Reset All Filters
               </button>
@@ -934,7 +934,7 @@ export const SettingsAndRoles: React.FC = () => {
                     <tr
                       key={cred.id}
                       className={`transition-colors ${
-                        isCurrent ? 'bg-indigo-50/50 font-medium' : 'hover:bg-slate-50/70'
+                        isCurrent ? 'bg-jtis-50/50 font-medium' : 'hover:bg-slate-50/70'
                       }`}
                     >
                       <td className="py-3 px-4 font-bold text-slate-400 text-[11px]">
@@ -953,7 +953,7 @@ export const SettingsAndRoles: React.FC = () => {
                           {cred.title}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-700">
+                      <td className="py-3 px-4 text-[11px] text-slate-700">
                         <div>{cred.email}</div>
                         <div className="text-[10px] text-slate-400 font-sans mt-0.5">{cred.department}</div>
                       </td>
@@ -965,12 +965,12 @@ export const SettingsAndRoles: React.FC = () => {
                               value={phoneInput}
                               onChange={(e) => setPhoneInput(e.target.value)}
                               placeholder="e.g. 0803 551 2299"
-                              className="text-xs px-2.5 py-1 border border-indigo-400 rounded-lg outline-none font-mono bg-white text-slate-900 shadow-2xs"
+                              className="text-xs px-2.5 py-1 border border-jtis-400 rounded-lg outline-none bg-white text-slate-900 shadow-2xs"
                             />
                             <button
                               type="button"
                               onClick={() => handleSavePhone(cred.id, cred.name)}
-                              className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold cursor-pointer transition-colors shadow-2xs"
+                              className="px-2.5 py-1 bg-jtis-600 hover:bg-jtis-700 text-white rounded-lg text-[10px] font-bold cursor-pointer transition-colors shadow-2xs"
                             >
                               Save
                             </button>
@@ -1039,7 +1039,7 @@ export const SettingsAndRoles: React.FC = () => {
                           onClick={() => toggleUserEmailNotifications(cred.id)}
                           className={`px-2.5 py-1 rounded text-[10px] font-bold cursor-pointer transition-colors border ${
                             cred.emailNotificationsEnabled
-                              ? 'bg-indigo-50 text-indigo-800 border-indigo-300 hover:bg-indigo-100'
+                              ? 'bg-jtis-50 text-jtis-800 border-jtis-300 hover:bg-jtis-100'
                               : 'bg-slate-100 text-slate-400 border-slate-200 hover:bg-slate-200'
                           }`}
                         >
@@ -1138,7 +1138,7 @@ export const SettingsAndRoles: React.FC = () => {
         <div className="p-5 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Download className="w-5 h-5 text-indigo-600" />
+              <Download className="w-5 h-5 text-jtis-600" />
               <h3 className="text-base font-bold text-slate-900">
                 Full Project Source Code Export & Backup
               </h3>
@@ -1149,7 +1149,7 @@ export const SettingsAndRoles: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5 font-mono">
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-jtis-50 text-jtis-700 border border-jtis-200 flex items-center gap-1.5 ">
               <Code className="w-3.5 h-3.5" />
               <span>Full-Stack Applet</span>
             </span>
@@ -1159,34 +1159,34 @@ export const SettingsAndRoles: React.FC = () => {
         <div className="p-5 space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* ZIP Download Card */}
-            <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition-all flex flex-col justify-between space-y-3">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-jtis-300 transition-all flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileArchive className="w-5 h-5 text-indigo-600" />
+                    <FileArchive className="w-5 h-5 text-jtis-600" />
                     <span className="text-sm font-bold text-slate-900">Source Code (ZIP Archive)</span>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">.ZIP · ~5.4 MB</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider ">.ZIP · ~5.4 MB</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-2">
                   Complete project archive containing all frontend React components, Tailwind styling, server-side routes, and data stores (excluding node_modules).
                 </p>
               </div>
 
-              <button type="button" disabled aria-disabled="true" title="Disabled for security: the export bundled environment files and institutional records. Use git." className="w-full py-2.5 px-4 rounded-lg bg-indigo-600  text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 opacity-50 cursor-not-allowed">
+              <button type="button" disabled aria-disabled="true" title="Disabled for security: the export bundled environment files and institutional records. Use git." className="w-full py-2.5 px-4 rounded-lg bg-jtis-600  text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95 opacity-50 cursor-not-allowed">
                 <span>Disabled for security: use git</span>
               </button>
             </div>
 
             {/* TAR.GZ Download Card */}
-            <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition-all flex flex-col justify-between space-y-3">
+            <div className="p-4 rounded-xl border border-slate-200 bg-white hover:border-jtis-300 transition-all flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Terminal className="w-5 h-5 text-slate-700" />
                     <span className="text-sm font-bold text-slate-900">Unix Tarball (TAR.GZ)</span>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono">.TAR.GZ · ~5.3 MB</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider ">.TAR.GZ · ~5.3 MB</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-2">
                   Standard compressed tarball format for Linux / macOS terminal environments, server deployments, and container staging.
@@ -1202,13 +1202,13 @@ export const SettingsAndRoles: React.FC = () => {
           {/* Quick Setup Instructions */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
             <div className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-indigo-600" />
+              <Terminal className="w-3.5 h-3.5 text-jtis-600" />
               <span>How to Run Locally After Downloading</span>
             </div>
             <ol className="list-decimal list-inside space-y-1 text-slate-600">
               <li>Extract the archive into your preferred workspace directory.</li>
-              <li>Open your terminal and run <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono text-slate-900 font-bold">npm install</code> (or <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono text-slate-900 font-bold">bun install</code>).</li>
-              <li>Start the application with <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono text-slate-900 font-bold">npm run dev</code>. The application will start at <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-mono text-slate-900 font-bold">http://localhost:3000</code>.</li>
+              <li>Open your terminal and run <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">npm install</code> (or <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">bun install</code>).</li>
+              <li>Start the application with <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">npm run dev</code>. The application will start at <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">http://localhost:3000</code>.</li>
             </ol>
             <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-200">
               💡 Tip: In Google AI Studio Build, you can also use the native <strong>Export to GitHub</strong> option in the top toolbar to sync this repository directly to your personal GitHub account.
@@ -1295,12 +1295,12 @@ export const SettingsAndRoles: React.FC = () => {
                   <span className="text-[10px] text-rose-600">Preserved in logs</span>
                 </div>
 
-                <div className="p-3 bg-purple-50/50 rounded-xl border border-purple-200">
-                  <span className="text-[10px] uppercase font-bold text-purple-700 block">Graduated Alumni</span>
-                  <span className="text-xl font-bold text-purple-900 mt-0.5 block tabular-nums">
+                <div className="p-3 bg-gold-50/50 rounded-xl border border-gold-200">
+                  <span className="text-[10px] uppercase font-bold text-gold-700 block">Graduated Alumni</span>
+                  <span className="text-xl font-bold text-gold-900 mt-0.5 block tabular-nums">
                     {stats.graduatedStudentsCount}
                   </span>
-                  <span className="text-[10px] text-purple-600">Year 12 Class of 2026</span>
+                  <span className="text-[10px] text-gold-600">Year 12 Class of 2026</span>
                 </div>
               </div>
 
@@ -1377,13 +1377,13 @@ export const SettingsAndRoles: React.FC = () => {
               </div>
 
               {/* Action Box 2: Staff Roster Management & Real Bulk CSV/Excel Import */}
-              <div className="p-4 bg-indigo-50/40 rounded-xl border border-indigo-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="p-4 bg-jtis-50/40 rounded-xl border border-jtis-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900 text-sm">
                       Staff Register & Payroll Roster Management
                     </span>
-                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-indigo-900 border border-indigo-300">
+                    <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-jtis-100 text-jtis-900 border border-jtis-300">
                       {staff.length} Staff Records
                     </span>
                   </div>
@@ -1396,7 +1396,7 @@ export const SettingsAndRoles: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveTab('staff')}
-                    className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                   >
                     <Database className="w-4 h-4" />
                     <span>Open Staff Directory & Bulk Import</span>
@@ -1464,7 +1464,7 @@ export const SettingsAndRoles: React.FC = () => {
                           setIsEnrollModalOpen(true);
                           setActiveTab('students');
                         }}
-                        className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                       >
                         <UserPlus className="w-4 h-4" />
                         <span>+ Enroll First Official Student</span>
@@ -1535,14 +1535,14 @@ export const SettingsAndRoles: React.FC = () => {
 
               <div className="space-y-1.5 pt-1">
                 <label className="text-[11px] font-bold text-slate-700">
-                  Type <span className="text-rose-600 font-mono font-bold">WIPE</span> below to confirm:
+                  Type <span className="text-rose-600 font-bold">WIPE</span> below to confirm:
                 </label>
                 <input
                   type="text"
                   value={wipeConfirmText}
                   onChange={(e) => setWipeConfirmText(e.target.value)}
                   placeholder="Type WIPE"
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none font-mono focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                 />
               </div>
             </div>
@@ -1616,14 +1616,14 @@ export const SettingsAndRoles: React.FC = () => {
 
               <div className="space-y-1.5 pt-1">
                 <label className="text-[11px] font-bold text-slate-700">
-                  Type <span className="text-rose-600 font-mono font-bold">WIPE</span> below to confirm:
+                  Type <span className="text-rose-600 font-bold">WIPE</span> below to confirm:
                 </label>
                 <input
                   type="text"
                   value={wipeStaffConfirmText}
                   onChange={(e) => setWipeStaffConfirmText(e.target.value)}
                   placeholder="Type WIPE"
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none font-mono focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                 />
               </div>
             </div>
@@ -1696,14 +1696,14 @@ export const SettingsAndRoles: React.FC = () => {
 
               <div className="space-y-1.5 pt-1">
                 <label className="text-[11px] font-bold text-slate-700">
-                  Type <span className="text-rose-600 font-mono font-bold">WIPE</span> below to confirm:
+                  Type <span className="text-rose-600 font-bold">WIPE</span> below to confirm:
                 </label>
                 <input
                   type="text"
                   value={wipeProfilesConfirmText}
                   onChange={(e) => setWipeProfilesConfirmText(e.target.value)}
                   placeholder="Type WIPE"
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none font-mono focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
                 />
               </div>
             </div>

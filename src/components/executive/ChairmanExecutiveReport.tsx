@@ -205,9 +205,9 @@ export const ChairmanExecutiveReport: React.FC = () => {
               <span className="text-[10px] text-blue-800 uppercase font-bold block">Campus Safety</span>
               <span className="font-bold text-blue-950 mt-0.5 block">100% Perimeter Secure</span>
             </div>
-            <div className="p-3 bg-purple-50/60 rounded-lg border border-purple-200">
-              <span className="text-[10px] text-purple-800 uppercase font-bold block">Bursary Reconciliation</span>
-              <span className="font-bold text-purple-950 mt-0.5 block">94% First 3 Weeks</span>
+            <div className="p-3 bg-gold-50/60 rounded-lg border border-gold-200">
+              <span className="text-[10px] text-gold-800 uppercase font-bold block">Bursary Reconciliation</span>
+              <span className="font-bold text-gold-950 mt-0.5 block">94% First 3 Weeks</span>
             </div>
             <div className="p-3 bg-amber-50/60 rounded-lg border border-amber-200">
               <span className="text-[10px] text-amber-800 uppercase font-bold block">Facilities Status</span>
@@ -318,7 +318,7 @@ export const ChairmanExecutiveReport: React.FC = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Core Tracking Alerts
               </span>
-              <div className="text-xl font-bold font-mono text-slate-900 mt-0.5">
+              <div className="text-xl font-bold text-slate-900 mt-0.5">
                 {academicSummary?.mathFailuresCount || 24} Maths · {academicSummary?.englishFailuresCount || 11} Eng
               </div>
               <span className="text-[10px] text-slate-500 mt-0.5 block">
@@ -595,7 +595,7 @@ export const ChairmanExecutiveReport: React.FC = () => {
         <div className="pt-6 border-t-2 border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-6 text-xs text-slate-600 executive-sign-off">
           <div>
             <div className="font-semibold text-slate-900">Mr. Ajayi J. Bamidele</div>
-            <div className="text-[11px] text-purple-700 font-bold">Chairman, Board of Governors</div>
+            <div className="text-[11px] text-gold-700 font-bold">Chairman, Board of Governors</div>
             <div className="mt-4 pt-1 border-t border-slate-300 w-36 text-[10px] text-slate-400">Executive Seal / Sign-off</div>
           </div>
           <div>

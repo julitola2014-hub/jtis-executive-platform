@@ -89,7 +89,7 @@ export const DepartmentOverview: React.FC = () => {
       {isHOD && (
         <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-bold uppercase tracking-wider font-mono px-2 py-0.5 rounded bg-white text-amber-800 border border-amber-300 text-[10px]">
+            <span className="font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white text-amber-800 border border-amber-300 text-[10px]">
               Subject Area Scope
             </span>
             <span>
@@ -103,14 +103,14 @@ export const DepartmentOverview: React.FC = () => {
       )}
 
       {isHOS && (
-        <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-xl bg-jtis-50 border border-jtis-200 text-jtis-950 text-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-jtis-600 shrink-0" />
             <span>
               <strong>Head of School Academic Coordination Reach:</strong> Working collaboratively with the Head of Primary, HOD Science, HOD Humanities, and HOD Business across all instructional delivery, classroom evaluations, and syllabus delivery.
             </span>
           </div>
-          <span className="px-2 py-0.5 rounded bg-white text-indigo-700 text-[10px] font-bold border border-indigo-200 uppercase font-mono shrink-0">
+          <span className="px-2 py-0.5 rounded bg-white text-jtis-700 text-[10px] font-bold border border-jtis-200 uppercase shrink-0">
             Academic Lead
           </span>
         </div>
@@ -126,7 +126,7 @@ export const DepartmentOverview: React.FC = () => {
               onClick={() => setSelectedDepartmentName(dept.name)}
               className={`bg-white rounded-xl border p-5 shadow-2xs hover:shadow-xs transition-all cursor-pointer group flex flex-col justify-between ${
                 isUserDept
-                  ? 'border-indigo-400 ring-2 ring-indigo-500/20 bg-indigo-50/20'
+                  ? 'border-jtis-400 ring-2 ring-jtis-500/20 bg-jtis-50/20'
                   : 'border-slate-200/90 hover:border-slate-300'
               }`}
             >
@@ -138,7 +138,7 @@ export const DepartmentOverview: React.FC = () => {
                         {dept.name}
                       </h3>
                       {isUserDept && (
-                        <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-600 text-white font-mono uppercase">
+                        <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-jtis-600 text-white uppercase">
                           Your Field
                         </span>
                       )}

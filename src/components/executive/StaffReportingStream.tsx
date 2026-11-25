@@ -190,11 +190,11 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
     const d = deptName.toLowerCase();
     if (d.includes('generator') || d.includes('power')) return <Zap className="w-4 h-4 text-amber-500" />;
     if (d.includes('infrastructure') || d.includes('facility') || d.includes('building'))
-      return <Building className="w-4 h-4 text-indigo-500" />;
+      return <Building className="w-4 h-4 text-jtis-500" />;
     if (d.includes('fleet') || d.includes('transport')) return <Bus className="w-4 h-4 text-blue-500" />;
-    if (d.includes('science')) return <Flame className="w-4 h-4 text-purple-500" />;
+    if (d.includes('science')) return <Flame className="w-4 h-4 text-gold-500" />;
     if (d.includes('primary')) return <GraduationCap className="w-4 h-4 text-emerald-500" />;
-    return <FileText className="w-4 h-4 text-indigo-500" />;
+    return <FileText className="w-4 h-4 text-jtis-500" />;
   };
 
   const handleReviewClick = (report: ReportingStreamItem) => {
@@ -223,15 +223,15 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
   });
 
   return (
-    <div className={`bg-white rounded-2xl border border-indigo-100 shadow-xs overflow-hidden transition-all text-left ${className}`}>
+    <div className={`bg-white rounded-2xl border border-jtis-100 shadow-xs overflow-hidden transition-all text-left ${className}`}>
       {/* 1. BROADCAST FEED HEADER */}
-      <div className="p-4 sm:p-5 border-b border-indigo-50 bg-gradient-to-r from-indigo-50/70 via-white to-indigo-50/30">
+      <div className="p-4 sm:p-5 border-b border-jtis-50 bg-gradient-to-r from-jtis-50/70 via-white to-jtis-50/30">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white shadow-xs">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-jtis-600 text-white shadow-xs">
               <Radio className="w-4 h-4 text-white animate-pulse" />
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-jtis-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
               </span>
             </div>
@@ -240,7 +240,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                 <h3 className="text-sm font-extrabold text-slate-900 tracking-tight">
                   Staff Reporting Stream
                 </h3>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100/80 text-indigo-800 border border-indigo-200">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-jtis-100/80 text-jtis-800 border border-jtis-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   LIVE INGESTION BROADCAST
                 </span>
@@ -257,7 +257,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
               onClick={() => setFilterDept('ALL')}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors cursor-pointer ${
                 filterDept === 'ALL'
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-jtis-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -267,7 +267,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
               onClick={() => setFilterDept('POWER')}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors cursor-pointer ${
                 filterDept === 'POWER'
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-jtis-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -277,7 +277,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
               onClick={() => setFilterDept('BUILDING')}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors cursor-pointer ${
                 filterDept === 'BUILDING'
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-jtis-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -285,7 +285,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('weekly-briefing')}
-              className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer flex items-center gap-1"
+              className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-jtis-50 text-jtis-700 hover:bg-jtis-100 border border-jtis-200 transition-colors cursor-pointer flex items-center gap-1"
               title="Open full weekly department standings matrix and missing alerts"
             >
               <span>Weekly Standings Dossier</span>
@@ -294,7 +294,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
             <button
               onClick={() => fetchStreamReports()}
               title="Refresh stream feed"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-jtis-600 hover:bg-jtis-50 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -305,11 +305,11 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
       {/* 2. SCROLLING TICKER FEED CONTAINER */}
       <div
         ref={feedContainerRef}
-        className="max-h-80 overflow-y-auto divide-y divide-indigo-50/70 p-3 sm:p-4 space-y-2.5 scrollbar-thin scrollbar-thumb-indigo-200 scrollbar-track-transparent"
+        className="max-h-80 overflow-y-auto divide-y divide-jtis-50/70 p-3 sm:p-4 space-y-2.5 scrollbar-thin scrollbar-thumb-jtis-200 scrollbar-track-transparent"
       >
         {isLoading && reports.length === 0 ? (
           <div className="py-8 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-            <RefreshCw className="w-4 h-4 animate-spin text-indigo-500" />
+            <RefreshCw className="w-4 h-4 animate-spin text-jtis-500" />
             <span>Connecting to live reporting stream...</span>
           </div>
         ) : filteredReports.length === 0 ? (
@@ -328,25 +328,25 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                 key={report.id || idx}
                 className={`group relative rounded-xl border p-3.5 transition-all duration-300 ${
                   report.isNew
-                    ? 'bg-indigo-50/60 border-indigo-300 ring-2 ring-indigo-200/50 animate-in fade-in slide-in-from-top-2'
-                    : 'bg-white hover:bg-indigo-50/30 border-indigo-100/80 hover:border-indigo-300 shadow-2xs hover:shadow-xs'
+                    ? 'bg-jtis-50/60 border-jtis-300 ring-2 ring-jtis-200/50 animate-in fade-in slide-in-from-top-2'
+                    : 'bg-white hover:bg-jtis-50/30 border-jtis-100/80 hover:border-jtis-300 shadow-2xs hover:shadow-xs'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   {/* Left Column: Ticker Message & Context */}
                   <div className="flex items-start gap-3 flex-1 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-jtis-50 border border-jtis-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                       {getDepartmentIcon(report.departmentName)}
                     </div>
 
                     <div className="flex-1 min-w-0">
                       {/* REQUIRED INGESTION STATUS TICKER */}
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-indigo-950 leading-snug">
+                        <span className="text-xs font-bold text-jtis-950 leading-snug">
                           {leaderTitle} {report.departmentName} has just uploaded the operational report for Week {report.termWeek}.
                         </span>
                         {report.isNew && (
-                          <span className="px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-indigo-600 text-white rounded">
+                          <span className="px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-jtis-600 text-white rounded">
                             NEW
                           </span>
                         )}
@@ -386,7 +386,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                   <div className="shrink-0 self-end sm:self-center">
                     <button
                       onClick={() => handleReviewClick(report)}
-                      className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-lg transition-all shadow-xs flex items-center gap-1.5 cursor-pointer group-hover:bg-indigo-700"
+                      className="px-3.5 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all shadow-xs flex items-center gap-1.5 cursor-pointer group-hover:bg-jtis-700"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Review Now</span>
@@ -402,15 +402,15 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
       {/* 3. SLIDE-OPEN FULL CONTENT WINDOW (OVERLAY DRAWER / MODAL) */}
       {activeReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-2xs animate-in fade-in duration-200">
-          <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-indigo-200 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-jtis-200 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="p-5 sm:p-6 bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-950 text-white flex items-start justify-between gap-4">
+            <div className="p-5 sm:p-6 bg-gradient-to-r from-jtis-900 via-jtis-800 to-jtis-950 text-white flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white rounded border border-white/30">
                     Live Operational Dossier
                   </span>
-                  <span className="px-2 py-0.5 text-[10px] font-bold text-indigo-200 bg-white/10 rounded">
+                  <span className="px-2 py-0.5 text-[10px] font-bold text-jtis-200 bg-white/10 rounded">
                     Week {activeReport.termWeek} · Session 2026/2027
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 rounded">
@@ -421,14 +421,14 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                 <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
                   {activeReport.departmentName}
                 </h2>
-                <p className="text-xs text-indigo-200">
+                <p className="text-xs text-jtis-200">
                   Submitted by <strong className="text-white">{activeReport.submittedBy}</strong> · {activeReport.watTimestamp || 'Today WAT'}
                 </p>
               </div>
 
               <button
                 onClick={() => setActiveReport(null)}
-                className="p-1.5 rounded-lg text-indigo-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-jtis-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -450,11 +450,11 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                 </div>
               ) : activeReport.departmentName.toLowerCase().includes('infrastructure') ||
                 activeReport.departmentName.toLowerCase().includes('facility') ? (
-                <div className="p-4 rounded-xl bg-indigo-50/80 border border-indigo-200/90 text-indigo-950 text-xs flex items-start gap-3">
-                  <Building className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-jtis-50/80 border border-jtis-200/90 text-jtis-950 text-xs flex items-start gap-3">
+                  <Building className="w-5 h-5 text-jtis-600 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-indigo-900">Campus Physical Infrastructure & Structural Survey</h4>
-                    <p className="text-indigo-800 mt-0.5 leading-relaxed">
+                    <h4 className="font-bold text-jtis-900">Campus Physical Infrastructure & Structural Survey</h4>
+                    <p className="text-jtis-800 mt-0.5 leading-relaxed">
                       Senior & Junior School blocks surveyed. Borehole 2 water pump pressure stable at <strong>3.8 bar</strong>. Drainage and roofing verified for seasonal rain resilience.
                     </p>
                   </div>
@@ -469,7 +469,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                   </span>
                   <button
                     onClick={() => handleCopyContent(activeReport.reportContent)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-jtis-600 hover:text-jtis-700 cursor-pointer"
                   >
                     {isCopied ? (
                       <>
@@ -491,18 +491,18 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
 
               {/* Operational Verification Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100">
-                  <span className="text-[10px] font-bold uppercase text-indigo-700">Audit Status</span>
+                <div className="p-3 rounded-xl bg-jtis-50/40 border border-jtis-100">
+                  <span className="text-[10px] font-bold uppercase text-jtis-700">Audit Status</span>
                   <div className="text-xs font-bold text-slate-900 mt-0.5">Sealed in Ledger</div>
                   <span className="text-[10px] text-slate-500">SHA-256 Tamper-evident</span>
                 </div>
-                <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100">
-                  <span className="text-[10px] font-bold uppercase text-indigo-700">Dual Governance</span>
+                <div className="p-3 rounded-xl bg-jtis-50/40 border border-jtis-100">
+                  <span className="text-[10px] font-bold uppercase text-jtis-700">Dual Governance</span>
                   <div className="text-xs font-bold text-slate-900 mt-0.5">Chairman & ED Alerted</div>
                   <span className="text-[10px] text-slate-500">Real-time Dispatch Logged</span>
                 </div>
-                <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100">
-                  <span className="text-[10px] font-bold uppercase text-indigo-700">Reporting Cadence</span>
+                <div className="p-3 rounded-xl bg-jtis-50/40 border border-jtis-100">
+                  <span className="text-[10px] font-bold uppercase text-jtis-700">Reporting Cadence</span>
                   <div className="text-xs font-bold text-slate-900 mt-0.5">Week {activeReport.termWeek} (Verified)</div>
                   <span className="text-[10px] text-slate-500">Punctual On-Time Log</span>
                 </div>
@@ -521,7 +521,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                   className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                     acknowledgedIds.has(activeReport.id)
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                      : 'bg-jtis-600 hover:bg-jtis-700 text-white shadow-xs'
                   }`}
                 >
                   {acknowledgedIds.has(activeReport.id) ? '✓ Submission Acknowledged' : 'Acknowledge Submission'}

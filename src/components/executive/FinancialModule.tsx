@@ -87,7 +87,7 @@ export const FinancialModule: React.FC = () => {
               <strong>Institutional Financial Ledger Restricted:</strong> Heads of Department are restricted from viewing overall school revenue, operational expenses, and staff payroll per institutional policy.
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded bg-white text-amber-800 font-bold border border-amber-300 uppercase text-[10px] shrink-0 font-mono">
+          <span className="px-2 py-0.5 rounded bg-white text-amber-800 font-bold border border-amber-300 uppercase text-[10px] shrink-0 ">
             Department Scope Active
           </span>
         </div>
@@ -103,14 +103,14 @@ export const FinancialModule: React.FC = () => {
     return (
       <div className="space-y-6 text-left">
         {/* Policy Scoping Notice */}
-        <div className="bg-indigo-50/80 border border-indigo-200 p-4 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-indigo-950">
-            <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="bg-jtis-50/80 border border-jtis-200 p-4 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-jtis-950">
+            <ShieldCheck className="w-4 h-4 text-jtis-600 shrink-0" />
             <span>
               <strong>Head of School Scope (Job Description):</strong> Displaying student tuition inflow and outstanding fee balances for academic examination clearance. Overall school expenditures, vendor contracts, and staff payroll are restricted to Administration & Executive Directorate.
             </span>
           </div>
-          <span className="px-2 py-0.5 text-[9px] font-bold bg-white text-indigo-700 border border-indigo-200 rounded uppercase shrink-0 font-mono">
+          <span className="px-2 py-0.5 text-[9px] font-bold bg-white text-jtis-700 border border-jtis-200 rounded uppercase shrink-0 ">
             Academic Clearance View
           </span>
         </div>
@@ -150,11 +150,11 @@ export const FinancialModule: React.FC = () => {
           <div className="p-5 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
             <div className="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
               <span>Exam Clearance Rate</span>
-              <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-jtis-50 text-jtis-600 flex items-center justify-center">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-extrabold text-indigo-700 mt-2 tabular-nums">
+            <div className="text-2xl font-extrabold text-jtis-700 mt-2 tabular-nums">
               {students.filter(s => s.financialClearance === 'Cleared' || (!s.balance && !s.tuitionBalance)).length} / {students.length}
             </div>
             <div className="text-[11px] text-emerald-700 font-medium mt-1">
@@ -225,7 +225,7 @@ export const FinancialModule: React.FC = () => {
               School Operating Expenditures, Staff Payroll Ledger, and Net Surplus P&L are partitioned to Administration & Executive Directorate.
             </span>
           </div>
-          <span className="font-mono text-[10px] uppercase font-bold text-slate-400">
+          <span className="text-[10px] uppercase font-bold text-slate-400">
             Confidential
           </span>
         </div>
@@ -343,11 +343,11 @@ export const FinancialModule: React.FC = () => {
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
             <span>Net Operating Surplus</span>
-            <span className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <span className="w-6 h-6 rounded-md bg-jtis-50 text-jtis-600 flex items-center justify-center">
               <TrendingUp className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className={`text-2xl font-extrabold mt-1.5 tabular-nums ${netBalance >= 0 ? 'text-indigo-700' : 'text-rose-700'}`}>
+          <div className={`text-2xl font-extrabold mt-1.5 tabular-nums ${netBalance >= 0 ? 'text-jtis-700' : 'text-rose-700'}`}>
             ₦{netBalance.toLocaleString()}
           </div>
           <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
@@ -358,7 +358,7 @@ export const FinancialModule: React.FC = () => {
         <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500 uppercase tracking-wider">
             <span>Staff Payroll Commitment</span>
-            <span className="w-6 h-6 rounded-md bg-purple-50 text-purple-600 flex items-center justify-center">
+            <span className="w-6 h-6 rounded-md bg-gold-50 text-gold-600 flex items-center justify-center">
               <Users className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -436,7 +436,7 @@ export const FinancialModule: React.FC = () => {
                       {tx.type}
                     </span>
                   </td>
-                  <td className={`py-3 px-4 font-mono font-bold whitespace-nowrap tabular-nums ${
+                  <td className={`py-3 px-4 font-bold whitespace-nowrap tabular-nums ${
                     tx.type === 'INFLOW' ? 'text-emerald-700' : 'text-rose-700'
                   }`}>
                     {tx.type === 'INFLOW' ? '+' : '-'}₦{tx.amount.toLocaleString()}
@@ -530,7 +530,7 @@ export const FinancialModule: React.FC = () => {
                 <select
                   value={txCategory}
                   onChange={(e) => setTxCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                 >
                   <option value="Tuition">Tuition & Enrollment Fees</option>
                   <option value="Bus Logistics">Transport & Fleet Subvention</option>
@@ -551,7 +551,7 @@ export const FinancialModule: React.FC = () => {
                   value={txDescription}
                   onChange={(e) => setTxDescription(e.target.value)}
                   placeholder="e.g. Senior Secondary Term 1 Tuition Batch #15"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                 />
               </div>
 
@@ -566,7 +566,7 @@ export const FinancialModule: React.FC = () => {
                   value={txAmount}
                   onChange={(e) => setTxAmount(e.target.value)}
                   placeholder="e.g. 750000"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-jtis-500 focus:outline-hidden"
                 />
               </div>
 

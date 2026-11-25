@@ -186,9 +186,9 @@ export const OperationalTasksActionPanel: React.FC<{
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Inbox className="w-4 h-4 text-indigo-600" />
+            <Inbox className="w-4 h-4 text-jtis-600" />
             <span>Unified Approval Desk (Forms & Vouchers)</span>
-            <span className="px-1.5 py-0.2 text-[10px] font-bold bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200">
+            <span className="px-1.5 py-0.2 text-[10px] font-bold bg-jtis-50 text-jtis-700 rounded-full border border-jtis-200">
               Live
             </span>
           </button>
@@ -221,7 +221,7 @@ export const OperationalTasksActionPanel: React.FC<{
         {onOpenUploadModal && (
           <button
             onClick={onOpenUploadModal}
-            className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0"
+            className="px-3 py-1.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0"
           >
             <UploadCloud className="w-3.5 h-3.5 text-amber-300" />
             <span>Upload Document</span>
@@ -284,7 +284,7 @@ export const OperationalTasksActionPanel: React.FC<{
               <div className="p-4 rounded-xl bg-white/90 border border-amber-200 shadow-2xs space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-slate-800">{activeDecision.metricLabel}</span>
-                  <span className="font-mono text-amber-800 font-bold">
+                  <span className="text-amber-800 font-bold">
                     Actual: {activeDecision.currentValue}{activeDecision.unit} vs Target: {activeDecision.targetBaseline}{activeDecision.unit}
                   </span>
                 </div>
@@ -332,7 +332,7 @@ export const OperationalTasksActionPanel: React.FC<{
                 <button
                   onClick={() => handleExecuteDecision('DEFER_TO_BOARD')}
                   disabled={Boolean(actionInProgress)}
-                  className="py-2.5 px-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 px-3 rounded-xl bg-gold-700 hover:bg-gold-800 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>{actionInProgress === 'DEFER_TO_BOARD' ? 'Deferring...' : 'Defer to Board'}</span>
@@ -362,7 +362,7 @@ export const OperationalTasksActionPanel: React.FC<{
             </div>
           </div>
 
-          <div className="p-3 rounded-lg bg-slate-900 text-slate-100 font-mono text-xs flex items-center justify-between">
+          <div className="p-3 rounded-lg bg-slate-900 text-slate-100 text-xs flex items-center justify-between">
             <span>POST /api/v1/automation/webhook</span>
             <button
               onClick={() => {
@@ -370,7 +370,7 @@ export const OperationalTasksActionPanel: React.FC<{
                 setCopiedCurl(true);
                 setTimeout(() => setCopiedCurl(false), 2000);
               }}
-              className="text-indigo-400 hover:text-indigo-300 text-[11px] flex items-center gap-1"
+              className="text-jtis-400 hover:text-jtis-300 text-[11px] flex items-center gap-1"
             >
               {copiedCurl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedCurl ? 'Copied' : 'Copy cURL'}</span>

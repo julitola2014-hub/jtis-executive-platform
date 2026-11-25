@@ -137,8 +137,8 @@ export const AuditLogModule: React.FC = () => {
                 }}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === 'compliance'
-                    ? 'bg-indigo-700 text-white shadow-xs'
-                    : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                    ? 'bg-jtis-700 text-white shadow-xs'
+                    : 'bg-jtis-50 text-jtis-700 hover:bg-jtis-100'
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -215,7 +215,7 @@ export const AuditLogModule: React.FC = () => {
 
       {/* Compliance Storage Info Card (when on compliance tab) */}
       {activeTab === 'compliance' && (
-        <div className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-xl p-5 text-white shadow-sm">
+        <div className="bg-gradient-to-r from-jtis-900 via-jtis-800 to-slate-900 rounded-xl p-5 text-white shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
@@ -223,38 +223,38 @@ export const AuditLogModule: React.FC = () => {
                   <Lock className="w-3 h-3" />
                   Private Supabase Bucket
                 </span>
-                <span className="text-xs text-indigo-300 font-mono">
+                <span className="text-xs text-jtis-300 ">
                   bucket: <strong>{COMPLIANCE_BUCKET_NAME}</strong>
                 </span>
-                <span className="text-xs text-indigo-400">·</span>
-                <span className="text-xs text-indigo-200 font-mono">
+                <span className="text-xs text-jtis-400">·</span>
+                <span className="text-xs text-jtis-200 ">
                   audit table: <strong>compliance_logs</strong>
                 </span>
               </div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <HardDrive className="w-5 h-5 text-indigo-400" />
+                <HardDrive className="w-5 h-5 text-jtis-400" />
                 <span>Roster Compliance Archives Policy & Registry</span>
               </h2>
-              <p className="text-xs text-indigo-200 max-w-2xl leading-relaxed">
-                Every processed bulk register (students or staff) is timestamp-suffixed (e.g., <code className="bg-black/30 px-1 py-0.5 rounded text-amber-300 font-mono">school_register_20261009_125300.csv</code>), stored into the private 50MB storage bucket, and recorded with its <code className="bg-black/30 px-1 py-0.5 rounded font-mono">file_path</code>, <code className="bg-black/30 px-1 py-0.5 rounded font-mono">upload_date</code>, and <code className="bg-black/30 px-1 py-0.5 rounded font-mono">admin_user_id</code>.
+              <p className="text-xs text-jtis-200 max-w-2xl leading-relaxed">
+                Every processed bulk register (students or staff) is timestamp-suffixed (e.g., <code className="bg-black/30 px-1 py-0.5 rounded text-amber-300 ">school_register_20261009_125300.csv</code>), stored into the private 50MB storage bucket, and recorded with its <code className="bg-black/30 px-1 py-0.5 rounded ">file_path</code>, <code className="bg-black/30 px-1 py-0.5 rounded ">upload_date</code>, and <code className="bg-black/30 px-1 py-0.5 rounded ">admin_user_id</code>.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2 shrink-0">
               <div className="p-2.5 rounded-lg bg-white/10 backdrop-blur-xs border border-white/10 text-center">
-                <div className="text-[10px] uppercase font-bold text-indigo-300">File Size Limit</div>
+                <div className="text-[10px] uppercase font-bold text-jtis-300">File Size Limit</div>
                 <div className="text-sm font-bold text-white mt-0.5">50 MB</div>
-                <div className="text-[9px] text-indigo-300 font-mono">52,428,800 B</div>
+                <div className="text-[9px] text-jtis-300 font-mono">52,428,800 B</div>
               </div>
               <div className="p-2.5 rounded-lg bg-white/10 backdrop-blur-xs border border-white/10 text-center">
-                <div className="text-[10px] uppercase font-bold text-indigo-300">Allowed Types</div>
+                <div className="text-[10px] uppercase font-bold text-jtis-300">Allowed Types</div>
                 <div className="text-sm font-bold text-amber-300 mt-0.5">Strict 3</div>
-                <div className="text-[9px] text-indigo-300 font-mono">.csv, .xls, .xlsx</div>
+                <div className="text-[9px] text-jtis-300 ">.csv, .xls, .xlsx</div>
               </div>
               <div className="p-2.5 rounded-lg bg-white/10 backdrop-blur-xs border border-white/10 text-center">
-                <div className="text-[10px] uppercase font-bold text-indigo-300">Total Archives</div>
+                <div className="text-[10px] uppercase font-bold text-jtis-300">Total Archives</div>
                 <div className="text-sm font-bold text-emerald-400 mt-0.5">{complianceLogs.length}</div>
-                <div className="text-[9px] text-indigo-300">Logged Records</div>
+                <div className="text-[9px] text-jtis-300">Logged Records</div>
               </div>
             </div>
           </div>
@@ -299,7 +299,7 @@ export const AuditLogModule: React.FC = () => {
                         {(log.action.includes('Session Rollover') ||
                           log.action.includes('Session Transition') ||
                           log.action.includes('Metrics Snapshot')) && (
-                          <span className="px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[9px] font-extrabold uppercase font-mono">
+                          <span className="px-1.5 py-0.2 rounded bg-jtis-50 text-jtis-700 border border-jtis-200 text-[9px] font-extrabold uppercase ">
                             SessionManager
                           </span>
                         )}
@@ -349,9 +349,9 @@ export const AuditLogModule: React.FC = () => {
                 ) : (
                   filteredCompliance.map((log) => (
                     <tr key={log.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3 px-4 font-mono text-indigo-900 font-semibold whitespace-nowrap">
+                      <td className="py-3 px-4 text-jtis-900 font-semibold whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                          <FileSpreadsheet className="w-3.5 h-3.5 text-jtis-600 shrink-0" />
                           <span>{log.file_path}</span>
                           <button
                             onClick={() => handleCopy(log.file_path)}
@@ -393,7 +393,7 @@ export const AuditLogModule: React.FC = () => {
                       <td className="py-3 px-4 font-mono text-slate-500 text-[11px] whitespace-nowrap">
                         {formatFileSize(log.file_size)}
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400 text-[10px] whitespace-nowrap">
+                      <td className="py-3 px-4 text-slate-400 text-[10px] whitespace-nowrap">
                         {log.mime_type || 'text/csv'}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
@@ -408,7 +408,7 @@ export const AuditLogModule: React.FC = () => {
                           onClick={() => {
                             downloadAuthenticatedFile(`/api/compliance/download/${encodeURIComponent(log.file_path)}`, log.file_path).catch((e) => window.alert(e?.message || 'Download failed.'));
                           }}
-                          className="px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 rounded border border-indigo-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-jtis-700 hover:text-jtis-900 bg-jtis-50 hover:bg-jtis-100 rounded border border-jtis-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Download className="w-3 h-3" />
                           <span>Download</span>

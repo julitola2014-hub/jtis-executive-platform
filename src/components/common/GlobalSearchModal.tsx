@@ -147,7 +147,7 @@ export const GlobalSearchModal: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-100 border border-slate-200 rounded">
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] text-slate-400 bg-slate-100 border border-slate-200 rounded">
             ESC
           </kbd>
         </div>
@@ -250,7 +250,7 @@ export const GlobalSearchModal: React.FC = () => {
                       <div className="text-xs font-semibold text-slate-900 group-hover:text-blue-600 flex items-center gap-1.5">
                         <span>{student.fullName} ({student.admissionNo})</span>
                         {student.status === 'GRADUATED' && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
+                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-gold-100 text-gold-800 border border-gold-200">
                             Graduated
                           </span>
                         )}
@@ -269,7 +269,7 @@ export const GlobalSearchModal: React.FC = () => {
           {results && results.departments.length > 0 && (
             <div>
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-purple-500" />
+                <Building2 className="w-3.5 h-3.5 text-gold-500" />
                 <span>Departments ({results.departments.length})</span>
               </div>
               <div className="space-y-1">

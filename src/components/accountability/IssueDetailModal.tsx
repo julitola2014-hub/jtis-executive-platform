@@ -310,16 +310,16 @@ export const IssueDetailModal: React.FC = () => {
           </div>
 
           {/* Personnel Dispatch & Accountability Broadcast */}
-          <div className="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-3">
+          <div className="p-4 rounded-xl bg-jtis-50/60 border border-jtis-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Send className="w-4 h-4 text-indigo-700" />
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-950">
+                <Send className="w-4 h-4 text-jtis-700" />
+                <span className="text-xs font-bold uppercase tracking-wider text-jtis-950">
                   Notify Assigned Personnel & Stakeholders
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-indigo-700">
-                Assigned: <strong className="text-indigo-950">{issue.assignedTo}</strong>
+              <span className="text-[11px] font-medium text-jtis-700">
+                Assigned: <strong className="text-jtis-950">{issue.assignedTo}</strong>
               </span>
             </div>
 
@@ -353,9 +353,9 @@ export const IssueDetailModal: React.FC = () => {
 
               <button
                 onClick={() => handleDispatchNotice('in_app')}
-                className="px-3 py-1.5 text-xs font-semibold text-indigo-800 bg-white hover:bg-indigo-50 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                className="px-3 py-1.5 text-xs font-semibold text-jtis-800 bg-white hover:bg-jtis-50 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-indigo-700" />
+                <MessageSquare className="w-3.5 h-3.5 text-jtis-700" />
                 <span>🔔 Broadcast Leadership Alert</span>
               </button>
             </div>

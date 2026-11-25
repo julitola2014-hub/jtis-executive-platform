@@ -100,7 +100,7 @@ export const WelcomeHero: React.FC = () => {
             <UploadCloud className="w-3.5 h-3.5" />Upload report
           </button>
           <button type="button" onClick={() => setIsAssistantOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-xs font-bold shadow-sm hover:from-indigo-400">
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-jtis-500 to-jtis-600 text-xs font-bold shadow-sm hover:from-jtis-400">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />Ask AI
           </button>
         </div>

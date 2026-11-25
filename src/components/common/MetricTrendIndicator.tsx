@@ -24,7 +24,7 @@ export const MetricTrendIndicator: React.FC<MetricTrendIndicatorProps> = ({
   trajectoryDelta,
   trajectoryDirection = 'up',
   data,
-  color = '#4f46e5',
+  color = '#19694d',
   height = 36,
   compact = false,
   baselineLabel,

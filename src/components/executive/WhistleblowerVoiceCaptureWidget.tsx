@@ -271,7 +271,7 @@ export const WhistleblowerVoiceCaptureWidget: React.FC<{
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="text-[11px] font-semibold text-slate-700 bg-white border border-slate-300 rounded-md px-2 py-1 focus:ring-1 focus:ring-indigo-500"
+                className="text-[11px] font-semibold text-slate-700 bg-white border border-slate-300 rounded-md px-2 py-1 focus:ring-1 focus:ring-jtis-500"
               >
                 <option value="Fleet & Transport">Fleet & Transport</option>
                 <option value="Clinic / Healing Bay">Clinic / Healing Bay</option>
@@ -313,8 +313,8 @@ export const WhistleblowerVoiceCaptureWidget: React.FC<{
         </div>
 
         {feedback && (
-          <div className="mt-3 p-2.5 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
+          <div className="mt-3 p-2.5 rounded-lg bg-jtis-50 text-jtis-900 border border-jtis-200 text-xs flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-jtis-600 shrink-0" />
             <span>{feedback}</span>
           </div>
         )}
@@ -389,9 +389,9 @@ export const WhistleblowerVoiceCaptureWidget: React.FC<{
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                        <div className="p-2 rounded bg-indigo-50/60 border border-indigo-100">
-                          <strong className="text-indigo-900">Mandatory Action (24h SLA):</strong>
-                          <p className="text-indigo-950 mt-0.5">{inc.immediateActionRequired}</p>
+                        <div className="p-2 rounded bg-jtis-50/60 border border-jtis-100">
+                          <strong className="text-jtis-900">Mandatory Action (24h SLA):</strong>
+                          <p className="text-jtis-950 mt-0.5">{inc.immediateActionRequired}</p>
                         </div>
                         <div className="p-2 rounded bg-slate-100 border border-slate-200">
                           <strong className="text-slate-800">Executive Alert Routing:</strong>

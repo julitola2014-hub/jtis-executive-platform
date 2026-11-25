@@ -931,7 +931,7 @@ export const HealingBayPortal: React.FC = () => {
 
             <div className="pt-1 flex flex-wrap items-center gap-3 text-xs text-rose-200/90">
               <span className="font-semibold text-white">Supervisor:</span>
-              <span className="bg-rose-950/60 px-2.5 py-1 rounded border border-rose-600/40 font-mono text-[11px]">
+              <span className="bg-rose-950/60 px-2.5 py-1 rounded border border-rose-600/40 text-[11px]">
                 Mr. Shola Durowaiye (Full Read/Write Oversight & Requisition Approvals)
               </span>
               <span className="text-rose-400">·</span>
@@ -1276,7 +1276,7 @@ export const HealingBayPortal: React.FC = () => {
                         Uploaded Medical Documents Ledger ({medicalReports.length} Files Dispatched)
                       </h3>
                     </div>
-                    <span className="text-[11px] text-slate-500 font-mono">Real-Time Private Cloud Sync</span>
+                    <span className="text-[11px] text-slate-500 ">Real-Time Private Cloud Sync</span>
                   </div>
 
                   <div className="overflow-x-auto">
@@ -1314,7 +1314,7 @@ export const HealingBayPortal: React.FC = () => {
                                     ? 'bg-amber-100 text-amber-800 border border-amber-200'
                                     : doc.targetSection === 'immunizations'
                                     ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                    : 'bg-purple-100 text-purple-800 border border-purple-200'
+                                    : 'bg-gold-100 text-gold-800 border border-gold-200'
                                 }`}
                               >
                                 {doc.targetSection}
@@ -1425,12 +1425,12 @@ export const HealingBayPortal: React.FC = () => {
                         {consultationFeedback.message}
                       </p>
                       {consultationFeedback.decrementedItem && (
-                        <div className="mt-2 text-[11px] font-mono bg-black/20 text-white px-2 py-1 rounded inline-block">
+                        <div className="mt-2 text-[11px] bg-black/20 text-white px-2 py-1 rounded inline-block">
                           Pharmacy Dispense: Decremented {consultationFeedback.decrementedItem.name} (Stock now: {consultationFeedback.decrementedItem.currentStock} {consultationFeedback.decrementedItem.unit})
                         </div>
                       )}
                       {consultationFeedback.replenishmentTask && (
-                        <div className="mt-1 text-[11px] font-mono bg-amber-400/20 text-amber-200 px-2 py-1 rounded block">
+                        <div className="mt-1 text-[11px] bg-amber-400/20 text-amber-200 px-2 py-1 rounded block">
                           Stock dropped below 15% threshold: Spawned administrative restocking task {consultationFeedback.replenishmentTask.id}!
                         </div>
                       )}
@@ -1454,7 +1454,7 @@ export const HealingBayPortal: React.FC = () => {
                       <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-rose-600 text-white tracking-wider">
                         Clinical Ingestion
                       </span>
-                      <span className="text-xs text-slate-500 font-mono">
+                      <span className="text-xs text-slate-500 ">
                         WAT Clock: {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} WAT (UTC+1)
                       </span>
                     </div>
@@ -1534,7 +1534,7 @@ export const HealingBayPortal: React.FC = () => {
                           value={consultationForm.patientId}
                           onChange={(e) => setConsultationForm(prev => ({ ...prev, patientId: e.target.value }))}
                           placeholder="e.g. std-2026-003 or JT/2026/003"
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 font-mono text-slate-900 focus:border-rose-500 outline-none"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 text-slate-900 focus:border-rose-500 outline-none"
                         />
                       </div>
 
@@ -1560,7 +1560,7 @@ export const HealingBayPortal: React.FC = () => {
                           <span>Body Temperature (°C):</span>
                         </label>
                         <span
-                          className={`text-xs font-extrabold px-2 py-0.5 rounded font-mono ${
+                          className={`text-xs font-extrabold px-2 py-0.5 rounded ${
                             parseFloat(consultationForm.bodyTemperature) >= 39.0
                               ? 'bg-rose-600 text-white animate-pulse'
                               : parseFloat(consultationForm.bodyTemperature) >= 38.0
@@ -1588,7 +1588,7 @@ export const HealingBayPortal: React.FC = () => {
                               type="button"
                               key={t}
                               onClick={() => setConsultationForm(prev => ({ ...prev, bodyTemperature: String(t) }))}
-                              className={`px-2 py-1 text-[10px] font-mono font-semibold rounded cursor-pointer border ${
+                              className={`px-2 py-1 text-[10px] font-semibold rounded cursor-pointer border ${
                                 t >= 39.0
                                   ? 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100'
                                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -1616,7 +1616,7 @@ export const HealingBayPortal: React.FC = () => {
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
                         <span>Symptoms Array (Select all that apply):</span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-slate-400 ">
                           {consultationForm.symptoms.length} Selected
                         </span>
                       </label>
@@ -1665,7 +1665,7 @@ export const HealingBayPortal: React.FC = () => {
                     <div className="space-y-1.5 p-3 rounded-xl border border-slate-200 bg-slate-50/60">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <Pill className="w-4 h-4 text-indigo-600" />
+                          <Pill className="w-4 h-4 text-jtis-600" />
                           <span>Medication Administered (Auto-Decrements Inventory):</span>
                         </label>
                         <span className="text-[10px] text-slate-500">Auto-restock &lt;15%</span>
@@ -1685,7 +1685,7 @@ export const HealingBayPortal: React.FC = () => {
                             onClick={() => setConsultationForm(prev => ({ ...prev, medicationAdministered: med }))}
                             className={`px-2 py-0.5 text-[10px] rounded font-medium border transition-colors cursor-pointer ${
                               consultationForm.medicationAdministered === med
-                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                ? 'bg-jtis-600 text-white border-jtis-600'
                                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1831,13 +1831,13 @@ export const HealingBayPortal: React.FC = () => {
                                     {patient.section}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                                <p className="text-[11px] text-slate-500 mt-0.5">
                                   Patient ID: {patient.patientId} · Logged: {patient.watTimestamp}
                                 </p>
                               </div>
 
                               <span
-                                className={`px-2 py-0.5 rounded text-xs font-mono font-black ${
+                                className={`px-2 py-0.5 rounded text-xs font-black ${
                                   patient.bodyTemperature >= 39.0
                                     ? 'bg-rose-600 text-white animate-pulse'
                                     : patient.bodyTemperature >= 38.0
@@ -1873,7 +1873,7 @@ export const HealingBayPortal: React.FC = () => {
                                 <span>{patient.treatmentAction}</span>
                               </div>
                               {patient.medicationAdministered && (
-                                <div className="flex items-center gap-1 text-indigo-700 font-medium">
+                                <div className="flex items-center gap-1 text-jtis-700 font-medium">
                                   <Pill className="w-3.5 h-3.5 shrink-0" />
                                   <span>Medication: {patient.medicationAdministered}</span>
                                 </div>
@@ -2079,7 +2079,7 @@ export const HealingBayPortal: React.FC = () => {
                           </td>
 
                           <td className="py-3 px-4 whitespace-nowrap">
-                            <div className="space-y-0.5 font-mono text-[11px]">
+                            <div className="space-y-0.5 text-[11px]">
                               <span
                                 className={`inline-block px-1.5 py-0.5 rounded font-bold mr-1 ${
                                   parseFloat(visit.vitals.temperature) >= 38.0
@@ -2607,8 +2607,8 @@ export const HealingBayPortal: React.FC = () => {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-purple-100 text-purple-900 border border-purple-200 flex items-center gap-1">
-                        <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+                      <span className="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-gold-100 text-gold-900 border border-gold-200 flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5 text-gold-600" />
                         Powered by Gemini 3.8 Flash
                       </span>
                       <span className="text-xs text-slate-400">·</span>
@@ -2983,7 +2983,7 @@ export const HealingBayPortal: React.FC = () => {
                             <div className="font-bold text-sm text-slate-900">
                               {selectedStudentForVisit.fullName}
                             </div>
-                            <div className="text-xs text-slate-500 font-mono">
+                            <div className="text-xs text-slate-500 ">
                               Class: {selectedStudentForVisit.className} · {selectedStudentForVisit.admissionNo || 'JT/2026'} · Parent Phone: {selectedStudentForVisit.parentPhone || '+234 800 000 0000'}
                             </div>
                           </div>
@@ -3035,7 +3035,7 @@ export const HealingBayPortal: React.FC = () => {
                           <span>{flag.conditionName}</span>
                           <span className="text-[10px] text-red-600 font-bold">({flag.severity})</span>
                         </span>
-                        <span className="font-mono text-[10px] text-slate-600 font-bold">
+                        <span className="text-[10px] text-slate-600 font-bold">
                           Parent Contact: {flag.parentContact}
                         </span>
                       </div>
@@ -3082,7 +3082,7 @@ export const HealingBayPortal: React.FC = () => {
                               <span className="text-slate-900">
                                 {pv.date} at {pv.timeIn}
                               </span>
-                              <span className="text-rose-700 font-mono">
+                              <span className="text-rose-700 ">
                                 Temp: {pv.vitals.temperature} · BP: {pv.vitals.bp} · Pulse: {pv.vitals.pulse}
                               </span>
                             </div>
@@ -3118,7 +3118,7 @@ export const HealingBayPortal: React.FC = () => {
                     value={visitForm.temp}
                     onChange={(e) => setVisitForm({ ...visitForm, temp: e.target.value })}
                     placeholder="37.0"
-                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none font-mono"
+                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none "
                   />
                 </div>
 
@@ -3130,7 +3130,7 @@ export const HealingBayPortal: React.FC = () => {
                     value={visitForm.bp}
                     onChange={(e) => setVisitForm({ ...visitForm, bp: e.target.value })}
                     placeholder="110/70"
-                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none font-mono"
+                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none "
                   />
                 </div>
 
@@ -3142,7 +3142,7 @@ export const HealingBayPortal: React.FC = () => {
                     value={visitForm.pulse}
                     onChange={(e) => setVisitForm({ ...visitForm, pulse: e.target.value })}
                     placeholder="76"
-                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none font-mono"
+                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-rose-500 outline-none "
                   />
                 </div>
               </div>
@@ -3414,7 +3414,7 @@ export const HealingBayPortal: React.FC = () => {
                     placeholder="+234 803 000 0000"
                     value={flagForm.parentContact}
                     onChange={(e) => setFlagForm({ ...flagForm, parentContact: e.target.value })}
-                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-red-500 outline-none font-mono"
+                    className="w-full p-2 text-xs rounded-lg border border-slate-200 focus:border-red-500 outline-none "
                   />
                 </div>
               </div>

@@ -354,18 +354,18 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 rounded border border-indigo-200">
+            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-jtis-700 bg-jtis-50 rounded border border-jtis-200">
               Executive Entry Gateway
             </span>
             <span className="text-xs text-slate-400">·</span>
             <span className="text-xs text-slate-500 font-medium">Session 2026/2027</span>
           </div>
           <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <UserPlus className="w-5 h-5 text-indigo-600" />
+            <UserPlus className="w-5 h-5 text-jtis-600" />
             <span>Interactive Staff & Faculty Onboarding</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Create an authenticated institutional personnel profile. Real-time mapping into active <code className="text-indigo-600 font-mono text-[11px]">kpiSchema.ts</code> metrics and instantaneous cross-departmental register alignment.
+            Create an authenticated institutional personnel profile. Real-time mapping into active <code className="text-jtis-600 text-[11px]">kpiSchema.ts</code> metrics and instantaneous cross-departmental register alignment.
           </p>
         </div>
 
@@ -398,7 +398,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
           <button
             type="button"
             onClick={() => handleSelectPresetJobDescription('science')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-jtis-300 hover:bg-jtis-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Building className="w-3 h-3 text-blue-600" />
             <span>Science Faculty (Sheidu Okehi Mohammed)</span>
@@ -406,15 +406,15 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
           <button
             type="button"
             onClick={() => handleSelectPresetJobDescription('cross-department')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-jtis-300 hover:bg-jtis-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
-            <Layers className="w-3 h-3 text-purple-600" />
+            <Layers className="w-3 h-3 text-gold-600" />
             <span>Cross-Dept: Science & Tech / Drawing</span>
           </button>
           <button
             type="button"
             onClick={() => handleSelectPresetJobDescription('primary')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-jtis-300 hover:bg-jtis-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <BookOpen className="w-3 h-3 text-emerald-600" />
             <span>Primary Block Tutor (Grace Aiyejugbagbe)</span>
@@ -422,7 +422,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
           <button
             type="button"
             onClick={() => handleSelectPresetJobDescription('business')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-jtis-300 hover:bg-jtis-50/50 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <TrendingUp className="w-3 h-3 text-amber-600" />
             <span>Commercial Lead (Olumorin Folashade)</span>
@@ -435,7 +435,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
         {/* Section 1: Legal Identity & Verified Contacts */}
         <div className="space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold">1</span>
+            <span className="w-5 h-5 rounded-full bg-jtis-100 text-jtis-700 flex items-center justify-center text-[11px] font-bold">1</span>
             <span>Legal Personnel Identity & Verified Credentials</span>
           </h3>
 
@@ -452,7 +452,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value.toUpperCase())}
                 placeholder="e.g. MR. GABRIEL O. SULAIMAN"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none font-semibold text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 focus:ring-1 focus:ring-jtis-500 outline-none font-semibold text-slate-900"
               />
             </div>
 
@@ -462,7 +462,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value as 'Male' | 'Female')}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-medium"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-medium"
               >
                 <option value="Female">Female</option>
                 <option value="Male">Male</option>
@@ -473,12 +473,12 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                 <span>Staff Qualification Level *</span>
-                <GraduationCap className="w-3.5 h-3.5 text-indigo-600" />
+                <GraduationCap className="w-3.5 h-3.5 text-jtis-600" />
               </label>
               <select
                 value={qualificationLevel}
                 onChange={(e) => setQualificationLevel(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-medium text-slate-800"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-medium text-slate-800"
               >
                 <option value="Ph.D (Doctor of Philosophy / Education)">Ph.D (Doctor of Philosophy / Education)</option>
                 <option value="M.Ed (Master of Education)">M.Ed (Master of Education)</option>
@@ -503,7 +503,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+234 803 123 4567"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-mono text-slate-800"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-mono text-slate-800"
               />
             </div>
 
@@ -519,7 +519,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="teacher.name@julitola.edu.ng"
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-medium text-slate-800"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-medium text-slate-800"
               />
             </div>
 
@@ -535,7 +535,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 step="5000"
                 value={netMonthlySalary}
                 onChange={(e) => setNetMonthlySalary(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-mono font-semibold text-slate-900"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-mono font-semibold text-slate-900"
               />
             </div>
           </div>
@@ -545,7 +545,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
         <div className="space-y-3 pt-2 border-t border-slate-100">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold">2</span>
+              <span className="w-5 h-5 rounded-full bg-jtis-100 text-jtis-700 flex items-center justify-center text-[11px] font-bold">2</span>
               <span>Explicit Employment Classification & Terms</span>
             </h3>
             <span className="text-[10px] text-slate-400 font-medium">Statutory Compliance Gates</span>
@@ -560,7 +560,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
               <select
                 value={classification}
                 onChange={(e) => setClassification(e.target.value as StaffClassification)}
-                className="w-full text-xs px-3 py-2.5 rounded-lg border-2 border-indigo-200 bg-indigo-50/30 focus:border-indigo-600 outline-none font-bold text-indigo-950"
+                className="w-full text-xs px-3 py-2.5 rounded-lg border-2 border-jtis-200 bg-jtis-50/30 focus:border-jtis-600 outline-none font-bold text-jtis-950"
               >
                 <option value="Permanent Full-Time">Permanent Full-Time (Standard Tenured Faculty)</option>
                 <option value="Temporary Contract">Temporary Contract (Defined Fixed-Term)</option>
@@ -641,11 +641,11 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
               {classification === 'Bank/Relief Staff' && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-purple-800 flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+                    <span className="font-bold text-gold-800 flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5 text-gold-600" />
                       <span>Statutory Attendance Exemption</span>
                     </span>
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-100 text-purple-900">
+                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-gold-100 text-gold-900">
                       Exempt from Baseline Averages
                     </span>
                   </div>
@@ -655,7 +655,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                       value={reliefDeploymentNote}
                       onChange={(e) => setReliefDeploymentNote(e.target.value)}
                       placeholder="e.g. On-call STEM lab demonstrator during examination sessions"
-                      className="text-[11px] w-full px-2 py-1 rounded border border-purple-200 bg-white"
+                      className="text-[11px] w-full px-2 py-1 rounded border border-gold-200 bg-white"
                     />
                   </div>
                 </div>
@@ -667,7 +667,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
         {/* Section 3: Job Description & Target KPI Compliance Floor */}
         <div className="space-y-3 pt-2 border-t border-slate-100">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold">3</span>
+            <span className="w-5 h-5 rounded-full bg-jtis-100 text-jtis-700 flex items-center justify-center text-[11px] font-bold">3</span>
             <span>Job Description & KPI Appraisal Compliance Floor</span>
           </h3>
 
@@ -679,7 +679,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 <select
                   value={primaryDepartment}
                   onChange={(e) => setPrimaryDepartment(e.target.value as DepartmentName)}
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-semibold text-slate-900"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-semibold text-slate-900"
                 >
                   {departments.map((d) => (
                     <option key={d.name} value={d.name}>
@@ -697,18 +697,18 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                   value={position}
                   onChange={(e) => setPosition(e.target.value)}
                   placeholder="e.g. Senior Chemistry & Physics Specialist"
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none font-medium text-slate-800"
+                  className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none font-medium text-slate-800"
                 />
               </div>
 
               {/* Base Termly KPI Compliance Floor (Default 85%) */}
-              <div className="bg-indigo-50/60 rounded-xl p-3 border border-indigo-200/80 space-y-2">
+              <div className="bg-jtis-50/60 rounded-xl p-3 border border-jtis-200/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold text-indigo-950 flex items-center gap-1">
-                    <Percent className="w-3.5 h-3.5 text-indigo-700" />
+                  <label className="text-[11px] font-bold text-jtis-950 flex items-center gap-1">
+                    <Percent className="w-3.5 h-3.5 text-jtis-700" />
                     <span>Base Termly KPI Compliance Floor</span>
                   </label>
-                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-600 text-white shadow-2xs">
+                  <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-jtis-600 text-white shadow-2xs">
                     {baseTermlyKpiComplianceFloor}%
                   </span>
                 </div>
@@ -719,14 +719,14 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                   step="1"
                   value={baseTermlyKpiComplianceFloor}
                   onChange={(e) => setBaseTermlyKpiComplianceFloor(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
+                  className="w-full accent-jtis-600 cursor-pointer"
                 />
                 <div className="flex items-center justify-between text-[10px] text-slate-500">
                   <span>70% (Acceptable)</span>
-                  <span className="font-bold text-indigo-700">85% (Institutional Floor)</span>
+                  <span className="font-bold text-jtis-700">85% (Institutional Floor)</span>
                   <span>100% (Maximum)</span>
                 </div>
-                <div className="text-[10px] text-indigo-900/90 leading-tight">
+                <div className="text-[10px] text-jtis-900/90 leading-tight">
                   Automatically drives the Double-Loop observation threshold (<strong>{((baseTermlyKpiComplianceFloor / 100) * 5.0).toFixed(2)} / 5.00 Stars</strong>) and Master Performance Index weighting.
                 </div>
               </div>
@@ -744,7 +744,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                 value={coreJobDescription}
                 onChange={(e) => setCoreJobDescription(e.target.value)}
                 placeholder="Enter detailed pedagogical responsibilities, laboratory supervision rules, weekly scheme of work delivery targets, and reporting obligations..."
-                className="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-indigo-500 outline-none leading-relaxed text-slate-800"
+                className="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-jtis-500 outline-none leading-relaxed text-slate-800"
               />
               <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
                 <span>Character Count: {coreJobDescription.length}</span>
@@ -759,7 +759,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold">4</span>
+                <span className="w-5 h-5 rounded-full bg-jtis-100 text-jtis-700 flex items-center justify-center text-[11px] font-bold">4</span>
                 <span>Multi-Department Appointment Matrix & Cross-Phase Allocation</span>
               </h3>
               <p className="text-[11px] text-slate-500">
@@ -770,7 +770,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
             <button
               type="button"
               onClick={handleAddAppointment}
-              className="px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors flex items-center gap-1 self-start sm:self-auto cursor-pointer shadow-2xs"
+              className="px-3 py-1.5 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1 self-start sm:self-auto cursor-pointer shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>+ Add Cross-Department Appointment</span>
@@ -819,7 +819,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
                   <select
                     value={appt.governingDepartment}
                     onChange={(e) => handleUpdateAppointment(idx, { governingDepartment: e.target.value })}
-                    className="text-xs w-full px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 font-semibold text-indigo-950 outline-none"
+                    className="text-xs w-full px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 font-semibold text-jtis-950 outline-none"
                   >
                     <option value="Science Department">Science Department (HOD Sheidu Okehi Mohammed)</option>
                     <option value="Business Studies">Business Studies (HOD Olumorin Folashade Esther)</option>
@@ -850,43 +850,43 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
         </div>
 
         {/* Section 5: Real-Time Active kpiSchema.ts Metrics Preview */}
-        <div className="bg-indigo-50/50 rounded-xl p-4 border border-indigo-200/90 space-y-3">
+        <div className="bg-jtis-50/50 rounded-xl p-4 border border-jtis-200/90 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-700" />
+            <span className="text-[11px] font-bold uppercase tracking-wider text-jtis-900 flex items-center gap-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-jtis-700" />
               <span>Active kpiSchema.ts Tracking Metrics Alignment</span>
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
               Synchronized Live
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-            <div className="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+            <div className="bg-white p-2.5 rounded-lg border border-jtis-100 shadow-2xs">
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">Observation Target</span>
-              <span className="text-sm font-bold text-indigo-950 font-mono">
+              <span className="text-sm font-bold text-jtis-950 font-mono">
                 {liveKpiMetrics.calculatedMetrics.minimumClassroomObservationScore} / 5.00
               </span>
               <span className="text-[10px] text-slate-500 block">Double-Loop Floor</span>
             </div>
 
-            <div className="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+            <div className="bg-white p-2.5 rounded-lg border border-jtis-100 shadow-2xs">
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">Pedagogical Rigor</span>
-              <span className="text-sm font-bold text-indigo-950 font-mono">
+              <span className="text-sm font-bold text-jtis-950 font-mono">
                 {Math.round(liveKpiMetrics.calculatedMetrics.pedagogicalRigorTarget * 100)}%
               </span>
               <span className="text-[10px] text-slate-500 block">Syllabus delivery</span>
             </div>
 
-            <div className="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+            <div className="bg-white p-2.5 rounded-lg border border-jtis-100 shadow-2xs">
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">Attendance Punctuality</span>
-              <span className="text-sm font-bold text-indigo-950 font-mono">
+              <span className="text-sm font-bold text-jtis-950 font-mono">
                 {classification === 'Bank/Relief Staff' ? 'EXEMPT' : `${Math.round(liveKpiMetrics.calculatedMetrics.attendancePunctualityFloor * 100)}%`}
               </span>
               <span className="text-[10px] text-slate-500 block">Baseline average</span>
             </div>
 
-            <div className="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+            <div className="bg-white p-2.5 rounded-lg border border-jtis-100 shadow-2xs">
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">HOD Scoped Visibility</span>
               <span className="text-xs font-bold text-emerald-700 block truncate">
                 {appointments.some((a) => a.governingDepartment.includes('Science')) ? 'Sheidu Okehi Active' : 'Departmental Lead'}
@@ -940,7 +940,7 @@ export const StaffOnboardingForm: React.FC<StaffOnboardingFormProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 disabled:opacity-60 rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 disabled:opacity-60 rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>

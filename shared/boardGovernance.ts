@@ -130,7 +130,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'chairman@julitola.edu.ng',
     phone: '+234 803 200 1199',
     isVotingMember: true,
-    avatarColor: 'bg-purple-700 text-white',
+    avatarColor: 'bg-gold-700 text-white',
   },
   {
     id: 'bm-proprietress',
@@ -150,7 +150,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'ed@julitola.edu.ng',
     phone: '+234 802 110 4455',
     isVotingMember: true,
-    avatarColor: 'bg-indigo-700 text-white',
+    avatarColor: 'bg-jtis-700 text-white',
   },
   {
     id: 'bm-sec',

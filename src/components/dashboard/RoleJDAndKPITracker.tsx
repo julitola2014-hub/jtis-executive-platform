@@ -68,10 +68,10 @@ export const RoleJDAndKPITracker: React.FC = () => {
   return (
     <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden text-left space-y-0">
       {/* 1. Header Banner */}
-      <div className="p-5 border-b border-slate-100 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 border-b border-slate-100 bg-gradient-to-r from-slate-900 via-slate-800 to-jtis-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 rounded font-mono">
+            <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-jtis-500/30 text-jtis-200 border border-jtis-400/30 rounded ">
               Role JD & KPI Accountability Engine
             </span>
             <span className="text-slate-400 text-xs">·</span>
@@ -134,7 +134,7 @@ export const RoleJDAndKPITracker: React.FC = () => {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-rose-800">
                     KPI Performance Alert: {offTargetKpis.length + atRiskKpis.length} Objective(s) Trailing Desirable Target
                   </h4>
-                  <span className="px-1.5 py-0.2 text-[9px] font-bold bg-rose-100 text-rose-800 rounded font-mono">
+                  <span className="px-1.5 py-0.2 text-[9px] font-bold bg-rose-100 text-rose-800 rounded ">
                     Attention Required
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export const RoleJDAndKPITracker: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Target className="w-4 h-4 text-indigo-600" />
+              <Target className="w-4 h-4 text-jtis-600" />
               <span>Target vs. Actual Performance Matrix</span>
             </h3>
             <p className="text-xs text-slate-500">
@@ -228,7 +228,7 @@ export const RoleJDAndKPITracker: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsDetailsExpanded(!isDetailsExpanded)}
-            className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-jtis-700 hover:text-jtis-900 flex items-center gap-1 cursor-pointer"
           >
             <span>{isDetailsExpanded ? 'Hide Authority Scope' : 'View Scope of Authority & Restrictions'}</span>
             {isDetailsExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -262,7 +262,7 @@ export const RoleJDAndKPITracker: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider font-mono truncate">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
                       {kpi.category}
                     </span>
                     <span
@@ -376,7 +376,7 @@ export const RoleJDAndKPITracker: React.FC = () => {
                     ))}
                   </ul>
                 ) : (
-                  <div className="p-3 bg-purple-50 text-purple-900 border border-purple-200 rounded-lg text-[11px]">
+                  <div className="p-3 bg-gold-50 text-gold-900 border border-gold-200 rounded-lg text-[11px]">
                     <strong>Universal Super-Administrator Authority:</strong> Executive Directorate holds full administrative override into changing, adding, removing, or correcting all records across the institution.
                   </div>
                 )}
