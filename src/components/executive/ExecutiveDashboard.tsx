@@ -34,6 +34,9 @@ import {
   Users,
   X,
   Search,
+  Landmark,
+  ClipboardList,
+  Briefcase,
 } from 'lucide-react';
 import axios from 'axios';
 import { ACTIVE_DASHBOARD_DATE_VARIABLE, formatOrdinalDate, getCurrentWatDate, getAcademicWeekNumber } from '../../utils/executiveBriefingGenerator';
@@ -166,7 +169,7 @@ const ProgressRing: React.FC<{
           <span className="text-2xl font-black tracking-tight text-slate-900 tabular-nums">
             {validPercent.toFixed(1)}%
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <span className="text-xs font-bold text-slate-500">
             {sublabel || 'Compliance'}
           </span>
         </div>
@@ -516,279 +519,154 @@ export const ExecutiveDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 text-left pb-12">
-      {/* 1. APEX HEADER BANNER WITH DYNAMIC LENS TOGGLE */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 lg:p-7 shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-jtis-700 bg-jtis-50 rounded border border-jtis-200">
-                JTOS Executive Suite
-              </span>
-              <span className="px-2 py-0.5 text-[10px] font-bold text-slate-500 bg-slate-100 rounded">
-                Julitola International Schools (JTIS) Framework
-              </span>
-              <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs font-medium text-slate-600">{currentDateFormatted}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-              Institutional KPI Governance Suite
+      {/* 1. HEADER: title, audit state, actions, search, lens switcher, governance navigation */}
+      <header className="rounded-xl border border-slate-200 bg-white">
+        <div className="flex flex-col gap-5 border-b border-slate-200 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-3xl font-semibold leading-tight text-jtis-900 sm:text-4xl">
+              Executive Accountability Dashboard
             </h1>
-            <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
-              Real-time executive oversight engine powered by automated mathematical compliance verification,
-              three dynamic governance lenses, and prioritized remedial action directives.
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+              <span className="tabular-nums">{currentDateFormatted}</span>
+              <span aria-hidden="true" className="h-3.5 w-px bg-slate-300" />
+              <span>
+                Last audit <span className="font-mono tabular-nums text-slate-800">{lastAuditTimestamp}</span>
+              </span>
+            </p>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-700">
+              Daily KPI compliance for every role, scored against the JTIS standards, with remedial directives where a standard is missed.
             </p>
           </div>
 
-          {/* Quick Action Button Group */}
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <BoardBriefingPdfExportControl variant="button" sessionDate={ACTIVE_DASHBOARD_DATE_VARIABLE} />
-            <button
-              onClick={() => setShowCadreModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors cursor-pointer shadow-2xs"
-              title="Inspect 88-Slot Cadre Allocation Roster (68 Teaching, 18 Shift, 2 On-Call, 5 Security)"
-            >
-              <Users className="w-3.5 h-3.5 text-rose-600" />
-              <span>88-Slot Cadre Allocation</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('weekly-briefing')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-xl transition-colors cursor-pointer"
-              title="View full department standings dossier and missing alerts"
-            >
-              <Calendar className="w-3.5 h-3.5 text-jtis-600" />
-              <span>Weekly Dossier Briefing</span>
-            </button>
+          <div className="flex flex-wrap items-center gap-2 lg:max-w-xl lg:justify-end">
             <button
               onClick={() => runKpiEvaluation()}
               disabled={isEvaluating}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-jtis-800 px-4 text-sm font-semibold text-white hover:bg-jtis-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isEvaluating ? 'animate-spin' : ''}`} />
-              <span>{isEvaluating ? 'Auditing Schema...' : 'Re-Run Compliance Audit'}</span>
+              <RefreshCw className={`h-4 w-4 ${isEvaluating ?'animate-spin':''}`} aria-hidden="true" />
+              <span>{isEvaluating ? 'Running audit…' : 'Run compliance audit'}</span>
+            </button>
+            <BoardBriefingPdfExportControl variant="button" sessionDate={ACTIVE_DASHBOARD_DATE_VARIABLE} />
+            <button
+              onClick={() => setActiveTab('weekly-briefing')}
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              title="Department standings and missing-report alerts for the week"
+            >
+              <Calendar className="h-4 w-4 text-jtis-700" aria-hidden="true" />
+              <span>Weekly briefing</span>
+            </button>
+            <button
+              onClick={() => setShowCadreModal(true)}
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              title="Inspect the 88-slot cadre allocation roster"
+            >
+              <Users className="h-4 w-4 text-jtis-700" aria-hidden="true" />
+              <span>Cadre allocation</span>
             </button>
             <button
               onClick={() => setShowSimulateDrawer(!showSimulateDrawer)}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-xl transition-colors cursor-pointer"
+              aria-expanded={showSimulateDrawer}
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
             >
-              <Sliders className="w-3.5 h-3.5" />
-              <span>{showSimulateDrawer ? 'Hide Evaluator Drawer' : 'Log Audit Simulator'}</span>
+              <Sliders className="h-4 w-4 text-jtis-700" aria-hidden="true" />
+              <span>{showSimulateDrawer ? 'Hide audit simulator' : 'Audit simulator'}</span>
             </button>
             <button
               onClick={() => setIsAssistantOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-gold-400 bg-gold-50 px-3.5 text-sm font-semibold text-gold-900 hover:bg-gold-100"
             >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Ask AI Executive</span>
+              <Sparkles className="h-4 w-4 text-gold-700" aria-hidden="true" />
+              <span>Ask AI executive</span>
             </button>
           </div>
         </div>
 
-        {/* Global Executive Query Search Bar */}
-        <div className="mt-5 pt-4 border-t border-slate-100">
+        {/* Global executive search */}
+        <div className="border-b border-slate-200 px-5 py-4 sm:px-6">
           <ExecutiveSearchBar />
         </div>
 
-        {/* 2. DYNAMIC OPERATIONAL LENS TABS */}
-        <div className="mt-6 pt-5 border-t border-slate-100">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Select Executive Lens:
-            </span>
-            <span className="text-xs text-slate-500 ">
-              Audit Verified: {lastAuditTimestamp}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {/* Tab 1: Executive Director */}
-            <button
-              onClick={() => setActiveLens('director')}
-              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
-                activeLens === 'director'
-                  ? 'bg-blue-50/80 border-blue-400 shadow-xs ring-1 ring-blue-300'
-                  : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className={`p-2 rounded-lg ${activeLens === 'director' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">Executive Director's View</h3>
-                    <p className="text-[11px] text-slate-500">Execution, Logistics & Operations</p>
-                  </div>
-                </div>
-                {activeLens === 'director' && <span className="w-2 h-2 rounded-full bg-blue-600" />}
-              </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] pt-2 border-t border-blue-100/60 text-slate-600">
-                <span>Classroom Observation: <strong>100%</strong></span>
-                <span>Punctuality: <strong>96.5%</strong></span>
-              </div>
-            </button>
-
-            {/* Tab 2: Chairman */}
-            <button
-              onClick={() => setActiveLens('chairman')}
-              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
-                activeLens === 'chairman'
-                  ? 'bg-gold-50/80 border-gold-400 shadow-xs ring-1 ring-gold-300'
-                  : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className={`p-2 rounded-lg ${activeLens === 'chairman' ? 'bg-gold-700 text-white' : 'bg-slate-200 text-slate-700'}`}>
-                    <DollarSign className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">Chairman's View</h3>
-                    <p className="text-[11px] text-slate-500">Financial Governance & Audits</p>
-                  </div>
-                </div>
-                {activeLens === 'chairman' && <span className="w-2 h-2 rounded-full bg-gold-700" />}
-              </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] pt-2 border-t border-gold-100/60 text-slate-600">
-                <span>Fee Collection: <strong>96.2%</strong></span>
-                <span>Budget Variance: <strong>6.8%</strong></span>
-              </div>
-            </button>
-
-            {/* Tab 3: Proprietress */}
-            <button
-              onClick={() => setActiveLens('proprietress')}
-              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
-                activeLens === 'proprietress'
-                  ? 'bg-amber-50/80 border-amber-400 shadow-xs ring-1 ring-amber-300'
-                  : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className={`p-2 rounded-lg ${activeLens === 'proprietress' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
-                    <Heart className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">Proprietress's View</h3>
-                    <p className="text-[11px] text-slate-500">Learner Welfare & Institutional Health</p>
-                  </div>
-                </div>
-                {activeLens === 'proprietress' && <span className="w-2 h-2 rounded-full bg-amber-600" />}
-              </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] pt-2 border-t border-amber-100/60 text-slate-600">
-                <span>YoY Growth: <strong>93.4%</strong></span>
-                <span>Emergency Time: <strong>4.2 mins</strong></span>
-              </div>
-            </button>
-          </div>
-
-          {/* EXECUTIVE GOVERNANCE Navigation Drawer Matrix */}
-          <div className="pt-4 border-t border-slate-200">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                    EXECUTIVE GOVERNANCE
-                  </span>
-                  <span className="text-xs text-slate-500 font-medium">
-                    Integrated Institutional HR, Staff Check-In &amp; Lateness Compliance
-                  </span>
-                </div>
-              </div>
-
-              {/* Navigation Drawer Controls */}
-              <div className="flex items-center gap-2 flex-wrap">
+        {/* Lens switcher: one view at a time, so it is a tablist, not three cards */}
+        <div className="px-5 pt-4 sm:px-6">
+          <div role="tablist" aria-label="Executive lens" className="grid grid-cols-1 gap-x-6 md:grid-cols-3">
+            {([
+              { id: 'director', label: "Executive Director's view", note: 'Execution, logistics and operations', Icon: Building2 },
+              { id: 'chairman', label: "Chairman's view", note: 'Financial governance and audits', Icon: DollarSign },
+              { id: 'proprietress', label: "Proprietress's view", note: 'Learner welfare and institutional health', Icon: Heart },
+            ] as const).map(({ id, label, note, Icon }) => {
+              const active = activeLens === id;
+              return (
                 <button
+                  key={id}
                   type="button"
-                  onClick={() => {
-                    setExecutiveTab('overview');
-                    setActiveTab('executive-suite');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                    executiveTab === 'overview'
-                      ? 'bg-slate-900 text-white shadow-xs'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
-                  }`}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveLens(id)}
+                  className={`flex items-start gap-3 border-b-[3px] px-1 pb-3 pt-2 text-left transition-colors ${
+ active
+ ?'border-gold-400 text-jtis-900'
+ :'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'
+ }`}
                 >
-                  <span>🏛️ Strategic Overview</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setExecutiveTab('staff-roster');
-                    setActiveTab('staff-roster');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                    executiveTab === 'staff-roster'
-                      ? 'bg-rose-700 text-white shadow-xs'
-                      : 'bg-white hover:bg-rose-50 text-slate-800 border border-rose-200 hover:border-rose-400'
-                  }`}
-                >
-                  <span>📋 Staff Check-In</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${
-                      executiveTab === 'staff-roster'
-                        ? 'bg-rose-900 text-rose-100'
-                        : 'bg-rose-100 text-rose-800'
-                    }`}
-                  >
-                    {todayStaffOnDuty}/{todayStaffTotal} on duty
+                  <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${active ?'text-jtis-700':'text-slate-400'}`} aria-hidden="true" />
+                  <span>
+                    <span className="block text-[15px] font-semibold">{label}</span>
+                    <span className="block text-sm text-slate-600">{note}</span>
                   </span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setExecutiveTab('lateness-metrics');
-                    setActiveTab('lateness-metrics');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                    executiveTab === 'lateness-metrics'
-                      ? 'bg-rose-700 text-white shadow-xs'
-                      : 'bg-white hover:bg-rose-50 text-slate-800 border border-rose-200 hover:border-rose-400'
-                  }`}
-                >
-                  <span>⏰ Late-Coming Tracker</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${
-                      todayLateCount > 0
-                        ? 'bg-rose-600 text-white animate-pulse'
-                        : 'bg-slate-100 text-slate-700'
-                    }`}
-                  >
-                    {todayLateCount} Late
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setExecutiveTab('hr-suite');
-                    setActiveTab('hr-suite');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                    executiveTab === 'hr-suite'
-                      ? 'bg-rose-700 text-white shadow-xs'
-                      : 'bg-white hover:bg-rose-50 text-slate-800 border border-rose-200 hover:border-rose-400'
-                  }`}
-                >
-                  <span>💼 Executive HR Suite</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${
-                      executiveTab === 'hr-suite'
-                        ? 'bg-rose-900 text-rose-100'
-                        : 'bg-rose-100 text-rose-800'
-                    }`}
-                  >
-                    Bulk &amp; Leaves
-                  </span>
-                </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
-      </div>
+
+        {/* Executive governance: sub-areas of the suite */}
+        <nav aria-label="Executive governance" className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3.5 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <h2 className="font-display text-lg font-semibold text-jtis-900">Executive governance</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            {([
+              { id: 'overview', tab: 'executive-suite', label: 'Strategic overview', Icon: Landmark, count: null as string | null, alert: false },
+              { id: 'staff-roster', tab: 'staff-roster', label: 'Staff check-in', Icon: ClipboardList, count: `${todayStaffOnDuty}/${todayStaffTotal} on duty`, alert: false },
+              { id: 'lateness-metrics', tab: 'lateness-metrics', label: 'Late-coming tracker', Icon: Clock, count: `${todayLateCount} late`, alert: todayLateCount > 0 },
+              { id: 'hr-suite', tab: 'hr-suite', label: 'Executive HR suite', Icon: Briefcase, count: null as string | null, alert: false },
+            ] as const).map(({ id, tab, label, Icon, count, alert }) => {
+              const active = executiveTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => {
+                    setExecutiveTab(id);
+                    setActiveTab(tab);
+                  }}
+                  className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${
+ active
+ ?'bg-jtis-800 text-white'
+ :'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+ }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{label}</span>
+                  {count && (
+                    <span
+                      className={`rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
+ active
+ ?'bg-white/20 text-white'
+ : alert
+ ?'bg-rose-100 text-rose-800'
+ :'bg-slate-100 text-slate-700'
+ }`}
+                    >
+                      {count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      </header>
 
       {/* Dynamic View Canvas Switch */}
       {executiveTab === 'staff-roster' ? (
@@ -822,20 +700,20 @@ export const ExecutiveDashboard: React.FC = () => {
         <>
           {/* DEDICATED VENDOR COMPLIANCE TILE: Outsourced Security Force */}
           <div
-            className={`rounded-2xl p-5 border transition-all shadow-2xs ${
-              vendorContractBreach
-                ? 'bg-rose-50/50 border-rose-400 ring-1 ring-rose-300'
-                : 'bg-white border-slate-200'
-            }`}
+            className={`rounded-xl p-5 border transition-all ${
+ vendorContractBreach
+ ?'bg-rose-50/50 border-rose-400 ring-1 ring-rose-300'
+ :'bg-white border-slate-200'
+ }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div
                   className={`p-2.5 rounded-xl border ${
-                    vendorContractBreach
-                      ? 'bg-rose-100 text-rose-700 border-rose-300'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  }`}
+ vendorContractBreach
+ ?'bg-rose-100 text-rose-700 border-rose-300'
+ :'bg-emerald-50 text-emerald-700 border-emerald-200'
+ }`}
                 >
                   <ShieldAlert className="w-5 h-5" />
                 </div>
@@ -844,7 +722,7 @@ export const ExecutiveDashboard: React.FC = () => {
                     <h3 className="text-base font-black text-slate-900">
                       🛡️ Outsourced Security Force
                     </h3>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="text-xs px-2 py-0.5 rounded font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
                       Permanent Shift Floor: 5 Guards
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
@@ -859,12 +737,12 @@ export const ExecutiveDashboard: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 {!vendorContractBreach ? (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Contract Fulfilled (5/5 On Duty)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white border border-rose-700 animate-pulse shadow-xs">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white border border-rose-700 animate-pulse">
                     <AlertTriangle className="w-4 h-4 text-white" />
                     <span>🚨 Security Shortfall: Only {securityHeadcount} Guards Present. Vendor Breach Detected.</span>
                   </span>
@@ -886,7 +764,7 @@ export const ExecutiveDashboard: React.FC = () => {
             {vendorContractBreach && (
               <div className="mt-3.5 p-3 rounded-xl bg-rose-100/90 border border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in">
                 <div className="flex items-start gap-2">
-                  <span className="font-bold text-rose-950 uppercase tracking-wider text-[11px] shrink-0 mt-0.5">
+                  <span className="font-bold text-rose-950 text-xs shrink-0 mt-0.5">
                     Vendor Breach Explanation:
                   </span>
                   <span className="text-rose-900 font-medium">
@@ -901,10 +779,10 @@ export const ExecutiveDashboard: React.FC = () => {
           </div>
 
           {/* AUTOMATED EXECUTIVE BRIEFING (Live Synthesis strictly derived from active runtime database records) */}
-          <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-2">
+          <div className="bg-slate-50 border border-slate-200/90 rounded-xl p-5 sm:p-6 space-y-2">
         <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <span className="text-xs font-bold text-slate-700">
               Automated Executive Briefing
             </span>
             <span className="text-[11px] text-slate-400">
@@ -915,10 +793,10 @@ export const ExecutiveDashboard: React.FC = () => {
             type="button"
             onClick={handleRefreshBriefing}
             disabled={isManualRefreshing}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-md transition-all shadow-2xs cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-md transition-all cursor-pointer active:scale-95"
             title="Force re-sync of executive briefing from live database"
           >
-            <RefreshCw className={`w-3 h-3 text-jtis-600 ${isManualRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3 h-3 text-jtis-600 ${isManualRefreshing ?'animate-spin':''}`} />
             <span>{isManualRefreshing ? 'Syncing...' : 'Sync Live Briefing'}</span>
             <span className="text-[10px] text-slate-400 font-mono ml-0.5">
               ({lastRefreshedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})
@@ -947,7 +825,7 @@ export const ExecutiveDashboard: React.FC = () => {
 
       {/* 3. SIMULATOR DRAWER / INPUT AUDITOR (Optional Interactive Testing Panel) */}
       {showSimulateDrawer && (
-        <div className="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800 transition-all">
+        <div className="bg-slate-900 text-white rounded-xl p-5 sm:p-6 border border-slate-800 transition-all">
           <div className="flex items-center justify-between pb-4 border-b border-slate-800">
             <div>
               <div className="flex items-center gap-2">
@@ -1108,9 +986,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [98, 99, 100, 100, 99, 100, 100],
                 description: 'Rigorous weekly pedagogical walk-throughs across Primary and Secondary divisions ensuring curriculum alignment and lesson plan execution.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-blue-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Pedagogical Delivery
               </span>
               <ProgressRing
@@ -1120,14 +998,14 @@ export const ExecutiveDashboard: React.FC = () => {
                 strokeWidth={10}
                 sublabel="Observed"
               />
-              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors">Classroom Observation Rate</h4>
+              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-jtis-700 transition-colors">Classroom Observation Rate</h4>
               <p className="text-xs text-slate-500 mt-0.5">
                 Target: 1.00 (100% full instructional observation coverage)
               </p>
               <div className="mt-3 flex items-center gap-2">
                 {getStatusBadge('COMPLIANT', true)}
               </div>
-              <span className="text-[10px] text-blue-600 font-semibold group-hover:underline flex items-center gap-1 mt-2">
+              <span className="text-[10px] text-jtis-700 font-semibold group-hover:underline flex items-center gap-1 mt-2">
                 Inspect Formula &amp; Directive &rarr;
               </span>
             </div>
@@ -1146,9 +1024,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [94.5, 95.0, 96.2, 95.8, 96.5, 97.0, 96.5],
                 description: 'Enforces the strict 07:45 AM arrival cutoff for the 68 Teaching Baseline with automated query escalation for latecomers.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-blue-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Operational Punctuality
               </span>
               <ProgressRing
@@ -1158,14 +1036,14 @@ export const ExecutiveDashboard: React.FC = () => {
                 strokeWidth={10}
                 sublabel="On-Time"
               />
-              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors">On-Time Departure Rate</h4>
+              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-jtis-700 transition-colors">On-Time Departure Rate</h4>
               <p className="text-xs text-slate-500 mt-0.5">
                 Target: 0.95 (95% departure & arrival punctuality floor)
               </p>
               <div className="mt-3 flex items-center gap-2">
                 {getStatusBadge('COMPLIANT', true)}
               </div>
-              <span className="text-[10px] text-blue-600 font-semibold group-hover:underline flex items-center gap-1 mt-2">
+              <span className="text-[10px] text-jtis-700 font-semibold group-hover:underline flex items-center gap-1 mt-2">
                 Inspect Formula &amp; Directive &rarr;
               </span>
             </div>
@@ -1184,9 +1062,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [97, 98, 98, 99, 99, 98, 98.4],
                 description: 'Continuous satellite GPS telemetry across all 6 dedicated institutional school buses with zero unauthorized corridor diversions.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-blue-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Transport & Fleet
               </span>
               <ProgressRing
@@ -1196,24 +1074,24 @@ export const ExecutiveDashboard: React.FC = () => {
                 strokeWidth={10}
                 sublabel="Compliant"
               />
-              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors">Live Fleet Route Compliance</h4>
+              <h4 className="mt-3 text-sm font-bold text-slate-900 group-hover:text-jtis-700 transition-colors">Live Fleet Route Compliance</h4>
               <p className="text-xs text-slate-500 mt-0.5">
                 {edExecutionMetrics.fleetActiveTrackingBuses} of 6 school buses active on GPS telemetry
               </p>
               <div className="mt-3 flex items-center gap-2">
                 {getStatusBadge('COMPLIANT', true)}
               </div>
-              <span className="text-[10px] text-blue-600 font-semibold group-hover:underline flex items-center gap-1 mt-2">
+              <span className="text-[10px] text-jtis-700 font-semibold group-hover:underline flex items-center gap-1 mt-2">
                 Inspect Formula &amp; Directive &rarr;
               </span>
             </div>
           </div>
 
           {/* Execution Details Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
+          <div className="bg-white rounded-xl border border-slate-200/90 p-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Bus className="w-5 h-5 text-blue-600" />
+                <Bus className="w-5 h-5 text-jtis-700" />
                 <h3 className="text-base font-bold text-slate-900">
                   Live Fleet Operations & Telemetry Tracker
                 </h3>
@@ -1225,7 +1103,7 @@ export const ExecutiveDashboard: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Daily Roster Preparation
                 </span>
                 <div className="text-xl font-black text-slate-900 mt-1">100% Ready</div>
@@ -1235,7 +1113,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Monthly Route Deviations
                 </span>
                 <div className="text-xl font-black text-slate-900 mt-1">1 Incident</div>
@@ -1245,7 +1123,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Emergency Response Speed
                 </span>
                 <div className="text-xl font-black text-slate-900 mt-1">14 Minutes</div>
@@ -1278,9 +1156,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [92, 93, 94.5, 95.2, 95.8, 96.0, 96.4],
                 description: 'Guarantees liquidity and termly operational cashflow floor. Bypasses intermediate unverified accounts through direct bank statement recon.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-gold-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Revenue & Bursary
               </span>
               <ProgressRing
@@ -1316,9 +1194,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [8.5, 7.8, 7.2, 6.9, 6.8, 6.5, 6.8],
                 description: 'Strict fiduciary discipline. All vouchers exceeding ₦500,000 mandate dual sign-off from Chairman and Executive Director.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-gold-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Financial Variance
               </span>
               <ProgressRing
@@ -1354,9 +1232,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [100, 100, 100, 100, 100, 100, 100],
                 description: 'Full unencumbered compliance with Kogi State Ministry of Education and WAEC/NECO examination center accreditation standards.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-gold-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Statutory Governance
               </span>
               <ProgressRing
@@ -1380,7 +1258,7 @@ export const ExecutiveDashboard: React.FC = () => {
           </div>
 
           {/* Financial & Compliance Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
+          <div className="bg-white rounded-xl border border-slate-200/90 p-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-gold-700" />
@@ -1395,7 +1273,7 @@ export const ExecutiveDashboard: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Statutory Audit Status
                 </span>
                 <div className="text-sm font-bold text-slate-900 mt-1">Kogi State Ministry Certified</div>
@@ -1405,7 +1283,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Dual Sign-Off Clearance
                 </span>
                 <div className="text-sm font-bold text-slate-900 mt-1">Chairman & Proprietress</div>
@@ -1415,7 +1293,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Terminal Fee Collection
                 </span>
                 <div className="text-xl font-black text-emerald-600 mt-1">96.2%</div>
@@ -1448,9 +1326,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [89, 90.5, 91.2, 92.0, 92.8, 93.1, 93.4],
                 description: `Learner population trajectory tracking ${totalEnrolledLearners} enrolled students, backed by 98.4% transport route coverage that directly elevates parent retention.`
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-amber-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Institutional Growth
               </span>
               <ProgressRing
@@ -1486,9 +1364,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [96, 97, 98, 98.5, 99, 99.5, 100],
                 description: 'Zero tolerance for unresolved pastoral or safeguarding reports. Mandatory closure with parent acknowledgment within 48 hours.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-amber-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Learner Welfare
               </span>
               <ProgressRing
@@ -1524,9 +1402,9 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [5.2, 4.8, 4.5, 4.3, 4.1, 4.0, 4.2],
                 description: 'Rapid on-campus clinical intervention at the Healing Bay Clinic ensuring pupil medical emergencies receive immediate professional attention.'
               })}
-              className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col items-center text-center group hover:border-amber-400 hover:shadow-md cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <span className="text-xs font-bold text-slate-400 mb-2">
                 Health & Safety
               </span>
               <ProgressRing
@@ -1550,7 +1428,7 @@ export const ExecutiveDashboard: React.FC = () => {
           </div>
 
           {/* Institutional Health & Safeguarding Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
+          <div className="bg-white rounded-xl border border-slate-200/90 p-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Heart className="w-5 h-5 text-rose-500" />
@@ -1565,7 +1443,7 @@ export const ExecutiveDashboard: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Healing Bay Intake
                 </span>
                 <div className="text-xl font-black text-slate-900 mt-1">
@@ -1577,7 +1455,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Meal Service & Kitchen Inspection
                 </span>
                 <div className="text-xl font-black text-emerald-600 mt-1">98.5% Score</div>
@@ -1587,7 +1465,7 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Parent Satisfaction Index
                 </span>
                 <div className="text-xl font-black text-slate-900 mt-1">95.8%</div>
@@ -1601,7 +1479,7 @@ export const ExecutiveDashboard: React.FC = () => {
       )}
 
       {/* 5. BACKEND KPI AUDIT MATRIX & ROLE METRIC VARIANCE BREAKDOWN */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200/90 p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -1624,12 +1502,12 @@ export const ExecutiveDashboard: React.FC = () => {
                 </div>
               </div>
               <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                evaluationData.complianceScore >= 90
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : evaluationData.complianceScore >= 75
-                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                  : 'bg-rose-50 text-rose-700 border border-rose-200'
-              }`}>
+ evaluationData.complianceScore >= 90
+ ?'bg-emerald-50 text-emerald-700 border border-emerald-200'
+ : evaluationData.complianceScore >= 75
+ ?'bg-amber-50 text-amber-700 border border-amber-200'
+ :'bg-rose-50 text-rose-700 border border-rose-200'
+ }`}>
                 {evaluationData.complianceGrade || (evaluationData.complianceScore >= 90 ? 'COMPLIANT' : 'CRITICAL CORRIDOR')}
               </span>
             </div>
@@ -1640,7 +1518,7 @@ export const ExecutiveDashboard: React.FC = () => {
         <div className="mt-5 overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-slate-200 text-xs font-bold text-slate-400">
                 <th className="py-2.5 px-3">Metric Parameter</th>
                 <th className="py-2.5 px-3">Institutional Benchmark Target</th>
                 <th className="py-2.5 px-3">Actual Submissions</th>
@@ -1669,10 +1547,10 @@ export const ExecutiveDashboard: React.FC = () => {
                           ? `${(item.actual * 100).toFixed(1)}%`
                           : String(item.actual)}
                       </td>
-                      <td className="py-3 px-3 ">
+                      <td className="py-3 px-3">
                         <span className={`inline-flex items-center gap-1 font-bold ${
-                          item.isCompliant ? 'text-emerald-600' : 'text-rose-600'
-                        }`}>
+ item.isCompliant ?'text-emerald-600':'text-rose-600'
+ }`}>
                           {item.isCompliant ? (
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           ) : (
@@ -1705,7 +1583,7 @@ export const ExecutiveDashboard: React.FC = () => {
           <div className="mt-5 p-4 rounded-xl bg-amber-50/70 border border-amber-200">
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle className="w-4 h-4 text-amber-600" />
-              <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-amber-900">
                 Detected Variance Gaps ({evaluationData.detectedGaps.length})
               </h4>
             </div>
@@ -1719,7 +1597,7 @@ export const ExecutiveDashboard: React.FC = () => {
       </div>
 
       {/* 6. AI ACTION DIRECTIVE PANEL (5 CORE PRINCIPLES OF ACCOUNTABILITY WORKFLOW) */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-800">
+      <div className="bg-slate-900 text-white rounded-xl p-6 sm:p-7 shadow-lg border border-slate-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-800 gap-3">
           <div>
             <div className="flex items-center gap-2.5">
@@ -1753,7 +1631,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 <span className="w-5 h-5 rounded-full bg-jtis-500/20 text-jtis-300 border border-jtis-400/40 text-[10px] font-black flex items-center justify-center">
                   {principle.step}
                 </span>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[9px] font-bold text-slate-400">
                   {principle.tag}
                 </span>
               </div>
@@ -1768,10 +1646,10 @@ export const ExecutiveDashboard: React.FC = () => {
         {/* Generated Actionable Paths from Backend / Gemini */}
         <div className="mt-6 pt-5 border-t border-slate-800">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-slate-400">
               Active Corrective Directives (24h - 48h Remedial Path)
             </span>
-            <span className="text-xs text-jtis-400 ">
+            <span className="text-xs text-jtis-400">
               Role: {evaluationData?.roleTitle || 'Head of School'}
             </span>
           </div>
@@ -1848,8 +1726,8 @@ export const ExecutiveDashboard: React.FC = () => {
   {/* MODAL 1: 88-SLOT INSTITUTIONAL CADRE ALLOCATION ROSTER                    */}
   {/* ========================================================================= */}
   {showCadreModal && (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full p-6 shadow-2xl relative max-h-[90vh] flex flex-col text-left">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 animate-in fade-in">
+      <div className="bg-white rounded-xl border border-slate-200 max-w-4xl w-full p-6 shadow-2xl relative max-h-[90vh] flex flex-col text-left">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-200">
           <div className="flex items-center gap-3">
@@ -1857,13 +1735,13 @@ export const ExecutiveDashboard: React.FC = () => {
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900 uppercase tracking-tight flex items-center gap-2">
+              <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
                 Institutional Cadre Allocation Roster
                 <span className="text-[10px] px-2 py-0.5 rounded font-black bg-rose-100 text-rose-800 border border-rose-300">
                   88-Slot Fixed Ceiling
                 </span>
               </h3>
-              <p className="text-xs text-slate-500 ">
+              <p className="text-xs text-slate-500">
                 68 Teaching · 18 Shift Support · 2 On-Call Contractors · 5-Guard Security Complement
               </p>
             </div>
@@ -1890,13 +1768,13 @@ export const ExecutiveDashboard: React.FC = () => {
                 key={tab.id}
                 onClick={() => setCadreFilter(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  cadreFilter === tab.id
-                    ? 'bg-rose-700 text-white shadow-2xs'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                }`}
+ cadreFilter === tab.id
+ ?'bg-rose-700 text-white'
+ :'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+ }`}
               >
                 <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${cadreFilter === tab.id ? 'bg-rose-900 text-rose-100' : 'bg-slate-200 text-slate-700'}`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${cadreFilter === tab.id ?'bg-rose-900 text-rose-100':'bg-slate-200 text-slate-700'}`}>
                   {tab.count}
                 </span>
               </button>
@@ -1919,7 +1797,7 @@ export const ExecutiveDashboard: React.FC = () => {
         <div className="flex-1 overflow-y-auto min-h-[300px] mt-2">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50/70">
+              <tr className="border-b border-slate-200 text-slate-500 text-xs bg-slate-50/70">
                 <th className="py-2.5 px-3">Staff Code</th>
                 <th className="py-2.5 px-3">Full Name</th>
                 <th className="py-2.5 px-3">Department / Specific Role</th>
@@ -2005,7 +1883,7 @@ export const ExecutiveDashboard: React.FC = () => {
                       <td className="py-2.5 px-3 font-semibold text-slate-900">{member.name}</td>
                       <td className="py-2.5 px-3 text-slate-600">{member.department} &bull; {member.role}</td>
                       <td className="py-2.5 px-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isTeaching ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isTeaching ?'bg-emerald-50 text-emerald-800 border border-emerald-200':'bg-blue-50 text-blue-800 border border-blue-200'}`}>
                           {isTeaching ? 'Academic Faculty' : 'Rotational Shift Support'}
                         </span>
                       </td>
@@ -2023,7 +1901,7 @@ export const ExecutiveDashboard: React.FC = () => {
         </div>
 
         {/* Modal Footer */}
-        <div className="pt-4 border-t border-slate-200 mt-2 flex items-center justify-between text-xs text-slate-500 ">
+        <div className="pt-4 border-t border-slate-200 mt-2 flex items-center justify-between text-xs text-slate-500">
           <span>Authorized Baseline: <strong>88 Institutional Slots</strong></span>
           <button
             onClick={() => {
@@ -2043,11 +1921,11 @@ export const ExecutiveDashboard: React.FC = () => {
   {/* MODAL 2: METRIC DRILLDOWN & REMEDIAL DIRECTIVE DISPATCHER                 */}
   {/* ========================================================================= */}
   {selectedDrilldown && (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 shadow-2xl relative text-left">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 animate-in fade-in">
+      <div className="bg-white rounded-xl border border-slate-200 max-w-2xl w-full p-6 shadow-2xl relative text-left">
         <div className="flex items-center justify-between pb-4 border-b border-slate-200">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200">
+            <span className="text-xs font-extrabold text-jtis-700 bg-jtis-50 px-2 py-0.5 rounded border border-jtis-200">
               {selectedDrilldown.category}
             </span>
             <h3 className="text-lg font-black text-slate-900 mt-1">
@@ -2065,20 +1943,20 @@ export const ExecutiveDashboard: React.FC = () => {
         {/* Metric Overview Grid */}
         <div className="grid grid-cols-2 gap-3 my-4">
           <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Current Audited Value</span>
+            <span className="text-xs font-bold text-slate-400 block">Current Audited Value</span>
             <div className="text-2xl font-black text-slate-900 mt-0.5 font-mono">{selectedDrilldown.actual}</div>
             <span className="text-[11px] text-emerald-600 font-semibold">Audited Status: Compliant</span>
           </div>
           <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Target Threshold</span>
+            <span className="text-xs font-bold text-slate-400 block">Target Threshold</span>
             <div className="text-2xl font-black text-jtis-700 mt-0.5 font-mono">{selectedDrilldown.target}</div>
-            <span className="text-[11px] text-slate-500 ">Policy Floor Standard</span>
+            <span className="text-[11px] text-slate-500">Policy Floor Standard</span>
           </div>
         </div>
 
         {/* Verification Equation & Officer */}
-        <div className="p-3.5 bg-slate-900 text-white rounded-xl mb-4 text-xs ">
-          <div className="text-slate-400 text-[10px] uppercase tracking-wider font-bold">Verification Equation:</div>
+        <div className="p-3.5 bg-slate-900 text-white rounded-xl mb-4 text-xs">
+          <div className="text-slate-400 text-xs font-bold">Verification Equation:</div>
           <div className="text-emerald-400 font-bold mt-0.5">{selectedDrilldown.equation}</div>
           <div className="mt-2 text-slate-300 text-[11px]">
             Lead Officer: <strong className="text-white">{selectedDrilldown.leadOfficer}</strong>
@@ -2116,14 +1994,14 @@ export const ExecutiveDashboard: React.FC = () => {
                 type="button"
                 onClick={() => setDirectivePriority(sev)}
                 className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                  directivePriority === sev
-                    ? sev === 'Immediate Rectification'
-                      ? 'bg-rose-600 text-white'
-                      : sev === 'Formal Query'
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-jtis-600 text-white'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                }`}
+ directivePriority === sev
+ ? sev ==='Immediate Rectification'
+ ?'bg-rose-600 text-white'
+ : sev ==='Formal Query'
+ ?'bg-amber-600 text-white'
+ :'bg-jtis-600 text-white'
+ :'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+ }`}
               >
                 {sev}
               </button>
@@ -2153,7 +2031,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 setDirectiveDraft('');
                 setSelectedDrilldown(null);
               }}
-              className="px-4 py-1.5 bg-jtis-600 hover:bg-jtis-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+              className="px-4 py-1.5 bg-jtis-600 hover:bg-jtis-700 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Dispatch Directive</span>
@@ -2170,13 +2048,13 @@ export const ExecutiveDashboard: React.FC = () => {
   {execToast && (
     <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full animate-in slide-in-from-bottom-3 duration-200 pointer-events-auto">
       <div
-        className={`p-4 rounded-xl border shadow-xl flex items-start gap-3 backdrop-blur-md ${
-          execToast.type === 'success'
-            ? 'bg-emerald-950/95 border-emerald-600 text-emerald-100'
-            : execToast.type === 'error'
-            ? 'bg-rose-950/95 border-rose-600 text-rose-100'
-            : 'bg-slate-900/95 border-slate-700 text-slate-100'
-        }`}
+        className={`p-4 rounded-xl border shadow-xl flex items-start gap-3 ${
+ execToast.type ==='success'
+ ?'bg-emerald-950/95 border-emerald-600 text-emerald-100'
+ : execToast.type ==='error'
+ ?'bg-rose-950/95 border-rose-600 text-rose-100'
+ :'bg-slate-900/95 border-slate-700 text-slate-100'
+ }`}
       >
         <div className="mt-0.5 shrink-0">
           {execToast.type === 'success' ? (

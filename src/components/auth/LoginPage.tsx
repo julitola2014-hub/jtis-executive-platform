@@ -186,154 +186,155 @@ export const LoginPage: React.FC = () => {
     }
   };
 
+  const inputCls =
+    'h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-[15px] text-slate-900 placeholder:text-slate-400 ' +
+    'focus:outline-none focus:border-jtis-600 focus:ring-2 focus:ring-jtis-600/25 disabled:bg-slate-100 ' +
+    'dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-jtis-400 dark:focus:ring-jtis-400/30';
+  const labelCls = 'mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200';
+  const primaryBtn =
+    'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-jtis-800 px-4 text-[15px] font-semibold text-white ' +
+    'hover:bg-jtis-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jtis-600 disabled:cursor-not-allowed disabled:opacity-60';
+  const secondaryBtn =
+    'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-[15px] font-semibold text-slate-800 ' +
+    'hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800';
+  const linkBtn =
+    'text-sm font-semibold text-jtis-700 underline-offset-4 hover:underline dark:text-jtis-300';
+
+  const passwordField = (
+    id: string,
+    value: string,
+    onChange: (v: string) => void,
+    visible: boolean,
+    toggle: () => void,
+    autoComplete: string,
+    placeholder: string
+  ) => (
+    <div className="relative">
+      <input
+        id={id}
+        type={visible ? 'text' : 'password'}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+        className={`${inputCls} pr-11`}
+        required
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        className="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+        aria-label={visible ? 'Hide password' : 'Show password'}
+        aria-pressed={visible}
+      >
+        {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      </button>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[1.05fr_1fr] text-slate-800 dark:text-slate-100 transition-colors duration-200 bg-slate-50 dark:bg-slate-950">
-      {/* Brand panel */}
-      <aside className="relative isolate overflow-hidden hidden lg:flex flex-col justify-between p-10 xl:p-14 text-white bg-gradient-to-br from-forest via-[#0c4a30] to-forest-deep">
-        <div aria-hidden="true" className="absolute -top-28 -left-20 w-[28rem] h-[28rem] rounded-full bg-lime-crest/25 blur-3xl animate-drift -z-10" />
-        <div aria-hidden="true" className="absolute bottom-[-8rem] right-[-4rem] w-[30rem] h-[30rem] rounded-full bg-gold-crest/20 blur-3xl animate-drift -z-10" />
-        <div aria-hidden="true" className="absolute top-1/3 right-0 w-80 h-80 rounded-full bg-crown/30 blur-3xl animate-drift -z-10" />
-        <div className="flex items-center gap-2 text-xs font-semibold text-white/80">
-          <span className="px-2.5 py-1 rounded-full bg-white/12 ring-1 ring-white/20">JTOS · {academicSession}</span>
-          <span>Lokoja, Kogi State</span>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Institution panel: solid forest green, one gold spine */}
+      <aside className="relative hidden flex-col bg-jtis-900 px-12 py-12 text-white lg:flex xl:px-16">
+        <span aria-hidden="true" className="absolute inset-y-0 right-0 w-1 bg-gold-400" />
+        <div className="flex items-center gap-4">
+          <img src={schoolLogo} alt="Julitola International Schools crest" className="h-16 w-14 object-contain" />
+          <div>
+            <p className="font-display text-xl font-semibold leading-tight">Julitola International Schools</p>
+            <p className="text-sm text-jtis-200">Lokoja, Kogi State</p>
+          </div>
         </div>
 
-        <div className="flex flex-col items-center text-center">
-          <img src="/src/assets/school-logo.png" onError={(e) => { e.currentTarget.src = schoolLogo; }}
-            alt="Julitola International Schools crest" className="h-64 xl:h-72 object-contain drop-shadow-[0_18px_40px_rgba(0,0,0,.45)] animate-float" />
-          <h1 className="mt-8 text-4xl xl:text-5xl font-display font-semibold leading-[1.05]">Julitola<br />International Schools</h1>
-          <p className="mt-3 text-lg font-display italic jt-text-crest">Laying the foundation for a brighter future</p>
+        <div className="mt-auto max-w-xl pb-10">
+          <h1 className="font-display text-5xl font-semibold leading-[1.08] text-balance xl:text-6xl">
+            Every report, decision and sign-off, on the record.
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-jtis-100">
+            The executive accountability platform for the school: KPI reporting, board governance and daily operations in one place.
+          </p>
+
+          <dl className="mt-10 max-w-md divide-y divide-white/15 border-y border-white/15">
+            {[
+              ['Governance', 'Board meetings, quorum, minutes and dual sign-off'],
+              ['Academics', 'Results, clearance and performance insight'],
+              ['Operations', 'Clinic, fleet, finance and staff reporting'],
+            ].map(([t, d]) => (
+              <div key={t} className="grid grid-cols-[7rem_1fr] gap-4 py-3">
+                <dt className="font-semibold text-gold-300">{t}</dt>
+                <dd className="text-sm leading-snug text-jtis-100">{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto w-full">
-          {[['Governance', 'Dual sign-off board desk'], ['Academics', 'Results, clearance & insights'], ['Operations', 'Clinic, fleet & finance']].map(([t, d]) => (
-            <div key={t} className="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur p-3 text-left">
-              <div className="text-sm font-bold">{t}</div>
-              <div className="text-[11px] text-white/65 leading-snug mt-0.5">{d}</div>
-            </div>
-          ))}
+        <div className="flex items-end justify-between gap-6 text-sm text-jtis-200">
+          <p className="font-display text-lg italic text-gold-300">Laying the foundation for a brighter future</p>
+          <p className="tabular-nums">Session {academicSession}</p>
         </div>
       </aside>
 
-      <div className="flex flex-col justify-between min-h-screen lg:min-h-0 relative">
-      {/* Top Bar */}
-      <header className="w-full px-4 sm:px-8 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3 lg:invisible">
-          <img src="/src/assets/school-logo.png" onError={(e) => { e.currentTarget.src = schoolLogo; }} alt="Crest" className="w-9 h-10 object-contain" />
-          <div className="text-sm font-display font-bold text-slate-900 dark:text-white">Julitola International Schools</div>
-        </div>
-        <button type="button" onClick={toggleTheme} title="Toggle Theme"
-          className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-        </button>
-      </header>
+      <div className="flex min-h-screen flex-col lg:min-h-0">
+        <header className="flex items-center justify-between px-5 py-4 sm:px-8">
+          <div className="flex items-center gap-3 lg:invisible">
+            <img src={schoolLogo} alt="" className="h-10 w-9 object-contain" />
+            <span className="font-display text-base font-semibold text-slate-900 dark:text-white">Julitola International Schools</span>
+          </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+        </header>
 
-      {/* Main Container */}
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-md space-y-6">
-          {/* Card */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-lg relative overflow-hidden text-left">
-            {/* Top decorative gradient line in Leaf Green & Crown Purple */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 jt-crest-line" />
-
+        <main className="grid flex-1 place-items-center px-5 py-8 sm:px-8">
+          <div className="w-full max-w-sm">
             {!isRecoveryMode ? (
-              /* =========================================================================
-                 STANDARD LOGIN VIEW
-                 ========================================================================= */
               <>
-                {/* Logo and Headings */}
-                <div className="text-center space-y-2 mb-6">
-                  <div className="inline-block p-3 rounded-2xl bg-gradient-to-br from-leaf-50 to-amber-50 dark:from-jtis-950/40 dark:to-emerald-950/40 ring-1 ring-leaf-200 dark:ring-slate-700 mx-auto shadow-xs lg:hidden">
-                    <img
-                      src="/src/assets/school-logo.png"
-                      onError={(e) => {
-                        e.currentTarget.src = schoolLogo;
-                      }}
-                      alt="Julitola International Schools (JTIS) Crest"
-                      className="w-14 h-14 object-contain mx-auto"
-                    />
-                  </div>
+                <h2 className="text-3xl font-semibold text-slate-900 dark:text-white">Sign in</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                  Use your official staff email, username or phone number.
+                </p>
 
-                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                    Welcome back
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Julitola International Schools (JTIS) · Session 2026/2027
-                  </p>
-                </div>
-
-                {/* Error Notification */}
                 {errorMessage && (
-                  <div className="mb-4 p-3 bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-900 dark:text-rose-200 text-xs flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                    <span className="leading-snug">{errorMessage}</span>
+                  <div role="alert" className="mt-6 flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
+                    <span>{errorMessage}</span>
                   </div>
                 )}
 
-                {/* Login Form */}
-                <form onSubmit={handleManualSubmit} className="space-y-4">
+                <form onSubmit={handleManualSubmit} className="mt-6 space-y-5" noValidate={false}>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                      Institutional Email or Username
-                    </label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <Mail className="w-4 h-4" />
-                      </div>
-                      <input
-                        type="text"
-                        value={emailInput}
-                        onChange={(e) => setEmailInput(e.target.value)}
-                        placeholder="e.g. chairman@julitola.edu.ng or ed"
-                        autoComplete="username"
-                        className="w-full text-xs pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white outline-none focus:border-[#15803d] focus:ring-2 focus:ring-[#15803d]/20 transition-all font-medium"
-                        required
-                      />
-                    </div>
+                    <label htmlFor="login-identity" className={labelCls}>Email, username or phone</label>
+                    <input
+                      id="login-identity"
+                      type="text"
+                      value={emailInput}
+                      onChange={(e) => setEmailInput(e.target.value)}
+                      placeholder="name@julitola.edu.ng"
+                      autoComplete="username"
+                      className={inputCls}
+                      required
+                    />
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                        Password
-                      </label>
-                    </div>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <Key className="w-4 h-4" />
-                      </div>
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        value={passwordInput}
-                        onChange={(e) => setPasswordInput(e.target.value)}
-                        placeholder="Enter your confidential account password"
-                        autoComplete="current-password"
-                        className="w-full text-xs pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white outline-none focus:border-[#15803d] focus:ring-2 focus:ring-[#15803d]/20 transition-all "
-                        required
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                        aria-label="Toggle password visibility"
-                      >
-                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4 text-slate-400" />}
-                      </button>
-                    </div>
+                    <label htmlFor="login-password" className={labelCls}>Password</label>
+                    {passwordField('login-password', passwordInput, setPasswordInput, showPassword, () => setShowPassword((p) => !p), 'current-password', 'Your account password')}
                   </div>
 
-                  {/* Adjacent Credential Controls: Remember Me + Forgot Password */}
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <label className="flex items-center gap-2 cursor-pointer text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-4">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
                       <input
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="rounded border-slate-300 text-[#15803d] focus:ring-[#15803d] cursor-pointer"
+                        className="h-4 w-4 rounded border-slate-400 text-jtis-700 focus:ring-jtis-600"
                       />
-                      <span>Remember my session</span>
+                      <span>Keep me signed in</span>
                     </label>
-
                     <button
                       type="button"
                       onClick={() => {
@@ -341,242 +342,161 @@ export const LoginPage: React.FC = () => {
                         setRecoveryError(null);
                         setEmailSent(false);
                       }}
-                      className="font-bold text-jtis-600 hover:text-jtis-700 dark:text-jtis-400 dark:hover:text-jtis-300 transition-colors cursor-pointer hover:underline"
+                      className={linkBtn}
                     >
-                      Forgot Password?
+                      Forgot password?
                     </button>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full py-3 px-4 bg-gradient-to-r from-leaf-700 via-leaf-600 to-leaf-500 hover:from-leaf-600 hover:to-lime-crest shadow-md hover:shadow-lg text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
+                  <button type="submit" disabled={isLoading} className={primaryBtn}>
                     {isLoading ? (
                       <>
-                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        <span>Verifying Secure Credentials...</span>
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
+                        <span>Signing in…</span>
                       </>
                     ) : (
                       <>
-                        <Lock className="w-4 h-4" />
-                        <span>Secure Sign In</span>
+                        <Lock className="h-4 w-4" aria-hidden="true" />
+                        <span>Sign in</span>
                       </>
                     )}
                   </button>
-
-                  <div className="relative flex py-1.5 items-center">
-                    <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
-                    <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      or continue with
-                    </span>
-                    <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleGoogleSignIn}
-                    disabled={isLoading}
-                    className="w-full py-2.5 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>Sign in with Google Workspace</span>
-                  </button>
                 </form>
 
-                {/* Assistance Section */}
-                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-xs space-y-2">
-                  <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-semibold">
-                    <HelpCircle className="w-4 h-4 text-gold-700 dark:text-gold-400 shrink-0" />
-                    <span>JTIS Governance Credentials Policy</span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Account access is restricted to verified Julitola International Schools staff and governors. Use the <strong>Forgot Password</strong> link above to request a self-service reset ticket.
-                  </p>
+                <div className="my-5 flex items-center gap-3 text-sm text-slate-500">
+                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                  <span>or</span>
+                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
                 </div>
+
+                <button type="button" onClick={handleGoogleSignIn} disabled={isLoading} className={secondaryBtn}>
+                  <ShieldCheck className="h-4 w-4 text-jtis-700 dark:text-jtis-300" aria-hidden="true" />
+                  <span>Sign in with Google Workspace</span>
+                </button>
+
+                <p className="mt-8 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  Access is limited to verified Julitola staff and governors. If you cannot sign in, use <strong className="font-semibold text-slate-800 dark:text-slate-200">Forgot password</strong> to get a reset link by email.
+                </p>
               </>
             ) : (
-              /* =========================================================================
-                 INSTITUTIONAL RECOVERY VIEW
-                 ========================================================================= */
-              <div className="space-y-4">
-                {/* Header with Back Button */}
-                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsRecoveryMode(false);
-                      setEmailSent(false);
-                      setRecoveryError(null);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Back to Sign In</span>
-                  </button>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-jtis-50 dark:bg-jtis-950/70 text-jtis-700 dark:text-jtis-300 rounded border border-jtis-200 dark:border-jtis-800">
-                    Recovery Engine
-                  </span>
-                </div>
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsRecoveryMode(false);
+                    setEmailSent(false);
+                    setRecoveryError(null);
+                  }}
+                  className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Back to sign in</span>
+                </button>
 
-                <div className="text-center space-y-1 py-1">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Institutional Password Recovery
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Julitola International Schools (JTIS) Administrative Verification
-                  </p>
-                </div>
+                <h2 className="text-3xl font-semibold text-slate-900 dark:text-white">
+                  {recovery ? 'Choose a new password' : 'Reset your password'}
+                </h2>
 
-                {/* Recovery Error Banner */}
                 {recoveryError && (
-                  <div className="p-3 bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-900 dark:text-rose-200 text-xs flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                    <span className="leading-snug">{recoveryError}</span>
+                  <div role="alert" className="mt-6 flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
+                    <span>{recoveryError}</span>
                   </div>
                 )}
-
-                {/* Reset Success Message */}
                 {resetSuccessMessage && (
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-900 dark:text-emerald-200 text-xs flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div role="status" className="mt-6 flex items-center gap-2.5 rounded-lg border border-jtis-300 bg-jtis-50 p-3 text-sm text-jtis-900 dark:border-jtis-700 dark:bg-jtis-950/60 dark:text-jtis-100">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-jtis-700 dark:text-jtis-300" />
                     <span>{resetSuccessMessage}</span>
                   </div>
                 )}
 
                 {recovery ? (
-                  /* Arrived from the emailed link: choose a new password */
-                  <form onSubmit={handleCompleteReset} className="space-y-3 text-xs">
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Your recovery link is verified. Choose a new password for your account.
+                  <form onSubmit={handleCompleteReset} className="mt-6 space-y-5">
+                    <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                      Your recovery link is verified. Pick a password of at least 8 characters.
                     </p>
                     <div>
-                      <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                        New Password (Min. 8 characters) *
-                      </label>
-                      <div className="relative">
-                        <input
-                          type={showNewPassword ? 'text' : 'password'}
-                          required
-                          autoComplete="new-password"
-                          value={newPasswordInput}
-                          onChange={(e) => setNewPasswordInput(e.target.value)}
-                          placeholder="Enter new password"
-                          className="w-full pr-10 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                        />
-                        <button
-                          type="button"
-                          aria-label={showNewPassword ? 'Hide password' : 'Show password'}
-                          onClick={() => setShowNewPassword((p) => !p)}
-                          className="absolute right-3 top-2.5 text-slate-400"
-                        >
-                          {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                        </button>
-                      </div>
+                      <label htmlFor="new-password" className={labelCls}>New password</label>
+                      {passwordField('new-password', newPasswordInput, setNewPasswordInput, showNewPassword, () => setShowNewPassword((p) => !p), 'new-password', 'At least 8 characters')}
                     </div>
                     <div>
-                      <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Confirm New Password *</label>
+                      <label htmlFor="confirm-password" className={labelCls}>Confirm new password</label>
                       <input
+                        id="confirm-password"
                         type="password"
                         required
                         autoComplete="new-password"
                         value={confirmPasswordInput}
                         onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                        placeholder="Re-type new password"
-                        className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+                        placeholder="Type it again"
+                        className={inputCls}
                       />
                     </div>
-                    <button
-                      type="submit"
-                      disabled={isExecutingReset}
-                      className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-                    >
+                    <button type="submit" disabled={isExecutingReset} className={primaryBtn}>
                       {isExecutingReset ? (
                         <>
-                          <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Updating Credentials...</span>
+                          <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          <span>Saving password…</span>
                         </>
                       ) : (
                         <>
-                          <Lock className="w-4 h-4" />
-                          <span>Set New Password</span>
+                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          <span>Save new password</span>
                         </>
                       )}
                     </button>
                   </form>
                 ) : emailSent ? (
-                  <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl border border-emerald-200 dark:border-emerald-800 text-xs space-y-2 text-emerald-900 dark:text-emerald-200" role="status">
-                    <div className="flex items-center gap-1.5 font-bold">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Check your email</span>
-                    </div>
-                    <p className="leading-relaxed">
-                      If that address belongs to a JTIS account, a password-recovery link is on its way. Open it on this device to choose a new password. The link expires, so use it soon.
+                  <div role="status" className="mt-6 rounded-lg border border-jtis-300 bg-jtis-50 p-4 text-[15px] leading-relaxed text-jtis-900 dark:border-jtis-700 dark:bg-jtis-950/60 dark:text-jtis-100">
+                    <p className="flex items-center gap-2 font-semibold">
+                      <CheckCircle2 className="h-4 w-4 text-jtis-700 dark:text-jtis-300" aria-hidden="true" />
+                      Check your email
+                    </p>
+                    <p className="mt-2">
+                      If that address belongs to a staff account, a reset link is on its way. Open it on this device. The link expires, so use it soon.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleRequestResetTicket} className="space-y-4">
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Enter your official staff email address. We will email you a secure link to choose a new password.
+                  <form onSubmit={handleRequestResetTicket} className="mt-6 space-y-5">
+                    <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                      Enter your official staff email. We will send you a link to choose a new password.
                     </p>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                        Official Staff Email Address *
-                      </label>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                          <Mail className="w-4 h-4" />
-                        </div>
-                        <input
-                          type="email"
-                          required
-                          value={recoveryEmail}
-                          onChange={(e) => setRecoveryEmail(e.target.value)}
-                          placeholder="e.g. ed@julitola.edu.ng"
-                          className="w-full text-xs pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white"
-                        />
-                      </div>
+                      <label htmlFor="recovery-email" className={labelCls}>Staff email</label>
+                      <input
+                        id="recovery-email"
+                        type="email"
+                        required
+                        value={recoveryEmail}
+                        onChange={(e) => setRecoveryEmail(e.target.value)}
+                        placeholder="name@julitola.edu.ng"
+                        autoComplete="email"
+                        className={inputCls}
+                      />
                     </div>
-                    <button
-                      type="submit"
-                      disabled={isRequestingTicket}
-                      className="w-full py-2.5 px-4 bg-jtis-600 hover:bg-jtis-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-                    >
+                    <button type="submit" disabled={isRequestingTicket} className={primaryBtn}>
                       {isRequestingTicket ? (
                         <>
-                          <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Sending Recovery Link...</span>
+                          <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          <span>Sending link…</span>
                         </>
                       ) : (
                         <>
-                          <Mail className="w-4 h-4" />
-                          <span>Email Me a Recovery Link</span>
+                          <Mail className="h-4 w-4" aria-hidden="true" />
+                          <span>Email me a reset link</span>
                         </>
                       )}
                     </button>
                   </form>
                 )}
-              </div>
+              </>
             )}
           </div>
+        </main>
 
-          {/* Security Guarantee */}
-          <div className="p-3 bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
-            <div className="flex items-center justify-center gap-1.5 font-bold text-slate-700 dark:text-slate-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Julitola International Schools (JTIS) · Security Architecture</span>
-            </div>
-            <p className="text-[10px]">
-              Supabase Auth · Server-Verified Sessions · Emailed Recovery Links · JTOS Governance Engine
-            </p>
-          </div>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="w-full max-w-7xl mx-auto px-4 py-4 text-center text-xs text-slate-400 dark:text-slate-600">
-        © 2026 Julitola International Schools (JTIS)
-      </footer>
+        <footer className="px-5 py-5 text-center text-sm text-slate-500 sm:px-8 dark:text-slate-500">
+          Sessions are verified by the server on every request. © 2026 Julitola International Schools
+        </footer>
       </div>
     </div>
   );
