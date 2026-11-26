@@ -1,28 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSchool } from '../../context/SchoolContext';
-import { SCHOOL_INFO } from '../../data/mockData';
 import schoolLogo from '../../assets/school-logo.png';
-import {
-  Lock,
-  Mail,
-  Key,
-  Eye,
-  EyeOff,
-  ShieldCheck,
-  AlertCircle,
-  HelpCircle,
-  Sparkles,
-  ArrowRight,
-  ArrowLeft,
-  Sun,
-  Moon,
-  Phone,
-  ShieldAlert,
-  CheckCircle2,
-  RefreshCw,
-  Clock,
-  Ticket,
-} from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowLeft, Sun, Moon, CheckCircle2, RefreshCw } from 'lucide-react';
 import { signInWithGoogle, requestPasswordResetEmail, updateOwnPassword } from '../../utils/cryptoAuth';
 import { useAuthSession } from '../../context/AuthBoundary';
 
@@ -246,8 +225,8 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <div className="mt-auto max-w-xl pb-10">
-          <h1 className="font-display text-5xl font-semibold leading-[1.08] text-balance xl:text-6xl">
-            Every report, decision and sign-off, on the record.
+          <h1 className="font-display text-5xl font-semibold leading-[1.08] text-pretty xl:text-[3.5rem]">
+            Every report, decision and sign‑off, on the record.
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-jtis-100">
             The executive accountability platform for the school: KPI reporting, board governance and daily operations in one place.
@@ -255,7 +234,7 @@ export const LoginPage: React.FC = () => {
 
           <dl className="mt-10 max-w-md divide-y divide-white/15 border-y border-white/15">
             {[
-              ['Governance', 'Board meetings, quorum, minutes and dual sign-off'],
+              ['Governance', 'Board meetings, quorum, minutes and dual sign‑off'],
               ['Academics', 'Results, clearance and performance insight'],
               ['Operations', 'Clinic, fleet, finance and staff reporting'],
             ].map(([t, d]) => (
@@ -269,7 +248,7 @@ export const LoginPage: React.FC = () => {
 
         <div className="flex items-end justify-between gap-6 text-sm text-jtis-200">
           <p className="font-display text-lg italic text-gold-300">Laying the foundation for a brighter future</p>
-          <p className="tabular-nums">Session {academicSession}</p>
+          <p className="tabular-nums">{academicSession}</p>
         </div>
       </aside>
 
@@ -331,7 +310,7 @@ export const LoginPage: React.FC = () => {
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="h-4 w-4 rounded border-slate-400 text-jtis-700 focus:ring-jtis-600"
+                        className="h-4 w-4 rounded border-slate-400 accent-jtis-700 focus-visible:outline-2 focus-visible:outline-jtis-600"
                       />
                       <span>Keep me signed in</span>
                     </label>

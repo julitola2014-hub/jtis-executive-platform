@@ -211,3 +211,35 @@ Verification at the end of Phase 1: `tsc --noEmit` clean (exit 0), `npm test` 37
 - `server.ts` ignores the `PORT` variable and listens on 3000.
 - Components still build legacy `x-user-role` headers (about 75 occurrences); `appFetch` strips them. Remove in Phase 2.
 - `switchRole`/`switchUser` remain (blocked while signed in) and role-badge colors are still violet/indigo (Phase 3).
+
+---
+
+## 6. Phase 2 and Phase 3 change log (25 November 2026)
+
+Verification: `tsc --noEmit` clean, `npm test` 39 of 39, `npm run build` succeeds. The three redesigned screens were rendered in headless Chromium (with a mocked signed-in session and API) at 1440, 768 and 320 px: no horizontal overflow and no runtime errors. **Not verified:** a real login against Supabase in a browser, and the other ~190 screens (see "Left for later").
+
+### Phase 2: cleanup and decisions
+- Removed (each is recoverable from git history, and a copy of the removed files is in `_archive_private/removed_in_phase2/`): `.aistudio/`, `metadata.json`, `src/frontend`, `src/kpiSchema.ts`, `src/types/kpiSchema.ts`, `src/styles/PrintLayout.css`, `src/utils/timeUtils.ts`, `src/components/auth/Login.tsx`, `ContactInquiryModule`, `Web3ContactModal`, `ExamClearanceGateModule`, the root `BeautifiedExecutiveConsole.html`, `LatenessDashboardChart.{html,js}`, `VoucherProcessor.js` (and the two copies in `public/`), `server/index.ts`, `server/models/User.ts`, and four one-off seed/sync scripts. `motion`, `@resvg/resvg-js`, `autoprefixer` and the pinned `esbuild` were already gone in Phase 1; `depcheck` reports no unused packages.
+- New `shared/` folder holds `kpiSchema.ts` and `boardGovernance.ts`, imported by both `src/` and `server/`. The Mongoose-named export in `kpiSchema` is now `AccountableMetricRecordDefinition`.
+- `BOARD_RATIFIER_ROLES` is now **Chairman and Executive Director** (quorum still required). Tests cover both roles, the roles that remain refused, and ED-plus-no-quorum.
+- The Executive Director's directory email is now `julitola2014@gmail.com` (directory, mock data, alert-email defaults, `users_store.json`). Tests confirm that account resolves to `usr-director` with or without `app_metadata`, and that matching ignores case.
+- README rewritten (the AI Studio banner is gone); the AI Studio `DISABLE_HMR` block is gone from `vite.config.ts`.
+
+### Phase 3: green and gold
+- **Tokens.** `src/index.css` now defines `jtis-50…950` (dark green; 800 is `#064e3b`, 900 is `#0a3a26`) and `gold-50…950`. The default `indigo`, `purple`, `violet` and `fuchsia` palettes are switched off, so those classes cannot return by accident. The plum override, plum crown, body gradient washes, blurred glass header and gradient text are gone. Each step from 500 up has at least the contrast of the indigo or purple step it replaced (jtis-600 is 6.6:1 and gold-600 is 5.0:1 on white).
+- **Migration.** 1,575 `indigo-*` classes became `jtis-*`, 611 `purple-*` became `gold-*`, 68 gradient stops became `jtis-*`, 22 violet hex colours were remapped, and 0 violet-family classes remain. The only violet hex values left are in `src/assets/school-logo.svg`, which is the school crest artwork and was not recoloured.
+- **Badges.** Role and avatar colours in `authCredentials` and `boardGovernance` use the new tokens, and any that failed AA with white text (amber, orange, emerald, teal, sky) were replaced.
+- **Type.** Fraunces, Plus Jakarta Sans and JetBrains Mono are now **self-hosted** (`@fontsource-variable`), replacing the Google Fonts link, so typography no longer depends on a third party being reachable. `font-mono` was removed from 367 elements that contain words (labels, names, headings, prose) and kept on 436 that hold figures, dates and codes (the cert reference `GOV-CERT-*` is explicitly mono). It was decided by an AST rule, not by hand, so expect a few misses.
+- **Login.** New markup, all state and handlers kept: solid forest panel with one gold spine, 44 px fields, sentence-case labels, `role="alert"`/`role="status"` messages, labelled password toggles, no blur, no gradient orbs, no glass card. Stale copy about "reset tickets" is corrected.
+- **Executive Accountability Dashboard.** Header rebuilt: one filled primary action (Run compliance audit), the rest outlined; lens switcher is a real tablist; the governance sub-navigation uses Lucide icons instead of emoji. 84 class strings were cleaned (tracked uppercase labels, oversized radii, stacked shadows, blur).
+- **Board Governance.** Four identical metric cards became one ruled summary strip. New **quorum meter**: one seat per voting member with a gold tick at the quorum threshold. The section nav is a tablist. Registry rows are keyboard-operable. The Ratify button is disabled, with the reason written beside it, when quorum is not met or the user is not the Chairman or ED (the server still enforces both). "Ratified Resolutions" was relabelled "Resolutions logged", because it counted every resolution.
+
+### Found while redesigning (needs your decision)
+1. **The three executive lenses show hardcoded figures** (`edExecutionMetrics`, `chairmanGovernanceMetrics`, `proprietressHealthMetrics`: 100%, 96.5%, 98.2%, 6.8%, 96.2%… plus fixed 7-day trend arrays), presented as live compliance. The lens tabs themselves carried invented figures; those were removed. A one-line notice now sits above the lens panels saying they are fixed reference figures. Delete it once the panels are wired to real KPI data. The "Live Fleet Operations" tiles (100% Ready, 1 Incident, 14 Minutes) look hardcoded the same way and were not changed.
+2. **Impossible attendance in the Automated Executive Briefing.** It computed "staff attendance 133.3% (84 of 63 expected)" and "298 of 301 learners" from the hardcoded `OFFICIAL_REGISTRY_*` constants (63 and 301) instead of the real roster, while the navigation next to it said 84/87 on duty. Not changed: the correct source for "expected staff" is your call.
+
+### Left for later
+- 942 lines app-wide still use tracked uppercase labels, 117 lines in 43 files still use emoji as icons, and `blue/sky/teal` accents were left where they carry data meaning. Only the three screens above were cleaned.
+- Class-string whitespace in the two big screens was normalized by a script, so a few multi-line template literals lost their indentation. It is valid and renders correctly; run a formatter when convenient.
+- Roughly 75 legacy `x-user-role` header constructions remain in components (stripped by `appFetch`).
+- Other screens now carry the new palette and tokens but not the new structure.

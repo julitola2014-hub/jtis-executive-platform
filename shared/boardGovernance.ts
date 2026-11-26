@@ -140,7 +140,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'proprietress@julitola.edu.ng',
     phone: '+234 803 331 9922',
     isVotingMember: true,
-    avatarColor: 'bg-amber-600 text-white',
+    avatarColor: 'bg-gold-600 text-white',
   },
   {
     id: 'bm-ed',
@@ -170,7 +170,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'audit.chair@julitola.edu.ng',
     phone: '+234 803 988 2211',
     isVotingMember: true,
-    avatarColor: 'bg-emerald-700 text-white',
+    avatarColor: 'bg-jtis-800 text-white',
   },
   {
     id: 'bm-academic',
@@ -180,7 +180,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'academic.governance@julitola.edu.ng',
     phone: '+234 802 443 8899',
     isVotingMember: true,
-    avatarColor: 'bg-teal-700 text-white',
+    avatarColor: 'bg-jtis-700 text-white',
   },
   {
     id: 'bm-hos',
@@ -190,7 +190,7 @@ export const OFFICIAL_BOARD_MEMBERS: BoardMember[] = [
     email: 'hos@julitola.edu.ng',
     phone: '+234 803 440 2211',
     isVotingMember: false,
-    avatarColor: 'bg-blue-700 text-white',
+    avatarColor: 'bg-slate-800 text-white',
   },
   {
     id: 'bm-cfo',

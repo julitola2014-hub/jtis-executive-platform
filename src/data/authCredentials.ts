@@ -95,7 +95,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     avatarUrl: '/src/assets/images/avatar_director_1790928916257.jpg',
     phone: '+234 803 331 9922',
     reportsTo: 'Board of Governors / Executive Council',
-    badgeColor: 'bg-amber-600 text-white',
+    badgeColor: 'bg-gold-600 text-white',
     badgeLabel: 'Apex Proprietress',
     defaultTab: 'chairman-executive',
     scopeOfWork:
@@ -219,7 +219,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     avatarUrl: '/src/assets/images/avatar_head_of_school_1790928928335.jpg',
     phone: '+234 805 771 8822',
     reportsTo: 'Oluwaseun Bamidele (Executive Director) & Mrs. Grace T. Bamidele (Proprietress)',
-    badgeColor: 'bg-blue-600 text-white',
+    badgeColor: 'bg-slate-700 text-white',
     badgeLabel: 'Academic Leadership',
     defaultTab: 'hos-operations',
     scopeOfWork:
@@ -274,7 +274,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'Head Primary (HOP)',
     phone: '+234 803 661 2299',
     reportsTo: 'ADEDAYO ADEWUNMI (Head of School)',
-    badgeColor: 'bg-emerald-600 text-white',
+    badgeColor: 'bg-jtis-700 text-white',
     badgeLabel: 'Head Primary',
     defaultTab: 'departments',
     scopeOfWork:
@@ -322,7 +322,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'Head of Department, Science',
     phone: '+234 806 443 9011',
     reportsTo: 'ADEDAYO ADEWUNMI (Head of School)',
-    badgeColor: 'bg-cyan-700 text-white',
+    badgeColor: 'bg-jtis-600 text-white',
     badgeLabel: 'HOD Science',
     defaultTab: 'departments',
     scopeOfWork:
@@ -366,7 +366,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'Head of Department, Business',
     phone: '+234 809 332 4410',
     reportsTo: 'ADEDAYO ADEWUNMI (Head of School)',
-    badgeColor: 'bg-teal-700 text-white',
+    badgeColor: 'bg-jtis-700 text-white',
     badgeLabel: 'HOD Business',
     defaultTab: 'departments',
     scopeOfWork:
@@ -454,7 +454,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'HOD Entrepreneur, Logistics Data Officer & Clinic Supervisor (Mr. Shola Durowaiye)',
     phone: '+234 803 998 2234',
     reportsTo: 'Oluwaseun Bamidele (Director) & ADEDAYO ADEWUNMI (HOS)',
-    badgeColor: 'bg-amber-700 text-white',
+    badgeColor: 'bg-gold-800 text-white',
     badgeLabel: 'HOD & Clinic Supervisor',
     defaultTab: 'healing-bay',
     scopeOfWork:
@@ -502,7 +502,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'School Administrative Officer',
     phone: '+234 802 111 8899',
     reportsTo: 'Oluwaseun Bamidele (Executive Director) & Mrs. Grace T. Bamidele (Proprietress)',
-    badgeColor: 'bg-orange-600 text-white',
+    badgeColor: 'bg-gold-700 text-white',
     badgeLabel: 'Administration & Admissions',
     defaultTab: 'students',
     scopeOfWork:
@@ -547,7 +547,7 @@ export const ROLE_CREDENTIALS: RoleCredential[] = [
     title: 'Logistics Procurement & Fuel Coordinator',
     phone: '+234 802 441 8890',
     reportsTo: 'DUROWAIYE SHOLA SAMUEL (Fleet Data Officer) & Oluwaseun Bamidele (Director)',
-    badgeColor: 'bg-sky-600 text-white',
+    badgeColor: 'bg-jtis-600 text-white',
     badgeLabel: 'Fuel Coordinator',
     defaultTab: 'fuel-procurement',
     scopeOfWork:

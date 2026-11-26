@@ -53,7 +53,7 @@ export const BoardBriefingPdfExportControl: React.FC<{
       <button
         onClick={handleExportPdf}
         disabled={isExporting}
-        className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 rounded-lg shadow-xs transition-all active:scale-95 cursor-pointer"
+        className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
         title={`Download official Board Briefing PDF (${sessionDate})`}
       >
         {isExporting ? (

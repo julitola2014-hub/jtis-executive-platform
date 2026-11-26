@@ -43,6 +43,7 @@ import {
 } from '../../../shared/boardGovernance';
 import { INITIAL_BOARD_MEETINGS } from '../../data/mockBoardMeetings';
 import { appFetch } from '../../utils/apiResolution';
+import { useSchool } from '../../context/SchoolContext';
 
 interface BoardGovernanceMeetingsModuleProps {
   currentExecutiveUser?: string;
@@ -449,6 +450,14 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
     showNotification('success', `Board meeting "${created.title}" successfully scheduled.`);
   };
 
+  const { currentUser } = useSchool();
+  // Display only. The server decides who may ratify (Chairman and Executive Director) and re-checks quorum.
+  const canRatify = ['Chairman', 'Executive Director', 'Executive Director (ED)'].includes(String(currentUser?.role || ''));
+  const totalResolutions = meetings.reduce((sum, m) => sum + m.resolutions.length, 0);
+  const totalDirectives = meetings.reduce((sum, m) => sum + m.actionItems.length, 0);
+  const completedDirectives = meetings.reduce((sum, m) => sum + m.actionItems.filter((a) => a.status === 'Completed').length, 0);
+  const requiredQuorum = selectedMeeting?.quorumRequired || 4;
+
   return (
     <div className="space-y-6 text-left">
       {/* Feedback Banner */}
@@ -456,8 +465,8 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
         <div
           className={`p-3.5 rounded-xl border text-xs font-medium flex items-center justify-between transition-all ${
  feedbackMessage.type ==='success'
- ?'bg-emerald-50 border-emerald-200 text-emerald-900'
- :'bg-rose-50 border-rose-200 text-rose-900'
+ ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+ : 'bg-rose-50 border-rose-200 text-rose-900'
  }`}
         >
           <div className="flex items-center gap-2">
@@ -477,72 +486,36 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
         </div>
       )}
 
-      {/* Metric Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-semibold text-slate-600">Total Board Sittings</span>
-            <Building className="w-4 h-4 text-gold-600" />
-          </div>
-          <div className="text-2xl font-bold text-slate-900">{meetings.length}</div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
-            <span>Stated & Extraordinary Sessions</span>
-          </div>
+      {/* Board summary: one ruled strip of figures, not four cards */}
+      <section
+        aria-label="Board summary"
+        className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-4 lg:divide-y-0"
+      >
+        <div className="p-5">
+          <p className="text-sm font-semibold text-slate-700">Board sittings</p>
+          <p className="mt-1 font-display text-4xl font-semibold tabular-nums text-jtis-900">{meetings.length}</p>
+          <p className="mt-1 text-sm text-slate-600">Stated and extraordinary sessions</p>
         </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-semibold text-slate-600">Quorum Attainment</span>
-            <Users className="w-4 h-4 text-jtis-600" />
-          </div>
-          <div className="text-2xl font-bold text-jtis-900">
-            {quorumStats.pct}%
-          </div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-            <span className="font-semibold text-slate-700">
-              {quorumStats.presentVoting} / {quorumStats.totalVoting}
-            </span>
-            <span>voting members present in current session</span>
-          </div>
+        <div className="p-5">
+          <p className="text-sm font-semibold text-slate-700">Quorum, selected sitting</p>
+          <p className="mt-1 font-display text-4xl font-semibold tabular-nums text-jtis-900">{quorumStats.pct}%</p>
+          <p className="mt-1 text-sm text-slate-600">
+            <span className="font-semibold tabular-nums text-slate-800">{quorumStats.presentVoting} of {quorumStats.totalVoting}</span> voting members present
+          </p>
         </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-semibold text-slate-600">Ratified Resolutions</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          </div>
-          <div className="text-2xl font-bold text-emerald-800">
-            {meetings.reduce((sum, m) => sum + m.resolutions.length, 0)}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-1">
-            Across all governance cycles
-          </div>
+        <div className="p-5">
+          <p className="text-sm font-semibold text-slate-700">Resolutions logged</p>
+          <p className="mt-1 font-display text-4xl font-semibold tabular-nums text-jtis-900">{totalResolutions}</p>
+          <p className="mt-1 text-sm text-slate-600">Across all governance cycles</p>
         </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200/90">
-          <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-semibold text-slate-600">Executive Directives</span>
-            <FileText className="w-4 h-4 text-amber-600" />
-          </div>
-          <div className="text-2xl font-bold text-slate-900">
-            {meetings.reduce((sum, m) => sum + m.actionItems.length, 0)}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-1">
-            <span>
-              {meetings.reduce(
-                (sum, m) => sum + m.actionItems.filter((a) => a.status === 'Completed').length,
-                0
-              )}{' '}
-              completed ·{' '}
-              {meetings.reduce(
-                (sum, m) => sum + m.actionItems.filter((a) => a.status !== 'Completed').length,
-                0
-              )}{' '}
-              in progress
-            </span>
-          </div>
+        <div className="p-5">
+          <p className="text-sm font-semibold text-slate-700">Executive directives</p>
+          <p className="mt-1 font-display text-4xl font-semibold tabular-nums text-jtis-900">{totalDirectives}</p>
+          <p className="mt-1 text-sm text-slate-600">
+            <span className="tabular-nums">{completedDirectives}</span> completed, <span className="tabular-nums">{totalDirectives - completedDirectives}</span> in progress
+          </p>
         </div>
-      </div>
+      </section>
 
       {/* Main Governance Workspace: Meeting Selector & Details */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -552,11 +525,11 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Board Sittings Registry</h3>
-                <p className="text-[11px] text-slate-500">Stated & Committee Sessions</p>
+                <p className="text-xs text-slate-500">Stated & Committee Sessions</p>
               </div>
               <button
                 onClick={() => setIsScheduleModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-3 text-sm font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Schedule Meeting</span>
@@ -577,15 +550,15 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
               </div>
 
               {/* Status Segmented Buttons */}
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto text-[11px]">
+              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto text-xs">
                 {['All', 'Scheduled', 'In Session', 'Minutes Ratified'].map((st) => (
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
                     className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors ${
  statusFilter === st
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
+ ? 'bg-white text-slate-900 font-semibold'
+ : 'text-slate-600 hover:text-slate-900'
  }`}
                   >
                     {st}
@@ -609,14 +582,23 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                   return (
                     <div
                       key={mtg.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedMeetingId(mtg.id)}
-                      className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedMeetingId(mtg.id);
+                        }
+                      }}
+                      className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-jtis-600 ${
  isSelected
- ?'bg-jtis-50/60 border-jtis-300 ring-1 ring-jtis-200'
- :'bg-white border-slate-200/90 hover:bg-slate-50/80 hover:border-slate-300'
+ ? 'bg-jtis-50/60 border-jtis-300 ring-1 ring-jtis-200'
+ : 'bg-white border-slate-200/90 hover:bg-slate-50/80 hover:border-slate-300'
  }`}
                     >
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                      <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
                         <span className="font-mono font-semibold text-jtis-700">{mtg.code}</span>
                         <div className="flex items-center gap-1.5">
                           {mtg.status === 'Minutes Ratified' && (
@@ -641,7 +623,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         {mtg.title}
                       </h4>
 
-                      <div className="text-[11px] text-slate-500 space-y-1">
+                      <div className="text-xs text-slate-500 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
                           <span>{mtg.date}</span>
@@ -649,7 +631,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                           <Clock className="w-3 h-3 text-slate-400 shrink-0" />
                           <span>{mtg.startTime}</span>
                         </div>
-                        <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-[10px]">
+                        <div className="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
                           <span className="text-slate-600 font-medium">
                             Quorum: {votingCount}/{totalVoting}
                           </span>
@@ -674,7 +656,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
               <div className="border-b border-slate-100 pb-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 mb-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
                       <span className="font-mono font-bold text-jtis-700">{selectedMeeting.code}</span>
                       <span>·</span>
                       <span>{selectedMeeting.meetingType}</span>
@@ -707,7 +689,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     {selectedMeeting.status === 'Scheduled' && (
                       <button
                         onClick={() => handleUpdateStatus('In Session')}
-                        className="px-3 py-1.5 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors flex items-center gap-1.5"
+                        className="h-9 px-3 text-sm font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors flex items-center gap-1.5"
                       >
                         <Clock className="w-3.5 h-3.5" />
                         <span>Call to Order (Start Session)</span>
@@ -716,7 +698,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     {selectedMeeting.status === 'In Session' && (
                       <button
                         onClick={() => handleUpdateStatus('Adjourned')}
-                        className="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors flex items-center gap-1.5"
+                        className="h-9 px-3 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors flex items-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>Adjourn Meeting</span>
@@ -724,7 +706,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     )}
                     <button
                       onClick={() => window.print()}
-                      className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors flex items-center gap-1.5"
+                      className="h-9 px-3 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition-colors flex items-center gap-1.5"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Print Docket</span>
@@ -745,91 +727,111 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     </div>
                   </div>
 
-                  {/* Quorum Badge Indicator */}
-                  <div className="flex items-center gap-2">
+                  {/* Quorum meter: one seat per voting member, a gold tick where quorum is reached */}
+                  <div className="sm:min-w-[16rem]">
                     <div
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 ${
- quorumStats.isQuorumMet
- ?'bg-emerald-50 border-emerald-200 text-emerald-800'
- :'bg-rose-50 border-rose-200 text-rose-800'
- }`}
+                      role="img"
+                      aria-label={`${quorumStats.presentVoting} of ${quorumStats.totalVoting} voting members present; ${requiredQuorum} required for quorum`}
+                      className="flex items-end gap-1"
                     >
-                      {quorumStats.isQuorumMet ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      ) : (
-                        <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
-                      )}
-                      <span>
-                        {quorumStats.isQuorumMet
-                          ? `Quorum Established (${quorumStats.presentVoting}/${selectedMeeting.quorumRequired} required)`
-                          : `Quorum Deficit (${quorumStats.presentVoting}/${selectedMeeting.quorumRequired} required)`}
-                      </span>
+                      {Array.from({ length: quorumStats.totalVoting }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`relative h-6 flex-1 rounded-sm ${i < quorumStats.presentVoting ? 'bg-jtis-700' : 'bg-slate-200'}`}
+                        >
+                          {i === requiredQuorum - 1 && (
+                            <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 h-1 w-full -translate-x-1/2 rounded-full bg-gold-400" />
+                          )}
+                        </span>
+                      ))}
                     </div>
+                    <p className={`mt-2.5 flex items-center gap-1.5 text-sm font-semibold ${quorumStats.isQuorumMet ? 'text-jtis-800' : 'text-rose-800'}`}>
+                      {quorumStats.isQuorumMet ? (
+                        <CheckCircle2 className="h-4 w-4 text-jtis-700" aria-hidden="true" />
+                      ) : (
+                        <AlertTriangle className="h-4 w-4 text-rose-600" aria-hidden="true" />
+                      )}
+                      <span className="tabular-nums">
+                        {quorumStats.isQuorumMet ? 'Quorum established' : 'Quorum not met'}: {quorumStats.presentVoting} present, {requiredQuorum} required
+                      </span>
+                    </p>
                   </div>
                 </div>
               </div>
 
               {/* Sub-Tab Navigation inside Active Meeting */}
-              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg text-xs">
+              <div role="tablist" aria-label="Meeting sections" className="flex flex-wrap gap-x-5 gap-y-0 border-b border-slate-200">
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'docket'}
                   onClick={() => setActiveSubTab('docket')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='docket'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'docket'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Agenda & Docket ({selectedMeeting.agenda.length})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'attendance'}
                   onClick={() => setActiveSubTab('attendance')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='attendance'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'attendance'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Attendance Roll Call ({selectedMeeting.attendance.length})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'minutes'}
                   onClick={() => setActiveSubTab('minutes')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='minutes'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'minutes'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Minutes & Deliberations
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'resolutions'}
                   onClick={() => setActiveSubTab('resolutions')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='resolutions'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'resolutions'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Board Resolutions ({selectedMeeting.resolutions.length})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'actions'}
                   onClick={() => setActiveSubTab('actions')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='actions'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'actions'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Action Directives ({selectedMeeting.actionItems.length})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={activeSubTab === 'seal'}
                   onClick={() => setActiveSubTab('seal')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
- activeSubTab ==='seal'
- ?'bg-white text-slate-900 font-semibold'
- :'text-slate-600 hover:text-slate-900'
- }`}
+                  className={`-mb-px border-b-[3px] px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors ${
+                    activeSubTab === 'seal'
+                      ? 'border-gold-400 text-jtis-900'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
                 >
-                  Digital Seal & Certification
+                  Seal & certification
                 </button>
               </div>
 
@@ -855,14 +857,14 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-mono font-bold text-[10px]">
+                            <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-mono font-bold text-xs">
                               {item.itemNumber || idx + 1}
                             </span>
                             <span className="font-semibold text-slate-600">{item.category}</span>
                             <span className="text-slate-300">·</span>
                             <h4 className="font-bold text-slate-900 text-sm">{item.title}</h4>
                           </div>
-                          <div className="text-[11px] text-slate-500 flex items-center gap-2 self-start sm:self-auto">
+                          <div className="text-xs text-slate-500 flex items-center gap-2 self-start sm:self-auto">
                             <span>Presenter: <strong>{item.presenter}</strong></span>
                             <span>·</span>
                             <span>{item.allocatedMinutes} mins</span>
@@ -874,7 +876,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         </p>
 
                         {item.deliberationNotes && (
-                          <div className="ml-7 p-2.5 bg-white rounded-lg border border-slate-200 text-[11px] text-slate-700">
+                          <div className="ml-7 p-2.5 bg-white rounded-lg border border-slate-200 text-xs text-slate-700">
                             <strong className="text-jtis-900">Recorded Deliberation:</strong>{' '}
                             {item.deliberationNotes}
                           </div>
@@ -893,7 +895,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <h3 className="text-xs font-bold text-slate-500">
                         Statutory Board Roll Call & Quorum Certification
                       </h3>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-xs text-slate-500">
                         Live voting member presence status for governance validation.
                       </p>
                     </div>
@@ -931,15 +933,15 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                   <div
                                     className={`w-2 h-2 rounded-full ${
  isPresent
- ?'bg-emerald-500'
+ ? 'bg-emerald-500'
  : rec.status ==='apology_excused'
- ?'bg-amber-400'
- :'bg-rose-400'
+ ? 'bg-amber-400'
+ : 'bg-rose-400'
  }`}
                                   />
                                   <span>{rec.memberName}</span>
                                 </div>
-                                <div className="text-[10px] text-slate-400 pl-4">{rec.title}</div>
+                                <div className="text-xs text-slate-400 pl-4">{rec.title}</div>
                               </td>
 
                               <td className="py-2.5 px-3 text-slate-600">
@@ -955,14 +957,14 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
 
                               <td className="py-2.5 px-3">
                                 <span
-                                  className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+                                  className={`inline-flex items-center gap-1 text-xs font-medium ${
  rec.status ==='present_in_person'
- ?'text-emerald-700'
+ ? 'text-emerald-700'
  : rec.status ==='present_virtual'
- ?'text-jtis-700'
+ ? 'text-jtis-700'
  : rec.status ==='apology_excused'
- ?'text-amber-700'
- :'text-rose-700'
+ ? 'text-amber-700'
+ : 'text-rose-700'
  }`}
                                 >
                                   {rec.status === 'present_in_person' && 'Present (In-Person)'}
@@ -971,23 +973,23 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                   {rec.status === 'absent_unexcused' && 'Absent (Unexcused)'}
                                 </span>
                                 {rec.notes && (
-                                  <div className="text-[10px] text-slate-400 mt-0.5">{rec.notes}</div>
+                                  <div className="text-xs text-slate-400 mt-0.5">{rec.notes}</div>
                                 )}
                               </td>
 
-                              <td className="py-2.5 px-3 text-slate-500 font-mono text-[11px]">
+                              <td className="py-2.5 px-3 text-slate-500 font-mono text-xs">
                                 {rec.timeLogged || '—'}
                               </td>
 
                               <td className="py-2.5 px-3 text-right">
-                                <div className="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-[10px]">
+                                <div className="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-xs">
                                   <button
                                     onClick={() => handleUpdateAttendance(rec.memberId, 'present_in_person')}
                                     title="Mark Present In-Person"
                                     className={`px-2 py-1 rounded transition-colors ${
  rec.status ==='present_in_person'
- ?'bg-emerald-600 text-white font-bold'
- :'text-slate-600 hover:text-slate-900'
+ ? 'bg-emerald-600 text-white font-bold'
+ : 'text-slate-600 hover:text-slate-900'
  }`}
                                   >
                                     In-Person
@@ -997,8 +999,8 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                     title="Mark Present Virtually"
                                     className={`px-2 py-1 rounded transition-colors ${
  rec.status ==='present_virtual'
- ?'bg-jtis-600 text-white font-bold'
- :'text-slate-600 hover:text-slate-900'
+ ? 'bg-jtis-600 text-white font-bold'
+ : 'text-slate-600 hover:text-slate-900'
  }`}
                                   >
                                     Virtual
@@ -1008,8 +1010,8 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                                     title="Mark Apology / Excused"
                                     className={`px-2 py-1 rounded transition-colors ${
  rec.status ==='apology_excused'
- ?'bg-amber-600 text-white font-bold'
- :'text-slate-600 hover:text-slate-900'
+ ? 'bg-amber-600 text-white font-bold'
+ : 'text-slate-600 hover:text-slate-900'
  }`}
                                   >
                                     Excused
@@ -1033,7 +1035,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <h3 className="text-xs font-bold text-slate-500">
                         Official Board Minutes & Executive Oversight Notes
                       </h3>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-xs text-slate-500">
                         Permanent legal record of board deliberations and institutional resolutions.
                       </p>
                     </div>
@@ -1043,13 +1045,13 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         <>
                           <button
                             onClick={() => setIsEditingMinutes(false)}
-                            className="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg"
+                            className="h-9 px-3 text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg"
                           >
                             Cancel
                           </button>
                           <button
                             onClick={handleSaveMinutes}
-                            className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1"
+                            className="h-9 px-3 text-sm font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Save Minutes Draft</span>
@@ -1058,7 +1060,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       ) : (
                         <button
                           onClick={() => setIsEditingMinutes(true)}
-                          className="px-3 py-1.5 text-xs font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1"
+                          className="h-9 px-3 text-sm font-semibold text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>Edit Minutes Docket</span>
@@ -1097,7 +1099,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <label className="text-xs font-bold text-slate-800">
                         Formal Minutes of Proceedings (Deliberations & Actions)
                       </label>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Recorded by: {selectedMeeting.recordingSecretary}
                       </span>
                     </div>
@@ -1131,14 +1133,14 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <h3 className="text-xs font-bold text-slate-500">
                         Formal Board Resolutions & Ratified Mandates
                       </h3>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-xs text-slate-500">
                         Statutory decisions passed by majority vote or unanimous council consensus.
                       </p>
                     </div>
 
                     <button
                       onClick={() => setIsNewResolutionModalOpen(true)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1.5"
+                      className="h-9 px-3 text-sm font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Log Board Resolution</span>
@@ -1167,15 +1169,15 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                               <span
                                 className={`px-2 py-0.5 rounded text-xs font-bold ${
  res.outcome ==='Unanimous Approval'
- ?'bg-emerald-50 text-emerald-800 border border-emerald-200'
+ ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
  : res.outcome ==='Passed by Majority'
- ?'bg-blue-50 text-blue-800 border border-blue-200'
- :'bg-amber-50 text-amber-800 border border-amber-200'
+ ? 'bg-blue-50 text-blue-800 border border-blue-200'
+ : 'bg-amber-50 text-amber-800 border border-amber-200'
  }`}
                               >
                                 {res.outcome}
                               </span>
-                              <span className="text-[10px] text-slate-500">
+                              <span className="text-xs text-slate-500">
                                 ({res.voteBreakdown.yes} For / {res.voteBreakdown.no} Against)
                               </span>
                             </div>
@@ -1186,7 +1188,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                             {res.mandateText}
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-600 pt-1">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 pt-1">
                             <div>
                               <span className="text-slate-400">Moved By: </span>
                               <strong>{res.motionMovedBy}</strong>
@@ -1215,14 +1217,14 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <h3 className="text-xs font-bold text-slate-500">
                         Executive Oversight Directives & Action Tracker
                       </h3>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-xs text-slate-500">
                         Action tasks assigned to executive leadership with deadline monitoring.
                       </p>
                     </div>
 
                     <button
                       onClick={() => setIsNewActionModalOpen(true)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1.5"
+                      className="h-9 px-3 text-sm font-semibold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Assign Directive</span>
@@ -1245,10 +1247,10 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                               <span
                                 className={`px-2 py-0.5 rounded text-xs font-bold ${
  act.priority ==='Critical'
- ?'bg-rose-50 text-rose-800 border border-rose-200'
+ ? 'bg-rose-50 text-rose-800 border border-rose-200'
  : act.priority ==='High'
- ?'bg-amber-50 text-amber-800 border border-amber-200'
- :'bg-slate-100 text-slate-700'
+ ? 'bg-amber-50 text-amber-800 border border-amber-200'
+ : 'bg-slate-100 text-slate-700'
  }`}
                               >
                                 {act.priority}
@@ -1256,7 +1258,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                               <h4 className="font-bold text-slate-900">{act.task}</h4>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                               <span>
                                 Assignee: <strong className="text-slate-800">{act.assignedTo}</strong>
                               </span>
@@ -1279,12 +1281,12 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                               <button
                                 key={st}
                                 onClick={() => handleToggleActionStatus(act.id, st)}
-                                className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
+                                className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
  act.status === st
  ? st ==='Completed'
- ?'bg-emerald-600 text-white font-bold'
- :'bg-jtis-600 text-white font-bold'
- :'bg-slate-100 text-slate-600 hover:text-slate-900'
+ ? 'bg-emerald-600 text-white font-bold'
+ : 'bg-jtis-600 text-white font-bold'
+ : 'bg-slate-100 text-slate-600 hover:text-slate-900'
  }`}
                               >
                                 {st}
@@ -1305,13 +1307,13 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                     <h3 className="text-xs font-bold text-slate-500">
                       Digital Cryptographic Seal & Minutes Ratification
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       Final legal sealing of meeting minutes under the governance authority of the Board of Governors.
                     </p>
                   </div>
 
                   {selectedMeeting.ratification.isRatified ? (
-                    <div className="p-6 rounded-xl bg-gradient-to-br from-slate-900 via-jtis-950 to-slate-900 text-white border border-slate-700/60 space-y-4">
+                    <div className="p-6 rounded-xl bg-jtis-950 text-white border border-jtis-800 space-y-4">
                       <div className="flex items-center justify-between border-b border-slate-700/60 pb-3">
                         <div className="flex items-center gap-2">
                           <Award className="w-6 h-6 text-emerald-400" />
@@ -1319,13 +1321,13 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                             <h4 className="font-bold text-sm text-white">
                               Minutes Formally Ratified & Legally Sealed
                             </h4>
-                            <p className="text-[11px] text-emerald-300">
-                              Certificate Ref: {selectedMeeting.ratification.certificateRef}
+                            <p className="text-xs text-emerald-300">
+                              Certificate ref: <span className="font-mono tabular-nums">{selectedMeeting.ratification.certificateRef}</span>
                             </p>
                           </div>
                         </div>
                         <span className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-                          SEAL VERIFIED
+                          Seal verified
                         </span>
                       </div>
 
@@ -1344,7 +1346,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                         </div>
                       </div>
 
-                      <div className="p-3 bg-black/40 rounded-xl border border-slate-700/80 text-[10px] text-slate-300 break-all space-y-1">
+                      <div className="p-3 bg-black/40 rounded-xl border border-slate-700/80 text-xs text-slate-300 break-all space-y-1">
                         <div className="text-slate-400 font-sans font-medium">Digital Cryptographic Seal:</div>
                         <div className="text-emerald-400">{selectedMeeting.ratification.digitalSealHash}</div>
                       </div>
@@ -1352,7 +1354,7 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       <div className="flex items-center justify-end gap-2 pt-1">
                         <button
                           onClick={() => window.print()}
-                          className="px-4 py-2 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5"
+                          className="h-10 px-4 text-sm font-semibold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>Export Signed Minutes Docket</span>
@@ -1366,21 +1368,30 @@ export const BoardGovernanceMeetingsModule: React.FC<BoardGovernanceMeetingsModu
                       </div>
                       <div className="max-w-md mx-auto">
                         <h4 className="font-bold text-slate-900 text-sm">
-                          Pending Formal Chairman & Secretary Ratification
+                          Awaiting ratification
                         </h4>
-                        <p className="text-xs text-slate-500 mt-1">
-                          Once the session minutes and resolutions are fully reviewed and confirmed, the Chairman of the Board or presiding officer applies the digital governance seal.
+                        <p className="mt-1 text-sm text-slate-600">
+                          Once the session minutes and resolutions are fully reviewed and confirmed, the Chairman or the Executive Director ratifies them. The server checks that quorum was met, then applies the digital governance seal.
                         </p>
                       </div>
 
                       <div className="pt-2">
                         <button
                           onClick={handleRatifyMinutes}
-                          className="px-4 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 rounded-lg transition-colors inline-flex items-center gap-2"
+                          disabled={!canRatify || !quorumStats.isQuorumMet}
+                          aria-describedby="ratify-help"
+                          className="inline-flex h-11 items-center gap-2 rounded-lg bg-jtis-800 px-5 text-[15px] font-semibold text-white hover:bg-jtis-900 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
                         >
-                          <ShieldCheck className="w-4 h-4" />
-                          <span>Ratify & Seal Minutes as Official Record</span>
+                          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                          <span>Ratify and seal minutes</span>
                         </button>
+                        <p id="ratify-help" className="mt-3 text-sm text-slate-600">
+                          {!canRatify
+                            ? 'Only the Chairman or the Executive Director can ratify minutes.'
+                            : !quorumStats.isQuorumMet
+                              ? `Quorum is not met: ${quorumStats.presentVoting} voting members present, ${requiredQuorum} required. Record attendance first.`
+                              : 'Quorum is met. Ratifying seals the minutes and issues a certificate reference.'}
+                        </p>
                       </div>
                     </div>
                   )}
@@ -1775,7 +1786,7 @@ const NewResolutionModal: React.FC<NewResolutionModalProps> = ({ onClose, onSubm
 
           <div className="grid grid-cols-3 gap-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200">
             <div>
-              <label className="text-[10px] font-bold text-slate-500 block">Yes Votes</label>
+              <label className="text-xs font-bold text-slate-500 block">Yes Votes</label>
               <input
                 type="number"
                 min={0}
@@ -1785,7 +1796,7 @@ const NewResolutionModal: React.FC<NewResolutionModalProps> = ({ onClose, onSubm
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-slate-500 block">No Votes</label>
+              <label className="text-xs font-bold text-slate-500 block">No Votes</label>
               <input
                 type="number"
                 min={0}
@@ -1795,7 +1806,7 @@ const NewResolutionModal: React.FC<NewResolutionModalProps> = ({ onClose, onSubm
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-slate-500 block">Abstain</label>
+              <label className="text-xs font-bold text-slate-500 block">Abstain</label>
               <input
                 type="number"
                 min={0}

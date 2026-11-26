@@ -520,7 +520,7 @@ export const ExecutiveDashboard: React.FC = () => {
   return (
     <div className="space-y-6 text-left pb-12">
       {/* 1. HEADER: title, audit state, actions, search, lens switcher, governance navigation */}
-      <header className="rounded-xl border border-slate-200 bg-white">
+      <header className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="flex flex-col gap-5 border-b border-slate-200 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <h1 className="text-3xl font-semibold leading-tight text-jtis-900 sm:text-4xl">
@@ -530,7 +530,7 @@ export const ExecutiveDashboard: React.FC = () => {
               <span className="tabular-nums">{currentDateFormatted}</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-slate-300" />
               <span>
-                Last audit <span className="font-mono tabular-nums text-slate-800">{lastAuditTimestamp}</span>
+                Last audit <span className="font-semibold tabular-nums text-slate-800">{lastAuditTimestamp}</span>
               </span>
             </p>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-700">
@@ -544,7 +544,7 @@ export const ExecutiveDashboard: React.FC = () => {
               disabled={isEvaluating}
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-jtis-800 px-4 text-sm font-semibold text-white hover:bg-jtis-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <RefreshCw className={`h-4 w-4 ${isEvaluating ?'animate-spin':''}`} aria-hidden="true" />
+              <RefreshCw className={`h-4 w-4 ${isEvaluating ? 'animate-spin':''}`} aria-hidden="true" />
               <span>{isEvaluating ? 'Running audit…' : 'Run compliance audit'}</span>
             </button>
             <BoardBriefingPdfExportControl variant="button" sessionDate={ACTIVE_DASHBOARD_DATE_VARIABLE} />
@@ -605,11 +605,11 @@ export const ExecutiveDashboard: React.FC = () => {
                   onClick={() => setActiveLens(id)}
                   className={`flex items-start gap-3 border-b-[3px] px-1 pb-3 pt-2 text-left transition-colors ${
  active
- ?'border-gold-400 text-jtis-900'
- :'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'
+ ? 'border-gold-400 text-jtis-900'
+ : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'
  }`}
                 >
-                  <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${active ?'text-jtis-700':'text-slate-400'}`} aria-hidden="true" />
+                  <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${active ? 'text-jtis-700':'text-slate-400'}`} aria-hidden="true" />
                   <span>
                     <span className="block text-[15px] font-semibold">{label}</span>
                     <span className="block text-sm text-slate-600">{note}</span>
@@ -642,8 +642,8 @@ export const ExecutiveDashboard: React.FC = () => {
                   }}
                   className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-semibold ${
  active
- ?'bg-jtis-800 text-white'
- :'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+ ? 'bg-jtis-800 text-white'
+ : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
  }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -652,10 +652,10 @@ export const ExecutiveDashboard: React.FC = () => {
                     <span
                       className={`rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
  active
- ?'bg-white/20 text-white'
+ ? 'bg-white/20 text-white'
  : alert
- ?'bg-rose-100 text-rose-800'
- :'bg-slate-100 text-slate-700'
+ ? 'bg-rose-100 text-rose-800'
+ : 'bg-slate-100 text-slate-700'
  }`}
                     >
                       {count}
@@ -702,8 +702,8 @@ export const ExecutiveDashboard: React.FC = () => {
           <div
             className={`rounded-xl p-5 border transition-all ${
  vendorContractBreach
- ?'bg-rose-50/50 border-rose-400 ring-1 ring-rose-300'
- :'bg-white border-slate-200'
+ ? 'bg-rose-50/50 border-rose-400 ring-1 ring-rose-300'
+ : 'bg-white border-slate-200'
  }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -711,8 +711,8 @@ export const ExecutiveDashboard: React.FC = () => {
                 <div
                   className={`p-2.5 rounded-xl border ${
  vendorContractBreach
- ?'bg-rose-100 text-rose-700 border-rose-300'
- :'bg-emerald-50 text-emerald-700 border-emerald-200'
+ ? 'bg-rose-100 text-rose-700 border-rose-300'
+ : 'bg-emerald-50 text-emerald-700 border-emerald-200'
  }`}
                 >
                   <ShieldAlert className="w-5 h-5" />
@@ -720,7 +720,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base font-black text-slate-900">
-                      🛡️ Outsourced Security Force
+                      Outsourced Security Force
                     </h3>
                     <span className="text-xs px-2 py-0.5 rounded font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
                       Permanent Shift Floor: 5 Guards
@@ -744,7 +744,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white border border-rose-700 animate-pulse">
                     <AlertTriangle className="w-4 h-4 text-white" />
-                    <span>🚨 Security Shortfall: Only {securityHeadcount} Guards Present. Vendor Breach Detected.</span>
+                    <span>Security shortfall: only {securityHeadcount} guards present. Vendor breach detected.</span>
                   </span>
                 )}
                 <button
@@ -796,7 +796,7 @@ export const ExecutiveDashboard: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 rounded-md transition-all cursor-pointer active:scale-95"
             title="Force re-sync of executive briefing from live database"
           >
-            <RefreshCw className={`w-3 h-3 text-jtis-600 ${isManualRefreshing ?'animate-spin':''}`} />
+            <RefreshCw className={`w-3 h-3 text-jtis-600 ${isManualRefreshing ? 'animate-spin':''}`} />
             <span>{isManualRefreshing ? 'Syncing...' : 'Sync Live Briefing'}</span>
             <span className="text-[10px] text-slate-400 font-mono ml-0.5">
               ({lastRefreshedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})
@@ -966,6 +966,13 @@ export const ExecutiveDashboard: React.FC = () => {
       )}
 
       {/* 4. DYNAMIC OPERATIONAL LENS CONTENT PANELS */}
+      <p role="note" className="flex items-start gap-2.5 rounded-lg border border-gold-300 bg-gold-50 px-4 py-3 text-sm leading-relaxed text-gold-900">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-gold-700" aria-hidden="true" />
+        <span>
+          The three executive views below show fixed reference figures (for example 96.5% punctuality and 6.8% budget variance), not live measurements. Do not use them for decisions until they are connected to the KPI data.
+        </span>
+      </p>
+
       {/* ------------------------------------------------------------- */}
       {/* LENS 1: EXECUTIVE DIRECTOR'S VIEW                             */}
       {/* ------------------------------------------------------------- */}
@@ -986,7 +993,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [98, 99, 100, 100, 99, 100, 100],
                 description: 'Rigorous weekly pedagogical walk-throughs across Primary and Secondary divisions ensuring curriculum alignment and lesson plan execution.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Pedagogical Delivery
@@ -1024,7 +1031,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [94.5, 95.0, 96.2, 95.8, 96.5, 97.0, 96.5],
                 description: 'Enforces the strict 07:45 AM arrival cutoff for the 68 Teaching Baseline with automated query escalation for latecomers.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Operational Punctuality
@@ -1062,7 +1069,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [97, 98, 98, 99, 99, 98, 98.4],
                 description: 'Continuous satellite GPS telemetry across all 6 dedicated institutional school buses with zero unauthorized corridor diversions.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-jtis-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Transport & Fleet
@@ -1156,7 +1163,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [92, 93, 94.5, 95.2, 95.8, 96.0, 96.4],
                 description: 'Guarantees liquidity and termly operational cashflow floor. Bypasses intermediate unverified accounts through direct bank statement recon.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Revenue & Bursary
@@ -1194,7 +1201,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [8.5, 7.8, 7.2, 6.9, 6.8, 6.5, 6.8],
                 description: 'Strict fiduciary discipline. All vouchers exceeding ₦500,000 mandate dual sign-off from Chairman and Executive Director.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Financial Variance
@@ -1232,7 +1239,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [100, 100, 100, 100, 100, 100, 100],
                 description: 'Full unencumbered compliance with Kogi State Ministry of Education and WAEC/NECO examination center accreditation standards.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-gold-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Statutory Governance
@@ -1326,7 +1333,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [89, 90.5, 91.2, 92.0, 92.8, 93.1, 93.4],
                 description: `Learner population trajectory tracking ${totalEnrolledLearners} enrolled students, backed by 98.4% transport route coverage that directly elevates parent retention.`
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Institutional Growth
@@ -1364,7 +1371,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [96, 97, 98, 98.5, 99, 99.5, 100],
                 description: 'Zero tolerance for unresolved pastoral or safeguarding reports. Mandatory closure with parent acknowledgment within 48 hours.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Learner Welfare
@@ -1402,7 +1409,7 @@ export const ExecutiveDashboard: React.FC = () => {
                 trend: [5.2, 4.8, 4.5, 4.3, 4.1, 4.0, 4.2],
                 description: 'Rapid on-campus clinical intervention at the Healing Bay Clinic ensuring pupil medical emergencies receive immediate professional attention.'
               })}
-              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-center text-center group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
+              className="bg-white rounded-xl border border-slate-200/90 p-5 flex flex-col items-start text-left group hover:border-amber-400 cursor-pointer transition-all relative overflow-hidden"
             >
               <span className="text-xs font-bold text-slate-400 mb-2">
                 Health & Safety
@@ -1503,10 +1510,10 @@ export const ExecutiveDashboard: React.FC = () => {
               </div>
               <span className={`px-3 py-1 rounded-full text-xs font-bold ${
  evaluationData.complianceScore >= 90
- ?'bg-emerald-50 text-emerald-700 border border-emerald-200'
+ ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
  : evaluationData.complianceScore >= 75
- ?'bg-amber-50 text-amber-700 border border-amber-200'
- :'bg-rose-50 text-rose-700 border border-rose-200'
+ ? 'bg-amber-50 text-amber-700 border border-amber-200'
+ : 'bg-rose-50 text-rose-700 border border-rose-200'
  }`}>
                 {evaluationData.complianceGrade || (evaluationData.complianceScore >= 90 ? 'COMPLIANT' : 'CRITICAL CORRIDOR')}
               </span>
@@ -1549,7 +1556,7 @@ export const ExecutiveDashboard: React.FC = () => {
                       </td>
                       <td className="py-3 px-3">
                         <span className={`inline-flex items-center gap-1 font-bold ${
- item.isCompliant ?'text-emerald-600':'text-rose-600'
+ item.isCompliant ? 'text-emerald-600':'text-rose-600'
  }`}>
                           {item.isCompliant ? (
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1769,12 +1776,12 @@ export const ExecutiveDashboard: React.FC = () => {
                 onClick={() => setCadreFilter(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
  cadreFilter === tab.id
- ?'bg-rose-700 text-white'
- :'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+ ? 'bg-rose-700 text-white'
+ : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
  }`}
               >
                 <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${cadreFilter === tab.id ?'bg-rose-900 text-rose-100':'bg-slate-200 text-slate-700'}`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${cadreFilter === tab.id ? 'bg-rose-900 text-rose-100':'bg-slate-200 text-slate-700'}`}>
                   {tab.count}
                 </span>
               </button>
@@ -1883,7 +1890,7 @@ export const ExecutiveDashboard: React.FC = () => {
                       <td className="py-2.5 px-3 font-semibold text-slate-900">{member.name}</td>
                       <td className="py-2.5 px-3 text-slate-600">{member.department} &bull; {member.role}</td>
                       <td className="py-2.5 px-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isTeaching ?'bg-emerald-50 text-emerald-800 border border-emerald-200':'bg-blue-50 text-blue-800 border border-blue-200'}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isTeaching ? 'bg-emerald-50 text-emerald-800 border border-emerald-200':'bg-blue-50 text-blue-800 border border-blue-200'}`}>
                           {isTeaching ? 'Academic Faculty' : 'Rotational Shift Support'}
                         </span>
                       </td>
@@ -1996,11 +2003,11 @@ export const ExecutiveDashboard: React.FC = () => {
                 className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
  directivePriority === sev
  ? sev ==='Immediate Rectification'
- ?'bg-rose-600 text-white'
+ ? 'bg-rose-600 text-white'
  : sev ==='Formal Query'
- ?'bg-amber-600 text-white'
- :'bg-jtis-600 text-white'
- :'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+ ? 'bg-amber-600 text-white'
+ : 'bg-jtis-600 text-white'
+ : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
  }`}
               >
                 {sev}
@@ -2050,10 +2057,10 @@ export const ExecutiveDashboard: React.FC = () => {
       <div
         className={`p-4 rounded-xl border shadow-xl flex items-start gap-3 ${
  execToast.type ==='success'
- ?'bg-emerald-950/95 border-emerald-600 text-emerald-100'
+ ? 'bg-emerald-950/95 border-emerald-600 text-emerald-100'
  : execToast.type ==='error'
- ?'bg-rose-950/95 border-rose-600 text-rose-100'
- :'bg-slate-900/95 border-slate-700 text-slate-100'
+ ? 'bg-rose-950/95 border-rose-600 text-rose-100'
+ : 'bg-slate-900/95 border-slate-700 text-slate-100'
  }`}
       >
         <div className="mt-0.5 shrink-0">

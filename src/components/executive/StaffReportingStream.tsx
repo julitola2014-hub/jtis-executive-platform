@@ -1,27 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import {
-  FileText,
-  Eye,
-  Radio,
-  Clock,
-  CheckCircle2,
-  Zap,
-  Building,
-  ShieldCheck,
-  ChevronRight,
-  X,
-  ExternalLink,
-  Flame,
-  Wrench,
-  Bus,
-  GraduationCap,
-  Sparkles,
-  RefreshCw,
-  Copy,
-  Check,
-  Share2,
-} from 'lucide-react';
+import { FileText, Eye, Radio, Clock, CheckCircle2, Zap, Building, ShieldCheck, ChevronRight, X, ExternalLink, Flame, Wrench, Bus, GraduationCap, Sparkles, RefreshCw, Copy, Check, Share2, Landmark } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { formatOrdinalDate, getCurrentWatDate } from '../../utils/executiveBriefingGenerator';
 import { openAuthenticatedEventSource } from '../../utils/apiResolution';
@@ -271,7 +250,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              ⚡ Generator & Power
+              <Zap className="h-3.5 w-3.5" aria-hidden="true" /> Generator & Power
             </button>
             <button
               onClick={() => setFilterDept('BUILDING')}
@@ -281,7 +260,7 @@ export const StaffReportingStream: React.FC<StaffReportingStreamProps> = ({
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              🏛️ Building & Campus
+              <Landmark className="h-3.5 w-3.5" aria-hidden="true" /> Building & Campus
             </button>
             <button
               onClick={() => setActiveTab('weekly-briefing')}
