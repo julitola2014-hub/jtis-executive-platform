@@ -1,21 +1,5 @@
 import React, { useRef } from 'react';
-import {
-  FileText,
-  Printer,
-  Download,
-  AlertTriangle,
-  X,
-  Phone,
-  ShieldAlert,
-  Building,
-  CheckCircle,
-  Calendar,
-  Clock,
-  Heart,
-  Thermometer,
-  Activity,
-  User,
-} from 'lucide-react';
+import { FileText, Printer, Download, AlertTriangle, X, Phone, ShieldAlert, Building, CheckCircle, Calendar, Clock, Heart, Thermometer, Activity, User } from 'lucide-react';
 import { StudentHealthFlag } from '../../types';
 import { JuliTolaLogo } from '../common/JuliTolaLogo';
 import { SCHOOL_INFO } from '../../data/mockData';
@@ -233,7 +217,7 @@ export const EmergencyHospitalReferralModal: React.FC<EmergencyHospitalReferralM
                   <div key={flag.id} className="p-3 rounded-xl border border-red-300 bg-red-50/60 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-extrabold text-red-900">
-                        ⚠️ {flag.conditionName} ({flag.severity} · {flag.conditionType})
+                        <AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}{flag.conditionName} ({flag.severity} · {flag.conditionType})
                       </span>
                       <span className="text-[10px] text-red-800 ">Flagged: {flag.flaggedDate}</span>
                     </div>

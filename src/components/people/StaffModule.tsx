@@ -13,47 +13,7 @@ import { StaffPayslipModal } from './StaffPayslipModal';
 import { StaffHrSuiteWorkspace } from '../hr/StaffHrSuiteWorkspace';
 import { StaffMember, StaffClassification } from '../../types';
 import { isExecutiveDeleteAuthorized } from '../../utils/authVisibility';
-import {
-  Users,
-  Search,
-  Phone,
-  Mail,
-  FileSpreadsheet,
-  DollarSign,
-  UserCheck,
-  UserPlus,
-  ShieldCheck,
-  Plus,
-  Lock,
-  X,
-  CheckCircle2,
-  UploadCloud,
-  Paperclip,
-  RotateCcw,
-  FileText,
-  ShieldAlert,
-  Layers,
-  GraduationCap,
-  Award,
-  Building,
-  Briefcase,
-  AlertTriangle,
-  Clock,
-  Eye,
-  Percent,
-  Trash2,
-  BarChart3,
-  CreditCard,
-  Download,
-  CheckCircle,
-  TrendingUp,
-  Edit,
-  Printer,
-  CalendarCheck,
-  AlertCircle,
-  MessageSquare,
-  BadgeAlert,
-} from 'lucide-react';
+import { Users, Search, Phone, Mail, FileSpreadsheet, DollarSign, UserCheck, UserPlus, ShieldCheck, Plus, Lock, X, CheckCircle2, UploadCloud, Paperclip, RotateCcw, FileText, ShieldAlert, Layers, GraduationCap, Award, Building, Briefcase, AlertTriangle, Clock, Eye, Percent, Trash2, BarChart3, CreditCard, Download, CheckCircle, TrendingUp, Edit, Printer, CalendarCheck, AlertCircle, MessageSquare, BadgeAlert } from 'lucide-react';
 
 export const StaffModule: React.FC = () => {
   const {
@@ -254,7 +214,7 @@ export const StaffModule: React.FC = () => {
               className="px-3.5 py-2 text-xs font-bold text-white bg-jtis-600 hover:bg-jtis-700 active:scale-95 rounded-lg transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>➕ Onboard Staff</span>
+              <span><Plus className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Onboard Staff</span>
             </button>
           ) : (
             <button

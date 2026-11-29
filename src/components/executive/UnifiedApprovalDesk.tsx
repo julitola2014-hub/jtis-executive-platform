@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useSchool } from '../../context/SchoolContext';
 import { isExecutiveDeleteAuthorized } from '../../utils/authVisibility';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Download, FileText, RefreshCw, CheckCircle2, AlertOctagon, Lock, XCircle } from 'lucide-react';
 
 export interface SubmissionItem {
   id: string;
@@ -87,7 +87,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
         data.message ||
         `Successfully synced inbox: ${importedCount} reports migrated (${skippedCount} duplicates skipped).`;
 
-      setToastMessage(`📬 ${msg}`);
+      setToastMessage(`${msg}`);
       setAlert(msg);
 
       // Auto-clear toast after 6 seconds
@@ -178,7 +178,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-xl border border-gray-200/80 shadow-sm">
         <div>
           <h2 className="text-lg font-bold text-gray-900 tracking-tight flex items-center gap-2">
-            <span>📥</span> Unified Approvals Desk
+            <span><Download className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span> Unified Approvals Desk
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
             Live operational stream capturing continuous improvements and voucher requisitions.
@@ -201,7 +201,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
               </>
             ) : (
               <>
-                <span>📥</span>
+                <span><Download className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span>
                 <span>Pull Outstanding Reports From Email</span>
               </>
             )}
@@ -212,7 +212,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
               onClick={onOpenUploadModal}
               className="text-xs font-semibold px-3 py-2 bg-jtis-50 text-jtis-700 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors cursor-pointer"
             >
-              📄 Upload Log
+              <FileText className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Upload Log
             </button>
           )}
 
@@ -222,7 +222,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
             className="text-xs font-semibold px-3 py-2 bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
             title="Refresh stream from database"
           >
-            <span className={loading ? 'animate-spin inline-block' : ''}>🔄</span>
+            <span className={loading ? 'animate-spin inline-block' : ''}><RefreshCw className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span>
             <span>Refresh Stream</span>
           </button>
         </div>
@@ -261,7 +261,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
       <div className="space-y-4">
         {pendingItems.length === 0 ? (
           <div className="p-12 text-center bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
-            <span className="text-3xl block mb-2">✅</span>
+            <span className="text-3xl block mb-2"><CheckCircle2 className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span>
             <p className="text-sm font-bold text-gray-800">Clear Slate Workspace</p>
             <p className="text-xs text-gray-400 mt-1">
               Zero unreviewed administrative vouchers or improvement forms require your attention.
@@ -307,7 +307,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
                     </div>
                     {item.priorityLevel === 'URGENT' && (
                       <span className="bg-red-50 text-red-600 font-bold text-[10px] tracking-wider uppercase px-2 py-1 rounded-md border border-red-200 animate-pulse">
-                        🚨 Urgent Action
+                        <AlertOctagon className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Urgent Action
                       </span>
                     )}
                   </div>
@@ -345,7 +345,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
                       </div>
 
                       <div className="text-[11px] font-medium text-amber-800 bg-white px-2 py-1 rounded border border-amber-200 w-max">
-                        🔒 Target Sign-Off Gate: {item.metadata.tieredApprovalGate}
+                        <Lock className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Target Sign-Off Gate: {item.metadata.tieredApprovalGate}
                       </div>
                     </div>
                   ) : (
@@ -382,7 +382,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
                       {actioningId === item.id ? (
                         <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                       ) : (
-                        <span>✅ Approve & Authorize</span>
+                        <span><CheckCircle2 className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Approve & Authorize</span>
                       )}
                     </button>
                     <button
@@ -393,7 +393,7 @@ export function UnifiedApprovalDesk({ userRole: propUserRole, onOpenUploadModal 
                       {actioningId === item.id ? (
                         <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                       ) : (
-                        <span>❌ Reject with Feedback</span>
+                        <span><XCircle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Reject with Feedback</span>
                       )}
                     </button>
 

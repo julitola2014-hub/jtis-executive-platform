@@ -3,25 +3,7 @@ import { useSchool } from '../../context/SchoolContext';
 import { PriorityBadge, StatusBadge } from '../common/PriorityBadge';
 import { AccountabilityTimeline } from '../common/AccountabilityTimeline';
 import { IssueStatus, Priority } from '../../types';
-import {
-  X,
-  Clock,
-  Building2,
-  User,
-  Calendar,
-  AlertTriangle,
-  Flame,
-  CheckCircle,
-  MessageSquare,
-  FileText,
-  DollarSign,
-  ShieldAlert,
-  Send,
-  Phone,
-  Check,
-  ExternalLink,
-  Trash2,
-} from 'lucide-react';
+import { X, Clock, Building2, User, Calendar, AlertTriangle, Flame, CheckCircle, MessageSquare, FileText, DollarSign, ShieldAlert, Send, Phone, Check, ExternalLink, Trash2, Smartphone, Bell } from 'lucide-react';
 
 export const IssueDetailModal: React.FC = () => {
   const {
@@ -340,7 +322,7 @@ export const IssueDetailModal: React.FC = () => {
                 className="px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
                 <Phone className="w-3.5 h-3.5 text-emerald-700" />
-                <span>📱 Dispatch WhatsApp Notice</span>
+                <span><Smartphone className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Dispatch WhatsApp Notice</span>
               </button>
 
               <button
@@ -348,7 +330,7 @@ export const IssueDetailModal: React.FC = () => {
                 className="px-3 py-1.5 text-xs font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
                 <Send className="w-3.5 h-3.5 text-sky-700" />
-                <span>💬 Send SMS Alert</span>
+                <span><MessageSquare className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Send SMS Alert</span>
               </button>
 
               <button
@@ -356,7 +338,7 @@ export const IssueDetailModal: React.FC = () => {
                 className="px-3 py-1.5 text-xs font-semibold text-jtis-800 bg-white hover:bg-jtis-50 border border-jtis-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-jtis-700" />
-                <span>🔔 Broadcast Leadership Alert</span>
+                <span><Bell className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Broadcast Leadership Alert</span>
               </button>
             </div>
           </div>

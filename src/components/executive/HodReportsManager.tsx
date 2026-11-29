@@ -1,19 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
-import {
-  FileText,
-  Trash2,
-  RefreshCw,
-  CheckCircle2,
-  AlertTriangle,
-  ShieldCheck,
-  Search,
-  Filter,
-  Eye,
-  X,
-  Sparkles,
-  ShieldAlert,
-} from 'lucide-react';
+import { FileText, Trash2, RefreshCw, CheckCircle2, AlertTriangle, ShieldCheck, Search, Filter, Eye, X, Sparkles, ShieldAlert } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { isExecutiveDeleteAuthorized } from '../../utils/authVisibility';
 
@@ -103,7 +90,7 @@ export const HodReportsManager: React.FC = () => {
     }
 
     const firstConfirmation = window.confirm(
-      '⚠️ WARNING: Are you sure you want to mass-purge all synthetic, dummy, and placeholder HOD reports from the institutional database cluster?'
+      'WARNING: Are you sure you want to mass-purge all synthetic, dummy, and placeholder HOD reports from the institutional database cluster?'
     );
     if (!firstConfirmation) return;
 
@@ -365,7 +352,7 @@ export const HodReportsManager: React.FC = () => {
                   className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300/80 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <ShieldCheck className={`w-3.5 h-3.5 text-emerald-600 ${isScrubbing ? 'animate-spin' : ''}`} />
-                  <span>{isScrubbing ? 'Scrubbing...' : '🛡️ Safe Scrub Migration'}</span>
+                  <span>{isScrubbing ? 'Scrubbing...' : 'Safe Scrub Migration'}</span>
                 </button>
 
                 <button
@@ -376,7 +363,7 @@ export const HodReportsManager: React.FC = () => {
                   className="px-4 py-2.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-lg shadow-sm transition-all inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Trash2 className={`w-4 h-4 ${isPurging ? 'animate-spin' : ''}`} />
-                  <span>{isPurging ? 'Purging Records...' : '🧹 Purge All Dummy HOD Reports'}</span>
+                  <span>{isPurging ? 'Purging Records...' : 'Purge All Dummy HOD Reports'}</span>
                 </button>
               </>
             )}
@@ -513,7 +500,7 @@ export const HodReportsManager: React.FC = () => {
               onClick={handleRestoreBaseline}
               className="px-3 py-2 text-xs font-medium text-jtis-700 bg-jtis-50 hover:bg-jtis-100 border border-jtis-200 rounded-lg transition-colors cursor-pointer"
             >
-              🔄 Seed Baseline Reports
+              <RefreshCw className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Seed Baseline Reports
             </button>
           )}
         </div>
@@ -633,7 +620,7 @@ export const HodReportsManager: React.FC = () => {
                             className="px-3 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-lg shadow-2xs transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
                             <Trash2 className={`w-3.5 h-3.5 ${isDeleting ? 'animate-spin' : ''}`} />
-                            <span>{isDeleting ? 'Removing...' : '🗑️ Remove'}</span>
+                            <span>{isDeleting ? 'Removing...' : 'Remove'}</span>
                           </button>
                         ) : (
                           <span className="text-[11px] text-slate-400 italic">Locked</span>

@@ -122,9 +122,6 @@ import {
   appFetch,
   resolveApiUrl,
   openAuthenticatedEventSource,
-  OFFICIAL_REGISTRY_STUDENTS_COUNT,
-  OFFICIAL_REGISTRY_STAFF_COUNT,
-  isGoogleAiStudioPreview,
 } from '../utils/apiResolution';
 import {
   normalizeAcademicSession,
@@ -1122,7 +1119,6 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       localStorage.removeItem('julitola_dashboard_telemetry');
     } catch {}
 
-    const isPreview = isGoogleAiStudioPreview();
     const saved = localStorage.getItem('julitola_students');
     if (saved !== null) {
       try {
@@ -1134,10 +1130,10 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           parsed.some((s: any) => String(s?.id || '').startsWith('std-reg-'));
         if (
           Array.isArray(parsed) &&
-          (parsed.length === 524 || parsed.length === 14 || hasStale304CsvImport || parsed.length < OFFICIAL_REGISTRY_STUDENTS_COUNT)
+          (parsed.length === 524 || parsed.length === 14 || hasStale304CsvImport)
         ) {
           localStorage.removeItem('julitola_students');
-        } else if (Array.isArray(parsed) && parsed.length >= OFFICIAL_REGISTRY_STUDENTS_COUNT) {
+        } else if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((s: Student, i: number) =>
             ensureStudentFinancialClearance(
               {
@@ -1155,8 +1151,8 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         console.error('Failed to parse cached students', e);
       }
     }
-    // Force global session hydration: initialize with global database pool of 301 students
-    if (Array.isArray(MOCK_STUDENTS) && MOCK_STUDENTS.length >= OFFICIAL_REGISTRY_STUDENTS_COUNT) {
+    // No cached roster: start from the (empty) bundled seed. The authenticated API supplies the real roster after sign-in.
+    if (Array.isArray(MOCK_STUDENTS) && MOCK_STUDENTS.length > 0) {
       return MOCK_STUDENTS.map((s: Student, i: number) =>
         ensureStudentFinancialClearance(
           {
@@ -1272,7 +1268,6 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             'x-governance-scope': 'GLOBAL_INSTITUTIONAL_BYPASS',
             'x-preview-mode': 'true',
             'x-institution-scope': 'GLOBAL_REGISTRIES_LIVE',
-            'x-total-students-scope': String(OFFICIAL_REGISTRY_STUDENTS_COUNT),
           },
         }
       );
@@ -1651,7 +1646,7 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const targetPhone = assigneePhone || staffCred?.phone || '08035512299';
       const targetName = staffCred?.name || issue.assignedTo;
 
-      const defaultMsg = `📢 *JULITOLA INTERNATIONAL SCHOOLS*\n*Operational Issue Action Notification*\n• Issue ID: ${issue.code}\n• Title: ${issue.title}\n• Department: ${issue.department}\n• Priority: ${issue.priority}\n• Status: ${issue.status}\n• Action / Resolution: ${issue.resolutionNotes || 'Operational review completed by leadership'}\n• Action By: ${currentUser.name} (${currentUser.role})\n\nPlease inspect in the JTOS Accountability Portal.`;
+      const defaultMsg = `*JULITOLA INTERNATIONAL SCHOOLS*\n*Operational Issue Action Notification*\n• Issue ID: ${issue.code}\n• Title: ${issue.title}\n• Department: ${issue.department}\n• Priority: ${issue.priority}\n• Status: ${issue.status}\n• Action / Resolution: ${issue.resolutionNotes || 'Operational review completed by leadership'}\n• Action By: ${currentUser.name} (${currentUser.role})\n\nPlease inspect in the JTOS Accountability Portal.`;
 
       const msg = customMessage || defaultMsg;
 
@@ -2016,10 +2011,10 @@ export const SchoolProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           parsed.some((s: any) => String(s?.staffId || '').startsWith('STAFF-TCH-'));
         if (
           Array.isArray(parsed) &&
-          (parsed.length === 10 || parsed.length < OFFICIAL_REGISTRY_STAFF_COUNT || hasLegacyPlaceholderIds)
+          (parsed.length === 10 || hasLegacyPlaceholderIds)
         ) {
           localStorage.removeItem('julitola_staff');
-        } else if (Array.isArray(parsed) && parsed.length >= OFFICIAL_REGISTRY_STAFF_COUNT) {
+        } else if (Array.isArray(parsed) && parsed.length > 0) {
           const hasAppointments = parsed.some((s: any) => Array.isArray(s.appointments) && s.appointments.length > 0);
           if (hasAppointments) {
             return parsed;

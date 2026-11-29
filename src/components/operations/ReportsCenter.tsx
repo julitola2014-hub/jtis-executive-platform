@@ -2,29 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useSchool } from '../../context/SchoolContext';
 import { StatusBadge } from '../common/PriorityBadge';
 import { HODReport, DepartmentName } from '../../types';
-import {
-  FileText,
-  Search,
-  Plus,
-  CheckCircle,
-  RotateCcw,
-  Clock,
-  ChevronRight,
-  Filter,
-  Download,
-  Printer,
-  X,
-  MessageSquare,
-  AlertCircle,
-  UserCheck,
-  UploadCloud,
-  RefreshCw,
-  Trash2,
-  FileDown,
-  Shield,
-  CheckCircle2,
-  AlertTriangle,
-} from 'lucide-react';
+import { FileText, Search, Plus, CheckCircle, RotateCcw, Clock, ChevronRight, Filter, Download, Printer, X, MessageSquare, AlertCircle, UserCheck, UploadCloud, RefreshCw, Trash2, FileDown, Shield, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { isExecutiveDeleteAuthorized } from '../../utils/authVisibility';
 
 export const ReportsCenter: React.FC<{ onOpenCreateModal: () => void }> = ({
@@ -866,13 +844,13 @@ export const ReportsCenter: React.FC<{ onOpenCreateModal: () => void }> = ({
                     onClick={() => exportReportsArchive('json')}
                     className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors cursor-pointer shadow-2xs"
                   >
-                    📥 Download Backup (.JSON)
+                    <Download className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Download Backup (.JSON)
                   </button>
                   <button
                     onClick={() => exportReportsArchive('csv')}
                     className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors cursor-pointer shadow-2xs"
                   >
-                    📥 Download Spreadsheet (.CSV)
+                    <Download className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Download Spreadsheet (.CSV)
                   </button>
                 </div>
               </div>

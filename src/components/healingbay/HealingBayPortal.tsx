@@ -9,46 +9,7 @@ import {
   ClinicVital,
 } from '../../types';
 import { appFetch } from '../../utils/apiResolution';
-import {
-  Heart,
-  Activity,
-  AlertTriangle,
-  ShieldAlert,
-  ShieldCheck,
-  Clock,
-  User,
-  Users,
-  Search,
-  Plus,
-  CheckCircle,
-  XCircle,
-  FileText,
-  Sparkles,
-  Thermometer,
-  Calendar,
-  AlertCircle,
-  Package,
-  Layers,
-  ArrowRight,
-  Printer,
-  Copy,
-  Check,
-  Send,
-  Lock,
-  Eye,
-  RefreshCw,
-  Phone,
-  Flame,
-  FileCheck,
-  ChevronDown,
-  ChevronUp,
-  Bed,
-  Stethoscope,
-  Pill,
-  UploadCloud,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { Heart, Activity, AlertTriangle, ShieldAlert, ShieldCheck, Clock, User, Users, Search, Plus, CheckCircle, XCircle, FileText, Sparkles, Thermometer, Calendar, AlertCircle, Package, Layers, ArrowRight, Printer, Copy, Check, Send, Lock, Eye, RefreshCw, Phone, Flame, FileCheck, ChevronDown, ChevronUp, Bed, Stethoscope, Pill, UploadCloud, Trash2, X, AlertOctagon, MapPin, Settings } from 'lucide-react';
 import { EmergencyHospitalReferralModal } from './EmergencyHospitalReferralModal';
 import { FirstAidInventoryWidget } from './FirstAidInventoryWidget';
 import { HealthAppraisalsTab } from './HealthAppraisalsTab';
@@ -1605,7 +1566,7 @@ export const HealingBayPortal: React.FC = () => {
                         <div className="p-2.5 rounded-lg bg-red-600 text-white text-[11px] font-semibold flex items-start gap-2 shadow-sm animate-pulse">
                           <Flame className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="block text-amber-200">⚠️ CRITICAL HYPERPYREXIA EMERGENCY (≥39.0°C)</strong>
+                            <strong className="block text-amber-200"><AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}CRITICAL HYPERPYREXIA EMERGENCY (≥39.0°C)</strong>
                             <span>Submitting this log will immediately record West Africa Time (WAT), broadcast live n8n Cloud webhook (https://n8n.cloud), commit to immutable audit ledger, and fire the 10-minute countdown crisis widget onto executive screens!</span>
                           </div>
                         </div>
@@ -1733,7 +1694,7 @@ export const HealingBayPortal: React.FC = () => {
                         <div className="p-2.5 rounded-lg bg-rose-900 text-white text-[11px] font-semibold flex items-start gap-2 shadow-sm animate-pulse">
                           <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                           <div>
-                            <strong className="block text-amber-200">🚨 EMERGENCY HOSPITAL REFERRAL PROTOCOL</strong>
+                            <strong className="block text-amber-200"><AlertOctagon className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}EMERGENCY HOSPITAL REFERRAL PROTOCOL</strong>
                             <span>Will immediately commit West Africa Time (WAT) ledger log, trigger live n8n webhook (https://n8n.cloud), and fire flashing 10-minute executive crisis countdown widget.</span>
                           </div>
                         </div>
@@ -2390,10 +2351,10 @@ export const HealingBayPortal: React.FC = () => {
 
                     <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/70 text-xs space-y-1">
                       <div className="text-[11px] font-bold text-slate-900">
-                        📍 Location: {incident.locationOfIncident}
+                        <MapPin className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Location: {incident.locationOfIncident}
                       </div>
                       <div className="text-[11px] text-slate-600">
-                        ⚙️ Equipment Involved: <strong>{incident.equipmentInvolved}</strong>
+                        <Settings className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Equipment Involved: <strong>{incident.equipmentInvolved}</strong>
                       </div>
                     </div>
 
@@ -2426,7 +2387,7 @@ export const HealingBayPortal: React.FC = () => {
 
                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                       <span>Logged by: {incident.reportedByNurse}</span>
-                      <span>Supervisor: {incident.supervisorNotified ? '✅ Notified' : 'Pending'}</span>
+                      <span>Supervisor: {incident.supervisorNotified ? 'Notified' : 'Pending'}</span>
                     </div>
                   </div>
                 ))}
@@ -3022,7 +2983,7 @@ export const HealingBayPortal: React.FC = () => {
                 <div className="bg-red-50 border-2 border-red-500 rounded-xl p-4 space-y-2 ring-4 ring-red-400/30 animate-pulse">
                   <div className="flex items-center gap-2 text-red-900 font-extrabold text-xs uppercase tracking-wide">
                     <AlertTriangle className="w-5 h-5 text-red-600 animate-bounce" />
-                    <span>⚠️ ACTIVE ALLERGY & MEDICAL WARNING: HIGH-VISIBILITY CLINICAL ALERT</span>
+                    <span><AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}ACTIVE ALLERGY & MEDICAL WARNING: HIGH-VISIBILITY CLINICAL ALERT</span>
                   </div>
 
                   {activeHealthAlertNotice.map((flag) => (

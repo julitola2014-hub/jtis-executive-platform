@@ -5,31 +5,7 @@ import {
   AcademicTierSummary,
   AcademicTier,
 } from '../../types';
-import {
-  GraduationCap,
-  Sparkles,
-  UploadCloud,
-  FileSpreadsheet,
-  Download,
-  Search,
-  Filter,
-  CheckCircle2,
-  AlertTriangle,
-  Lightbulb,
-  Award,
-  Layers,
-  ChevronRight,
-  Printer,
-  Edit2,
-  Eye,
-  RefreshCw,
-  Users,
-  ShieldCheck,
-  BookOpen,
-  ArrowUpDown,
-  Lock,
-  ShieldAlert,
-} from 'lucide-react';
+import { GraduationCap, Sparkles, UploadCloud, FileSpreadsheet, Download, Search, Filter, CheckCircle2, AlertTriangle, Lightbulb, Award, Layers, ChevronRight, Printer, Edit2, Eye, RefreshCw, Users, ShieldCheck, BookOpen, ArrowUpDown, Lock, ShieldAlert } from 'lucide-react';
 import { appFetch } from '../../utils/apiResolution';
 import { canExecuteDataIngestion, isHODRole } from '../../utils/authVisibility';
 import { BulkReportCardImportModal } from './BulkReportCardImportModal';
@@ -1007,7 +983,7 @@ export const StudentResultInsightsModule: React.FC = () => {
                               key={idx}
                               className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold"
                             >
-                              ⚠ {s} &lt;50%
+                              <AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}{s} &lt;50%
                             </span>
                           ))}
                         </div>

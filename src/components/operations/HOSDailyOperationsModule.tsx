@@ -1,28 +1,6 @@
 import React, { useState } from 'react';
 import { useSchool } from '../../context/SchoolContext';
-import {
-  ClipboardCheck,
-  ShieldAlert,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  User,
-  Users,
-  Building,
-  PackageCheck,
-  Plus,
-  ArrowRight,
-  Eye,
-  FileText,
-  Activity,
-  Calendar,
-  Sparkles,
-  Phone,
-  Droplet,
-  Sparkle,
-  BookOpen,
-  Lock,
-} from 'lucide-react';
+import { ClipboardCheck, ShieldAlert, AlertTriangle, CheckCircle2, Clock, User, Users, Building, PackageCheck, Plus, ArrowRight, Eye, FileText, Activity, Calendar, Sparkles, Phone, Droplet, Sparkle, BookOpen, Lock } from 'lucide-react';
 import { PriorityBadge, StatusBadge } from '../common/PriorityBadge';
 
 export const HOSDailyOperationsModule: React.FC = () => {
@@ -467,7 +445,7 @@ export const HOSDailyOperationsModule: React.FC = () => {
                   <div className="font-semibold">{item.label}</div>
                   {item.note && (
                     <div className="text-[11px] text-amber-800 font-medium mt-0.5">
-                      ⚠️ Status Note: {item.note}
+                      <AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Status Note: {item.note}
                     </div>
                   )}
                   <div className="flex items-center gap-2 mt-1">

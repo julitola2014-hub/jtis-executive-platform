@@ -1,23 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
-import {
-  Clock,
-  AlertTriangle,
-  CheckCircle2,
-  Calendar,
-  Filter,
-  Search,
-  RefreshCw,
-  UserCheck,
-  ShieldAlert,
-  ArrowRight,
-  TrendingDown,
-  TrendingUp,
-  FileText,
-  Building,
-  BellRing,
-  X,
-} from 'lucide-react';
+import { Clock, AlertTriangle, CheckCircle2, Calendar, Filter, Search, RefreshCw, UserCheck, ShieldAlert, ArrowRight, TrendingDown, TrendingUp, FileText, Building, BellRing, X, ShieldCheck, AlertOctagon } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { getCurrentWatDate, getAcademicWeekNumber } from '../../utils/executiveBriefingGenerator';
 
@@ -469,7 +452,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-base font-black text-slate-900">
-                      🛡️ Outsourced Security Force
+                      <ShieldCheck className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Outsourced Security Force
                     </h3>
                     <span className="text-[10px] px-2 py-0.5 rounded font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
                       Vendor Requirement: 5 Guards / Shift
@@ -490,7 +473,7 @@ export const LatenessComplianceTracker: React.FC<LatenessComplianceTrackerProps>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white border border-rose-700 animate-pulse shadow-xs">
                     <AlertTriangle className="w-4 h-4 text-white" />
-                    <span>🚨 Security Shortfall: Only {secHeadcount} Guards Present. Vendor Breach Detected.</span>
+                    <span><AlertOctagon className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Security Shortfall: Only {secHeadcount} Guards Present. Vendor Breach Detected.</span>
                   </span>
                 )}
               </div>

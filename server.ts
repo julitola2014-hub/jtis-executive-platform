@@ -48,6 +48,7 @@ import {
 } from './server/services/weeklyDigestGenerator';
 import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth';
 import { authenticate, requireVerifiedIdentity, requireRoles } from './server/auth/identity';
+import { computeExecutiveOverview, loadExecutiveInputs } from './server/executiveMetrics';
 import { sendTermiiSms, sendTermiiBulk, getTermiiServerConfig, type TermiiSendResult } from './server/services/termiiClient';
 
 // Whole-institution authority. Used to gate the most sensitive operational endpoints.
@@ -8014,6 +8015,23 @@ app.post('/api/governance/board-meetings/:id/ratify', requireRoles(BOARD_RATIFIE
     return res.json({ success: true, meeting: ratified, message: 'Board meeting minutes sealed and ratified with digital cryptographic stamp.' });
   } catch (err: any) {
     return boardErrorResponse(res, err);
+  }
+});
+
+// Executive overview: census and lens metrics computed from the real stores (never from constants).
+// Money-related figures are masked for roles without financial authority.
+const EXECUTIVE_OVERVIEW_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)', 'Proprietress', 'Head of School'] as const;
+app.get('/api/executive/overview', requireRoles(EXECUTIVE_OVERVIEW_ROLES), (req, res) => {
+  try {
+    const role = req.verifiedIdentity!.role;
+    const overview = computeExecutiveOverview(loadExecutiveInputs(), new Date(), {
+      financeVisible: ['chairman', 'proprietress', 'executive director', 'executive director (ed)'].includes(role.toLowerCase()),
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.json({ success: true, overview });
+  } catch (err: any) {
+    console.error('[executive/overview] failed:', err);
+    return res.status(500).json({ success: false, error: 'The executive overview could not be computed.' });
   }
 });
 

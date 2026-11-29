@@ -261,21 +261,8 @@ export function writeStudentState(state: Partial<StudentStateFile>): StudentStat
 
   fs.writeFileSync(STATE_FILE, JSON.stringify(newState, null, 2), 'utf-8');
 
-  // Synchronize with src/data/mockLearners.ts to prevent stale 524 cache in client
-  try {
-    const mockLearnersPath = path.resolve(__dirname, '../src/data/mockLearners.ts');
-    const mockLearnersContent = `import { Student } from '../types';
-
-/**
- * Verified Registered Roster Dataset for Julitola International Schools.
- * Synchronized with persistent storage database ledger.
- */
-export const MOCK_STUDENTS: Student[] = ${JSON.stringify(newState.students, null, 2)};
-`;
-    fs.writeFileSync(mockLearnersPath, mockLearnersContent, 'utf-8');
-  } catch (syncErr) {
-    // Ignore in read-only environment
-  }
+  // NOTE: the roster used to be copied into src/data/mockLearners.ts here, which shipped it inside the public client bundle.
+  // That write-back was removed: real learner data must stay on the server.
 
   return newState;
 }
@@ -289,22 +276,6 @@ export function wipeAllStudentRecords(): StudentStateFile {
     lastUpdated: new Date().toISOString(),
   };
   fs.writeFileSync(STATE_FILE, JSON.stringify(wiped, null, 2), 'utf-8');
-
-  // Synchronize with src/data/mockLearners.ts so client bundles also see clean 0 records
-  try {
-    const mockLearnersPath = path.resolve(__dirname, '../src/data/mockLearners.ts');
-    const mockLearnersContent = `import { Student } from '../types';
-
-/**
- * Verified Registered Roster Dataset for Julitola International Schools.
- * Synchronized with persistent storage database ledger. Clean pristine database state (0 records).
- */
-export const MOCK_STUDENTS: Student[] = [];
-`;
-    fs.writeFileSync(mockLearnersPath, mockLearnersContent, 'utf-8');
-  } catch (syncErr) {
-    // Ignore in read-only environment
-  }
 
   // Also purge any stale 524 records from compliance checkpoints so they cannot resurrect
   try {

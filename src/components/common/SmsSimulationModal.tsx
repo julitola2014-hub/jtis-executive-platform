@@ -1,18 +1,7 @@
 import React from 'react';
 import { useSchool } from '../../context/SchoolContext';
 import { ExpenseVoucherRequisition } from '../../types';
-import {
-  MessageSquare,
-  X,
-  CheckCheck,
-  Send,
-  UserCheck,
-  Building2,
-  AlertTriangle,
-  ArrowRight,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react';
+import { MessageSquare, X, CheckCheck, Send, UserCheck, Building2, AlertTriangle, ArrowRight, ShieldCheck, Smartphone } from 'lucide-react';
 
 interface SmsSimulationModalProps {
   voucher: ExpenseVoucherRequisition | null;
@@ -113,7 +102,7 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
                 <div className="font-bold text-white text-xs">ADEDAYO ADEWUNMI</div>
                 <div className="text-[11px] text-slate-300">Head of School (HOS)</div>
                 <div className="text-[11px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
-                  <span>📱 +234 805 771 8822</span>
+                  <span><Smartphone className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}+234 805 771 8822</span>
                 </div>
               </div>
 
@@ -128,7 +117,7 @@ export const SmsSimulationModal: React.FC<SmsSimulationModalProps> = ({
                 <div className="font-bold text-white text-xs">Oluwaseun Bamidele</div>
                 <div className="text-[11px] text-slate-300">Executive Director</div>
                 <div className="text-[11px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
-                  <span>📱 +234 802 331 4455</span>
+                  <span><Smartphone className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}+234 802 331 4455</span>
                 </div>
               </div>
             </div>

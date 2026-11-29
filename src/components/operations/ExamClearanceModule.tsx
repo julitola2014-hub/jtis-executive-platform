@@ -2,33 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useSchool } from '../../context/SchoolContext';
 import { Student, FinancialClearanceStatus } from '../../types';
 import { sendWeb3FormNotification } from '../../services/web3forms';
-import {
-  ShieldCheck,
-  ShieldAlert,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  Search,
-  Filter,
-  Printer,
-  DollarSign,
-  CreditCard,
-  UserCheck,
-  Lock,
-  Unlock,
-  FileText,
-  Building2,
-  User,
-  Eye,
-  EyeOff,
-  Clock,
-  Sparkles,
-  ArrowRight,
-  GraduationCap,
-  X,
-  Send,
-  AlertCircle,
-} from 'lucide-react';
+import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, XCircle, Search, Filter, Printer, DollarSign, CreditCard, UserCheck, Lock, Unlock, FileText, Building2, User, Eye, EyeOff, Clock, Sparkles, ArrowRight, GraduationCap, X, Send, AlertCircle } from 'lucide-react';
 
 export const ExamClearanceModule: React.FC = () => {
   const {
@@ -959,7 +933,7 @@ export const ExamClearanceModule: React.FC = () => {
                           <span className="text-emerald-700">✓ CLEARED</span>
                         )}
                         {c.financialClearance === 'Arrears' && (
-                          <span className="text-amber-700">⚠ ARREARS (₦{(c.tuitionBalance || 0).toLocaleString()})</span>
+                          <span className="text-amber-700"><AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}ARREARS (₦{(c.tuitionBalance || 0).toLocaleString()})</span>
                         )}
                         {c.financialClearance === 'Blocked' && (
                           <span className="text-rose-700">✕ BLOCKED</span>

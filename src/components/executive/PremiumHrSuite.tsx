@@ -3215,7 +3215,7 @@ Exported by: ${currentUser.name} (${currentUser.role})
                   }`}
                 >
                   <UploadCloud className="w-3.5 h-3.5" />
-                  <span>{isUploading ? 'Executing Batch Sync...' : '📥 Initialize Batch Sync'}</span>
+                  <span>{isUploading ? 'Executing Batch Sync...' : 'Initialize Batch Sync'}</span>
                 </button>
               </div>
             </div>

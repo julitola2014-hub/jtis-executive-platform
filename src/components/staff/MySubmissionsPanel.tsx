@@ -1,24 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import {
-  FileText,
-  DollarSign,
-  TrendingUp,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  RefreshCw,
-  Search,
-  Filter,
-  Inbox,
-  Building2,
-  User,
-  Mail,
-  Calendar,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-} from 'lucide-react';
+import { FileText, DollarSign, TrendingUp, Clock, CheckCircle2, XCircle, AlertCircle, RefreshCw, Search, Filter, Inbox, Building2, User, Mail, Calendar, Sparkles, ArrowRight, ShieldCheck, Hourglass } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { appFetch } from '../../utils/apiResolution';
 
@@ -339,7 +320,7 @@ export const MySubmissionsPanel: React.FC = () => {
                   <div className="px-5 py-2.5 bg-emerald-600 text-white flex items-center justify-between gap-2 text-xs font-black tracking-wide">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-100" />
-                      <span>✅ Approved — Single Sign-Off Confirmed by Executive Director Office</span>
+                      <span><CheckCircle2 className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Approved — Single Sign-Off Confirmed by Executive Director Office</span>
                     </div>
                     {item.respondedAt && (
                       <span className="text-[11px] font-normal text-emerald-100 font-mono">
@@ -353,7 +334,7 @@ export const MySubmissionsPanel: React.FC = () => {
                   <div className="px-5 py-2.5 bg-rose-600 text-white flex items-center justify-between gap-2 text-xs font-black tracking-wide">
                     <div className="flex items-center gap-2">
                       <XCircle className="w-4 h-4 text-rose-100" />
-                      <span>❌ Action Required</span>
+                      <span><XCircle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Action Required</span>
                     </div>
                     <span className="text-[11px] font-normal text-rose-100">
                       Revision or additional documentation requested
@@ -365,7 +346,7 @@ export const MySubmissionsPanel: React.FC = () => {
                   <div className="px-5 py-2 bg-amber-500 text-white flex items-center justify-between gap-2 text-xs font-bold">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-amber-100 animate-pulse" />
-                      <span>⏳ Under Executive Review — Awaiting Executive Director / Chairman Sign-Off</span>
+                      <span><Hourglass className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Under Executive Review — Awaiting Executive Director / Chairman Sign-Off</span>
                     </div>
                     <span className="text-[11px] font-normal text-amber-100">Queued at Executive Desk</span>
                   </div>

@@ -2,12 +2,10 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import pg from 'pg';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const { Pool } = pg;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,22 +22,8 @@ const CUTOFF_TOTAL_MINUTES = CUTOFF_HOUR * 60 + CUTOFF_MINUTE; // 07:45 AM = 465
 const MANDATORY_SECURITY_HEADCOUNT = 5;
 const TOTAL_TEACHING_STAFF_BASELINE = 68;
 
-// PostgreSQL pool connection with failover resilience
-const pool = new Pool({
-  connectionString:
-    process.env.DATABASE_URL ||
-    process.env.POSTGRES_URL ||
-    process.env.PG_CONNECTION_STRING ||
-    'postgresql://postgres:postgres@127.0.0.1:5432/julitola_governance',
-  max: 15,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 4000,
-  ssl: process.env.PGSSLMODE === 'require' ? { rejectUnauthorized: false } : false,
-});
-
-pool.on('error', (err) => {
-  console.warn('[OperationsMetrics:PostgresPool] Idle pool notice:', err.message);
-});
+// (Phase 4) A PostgreSQL pool used to be created here with a default postgres:postgres@127.0.0.1 connection string, but nothing
+// ever queried it: every handler below reads the JSON stores. It was removed along with the `pg` dependency.
 
 /**
  * Reads local JSON storage safely

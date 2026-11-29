@@ -182,99 +182,97 @@ export function getCurrentWatDate(): { dateStr: string; ordinalStr: string } {
   };
 }
 
-export interface ExecutiveBriefingMetrics {
-  activeDateStr?: string;
+import type { CensusOverview } from '../../shared/executiveOverview';
+
+export interface BriefingSegment {
+  text: string;
+  strong?: boolean;
+  tone?: 'warn';
+}
+
+export interface BriefingInput {
+  /** YYYY-MM-DD (WAT). */
+  dateStr: string;
   weekNumber?: number | string;
-  totalStudents?: number;
-  presentStudentsCount?: number;
-  studentAttendanceRate?: number;
-  studentRetentionRate?: number;
-  totalOnboardedStaffCount?: number;
-  expectedStaffCount?: number;
-  staffPresentCount?: number;
-  staffPresentPercentage?: number;
+  academicSession?: string;
+  academicTerm?: string;
+  census?: CensusOverview | null;
+  /** Current-term retention, only when it could be computed from registered vs inactive learners. */
+  retentionPct?: number | null;
   reportsReceived?: number;
   resolvedIssuesCount?: number;
   pendingIssuesCount?: number;
   criticalIssuesCount?: number;
   criticalHighlights?: string;
-  academicSession?: string;
-  academicTerm?: string;
-  routeOptimizationActive?: boolean;
 }
 
-import {
-  OFFICIAL_REGISTRY_STUDENTS_COUNT,
-  OFFICIAL_REGISTRY_STAFF_COUNT,
-  isGoogleAiStudioPreview,
-} from './apiResolution';
-
 /**
- * Generates official institutional briefing sentence strictly reflecting live state
- * Both builder preview and executive live view bind to live school registries (304 students, 87 staff).
+ * The executive briefing, built only from figures that exist. Anything without records is said plainly
+ * ("has not been reported yet"); nothing is defaulted, estimated or projected, and the attendance rates come from
+ * the numerator and denominator of the same record, so they cannot exceed 100%.
  */
-export function generateAutomatedExecutiveBriefing(params: ExecutiveBriefingMetrics = {}): string {
-  const currentWATInfo = resolveWATDate();
-  const isPreview = isGoogleAiStudioPreview();
+export function buildExecutiveBriefing(input: BriefingInput): BriefingSegment[] {
+  const out: BriefingSegment[] = [];
+  const t = (text: string) => out.push({ text });
+  const b = (text: string, tone?: 'warn') => out.push({ text, strong: true, tone });
+  const c = input.census;
+  const when = (iso: string, isToday: boolean) => (isToday ? 'today' : `on ${formatOrdinalDate(iso)}`);
 
-  const {
-    activeDateStr = currentWATInfo.dateVar,
-    weekNumber = params.weekNumber ?? getAcademicWeekNumber(params.activeDateStr || currentWATInfo.dateVar),
-    staffPresentPercentage = 96.6,
-    reportsReceived = 0,
-    resolvedIssuesCount = 0,
-    pendingIssuesCount = 0,
-    criticalIssuesCount = 0,
-    criticalHighlights = 'operational infrastructure and curriculum pacing',
-    studentRetentionRate = 97.3,
-    academicSession = 'Session 2026/2027',
-    academicTerm = 'First Term',
-    routeOptimizationActive = true,
-  } = params;
+  t(`Briefing for ${formatOrdinalDate(input.dateStr)}`);
+  const bits = [input.weekNumber != null ? `Week ${input.weekNumber}` : '', input.academicSession || '', input.academicTerm ? input.academicTerm.toUpperCase() : ''].filter(Boolean);
+  t(bits.length ? ` (${bits.join(' · ')}). ` : '. ');
 
-  // Global Institutional Database Scope (304 students, 87 staff)
-  // Strictly prevent dropping back to isolated or mock 14-student or 10-staff parameters
-  let effectiveTotalStudents = params.totalStudents ?? 0;
-  if ((isPreview || effectiveTotalStudents <= 14 || effectiveTotalStudents === 0) && effectiveTotalStudents < OFFICIAL_REGISTRY_STUDENTS_COUNT) {
-    effectiveTotalStudents = OFFICIAL_REGISTRY_STUDENTS_COUNT;
+  if (c?.enrolledLearners || c?.activeStaff) {
+    t('The rosters hold ');
+    b(c.enrolledLearners != null ? String(c.enrolledLearners) : 'no');
+    t(' active learners and ');
+    b(c.activeStaff != null ? String(c.activeStaff) : 'no');
+    t(' active staff. ');
+  } else {
+    t('The learner and staff rosters are empty. ');
   }
 
-  let effectiveExpectedStaff = params.totalOnboardedStaffCount ?? params.expectedStaffCount ?? 0;
-  if ((isPreview || effectiveExpectedStaff <= 10 || effectiveExpectedStaff === 0) && effectiveExpectedStaff < OFFICIAL_REGISTRY_STAFF_COUNT) {
-    effectiveExpectedStaff = OFFICIAL_REGISTRY_STAFF_COUNT;
+  if (c?.studentAttendance) {
+    const s = c.studentAttendance;
+    t('Student attendance was reported at ');
+    b(`${s.ratePct.toFixed(1)}%`);
+    t(` ${when(s.date, s.isToday)} (average of ${s.reportCount} ${s.reportCount === 1 ? 'report' : 'reports'}). `);
+    if (!s.isToday) t('No student attendance has been reported for today yet. ');
+  } else {
+    t('No student attendance has been reported yet. ');
   }
 
-  const formattedDate = formatOrdinalDate(activeDateStr);
-  const attendanceRate = params.studentAttendanceRate !== undefined && params.studentAttendanceRate > 0
-    ? params.studentAttendanceRate
-    : 98.0;
+  if (c?.staffAttendance) {
+    const a = c.staffAttendance;
+    t('Staff attendance was ');
+    b(`${a.present} of ${a.expected}`);
+    t(` scheduled staff (${a.ratePct.toFixed(1)}%) ${when(a.date, a.isToday)}. `);
+    if (!a.isToday) t('No staff roster has been logged for today yet. ');
+    if (a.inconsistent) b('The roster record lists more people present than scheduled, so the rate is capped at 100%; please check it. ', 'warn');
+  } else {
+    t('No staff roster has been logged yet. ');
+  }
 
-  const presentCount = params.presentStudentsCount !== undefined && params.presentStudentsCount > 14
-    ? params.presentStudentsCount
-    : (effectiveTotalStudents > 0 ? Math.round(effectiveTotalStudents * (attendanceRate / 100)) : 298);
+  if (input.retentionPct != null) {
+    t('Current-term retention is ');
+    b(`${input.retentionPct.toFixed(1)}%`);
+    t('. ');
+  }
 
-  const attendancePct = `${attendanceRate.toFixed(1)}%`;
+  const reports = input.reportsReceived ?? 0;
+  b(`${reports} ${reports === 1 ? 'report' : 'reports'}`);
+  t(' received this cycle, with ');
+  b(`${input.resolvedIssuesCount ?? 0} ${(input.resolvedIssuesCount ?? 0) === 1 ? 'issue' : 'issues'} resolved`);
+  t(' and ');
+  b(`${input.pendingIssuesCount ?? 0} pending`);
+  t('. ');
 
-  const clampedStaffRate = Math.max(0, Math.min(100, staffPresentPercentage));
-  const staffOnDuty = params.staffPresentCount !== undefined && params.staffPresentCount > 10
-    ? Math.min(effectiveExpectedStaff, params.staffPresentCount)
-    : Math.min(effectiveExpectedStaff, Math.round(effectiveExpectedStaff * (clampedStaffRate / 100)) || 84);
-
-  const evaluatedStaffRate = effectiveExpectedStaff > 0
-    ? Math.min(100.0, Math.max(0.0, Number(((staffOnDuty / effectiveExpectedStaff) * 100).toFixed(1))))
-    : 96.6;
-
-  const retentionPct = `${studentRetentionRate.toFixed(1)}%`;
-
-  const optText = routeOptimizationActive ? '95.8% Baseline (97.6% with route optimization)' : '95.8% Baseline';
-  const retentionProjection = `with end-of-year retention projected at ${optText}.`;
-
-  const criticalSection =
-    criticalIssuesCount > 0
-      ? `Currently, ${criticalIssuesCount} high-priority matters require Chairman oversight (notably ${criticalHighlights}).`
-      : '0 High-Priority Matters Require Oversight; campus operations remain within nominal tolerance.';
-
-  const studentCountSummary = `${presentCount} present of ${effectiveTotalStudents} enrolled learners`;
-
-  return `School operations are verified today (${formattedDate}, Week ${weekNumber} · ${academicSession} - ${academicTerm.toUpperCase()}). Overall student attendance stands at ${attendancePct} (${studentCountSummary}) and staff attendance is at ${evaluatedStaffRate}% (${staffOnDuty} of ${effectiveExpectedStaff} expected staff on duty). Current term student retention is audited at ${retentionPct}, ${retentionProjection} ${reportsReceived} reports have been received this cycle, with ${resolvedIssuesCount} issues resolved and ${pendingIssuesCount} remaining pending. ${criticalSection}`;
+  const critical = input.criticalIssuesCount ?? 0;
+  if (critical > 0) {
+    b(`${critical} high-priority ${critical === 1 ? 'matter needs' : 'matters need'} Chairman oversight`, 'warn');
+    t(input.criticalHighlights ? ` (notably ${input.criticalHighlights}).` : '.');
+  } else {
+    t('No high-priority matters are open.');
+  }
+  return out;
 }

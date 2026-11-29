@@ -1,28 +1,6 @@
 import React, { useState, useEffect, useRef, useTransition } from 'react';
 import axios from 'axios';
-import {
-  Search,
-  X,
-  Loader2,
-  FileText,
-  HeartPulse,
-  ExternalLink,
-  ChevronRight,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  Building2,
-  Calendar,
-  User,
-  ShieldCheck,
-  Printer,
-  Copy,
-  Check,
-  Stethoscope,
-  Receipt,
-  FileCheck2,
-  Sparkles,
-} from 'lucide-react';
+import { Search, X, Loader2, FileText, HeartPulse, ExternalLink, ChevronRight, CheckCircle2, Clock, AlertTriangle, Building2, Calendar, User, ShieldCheck, Printer, Copy, Check, Stethoscope, Receipt, FileCheck2, Sparkles, Ticket } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 
 export interface SearchResultItem {
@@ -316,7 +294,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                   <div>
                     <div className="px-2.5 py-1.5 mb-1 flex items-center justify-between">
                       <span className="text-xs font-black tracking-tight text-slate-800 flex items-center gap-1.5">
-                        <span>🎟️</span>
+                        <span><Ticket className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span>
                         <span>Voucher Records</span>
                         <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded-full">
                           {voucherResults.length}
@@ -377,7 +355,7 @@ export const ExecutiveSearchBar: React.FC<ExecutiveSearchBarProps> = ({
                   <div className="pt-2">
                     <div className="px-2.5 py-1.5 mb-1 flex items-center justify-between">
                       <span className="text-xs font-black tracking-tight text-slate-800 flex items-center gap-1.5">
-                        <span>🩺</span>
+                        <span><Stethoscope className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}</span>
                         <span>Healing Bay Archives</span>
                         <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded-full">
                           {medicalResults.length}

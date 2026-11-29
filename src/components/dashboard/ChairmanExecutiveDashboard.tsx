@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { resolveAttendanceCensus } from '../../utils/census';
 import { useSchool } from '../../context/SchoolContext';
 import { printExecutiveSummary } from '../../utils/printExecutiveEngine';
 import { StatCard } from '../common/StatCard';
@@ -47,9 +48,6 @@ import {
   getAcademicWeekNumber,
 } from '../../utils/executiveBriefingGenerator';
 import {
-  OFFICIAL_REGISTRY_STUDENTS_COUNT,
-  OFFICIAL_REGISTRY_STAFF_COUNT,
-  isGoogleAiStudioPreview,
 } from '../../utils/apiResolution';
 import { BoardBriefingPdfExportControl } from '../executive/BoardBriefingPdfExportControl';
 import { ImmutableAuditLockWidget } from '../executive/ImmutableAuditLockWidget';
@@ -121,60 +119,26 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
   const currentDateStr = currentWatInfo.dateStr;
   const activeBriefingDateStr = currentWatInfo.ordinalStr;
 
-  // Active runtime database state variables strictly mirroring live database (304 students, 87 staff)
-  const isPreview = isGoogleAiStudioPreview();
-  const rawTotalLearners = stats.totalStudents;
-  const totalEnrolledLearners = (isPreview || rawTotalLearners <= 14 || rawTotalLearners === 0) && rawTotalLearners < OFFICIAL_REGISTRY_STUDENTS_COUNT
-    ? OFFICIAL_REGISTRY_STUDENTS_COUNT
-    : (rawTotalLearners > 0 ? rawTotalLearners : OFFICIAL_REGISTRY_STUDENTS_COUNT);
-
+  // Census: real roster counts; attendance only from a logged record (see utils/census.ts). No constants, no estimates.
   const rawAtt = attendance[0];
-  const calculatedStudentAttRate = rawAtt && rawAtt.studentTotal > 0
-    ? Math.min(100.0, Math.max(0.0, Number(((rawAtt.studentPresent / rawAtt.studentTotal) * 100).toFixed(1))))
-    : 98.0;
-  const currentPresentCount = totalEnrolledLearners > 0
-    ? (rawAtt && rawAtt.studentTotal >= 300
-        ? rawAtt.studentPresent
-        : Math.min(totalEnrolledLearners, Math.round(totalEnrolledLearners * (calculatedStudentAttRate / 100))))
-    : 298;
-
-  // Re-calculate staff percents baseline dynamically against totalOnboardedStaffCount (87 staff)
-  const rawStaffCount = staff.length;
-  const totalOnboardedStaffCount = (isPreview || rawStaffCount <= 10 || rawStaffCount === 0) && rawStaffCount < OFFICIAL_REGISTRY_STAFF_COUNT
-    ? OFFICIAL_REGISTRY_STAFF_COUNT
-    : (rawStaffCount > 0 ? rawStaffCount : OFFICIAL_REGISTRY_STAFF_COUNT);
-
-  const staffPresentCount = totalOnboardedStaffCount > 0
-    ? (rawAtt && rawAtt.staffTotal >= 80
-        ? rawAtt.staffPresent
-        : Math.min(totalOnboardedStaffCount, Math.round(totalOnboardedStaffCount * (calculatedStudentAttRate > 0 ? 0.966 : 0.966))))
-    : 84;
-
+  const census = resolveAttendanceCensus(stats.totalStudents, staff.length, rawAtt);
+  const totalEnrolledLearners = census.learners;
+  const totalOnboardedStaffCount = census.staff;
   const todayAtt = {
-    studentPresent: currentPresentCount,
-    studentTotal: totalEnrolledLearners,
-    staffPresent: staffPresentCount,
-    staffTotal: totalOnboardedStaffCount,
+    studentPresent: census.studentPresent ?? 0,
+    studentTotal: rawAtt?.studentTotal ?? 0,
+    staffPresent: census.staffPresent ?? 0,
+    staffTotal: census.staffTotal ?? 0,
   };
-  const studentAttRate = totalEnrolledLearners > 0
-    ? Number(((todayAtt.studentPresent / totalEnrolledLearners) * 100).toFixed(1))
-    : 98.0;
-  const staffAttRate = totalOnboardedStaffCount > 0
-    ? Math.min(100.0, Math.max(0.0, Number(((todayAtt.staffPresent / totalOnboardedStaffCount) * 100).toFixed(1))))
-    : 96.6;
+  const studentAttRate = census.studentRatePct ?? 0;
+  const staffAttRate = census.staffRatePct ?? 0;
 
-  // Dynamic retention rate metrics
+  // Real current-term retention (registered minus inactive). No forecast.
   const totalRegisteredLearners = stats.totalRegisteredStudents || totalEnrolledLearners;
   const inactiveCount = stats.inactiveStudentsCount || 0;
-  const currentTermRetentionRate = totalRegisteredLearners > 0
+  const currentTermRetentionRate: number | null = totalRegisteredLearners > 0
     ? Math.min(100.0, Math.max(0.0, Number((((totalRegisteredLearners - inactiveCount) / totalRegisteredLearners) * 100).toFixed(1))))
-    : 100.0;
-  const baselineRetention = totalEnrolledLearners > 0
-    ? Math.min(100.0, Number((currentTermRetentionRate - 1.5).toFixed(1)))
-    : 0;
-  const routeOptimizedRetention = totalEnrolledLearners > 0
-    ? Math.min(100.0, Number((baselineRetention + 1.8).toFixed(1)))
-    : 0;
+    : null;
 
   return (
     <div className="space-y-6 text-left">
@@ -309,12 +273,12 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
         />
 
         <StatCard
-          label="Retention Forecast"
-          value="95.8%"
+          label="Current-term retention"
+          value={currentTermRetentionRate != null ? `${currentTermRetentionRate}%` : "—"}
           icon={TrendingUp}
-          comparisonText={stats.totalStudents > 0 ? `Opt: 97.6% | ${stats.totalStudents} Roll` : 'Awaiting Student Intake'}
-          trend="up"
-          trendValue="EOY 2026"
+          comparisonText={stats.totalStudents > 0 ? `${stats.totalStudents} on the roll` : 'No records synced yet'}
+          trend="neutral"
+          trendValue=""
           iconColor="text-jtis-700"
           iconBg="bg-jtis-50"
           highlight={true}
@@ -404,14 +368,16 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
               <span className="text-xs text-slate-400">·</span>
               <span className="text-xs text-jtis-300 font-medium flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-jtis-400" />
-                End-of-Year Retention Forecast
+                Current-term retention
               </span>
             </div>
             <h3 className="text-lg font-bold text-white">
-              Projected Annual Student Retention: <span className="text-emerald-400">95.8% – 97.6%</span>
+              Retention: <span className="text-gold-300 tabular-nums">{currentTermRetentionRate != null ? `${currentTermRetentionRate}%` : '—'}</span>
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Empirical historical attrition curves indicate projected end-of-year enrollment of <strong>249 active students</strong> under the recommended fleet expansion route. Terminal Year 12 candidates graduated with 100% completion.
+            <p className="text-sm text-slate-300 leading-relaxed">
+              {currentTermRetentionRate != null
+                ? `Based on ${totalRegisteredLearners} registered learners, of whom ${inactiveCount} are marked inactive. No forecast is shown because there is no retention history to project from.`
+                : 'No registered learners yet, so there is nothing to compute.'}
             </p>
           </div>
 
@@ -432,40 +398,6 @@ export const ChairmanExecutiveDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Forecast Highlights Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-white/10 text-xs">
-          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10">
-            <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
-              Baseline Forecast
-            </span>
-            <div className="text-lg font-extrabold text-white mt-0.5 tabular-nums">95.8%</div>
-            <span className="text-[10px] text-slate-300">Natural seasonal attrition</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10">
-            <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
-              Optimistic (Interventions)
-            </span>
-            <div className="text-lg font-extrabold text-emerald-400 mt-0.5 tabular-nums">97.6%</div>
-            <span className="text-[10px] text-emerald-300">+1.8% from fleet expansion</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10">
-            <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
-              Conservative (Stress Test)
-            </span>
-            <div className="text-lg font-extrabold text-amber-400 mt-0.5 tabular-nums">93.7%</div>
-            <span className="text-[10px] text-amber-300">Macroeconomic friction</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10">
-            <span className="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">
-              Projected Year-End Active Roll
-            </span>
-            <div className="text-lg font-extrabold text-jtis-300 mt-0.5 tabular-nums">350 Learners</div>
-            <span className="text-[10px] text-jtis-200">Board Expansion Target (Current: {stats.totalStudents})</span>
-          </div>
-        </div>
       </div>
 
       {/* BULK IMPORT FILE DROPZONES (STUDENTS & STAFF) */}

@@ -1,34 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import {
-  Calendar,
-  CheckCircle2,
-  AlertCircle,
-  Download,
-  Send,
-  Printer,
-  ChevronDown,
-  RefreshCw,
-  Building,
-  Zap,
-  Bus,
-  GraduationCap,
-  Flame,
-  FileText,
-  ShieldCheck,
-  Clock,
-  UserCheck,
-  AlertTriangle,
-  ArrowUpRight,
-  ExternalLink,
-  Search,
-  TrendingDown,
-  TrendingUp,
-  Activity,
-  Layers,
-  BarChart3,
-  Info,
-} from 'lucide-react';
+import { Calendar, CheckCircle2, AlertCircle, Download, Send, Printer, ChevronDown, RefreshCw, Building, Zap, Bus, GraduationCap, Flame, FileText, ShieldCheck, Clock, UserCheck, AlertTriangle, ArrowUpRight, ExternalLink, Search, TrendingDown, TrendingUp, Activity, Layers, BarChart3, Info } from 'lucide-react';
 import {
   ResponsiveContainer,
   LineChart,
@@ -802,7 +774,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
               title="Download clean Markdown dossier for offline review"
             >
               <Download className="w-3.5 h-3.5 text-jtis-600" />
-              <span>📥 Export Weekly Dossier</span>
+              <span><Download className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Export Weekly Dossier</span>
             </button>
 
             {/* Print Friendly Button */}
@@ -871,7 +843,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
                 {dossier.missedCount} Missed
               </div>
               <p className="text-[11px] text-rose-600 font-semibold mt-0.5">
-                {dossier.missedCount > 0 ? '⚠️ Escalation Engaged' : 'Zero Deficit'}
+                {dossier.missedCount > 0 ? 'Escalation Engaged' : 'Zero Deficit'}
               </p>
             </div>
 
@@ -1144,7 +1116,7 @@ export const WeeklyBriefingCenter: React.FC = () => {
                           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200/90 text-rose-950 space-y-2">
                             <div className="flex items-center gap-2 text-rose-800 font-black text-xs sm:text-sm">
                               <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-                              <span>⚠️ REPORT MISSING — Outstanding Submission from Head of Department.</span>
+                              <span><AlertTriangle className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}REPORT MISSING — Outstanding Submission from Head of Department.</span>
                             </div>
                             <p className="text-xs text-rose-900 leading-relaxed">
                               No live operational submission was ingested for <strong>{dept.departmentName}</strong> for Week {selectedWeek}.

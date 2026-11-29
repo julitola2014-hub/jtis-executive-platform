@@ -26,8 +26,6 @@ export const TOP_TIER_OVERSEER_ROLES = [
 /**
  * Official institutional registry baselines for Julitola International Schools (JTIS)
  */
-export const OFFICIAL_REGISTRY_STUDENTS_COUNT = 301;
-export const OFFICIAL_REGISTRY_STAFF_COUNT = 63;
 
 export interface PreviewAuthContext {
   id: string;
@@ -83,16 +81,6 @@ export function isGlobalInstitutionalScope(authContext: {
  * Detects whether the current execution context is inside Google AI Studio workspace preview,
  * an embedded iframe, or a Cloud Run preview deployment.
  */
-/**
- * DEPRECATED. This used to return true on localhost, inside iframes and on *.run.app hosts, which made the whole app
- * behave as a preview with an automatic Chairman identity. Identity now comes only from a verified Supabase session
- * (checked again by the server), so there is no "preview" mode. Kept so existing dashboards still compile;
- * always false.
- */
-export function isGoogleAiStudioPreview(): boolean {
-  return false;
-}
-
 export function getApiBaseUrl(): string {
   // In browser context, window.location.origin reliably gives the current application host
   if (typeof window !== 'undefined' && window.location && window.location.origin) {

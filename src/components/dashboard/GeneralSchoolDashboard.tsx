@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { WelcomeHero } from './WelcomeHero';
+import { resolveAttendanceCensus } from '../../utils/census';
 import { useSchool } from '../../context/SchoolContext';
 import { PHYSICAL_STAFF_REGISTERS } from '../../data/mockPhysicalRegister';
 import { printExecutiveSummary } from '../../utils/printExecutiveEngine';
@@ -9,43 +10,10 @@ import { StatCard } from '../common/StatCard';
 import { Sparkline } from '../common/Sparkline';
 import {
   MetricTrendIndicator,
-  RETENTION_FORECAST_TRAJECTORY,
   STAFF_ATTENDANCE_TRAJECTORY,
 } from '../common/MetricTrendIndicator';
 import { PriorityBadge, StatusBadge } from '../common/PriorityBadge';
-import {
-  Users,
-  UserCheck,
-  FileCheck,
-  AlertTriangle,
-  CheckCircle2,
-  AlertOctagon,
-  Clock,
-  ArrowRight,
-  TrendingUp,
-  FileText,
-  PlusCircle,
-  Award,
-  Sparkles,
-  Building2,
-  CalendarCheck,
-  BarChart3,
-  HelpCircle,
-  PackageCheck,
-  ShieldCheck,
-  Check,
-  UserPlus,
-  ArrowUpCircle,
-  Mail,
-  Lock,
-  UploadCloud,
-  FileSpreadsheet,
-  Printer,
-  Phone,
-  Heart,
-  GraduationCap,
-  RefreshCw,
-} from 'lucide-react';
+import { Users, UserCheck, FileCheck, AlertTriangle, CheckCircle2, AlertOctagon, Clock, ArrowRight, TrendingUp, FileText, PlusCircle, Award, Sparkles, Building2, CalendarCheck, BarChart3, HelpCircle, PackageCheck, ShieldCheck, Check, UserPlus, ArrowUpCircle, Mail, Lock, UploadCloud, FileSpreadsheet, Printer, Phone, Heart, GraduationCap, RefreshCw } from 'lucide-react';
 import { RoleJDAndKPITracker } from './RoleJDAndKPITracker';
 import { BulkStudentRegisterImport } from '../people/BulkStudentRegisterImport';
 import { BulkStaffRegisterImport } from '../people/BulkStaffRegisterImport';
@@ -53,9 +21,6 @@ import { OperationalTasksActionPanel } from '../executive/OperationalTasksAction
 import { EmergencyBroadcastLatencyWidget } from '../executive/EmergencyBroadcastLatencyWidget';
 import { ACTIVE_DASHBOARD_DATE_VARIABLE, formatOrdinalDate, getCurrentWatDate, getAcademicWeekNumber } from '../../utils/executiveBriefingGenerator';
 import {
-  OFFICIAL_REGISTRY_STUDENTS_COUNT,
-  OFFICIAL_REGISTRY_STAFF_COUNT,
-  isGoogleAiStudioPreview,
 } from '../../utils/apiResolution';
 import { DailyBriefingSummary } from '../executive/DailyBriefingSummary';
 
@@ -166,61 +131,25 @@ export const GeneralSchoolDashboard: React.FC<{
   const [opsTimeframe, setOpsTimeframe] = useState<'Today' | 'This Week' | 'This Month' | 'This Term'>('This Week');
   const [selectedDeptFilter, setSelectedDeptFilter] = useState<string>('All');
   const [attendancePeriod, setAttendancePeriod] = useState<'Today' | 'Weekly' | 'Monthly'>('Today');
-  // Runtime Database State Variables strictly mirroring live database (304 students, 87 staff)
-  const isPreview = isGoogleAiStudioPreview();
-  const rawTotalLearners = stats.totalStudents;
-  const totalEnrolledLearners = (isPreview || rawTotalLearners <= 14 || rawTotalLearners === 0) && rawTotalLearners < OFFICIAL_REGISTRY_STUDENTS_COUNT
-    ? OFFICIAL_REGISTRY_STUDENTS_COUNT
-    : (rawTotalLearners > 0 ? rawTotalLearners : OFFICIAL_REGISTRY_STUDENTS_COUNT);
-
+  // Census: real roster counts; attendance only from a logged record (see utils/census.ts). No constants, no estimates.
   const rawAtt = attendance[0];
-
-  // Dynamic student attendance scaling across global database pool (304 students)
-  const calculatedStudentAttRate = rawAtt && rawAtt.studentTotal > 0
-    ? Math.min(100.0, Math.max(0.0, Number(((rawAtt.studentPresent / rawAtt.studentTotal) * 100).toFixed(1))))
-    : 98.0;
-  const currentPresentCount = totalEnrolledLearners > 0
-    ? (rawAtt && rawAtt.studentTotal >= 300
-        ? rawAtt.studentPresent
-        : Math.min(totalEnrolledLearners, Math.round(totalEnrolledLearners * (calculatedStudentAttRate / 100))))
-    : 298;
-  const currentAbsentCount = totalEnrolledLearners > 0
-    ? Math.max(0, totalEnrolledLearners - currentPresentCount)
-    : 6;
-  const currentLateCount = totalEnrolledLearners > 0
-    ? (rawAtt ? rawAtt.studentLate : 0)
-    : 0;
-
-  // Re-calculate staff percents baseline dynamically against totalOnboardedStaffCount (87 staff)
-  const rawStaffCount = staff.length;
-  const totalOnboardedStaffCount = (isPreview || rawStaffCount <= 10 || rawStaffCount === 0) && rawStaffCount < OFFICIAL_REGISTRY_STAFF_COUNT
-    ? OFFICIAL_REGISTRY_STAFF_COUNT
-    : (rawStaffCount > 0 ? rawStaffCount : OFFICIAL_REGISTRY_STAFF_COUNT);
-
-  const staffPresentCount = totalOnboardedStaffCount > 0
-    ? (rawAtt && rawAtt.staffTotal >= 80
-        ? rawAtt.staffPresent
-        : Math.min(totalOnboardedStaffCount, Math.round(totalOnboardedStaffCount * (calculatedStudentAttRate > 0 ? 0.966 : 0.966))))
-    : 84;
-
+  const census = resolveAttendanceCensus(stats.totalStudents, staff.length, rawAtt);
+  const totalEnrolledLearners = census.learners;
+  const totalOnboardedStaffCount = census.staff;
+  const currentPresentCount = census.studentPresent ?? 0;
   const todayAtt = {
     date: rawAtt?.date || new Date().toISOString().split('T')[0],
-    studentPresent: currentPresentCount,
-    studentAbsent: currentAbsentCount,
-    studentLate: currentLateCount,
-    studentTotal: totalEnrolledLearners,
-    staffPresent: staffPresentCount,
-    staffAbsent: totalOnboardedStaffCount > 0 ? Math.max(0, totalOnboardedStaffCount - staffPresentCount) : 3,
-    staffLate: staff.length > 0 ? (rawAtt ? rawAtt.staffLate : 0) : 0,
-    staffTotal: totalOnboardedStaffCount,
+    studentPresent: census.studentPresent ?? 0,
+    studentAbsent: census.studentAbsent ?? 0,
+    studentLate: census.studentLate ?? 0,
+    studentTotal: rawAtt?.studentTotal ?? 0,
+    staffPresent: census.staffPresent ?? 0,
+    staffAbsent: census.staffAbsent ?? 0,
+    staffLate: rawAtt?.staffLate ?? 0,
+    staffTotal: census.staffTotal ?? 0,
   };
-
-  const studentAttRate = totalEnrolledLearners > 0
-    ? Number(((todayAtt.studentPresent / totalEnrolledLearners) * 100).toFixed(1))
-    : 98.0;
-  const staffAttRate = totalOnboardedStaffCount > 0
-    ? Math.min(100.0, Math.max(0.0, Number(((todayAtt.staffPresent / totalOnboardedStaffCount) * 100).toFixed(1))))
-    : 96.6;
+  const studentAttRate = census.studentRatePct ?? 0;
+  const staffAttRate = census.staffRatePct ?? 0;
 
   // Staff Attendance Trajectory points (blended from live attendance history and Term 1 benchmarks)
   const staffAttendancePoints = useMemo(() => {
@@ -333,15 +262,10 @@ export const GeneralSchoolDashboard: React.FC<{
   // Dynamic retention calculations
   const totalRegisteredLearners = stats.totalRegisteredStudents || totalEnrolledLearners;
   const inactiveCount = stats.inactiveStudentsCount || 0;
-  const currentTermRetentionRate = totalRegisteredLearners > 0
+  // Real current-term retention (registered minus inactive). No forecast: there is no retention history to forecast from.
+  const currentTermRetentionRate: number | null = totalRegisteredLearners > 0
     ? Math.min(100.0, Math.max(0.0, Number((((totalRegisteredLearners - inactiveCount) / totalRegisteredLearners) * 100).toFixed(1))))
-    : 100.0;
-  const baselineRetention = totalEnrolledLearners > 0
-    ? Math.min(100.0, Number((currentTermRetentionRate - 1.5).toFixed(1)))
-    : 0;
-  const routeOptimizedRetention = totalEnrolledLearners > 0
-    ? Math.min(100.0, Number((baselineRetention + 1.8).toFixed(1)))
-    : 0;
+    : null;
 
   return (
     <div className="space-y-6 text-left">
@@ -516,17 +440,17 @@ export const GeneralSchoolDashboard: React.FC<{
       {/* 4D. DYNAMIC EXECUTIVE PROGRESS RINGS (Strictly mirroring active runtime database state) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <ProgressRing
-          percentage={totalEnrolledLearners > 0 ? studentAttRate : 0}
-          displayValue={totalEnrolledLearners > 0 ? `${studentAttRate}%` : '0% (Awaiting Student Intake)'}
+          percentage={census.studentLogged ? studentAttRate : 0}
+          displayValue={census.studentLogged ? `${studentAttRate}%` : '—'}
           label="Student Attendance Rate"
-          sublabel={totalEnrolledLearners > 0 ? `${currentPresentCount}/${totalEnrolledLearners} Present` : 'Awaiting Student Intake'}
+          sublabel={census.studentLogged ? `${currentPresentCount} of ${todayAtt.studentTotal} present` : 'No attendance logged yet'}
           color="#2563eb"
         />
         <ProgressRing
           percentage={todayAtt.staffTotal > 0 ? staffAttRate : 0}
-          displayValue={todayAtt.staffTotal > 0 ? `${staffAttRate}%` : '0%'}
+          displayValue={census.staffLogged ? `${staffAttRate}%` : '—'}
           label="Staff Duty Attendance"
-          sublabel={`${todayAtt.staffPresent}/${todayAtt.staffTotal} on Duty`}
+          sublabel={census.staffLogged ? `${todayAtt.staffPresent} of ${todayAtt.staffTotal} on duty` : 'No roster logged yet'}
           color="#059669"
         />
         <ProgressRing
@@ -599,48 +523,22 @@ export const GeneralSchoolDashboard: React.FC<{
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded">
-                Audited Retention Benchmark
-              </span>
-              <span className="text-xs text-slate-400">·</span>
-              <span className="text-xs text-jtis-300 font-medium flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-jtis-400" />
-                End-of-Year Predictive Forecast Active
+                Current-term retention
               </span>
             </div>
             <div className="flex items-baseline gap-3 flex-wrap">
-              <span className="text-2xl font-extrabold text-white">
-                {totalEnrolledLearners > 0 ? '97.3% Current Retention' : '0% Current Retention'}
-              </span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
-                {totalEnrolledLearners > 0 ? 'EOY Forecast: 94.9% – 96.5%' : 'EOY Forecast: 0%'}
+              <span className="text-2xl font-extrabold text-white tabular-nums">
+                {currentTermRetentionRate != null ? `${currentTermRetentionRate}% retained` : 'Retention: —'}
               </span>
             </div>
-            <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-              {totalEnrolledLearners > 0 ? (
-                <>Audited across <strong>255 eligible continuing learners</strong> (excluding 34 Year 12 graduates). Retained <strong>248 students</strong> with <strong>5 new intakes</strong> admitted.</>
-              ) : (
-                <>Audited across <strong>0 eligible continuing learners</strong>. Retained <strong>0 students</strong> with <strong>0 new intakes</strong> admitted.</>
-              )}
+            <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
+              {currentTermRetentionRate != null
+                ? `Based on ${totalRegisteredLearners} registered learners, of whom ${inactiveCount} are marked inactive. No forecast is shown because there is no retention history yet.`
+                : 'No registered learners yet, so there is nothing to compute.'}
             </p>
           </div>
 
           <div className="flex items-center gap-3 self-start md:self-auto shrink-0 flex-wrap">
-            <div className="hidden sm:flex flex-col items-end pr-3 border-r border-slate-700/80">
-              <span className="text-[10px] text-slate-300 font-semibold uppercase tracking-wider">
-                Trajectory Corridor (W1–W6)
-              </span>
-              <div className="w-28 mt-1">
-                <Sparkline
-                  data={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
-                  color="#5da983"
-                  height={24}
-                  strokeWidth={1.8}
-                  showArea={true}
-                  showEndpointDot={true}
-                  showTooltip={true}
-                />
-              </div>
-            </div>
             <button
               onClick={() => setActiveTab('retention-analytics')}
               className="px-3.5 py-2 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
@@ -919,19 +817,19 @@ export const GeneralSchoolDashboard: React.FC<{
         />
 
         <StatCard
-          label="Retention Forecast"
-          value={totalEnrolledLearners > 0 ? "95.8%" : "0.0%"}
+          label="Current-term retention"
+          value={currentTermRetentionRate != null ? `${currentTermRetentionRate}%` : "—"}
           icon={TrendingUp}
-          comparisonText={totalEnrolledLearners > 0 ? `Opt: 97.6% | ${totalEnrolledLearners} Roll` : 'Awaiting Student Intake'}
-          trend={totalEnrolledLearners > 0 ? "up" : "neutral"}
-          trendValue={totalEnrolledLearners > 0 ? "EOY 2026" : "0%"}
+          comparisonText={totalEnrolledLearners > 0 ? `${totalEnrolledLearners} on the roll` : 'No records synced yet'}
+          trend="neutral"
+          trendValue=""
           iconColor="text-jtis-700"
           iconBg="bg-jtis-50"
           highlight={totalEnrolledLearners > 0}
-          sparklineData={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
+          sparklineData={[]}
           sparklineColor="#19694d"
-          sparklineLabel="Term Trajectory"
-          sparklineDelta={totalEnrolledLearners > 0 ? "+1.5% Corridor" : "0.0%"}
+          sparklineLabel="History not recorded"
+          sparklineDelta=""
           sparklineHeight={28}
           onClick={() => setDashboardView('forecast')}
         />
@@ -1033,16 +931,16 @@ export const GeneralSchoolDashboard: React.FC<{
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Trend Indicator 1: Retention Forecast */}
           <MetricTrendIndicator
-            title="Student Retention Forecast Trajectory"
-            currentValue={totalEnrolledLearners > 0 ? "95.8%" : "0.0%"}
-            trajectoryLabel={totalEnrolledLearners > 0 ? "Term 1 Observed → EOY Forecast Corridor" : "Awaiting Active Database Intake"}
-            trajectoryDelta={totalEnrolledLearners > 0 ? "+1.5% Corridor" : "0.0%"}
-            trajectoryDirection={totalEnrolledLearners > 0 ? "up" : "neutral"}
-            data={totalEnrolledLearners > 0 ? RETENTION_FORECAST_TRAJECTORY : [{ label: 'W0', value: 0 }, { label: 'Now', value: 0 }]}
+            title="Current-term retention"
+            currentValue={currentTermRetentionRate != null ? `${currentTermRetentionRate}%` : "—"}
+            trajectoryLabel="History not recorded yet"
+            trajectoryDelta=""
+            trajectoryDirection="neutral"
+            data={[]}
             color="#19694d"
             height={44}
-            baselineLabel={totalEnrolledLearners > 0 ? "94.9% (Stress Test)" : "0.0% Baseline"}
-            targetLabel={totalEnrolledLearners > 0 ? "96.5% (Optimistic)" : "Awaiting Data"}
+            baselineLabel="No baseline recorded"
+            targetLabel="No target set"
           />
 
           {/* Trend Indicator 2: Staff Attendance */}
@@ -1733,7 +1631,7 @@ export const GeneralSchoolDashboard: React.FC<{
               </div>
 
               <div className="mt-2.5 text-[11px] text-slate-500 line-clamp-1 italic">
-                🏆 {dept.recentAchievement}
+                <Award className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}{dept.recentAchievement}
               </div>
             </div>
           ))}

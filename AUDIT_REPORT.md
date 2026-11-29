@@ -9,7 +9,7 @@ Method: static inspection only (unzip, read key files, import graph). `tsc --noE
 > - The first install failed with an `ERESOLVE` peer conflict: `esbuild@^0.25` (devDependency, also pinned by `drizzle-kit`) conflicts with `vite@8`'s optional peer `esbuild ^0.27 || ^0.28`. Removing `drizzle-kit` (Phase 1) and the pinned `esbuild` resolves it.
 > - `typescript ^7.0.2` does exist (7.0.2 installs).
 > - Extra findings from the deeper Phase 1 read are marked **(new)** below.
-> - **`pg` is not Drizzle-only.** `OperationsMetricsEngine.js` (a plain `.js` file at the repo root, mounted by `server.ts`) talks to Postgres directly through `pg` and a `DATABASE_URL`. I removed `pg` by mistake in Phase 1 and the real server boot caught it (`tsc` cannot see `.js` files). `pg` is restored. This is a fourth database path the first audit missed.
+> - **`pg` is not Drizzle-only.** `OperationsMetricsEngine.js` (a plain `.js` file at the repo root, mounted by `server.ts`) talks to Postgres directly through `pg` and a `DATABASE_URL`. I removed `pg` by mistake in Phase 1 and the real server boot caught it (`tsc` cannot see `.js` files). `pg` is restored. (Corrected in Phase 4: the pool was never queried; `pg` has since been removed.)
 > - **Mongoose was not just a dead dependency.** About 20 files imported it, with ~45 `readyState` branches. It never connected (so those branches never ran), but removing it was a real refactor, not a `package.json` edit.
 
 ---
@@ -243,3 +243,45 @@ Verification: `tsc --noEmit` clean, `npm test` 39 of 39, `npm run build` succeed
 - Class-string whitespace in the two big screens was normalized by a script, so a few multi-line template literals lost their indentation. It is valid and renders correctly; run a formatter when convenient.
 - Roughly 75 legacy `x-user-role` header constructions remain in components (stripped by `appFetch`).
 - Other screens now carry the new palette and tokens but not the new structure.
+
+---
+
+## 7. Phase 4 change log (wiring real operational data)
+
+Verification: `tsc --noEmit` clean, `npm test` 60 of 60, `npm run build` succeeds. The dashboard was rendered in headless Chromium against (a) the overview computed from your real data stores and (b) an empty database, at 1440 and 320 px. **Not verified:** a signed-in session against the real Supabase project in a browser.
+
+**Your message had two unfilled placeholders** (`[INSERT YOUR EXPECTED STAFF COUNT]` and `[INSERT YOUR CURRENT STUDENT COUNT]`). No number was substituted. Counts are now read from the rosters. For reference, the live stores currently hold 301 active learners and 63 active staff, so the old constants happened to match the rosters; they were not the cause of the bad percentages.
+
+### 1. Briefing headcounts and attendance
+- **The real cause of "133.3% (84 of 63)"** was not only the constant. The old code invented attendance: 98.0% student attendance and 298 present when nothing was logged, and staff present as `0.966 × total` whenever the record was small, then divided one record's numerator by a different record's denominator. All of that is removed.
+- New `server/executiveMetrics.ts` computes the census from the stores. `src/utils/census.ts` does the same for the three dashboards that work from the in-session attendance record. Rules: roster counts are real; attendance comes only from a logged record; each rate uses the numerator and denominator of the same record, so it cannot exceed 100% (an inconsistent record is capped and flagged); no record means `null` and the screen shows "—".
+- The briefing is rebuilt (`buildExecutiveBriefing`). It no longer says operations are "verified", no longer projects retention ("95.8% baseline, 97.6% with route optimization" was a constant), and says plainly what has not been reported.
+- Same fix applied to `DailyBriefingSummary`, `GeneralSchoolDashboard` and `ChairmanExecutiveDashboard`: roster counts, real current-term retention (registered minus inactive), and the invented retention forecasts, trajectory sparkline and "97.3%" strings removed. `OFFICIAL_REGISTRY_*`, `isGoogleAiStudioPreview` and the 301/63 cache-staleness rules in `SchoolContext` are gone.
+
+### 2. Lenses and fleet tiles on real data
+- New `GET /api/executive/overview` (Chairman, Executive Director, Proprietress, Head of School). Money figures are masked for roles without financial authority. The temporary reference-data banner is removed.
+- Every figure is either computed from records or shown as "—" with "No records synced yet" and the reason. Computed from real stores: on-time staff arrival (07:45 WAT, last 7 days), fee collection, vouchers awaiting decision, learners with a balance, learners on the roster, issues resolved, vehicles/pending logs/trips (last 30 days), and Healing Bay counts. Targets are the ones your original code stated (fee ≥ 95%, punctuality ≥ 95%, observation 100%, budget corridor ±5–10%, geo-fence 100%, clinic ≤ 10 min).
+- **Not connected, shown as awaiting:** classroom observation coverage, fleet route/GPS compliance, budget variance, clinic response time, statutory audit and ministry accreditation, year-on-year growth, parent satisfaction, teacher retention, meal-service inspection. There is no stored data behind them.
+- The drill-down no longer shows invented 7-day trends, personal names or a hardcoded "Compliant"; it shows the figure, target, equation, source and newest record date.
+- **First real finding:** the dashboard said fee collection was 96.2% and "Compliant". The learner records give **75.9%** (₦54.4M of ₦71.7M invoiced, 250 learners), flagged Below target. Confirm that `invoiceAmount` on the learner records is the figure you consider "invoiced" for the current term.
+- **Supabase Postgres:** the lenses are *not* backed by Postgres. All operational data is in JSON stores; `compliance_logs` is an audit trail of roster-archive uploads and holds none of these metrics. Moving the stores to Postgres is still undone. Only `loadExecutiveInputs()` would need to change.
+
+### Correction
+The Phase 1 audit said `OperationsMetricsEngine.js` "talks to Postgres directly". It created a `pg` Pool but nothing ever queried it (every handler reads JSON). The pool, its default `postgres:postgres@127.0.0.1` connection string and the `pg` package are removed.
+
+### Critical finding fixed: real personal data was shipped to every browser
+- `server/studentStore.ts` rewrote `src/data/mockLearners.ts` with the live roster on every save, so each build compiled all learners (names, parents, phone numbers, fee balances) into the public JavaScript bundle. `src/data/mockStaffMembers.ts` held all 63 staff. Before the fix, all 317 learner/parent names and all 109 parent phone numbers were in the bundle verbatim.
+- Fixed: both files now export empty arrays, the write-back is removed, and the originals are in `_archive_private/removed_in_phase4/`. After the fix, 0 of 109 parent phone numbers and none of the learner or staff-roster entries are in the bundle.
+- **Do this:** if any build from before this fix has been deployed, treat that data as exposed. Notify according to your data-protection obligations (for Nigeria, the NDPA), and clear CDN and browser caches.
+- **Still in the bundle:** `authCredentials.ts` lists about 13 senior leaders (names, emails, phone numbers, roles) because the client uses it for tab permissions. 18 real names remain. Serving that profile from `/api/auth/me` instead is the right fix and is not done.
+- **Related, not changed:** the client caches the learner and staff rosters in `localStorage`, and logout does not clear them, so the next person at a shared computer could read them. Clearing on logout risks losing unsynced local-only work, so it needs a decision.
+
+### 3. Polish
+- Prettier added (`.prettierrc.json`, `npm run format`) and run on the two large screens and the new tile component. The class-string indentation damage is gone.
+- Emoji replaced: 41 with Lucide icons and 16 stripped from strings, across 22 files. Two emoji remain, in source comments. The arrows and ✓/✕ glyphs are typography and were kept.
+
+### Still open
+- The document parser and the form submission handler invent attendance defaults on ingest (`isPrimary ? 109 : 253/301`, `staffPresent = 27 : 87`, `|| 18`). They write fabricated numbers into reports. Not changed.
+- About 940 tracked-uppercase label lines remain outside the three redesigned screens.
+- "Target capacity 350" appears in `DailyBriefingSummary`; it looks like a configured capacity, not a measurement, and was left.
+- `restoreDefaultStaff` in `SchoolContext` now restores an empty list.

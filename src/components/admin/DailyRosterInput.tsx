@@ -1,27 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import axios from 'axios';
-import {
-  Calendar,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  UserCheck,
-  Shield,
-  Wrench,
-  Search,
-  Filter,
-  Save,
-  Check,
-  X,
-  RefreshCw,
-  Users,
-  ChevronDown,
-  Building,
-  Sparkles,
-  ArrowRight,
-  Flame,
-  Info,
-} from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, AlertTriangle, UserCheck, Shield, Wrench, Search, Filter, Save, Check, X, RefreshCw, Users, ChevronDown, Building, Sparkles, ArrowRight, Flame, Info, AlertOctagon } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { getCurrentWatDate, getAcademicWeekNumber } from '../../utils/executiveBriefingGenerator';
 
@@ -440,7 +419,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
       const isVendorSec = e.specificRole === 'In-House Security' || e.staffId === 'VENDOR-SEC-OUTSOURCED';
       const notes = isVendorSec
         ? actualHeadcountPresent < 5
-          ? (headcountShortfallReason || `🚨 Security Shortfall: Only ${actualHeadcountPresent} Guards Present. Vendor Breach Detected.`)
+          ? (headcountShortfallReason || `Security Shortfall: Only ${actualHeadcountPresent} Guards Present. Vendor Breach Detected.`)
           : (headcountShortfallReason || 'Contract Fulfilled (5/5 On Duty)')
         : e.isLate && !e.adminNotes.toLowerCase().includes('late')
         ? `[LATE] ${e.adminNotes}`.trim()
@@ -1010,7 +989,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
                                   </span>
                                 ) : (
                                   <span className="px-2 py-0.5 rounded text-[10.5px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse">
-                                    🚨 Breach: -{5 - actualHeadcountPresent} Shortfall
+                                    <AlertOctagon className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Breach: -{5 - actualHeadcountPresent} Shortfall
                                   </span>
                                 )}
                               </div>
@@ -1302,7 +1281,7 @@ export const DailyRosterInput: React.FC<DailyRosterInputProps> = ({ userRole, on
               </>
             ) : (
               <>
-                <span>💾 Finalize and Post Daily Attendance</span>
+                <span><Save className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Finalize and Post Daily Attendance</span>
               </>
             )}
           </button>

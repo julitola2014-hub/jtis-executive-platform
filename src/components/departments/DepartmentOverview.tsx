@@ -3,19 +3,7 @@ import { useSchool } from '../../context/SchoolContext';
 import { SCHOOL_INFO } from '../../data/mockData';
 import { DepartmentName } from '../../types';
 import { PriorityBadge, StatusBadge } from '../common/PriorityBadge';
-import {
-  Building2,
-  Users,
-  FileText,
-  AlertTriangle,
-  Award,
-  CalendarCheck,
-  TrendingUp,
-  X,
-  ArrowRight,
-  ChevronRight,
-  ShieldCheck,
-} from 'lucide-react';
+import { Building2, Users, FileText, AlertTriangle, Award, CalendarCheck, TrendingUp, X, ArrowRight, ChevronRight, ShieldCheck } from 'lucide-react';
 
 export const DepartmentOverview: React.FC = () => {
   const {
@@ -179,7 +167,7 @@ export const DepartmentOverview: React.FC = () => {
               </div>
 
               <div className="mt-3 text-[11px] text-slate-500 line-clamp-1 italic">
-                🏆 {dept.recentAchievement}
+                <Award className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}{dept.recentAchievement}
               </div>
             </div>
 

@@ -1,45 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useSchool } from '../../context/SchoolContext';
 import { SCHOOL_INFO } from '../../data/mockData';
-import {
-  Settings,
-  Shield,
-  UserCheck,
-  Calendar,
-  Check,
-  Lock,
-  Phone,
-  MessageSquare,
-  Bell,
-  Crown,
-  Edit2,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  Trash2,
-  Database,
-  AlertTriangle,
-  RotateCcw,
-  UserPlus,
-  X,
-  Smartphone,
-  Send,
-  Loader2,
-  ExternalLink,
-  Search,
-  Filter,
-  SlidersHorizontal,
-  Info,
-  Key,
-  CalendarSync,
-  ShieldCheck,
-  History,
-  Download,
-  FileArchive,
-  Code,
-  Terminal,
-} from 'lucide-react';
+import { Settings, Shield, UserCheck, Calendar, Check, Lock, Phone, MessageSquare, Bell, Crown, Edit2, Users, CheckCircle2, ArrowRight, Sparkles, Trash2, Database, AlertTriangle, RotateCcw, UserPlus, X, Smartphone, Send, Loader2, ExternalLink, Search, Filter, SlidersHorizontal, Info, Key, CalendarSync, ShieldCheck, History, Download, FileArchive, Code, Terminal, Lightbulb } from 'lucide-react';
 import { ChangePassword } from '../auth/ChangePassword';
 import {
   sendSingleStaffSMS,
@@ -1211,7 +1173,7 @@ export const SettingsAndRoles: React.FC = () => {
               <li>Start the application with <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">npm run dev</code>. The application will start at <code className="bg-white px-1.5 py-0.5 rounded border border-slate-300 text-slate-900 font-bold">http://localhost:3000</code>.</li>
             </ol>
             <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-200">
-              💡 Tip: In Google AI Studio Build, you can also use the native <strong>Export to GitHub</strong> option in the top toolbar to sync this repository directly to your personal GitHub account.
+              <Lightbulb className="inline h-4 w-4 align-[-0.15em]" aria-hidden="true" />{' '}Tip: In Google AI Studio Build, you can also use the native <strong>Export to GitHub</strong> option in the top toolbar to sync this repository directly to your personal GitHub account.
             </p>
           </div>
         </div>

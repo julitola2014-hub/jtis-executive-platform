@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { resolveAttendanceCensus, fmtCount, fmtPct } from '../../utils/census';
 import { useSchool } from '../../context/SchoolContext';
 import {
   Calendar,
@@ -44,9 +45,6 @@ import {
 } from '../../utils/executiveBriefingGenerator';
 import { printDailyBriefingBoardDocument, printExecutiveSummary } from '../../utils/printExecutiveEngine';
 import {
-  OFFICIAL_REGISTRY_STUDENTS_COUNT,
-  OFFICIAL_REGISTRY_STAFF_COUNT,
-  isGoogleAiStudioPreview,
 } from '../../utils/apiResolution';
 import { PrintExecutiveHeader, PrintExecutiveFooter } from '../common/PrintExecutiveHeader';
 
@@ -90,8 +88,6 @@ export const DailyBriefingSummary: React.FC<DailyBriefingSummaryProps> = ({
   const [filterActionUrgency, setFilterActionUrgency] = useState<'ALL' | 'CRITICAL_HIGH'>('ALL');
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
 
-  const isPreview = isGoogleAiStudioPreview();
-
   // 1. Date & Academic Timing
   const watInfo = getCurrentWatDate();
   const currentDateStr = watInfo.dateStr;
@@ -100,52 +96,22 @@ export const DailyBriefingSummary: React.FC<DailyBriefingSummaryProps> = ({
   const activeSessionDisplay = academicSession || 'Session 2026/2027';
   const activeTermDisplay = (academicTerm || 'First Term').toUpperCase();
 
-  // 2. Student & Staff Census Resolution
-  const rawTotalLearners = stats.totalStudents;
-  const effectiveTotalLearners =
-    (isPreview || rawTotalLearners <= 14 || rawTotalLearners === 0) && rawTotalLearners < OFFICIAL_REGISTRY_STUDENTS_COUNT
-      ? OFFICIAL_REGISTRY_STUDENTS_COUNT
-      : rawTotalLearners > 0
-      ? rawTotalLearners
-      : OFFICIAL_REGISTRY_STUDENTS_COUNT;
-
-  const rawAtt = attendance[0];
-  const studentAttRate =
-    rawAtt && rawAtt.studentTotal > 0
-      ? Math.min(100.0, Math.max(0.0, Number(((rawAtt.studentPresent / rawAtt.studentTotal) * 100).toFixed(1))))
-      : 98.0;
-
-  const studentPresent =
-    effectiveTotalLearners > 0
-      ? rawAtt && rawAtt.studentTotal >= 300
-        ? rawAtt.studentPresent
-        : Math.min(effectiveTotalLearners, Math.round(effectiveTotalLearners * (studentAttRate / 100)))
-      : 298;
-
-  const studentAbsent = Math.max(0, effectiveTotalLearners - studentPresent);
-  const studentLate = rawAtt ? rawAtt.studentLate : 0;
-
-  const rawStaffCount = staff.length;
-  const effectiveTotalStaff =
-    (isPreview || rawStaffCount <= 10 || rawStaffCount === 0) && rawStaffCount < OFFICIAL_REGISTRY_STAFF_COUNT
-      ? OFFICIAL_REGISTRY_STAFF_COUNT
-      : rawStaffCount > 0
-      ? rawStaffCount
-      : OFFICIAL_REGISTRY_STAFF_COUNT;
-
-  const staffPresent =
-    effectiveTotalStaff > 0
-      ? rawAtt && rawAtt.staffTotal >= 80
-        ? rawAtt.staffPresent
-        : Math.min(effectiveTotalStaff, Math.round(effectiveTotalStaff * 0.966))
-      : 84;
-
-  const staffAttRate =
-    effectiveTotalStaff > 0
-      ? Math.min(100.0, Math.max(0.0, Number(((staffPresent / effectiveTotalStaff) * 100).toFixed(1))))
-      : 96.6;
-
-  const staffAbsent = Math.max(0, effectiveTotalStaff - staffPresent);
+  // 2. Census: real roster counts; attendance only from a logged record (see utils/census.ts). No constants, no estimates.
+  const census = resolveAttendanceCensus(stats.totalStudents, staff.length, attendance[0]);
+  const effectiveTotalLearners = census.learners;
+  const effectiveTotalStaff = census.staff;
+  const studentAttRate = census.studentRatePct;
+  const studentPresent = census.studentPresent;
+  const studentAbsent = census.studentAbsent;
+  const studentLate = census.studentLate;
+  const staffPresent = census.staffPresent;
+  const staffAttRate = census.staffRatePct;
+  const staffAbsent = census.staffAbsent;
+  const registeredLearners = stats.totalRegisteredStudents || effectiveTotalLearners;
+  const retentionPct: number | null =
+    registeredLearners > 0
+      ? Math.min(100, Math.max(0, Number((((registeredLearners - (stats.inactiveStudentsCount || 0)) / registeredLearners) * 100).toFixed(1))))
+      : null;
 
   // Staff on approved leave today
   const activeStaffLeaves = useMemo(() => {
@@ -204,9 +170,9 @@ export const DailyBriefingSummary: React.FC<DailyBriefingSummaryProps> = ({
   const healthIndex = useMemo(() => {
     let score = 100;
     // Learner Attendance penalty
-    if (studentAttRate < 95) score -= (95 - studentAttRate) * 1.5;
+    if (studentAttRate != null && studentAttRate < 95) score -= (95 - studentAttRate) * 1.5;
     // Staff Attendance penalty
-    if (staffAttRate < 95) score -= (95 - staffAttRate) * 1.2;
+    if (staffAttRate != null && staffAttRate < 95) score -= (95 - staffAttRate) * 1.2;
     // Critical issues penalty (6 pts each)
     score -= criticalIssues.length * 6;
     // High issues penalty (2 pts each)
@@ -322,26 +288,26 @@ export const DailyBriefingSummary: React.FC<DailyBriefingSummaryProps> = ({
   // Copy Executive Digest to Clipboard
   const handleCopyDigest = async () => {
     const textDigest = `
-🏛️ JULITOLA OMNISCHOOL - DAILY EXECUTIVE BRIEFING
-📅 ${currentOrdinalStr} (Week ${academicWeek} · ${activeSessionDisplay} - ${activeTermDisplay})
-⚡ Health Score: ${healthIndex}/100 [${healthStatus.label}]
+JULITOLA OMNISCHOOL - DAILY EXECUTIVE BRIEFING
+${currentOrdinalStr} (Week ${academicWeek} · ${activeSessionDisplay} - ${activeTermDisplay})
+Health Score: ${healthIndex}/100 [${healthStatus.label}]
 
-📊 1. CENSUS & ATTENDANCE
-• Learners: ${studentPresent} of ${effectiveTotalLearners} present (${studentAttRate}%) | Absences: ${studentAbsent}
-• Staff On Duty: ${staffPresent} of ${effectiveTotalStaff} present (${staffAttRate}%) | On Leave: ${activeStaffLeaves.length}
-• Retention Audited: 97.3% | Target Capacity: ${effectiveTotalLearners}/350 (${((effectiveTotalLearners / 350) * 100).toFixed(1)}%)
+1. CENSUS & ATTENDANCE
+• Learners: ${fmtCount(studentPresent)} of ${effectiveTotalLearners} present (${fmtPct(studentAttRate)}) | Absences: ${fmtCount(studentAbsent)}
+• Staff On Duty: ${fmtCount(staffPresent)} of ${effectiveTotalStaff} present (${fmtPct(staffAttRate)}) | On Leave: ${activeStaffLeaves.length}
+• Retention: ${fmtPct(retentionPct)} | Target Capacity: ${effectiveTotalLearners}/350 (${((effectiveTotalLearners / 350) * 100).toFixed(1)}%)
 
-💰 2. FISCAL EXPOSURE & VOUCHERS
+2. FISCAL EXPOSURE & VOUCHERS
 • Pending Requisitions: ${pendingVouchers.length} totaling ₦${totalPendingVoucherAmount.toLocaleString()}
 • High-Priority Dual Sign-offs: ${highUrgencyVouchers.length} items
 • Term Fee Clearance: ${feeClearancePct}% cleared
 
-🚨 3. SAFETY & CAMPUS INTEGRITY
+3. SAFETY & CAMPUS INTEGRITY
 • Critical/High Issues: ${criticalIssues.length + highIssues.length} active
 • Clinic Visits Today: ${clinicVisitsToday.length} cases | Health Flags Monitored: ${activeHealthFlagsCount}
 • Fleet Status: 5 of 6 buses road-cleared for transit routes
 
-📌 IMMEDIATE EXECUTIVE ACTIONS:
+IMMEDIATE EXECUTIVE ACTIONS:
 ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.toUpperCase()}] ${a.title} (${a.actionLabel})`).join('\n') || '• All operational desks nominal. Zero crisis escalations.'}
     `.trim();
 
@@ -404,7 +370,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             Executive Memorandum · Operational Standing
           </h2>
           <p className="text-xs text-slate-800 leading-relaxed">
-            This daily executive dossier provides a certified operational summary of whole-school functions at Julitola International Schools for <strong>{currentOrdinalStr}</strong>. Learner attendance stands certified at <strong>{studentAttRate}%</strong> with <strong>{studentPresent}</strong> learners present across early years, primary, and secondary cohorts. Faculty and staff duty compliance is audited at <strong>{staffAttRate}%</strong> with <strong>{staffPresent}</strong> of {effectiveTotalStaff} expected personnel active on campus and {activeStaffLeaves.length} on approved leave. Fiscal disbursements reflect <strong>₦{totalPendingVoucherAmount.toLocaleString()}</strong> in pending requisitions ({highUrgencyVouchers.length} high-urgency requiring Dual Apex Sign-Off). Learner fee clearance is tracked at <strong>{feeClearancePct}%</strong>. Transportation fleet operates at <strong>83.3%</strong> road-readiness (5 of 6 active buses; Bus #3 undergoing scheduled mechanical servicing). Campus health and facilities remain within nominal governance tolerance with zero crisis escalations.
+            This daily executive dossier provides a certified operational summary of whole-school functions at Julitola International Schools for <strong>{currentOrdinalStr}</strong>. Learner attendance stands certified at <strong>{fmtPct(studentAttRate)}</strong> with <strong>{fmtCount(studentPresent)}</strong> learners present across early years, primary, and secondary cohorts. Faculty and staff duty compliance is audited at <strong>{fmtPct(staffAttRate)}</strong> with <strong>{fmtCount(staffPresent)}</strong> of {effectiveTotalStaff} expected personnel active on campus and {activeStaffLeaves.length} on approved leave. Fiscal disbursements reflect <strong>₦{totalPendingVoucherAmount.toLocaleString()}</strong> in pending requisitions ({highUrgencyVouchers.length} high-urgency requiring Dual Apex Sign-Off). Learner fee clearance is tracked at <strong>{feeClearancePct}%</strong>. Transportation fleet operates at <strong>83.3%</strong> road-readiness (5 of 6 active buses; Bus #3 undergoing scheduled mechanical servicing). Campus health and facilities remain within nominal governance tolerance with zero crisis escalations.
           </p>
         </div>
 
@@ -430,11 +396,11 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   Learner Census & Attendance
                 </td>
                 <td className="py-2 px-3">
-                  <span className="font-bold text-slate-900">{studentPresent} Present</span>
-                  <span className="text-slate-500"> · {studentAbsent} Absent · {studentLate} Late ({studentAttRate}% Turnout)</span>
+                  <span className="font-bold text-slate-900">{fmtCount(studentPresent)} Present</span>
+                  <span className="text-slate-500"> · {fmtCount(studentAbsent)} Absent · {fmtCount(studentLate)} Late ({fmtPct(studentAttRate)} Turnout)</span>
                 </td>
                 <td className="py-2 px-3 text-slate-600">
-                  Target: 350 Learners (Current: {effectiveTotalLearners} Roll · 97.3% Retention)
+                  Target: 350 Learners (Current: {effectiveTotalLearners} Roll · {fmtPct(retentionPct)} Retention)
                 </td>
                 <td className="py-2 px-3 text-right font-bold text-emerald-800">
                   NOMINAL (OPTIMAL)
@@ -446,8 +412,8 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   Faculty & Staff Duty Roster
                 </td>
                 <td className="py-2 px-3">
-                  <span className="font-bold text-slate-900">{staffPresent} on Duty</span>
-                  <span className="text-slate-500"> · {activeStaffLeaves.length} on Approved Leave · {staffAbsent} Away ({staffAttRate}% Turnout)</span>
+                  <span className="font-bold text-slate-900">{fmtCount(staffPresent)} on Duty</span>
+                  <span className="text-slate-500"> · {activeStaffLeaves.length} on Approved Leave · {fmtCount(staffAbsent)} Away ({fmtPct(staffAttRate)} Turnout)</span>
                 </td>
                 <td className="py-2 px-3 text-slate-600">
                   Governance Floor: 95.0% Personnel Compliance (87 Staff)
@@ -552,7 +518,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-300 rounded">
             <div className="font-bold text-slate-500 uppercase">Student Retention Trajectory</div>
-            <div className="font-bold text-jtis-900 mt-0.5">97.3% Term 1 Retention</div>
+            <div className="font-bold text-jtis-900 mt-0.5">{fmtPct(retentionPct)} current-term retention</div>
             <div className="text-slate-500 text-[9px]">Target: &gt;96.5% session survival</div>
           </div>
           <div className="p-2.5 bg-slate-50 border border-slate-300 rounded">
@@ -738,10 +704,10 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
 
           <div className="text-xs text-slate-400 flex items-center gap-4 flex-wrap">
             <span>
-              Learners: <strong className="text-white font-mono">{studentPresent}/{effectiveTotalLearners}</strong> ({studentAttRate}%)
+              Learners: <strong className="text-white font-mono">{fmtCount(studentPresent)}/{effectiveTotalLearners}</strong> ({fmtPct(studentAttRate)})
             </span>
             <span>
-              Staff: <strong className="text-white font-mono">{staffPresent}/{effectiveTotalStaff}</strong> ({staffAttRate}%)
+              Staff: <strong className="text-white font-mono">{fmtCount(staffPresent)}/{effectiveTotalStaff}</strong> ({fmtPct(staffAttRate)})
             </span>
             <span>
               Pending Vouchers: <strong className="text-amber-300 font-mono">₦{totalPendingVoucherAmount.toLocaleString()}</strong>
@@ -769,12 +735,12 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             </div>
             <div className="flex items-baseline justify-between pt-1">
               <div>
-                <div className="text-2xl font-bold font-mono text-slate-900">{studentAttRate}%</div>
+                <div className="text-2xl font-bold font-mono text-slate-900">{fmtPct(studentAttRate)}</div>
                 <div className="text-xs text-slate-500">Daily Attendance Rate</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-emerald-700 ">{studentPresent} Present</div>
-                <div className="text-slate-400 ">{studentAbsent} Absent · {studentLate} Late</div>
+                <div className="font-semibold text-emerald-700 ">{fmtCount(studentPresent)} Present</div>
+                <div className="text-slate-400 ">{fmtCount(studentAbsent)} Absent · {fmtCount(studentLate)} Late</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -796,12 +762,12 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
             </div>
             <div className="flex items-baseline justify-between pt-1">
               <div>
-                <div className="text-2xl font-bold font-mono text-slate-900">{staffAttRate}%</div>
+                <div className="text-2xl font-bold font-mono text-slate-900">{fmtPct(staffAttRate)}</div>
                 <div className="text-xs text-slate-500">Personnel on Duty</div>
               </div>
               <div className="text-right text-xs">
-                <div className="font-semibold text-emerald-700 ">{staffPresent} Active</div>
-                <div className="text-slate-400 ">{activeStaffLeaves.length} on Leave · {staffAbsent} Away</div>
+                <div className="font-semibold text-emerald-700 ">{fmtCount(staffPresent)} Active</div>
+                <div className="text-slate-400 ">{activeStaffLeaves.length} on Leave · {fmtCount(staffAbsent)} Away</div>
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -1024,7 +990,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                   Executive Synthesized Narrative (West Africa Time)
                 </h4>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  Institutional operations are verified for <strong>{currentOrdinalStr}</strong> (Academic Week {academicWeek} of {activeSessionDisplay} · {activeTermDisplay}). Learner attendance is strong at <strong>{studentAttRate}%</strong> ({studentPresent} present across preschool, primary, and secondary cohorts). Staff duty compliance is at <strong>{staffAttRate}%</strong> with {staffPresent} personnel active on campus and {activeStaffLeaves.length} on approved leave.
+                  Institutional operations are verified for <strong>{currentOrdinalStr}</strong> (Academic Week {academicWeek} of {activeSessionDisplay} · {activeTermDisplay}). Learner attendance is strong at <strong>{fmtPct(studentAttRate)}</strong> ({fmtCount(studentPresent)} present across preschool, primary, and secondary cohorts). Staff duty compliance is at <strong>{fmtPct(staffAttRate)}</strong> with {fmtCount(staffPresent)} personnel active on campus and {activeStaffLeaves.length} on approved leave.
                 </p>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Fiscal exposure currently reflects <strong>₦{totalPendingVoucherAmount.toLocaleString()}</strong> across {pendingVouchers.length} pending requisitions, including {highUrgencyVouchers.length} requiring Executive Director / Chairman dual authorization. Learner fee clearance is tracked at <strong>{feeClearancePct}%</strong>.
@@ -1035,7 +1001,7 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-xs text-slate-500 font-medium">Session Retention</div>
-                  <div className="text-xl font-bold text-jtis-700 mt-1">97.3% Audited</div>
+                  <div className="text-xl font-bold text-jtis-700 mt-1">{fmtPct(retentionPct)}</div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Target: &gt;96.5% session survival</div>
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
@@ -1076,24 +1042,24 @@ ${executiveActionItems.slice(0, 4).map((a, idx) => `${idx + 1}. [${a.category.to
                 </div>
                 <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
                   <div className="text-xs text-emerald-700">Present Today</div>
-                  <div className="text-lg font-bold font-mono text-emerald-800 mt-0.5">{studentPresent}</div>
-                  <div className="text-[10px] text-emerald-600">{studentAttRate}% Turnout</div>
+                  <div className="text-lg font-bold font-mono text-emerald-800 mt-0.5">{fmtCount(studentPresent)}</div>
+                  <div className="text-[10px] text-emerald-600">{fmtPct(studentAttRate)} Turnout</div>
                 </div>
                 <div className="p-3 bg-rose-50 rounded-lg border border-rose-200">
                   <div className="text-xs text-rose-700">Absent Today</div>
-                  <div className="text-lg font-bold font-mono text-rose-800 mt-0.5">{studentAbsent}</div>
+                  <div className="text-lg font-bold font-mono text-rose-800 mt-0.5">{fmtCount(studentAbsent)}</div>
                   <div className="text-[10px] text-rose-600">Unexcused / Illness</div>
                 </div>
                 <div className="p-3 bg-amber-50 rounded-lg border border-amber-200">
                   <div className="text-xs text-amber-700">Punctuality Flags</div>
-                  <div className="text-lg font-bold font-mono text-amber-800 mt-0.5">{studentLate}</div>
+                  <div className="text-lg font-bold font-mono text-amber-800 mt-0.5">{fmtCount(studentLate)}</div>
                   <div className="text-[10px] text-amber-600">Arrived After 8:00 AM</div>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
                 <span>
-                  Staff Duty: <strong>{staffPresent}</strong> on duty, <strong>{activeStaffLeaves.length}</strong> approved leave, <strong>{staffAbsent}</strong> absence.
+                  Staff Duty: <strong>{fmtCount(staffPresent)}</strong> on duty, <strong>{activeStaffLeaves.length}</strong> approved leave, <strong>{fmtCount(staffAbsent)}</strong> absence.
                 </span>
                 <button
                   onClick={() => handleNavigate('daily-roster')}
