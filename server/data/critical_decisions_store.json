@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "alertType": "CRITICAL_DECISION_REQUIRED",
+    "anomalyId": "DEC-STANDBY-8568",
+    "metricKey": "staff_attendance_rate",
+    "metricLabel": "Faculty & Administrative Staff Attendance Rate",
+    "currentValue": 100,
+    "targetBaseline": 90,
+    "comparisonOperator": "GTE",
+    "unit": "%",
+    "breachSeverity": "HIGH",
+    "assignedDecisionOwner": "Principal",
+    "reviewCadence": "daily",
+    "associatedDecision": "Determine whether emergency relief teacher deployment or disciplinary review is mandated to maintain continuous classroom pedagogical coverage.",
+    "commandDirective": "Verify daily morning classroom coverage log by 08:30 and confirm standby relief roster is actively certified.",
+    "lastReviewedAt": "2026-11-29T21:57:18.568Z",
+    "actionTriggered": false,
+    "status": "PENDING_DECISION",
+    "timestamp": "2026-11-29T21:57:18.568Z"
+  }
+]

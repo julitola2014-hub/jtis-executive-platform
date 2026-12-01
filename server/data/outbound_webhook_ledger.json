@@ -1,5 +1,38 @@
 [
   {
+    "id": "evt-n8n-1795989128823-3180",
+    "eventType": "issue_mutation",
+    "targetUrl": "https://n8n.cloud/webhook/jtos-events",
+    "timestamp": "2026-11-29T21:52:08.823Z",
+    "status": "SIMULATED_SUCCESS",
+    "durationMs": 0,
+    "signature": "7735f192ed6a9d48bb121eee1e1b12b2e6d9600d07b8b07447e77749b743ff72",
+    "payloadSnippet": "{\"eventId\":\"evt-n8n-1795989128823-3180\",\"eventType\":\"issue_mutation\",\"timestamp\":\"2026-11-29T21:52:08.823Z\",\"institution\":\"Julitola International Schools (JTIS)\",\"system\":\"JTOS Institutional Operating System\",\"environment\":\"development\",\"data\":{\"type\":\"ISSUE_MUTATION\",\"timestamp\":\"2026-11-29T21:52:0",
+    "errorMessage": "Broadcaster paused in configuration; simulated locally."
+  },
+  {
+    "id": "evt-n8n-1795989053841-4915",
+    "eventType": "report_updated",
+    "targetUrl": "https://n8n.cloud/webhook/jtos-events",
+    "timestamp": "2026-11-29T21:50:53.841Z",
+    "status": "SIMULATED_SUCCESS",
+    "durationMs": 0,
+    "signature": "53d2a7e16d42583b768d4ca074eb9346f8b5f96bdbc0399cad693e7aa91f68f4",
+    "payloadSnippet": "{\"eventId\":\"evt-n8n-1795989053841-4915\",\"eventType\":\"report_updated\",\"timestamp\":\"2026-11-29T21:50:53.841Z\",\"institution\":\"Julitola International Schools (JTIS)\",\"system\":\"JTOS Institutional Operating System\",\"environment\":\"development\",\"data\":{\"type\":\"REPORT_UPDATED\",\"timestamp\":\"2026-11-29T21:50:5",
+    "errorMessage": "Broadcaster paused in configuration; simulated locally."
+  },
+  {
+    "id": "evt-n8n-1795989053821-1200",
+    "eventType": "notification_created",
+    "targetUrl": "https://n8n.cloud/webhook/jtos-events",
+    "timestamp": "2026-11-29T21:50:53.821Z",
+    "status": "SIMULATED_SUCCESS",
+    "durationMs": 0,
+    "signature": "7797461ef47654ac2afb02da389e5925941d7557481085d2f9ac123cbe0898b4",
+    "payloadSnippet": "{\"eventId\":\"evt-n8n-1795989053821-1200\",\"eventType\":\"notification_created\",\"timestamp\":\"2026-11-29T21:50:53.821Z\",\"institution\":\"Julitola International Schools (JTIS)\",\"system\":\"JTOS Institutional Operating System\",\"environment\":\"development\",\"data\":{\"type\":\"NOTIFICATION_CREATED\",\"timestamp\":\"2026-1",
+    "errorMessage": "Broadcaster paused in configuration; simulated locally."
+  },
+  {
     "id": "evt-n8n-1795026828571-5388",
     "status": "SIMULATED_SUCCESS",
     "eventType": "staff_report_uploaded",

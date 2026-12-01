@@ -1,7 +1,28 @@
 [
   {
+    "id": "notif-1795989053793-600",
+    "timestamp": "2m ago",
+    "createdAt": "2026-11-29T21:50:53.785Z",
+    "title": "Report Approved: Humanities Department (REP-2026-HUM-MT1)",
+    "message": "Oluwaseun Bamidele marked Eniolorunda Peculiar (HOD Humanities Department)'s report as Approved. Note: Reviewed and approved by Head of School.",
+    "type": "report_approved",
+    "priority": "MEDIUM",
+    "read": true,
+    "targetId": "rep-2026-hum-midterm-t1",
+    "targetType": "report",
+    "ownerRole": "ALL",
+    "actorName": "Oluwaseun Bamidele",
+    "department": "Humanities Department",
+    "dedupHash": "8dcff1481657f4187b8308e066575cf69c619e5c9e94a8d2d0ef753a2bdb0602",
+    "metricName": "Report Review REP-2026-HUM-MT1 Approved",
+    "targetDate": "2026-11-29",
+    "reviewCadence": "daily",
+    "readAt": "2026-11-29T21:52:20.365Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
+  },
+  {
     "id": "notif-1795026828563-496",
-    "read": false,
+    "read": true,
     "type": "issue_assigned",
     "title": "Operational Issue (In Progress): Week 8 Syllabus Catch-Up & 1st CA Slow-Learner Coaching (Business & Humanities)",
     "message": "Olumorin Folashade Esther & Eniolorunda Peculiar (Academic Quality & Records) · Assigned to Adedayo Adewunmi (Head of School). Midterm Week 9 check: Government & Economics (Business) and English Language, Music, CCA & Yoruba (Humanities) are at We",
@@ -12,16 +33,18 @@
     "createdAt": "2026-11-18T18:33:48.562Z",
     "dedupHash": "ec7c376b6c62d584a2cf148ecde59118724da0f3e434e6cc6253c01f9c3bfe19",
     "ownerRole": "ALL",
-    "timestamp": "Just now",
+    "timestamp": "18 Nov 2026, 19:33:48 WAT",
     "department": "Academic Quality & Records",
     "metricName": "Issue ISS-2026-ACD-02",
     "targetDate": "2026-11-18",
     "targetType": "issue",
-    "reviewCadence": "daily"
+    "reviewCadence": "daily",
+    "readAt": "2026-11-29T21:48:43.169Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "notif-1795026828545-53",
-    "read": false,
+    "read": true,
     "type": "issue_assigned",
     "title": "Operational Issue (Under Review): Urgent Humanities Teaching Vacancies (English Language, CRS, CCA)",
     "message": "Eniolorunda Peculiar (Humanities Department) · Assigned to Executive Director / HR. Humanities Midterm Report (Eniolorunda Peculiar): English Language teacher resigned for service; CRS teacher Mrs. Olusho",
@@ -32,16 +55,18 @@
     "createdAt": "2026-11-18T18:33:48.543Z",
     "dedupHash": "f659b88fc3e03bc127e887e8ef1572beb807cfa664baa625680bcf8986344fbd",
     "ownerRole": "ALL",
-    "timestamp": "Just now",
+    "timestamp": "18 Nov 2026, 19:33:48 WAT",
     "department": "Humanities Department",
     "metricName": "Issue ISS-2026-HUM-01",
     "targetDate": "2026-11-18",
     "targetType": "issue",
-    "reviewCadence": "daily"
+    "reviewCadence": "daily",
+    "readAt": "2026-11-29T21:49:56.262Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "notif-1795026828524-811",
-    "read": false,
+    "read": true,
     "type": "report_submitted",
     "title": "Report Submitted: Humanities Department (REP-2026-HUM-MT1)",
     "message": "Eniolorunda Peculiar (HOD Humanities Department) submitted Termly report. Midterm Report (First Term 2026/2027, Week 9). Curriculum Coverage: Literature-in-English (Wk 1-9), CRS/IRS (Wk 1-9), French (Wk 1-9), History (Wk 1-9",
@@ -52,16 +77,18 @@
     "createdAt": "2026-11-18T18:33:48.523Z",
     "dedupHash": "b0075fd25659cf3803441f6b9404c08332155d56f168923b8c89504108826f48",
     "ownerRole": "ALL",
-    "timestamp": "Just now",
+    "timestamp": "18 Nov 2026, 19:33:48 WAT",
     "department": "Humanities Department",
     "metricName": "Department Report REP-2026-HUM-MT1",
     "targetDate": "2026-11-18",
     "targetType": "report",
-    "reviewCadence": "daily"
+    "reviewCadence": "daily",
+    "readAt": "2026-11-29T21:50:29.973Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "notif-1795026828497-123",
-    "read": false,
+    "read": true,
     "type": "report_submitted",
     "title": "Report Submitted: Business Studies (REP-2026-BUS-MT1)",
     "message": "Olumorin Folashade Esther (Head of Business Department) submitted Termly report. Midterm Report (First Term 2026/2027, Week 9 of 10). Regular filing of teachers diaries and lesson plans maintained. Curriculum Coverage: Civic Educat",
@@ -72,16 +99,18 @@
     "createdAt": "2026-11-18T18:33:48.495Z",
     "dedupHash": "a2b19c1022d0dd6727d977fb861b6fdc864155e273a562d44e4a1c571c0342a7",
     "ownerRole": "ALL",
-    "timestamp": "Just now",
+    "timestamp": "18 Nov 2026, 19:33:48 WAT",
     "department": "Business Studies",
     "metricName": "Department Report REP-2026-BUS-MT1",
     "targetDate": "2026-11-18",
     "targetType": "report",
-    "reviewCadence": "daily"
+    "reviewCadence": "daily",
+    "readAt": "2026-11-29T21:53:06.096Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-rep-6adb1984f0edd2e8cc07ce00",
-    "read": false,
+    "read": true,
     "type": "report_submitted",
     "title": "Report Submitted: Humanities Department (REP-2026-HUM-23)",
     "message": "Mr. Durowaiye Shola (HOD Humanities) submitted Daily report [Submitted]. Humanities Curriculum Pacing & Literature Textbooks Audit conducted across Year 10 and Year 11 classes. Continuous assessment grading synchronized.",
@@ -95,11 +124,13 @@
     "department": "Humanities Department",
     "metricName": "Department Report REP-2026-HUM-23",
     "targetDate": "2026-10-23",
-    "targetType": "report"
+    "targetType": "report",
+    "readAt": "2026-11-29T21:53:14.513Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-vch-6adb1977f0edd2e8cc07cdfd",
-    "read": false,
+    "read": true,
     "type": "voucher_submitted",
     "title": "Voucher Requisition: Business Studies Orphanage Trip",
     "message": "Mrs. Folashade Esther Olumorin (HOD Business Studies) (Business Studies) · VCH-2026-866 · ₦10,000. Logistics and learning materials for students orphanage outreach",
@@ -113,11 +144,13 @@
     "department": "Business Studies",
     "metricName": "Voucher VCH-2026-866",
     "targetDate": "2026-10-23",
-    "targetType": "voucher"
+    "targetType": "voucher",
+    "readAt": "2026-11-29T21:53:23.694Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-rep-rep-live-1792590857703",
-    "read": false,
+    "read": true,
     "type": "report_approved",
     "title": "Report Approved: Science Department (REP-2026-237)",
     "message": "Okehi Sheidu (HOD Science) submitted Daily report [Approved]. Senior Secondary Chemistry titration practicals and Physics electrical resistance measurements completed.",
@@ -131,11 +164,13 @@
     "department": "Science Department",
     "metricName": "Department Report REP-2026-237",
     "targetDate": "2026-10-21",
-    "targetType": "report"
+    "targetType": "report",
+    "readAt": "2026-11-29T21:52:51.520Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-task-TASK-2026-024",
-    "read": false,
+    "read": true,
     "type": "task_submitted",
     "title": "Staff Work Uploaded: Head of School Report: Julitola_International_School_Daily_Report_WEDNSSDAY4.pdf",
     "message": "Oluwaseun Bamidele (Academic Quality & Records) · Pending Review. Structured Head of School operational report ingested. Confirmed 296 students present (98.3% attendance rate) and 87/90 staff on duty. Extracted 6 key operational topics (Attend...",
@@ -150,11 +185,13 @@
     "department": "Academic Quality & Records",
     "metricName": "Task TASK-2026-024",
     "targetDate": "2026-10-15",
-    "targetType": "task"
+    "targetType": "task",
+    "readAt": "2026-11-29T21:52:38.334Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-task-TASK-2026-007",
-    "read": false,
+    "read": true,
     "type": "task_approved",
     "title": "Task Approved: Head of School Report: Julitola_International_School_Daily_Report_MONDAYY44.pdf",
     "message": "Oluwaseun Bamidele (Academic Quality & Records) · Approved. Structured Head of School operational report ingested. Confirmed 78 students present (30.8% attendance rate) and 87/90 staff on duty. Extracted 8 key operational topics (Staff A...",
@@ -169,11 +206,13 @@
     "department": "Academic Quality & Records",
     "metricName": "Task TASK-2026-007",
     "targetDate": "2026-10-14",
-    "targetType": "task"
+    "targetType": "task",
+    "readAt": "2026-11-29T21:51:44.980Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   },
   {
     "id": "sw-task-TASK-2026-008",
-    "read": false,
+    "read": true,
     "type": "task_approved",
     "title": "Task Approved: School Staff Members Report: TeacherB_Report.txt.docx",
     "message": "Oluwaseun Bamidele (Operations & Student Support) · Approved. Structured School Staff Members operational report ingested. Confirmed 242 students present (95.7% attendance rate) and 87/90 staff on duty. Extracted 4 key operational topics (...",
@@ -188,6 +227,8 @@
     "department": "Operations & Student Support",
     "metricName": "Task TASK-2026-008",
     "targetDate": "2026-10-14",
-    "targetType": "task"
+    "targetType": "task",
+    "readAt": "2026-11-29T21:51:33.460Z",
+    "readBy": "Oluwaseun Bamidele (Executive Director)"
   }
 ]

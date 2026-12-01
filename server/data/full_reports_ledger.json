@@ -5,11 +5,11 @@
     "date": "2026-11-18",
     "period": "Termly",
     "source": "live_web_portal",
-    "status": "Submitted",
+    "status": "Approved",
     "hodName": "Eniolorunda Peculiar (HOD Humanities Department)",
     "termWeek": 9,
     "createdAt": "2026-11-18T18:33:48.521Z",
-    "updatedAt": "2026-11-18T18:33:48.521Z",
+    "updatedAt": "2026-11-29T21:50:53.777Z",
     "challenges": "3 vacant teaching roles (English Language, CRS, CCA) increasing staff workload; completing Week 8 subjects; improving pronunciation/spelling/phonics; consistent monitoring of notes, assignments & assessment records.",
     "department": "Humanities Department",
     "staffTotal": 35,
@@ -28,7 +28,12 @@
     "infrastructureIssues": "Greater use of practical instructional materials and teaching aids needed.",
     "departmentAchievements": "Organized 3-category Spelling Bee Competition (29 Oct 2026); active student News Casting at school assembly; launched Year 12 Essay-Writing extracurricular.",
     "studentsAttendanceRate": 98,
-    "issuesRequiringHeadOfSchoolAttention": "Approve recruitment of English Language, CRS, and CCA teachers before Second Term; oversee Week 10 2nd CA & teacher supervision compliance."
+    "issuesRequiringHeadOfSchoolAttention": "Approve recruitment of English Language, CRS, and CCA teachers before Second Term; oversee Week 10 2nd CA & teacher supervision compliance.",
+    "reviewedBy": "Oluwaseun Bamidele",
+    "reviewComment": "Reviewed and approved by Head of School.",
+    "reviewedAt": "2026-11-29",
+    "approvedBy": "Oluwaseun Bamidele",
+    "approvedAt": "2026-11-29"
   },
   {
     "id": "rep-2026-bus-midterm-t1",

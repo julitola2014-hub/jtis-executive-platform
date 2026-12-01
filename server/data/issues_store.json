@@ -16,10 +16,18 @@
         "actor": "Olumorin Folashade Esther & Eniolorunda Peculiar",
         "action": "Created issue: Week 8 Syllabus Catch-Up & 1st CA Slow-Learner Coaching (Business & Humanities)",
         "timestamp": "2026-11-18 06:33 PM"
+      },
+      {
+        "id": "tl-1795989128774",
+        "timestamp": "2026-11-29 22:52",
+        "actor": "Oluwaseun Bamidele",
+        "role": "Executive Director",
+        "action": "Updated issue details",
+        "note": "Status updated to In Progress"
       }
     ],
     "createdAt": "2026-11-18T18:33:48.558Z",
-    "updatedAt": "2026-11-18T18:33:48.558Z",
+    "updatedAt": "2026-11-29T21:52:08.769Z",
     "assignedTo": "Adedayo Adewunmi (Head of School)",
     "department": "Academic Quality & Records",
     "reportedBy": "Olumorin Folashade Esther & Eniolorunda Peculiar",
@@ -29,7 +37,10 @@
     "reportedByRole": "Heads of Department",
     "assignedToDepartment": "Academic Quality & Records",
     "requiresChairmanAttention": false,
-    "requiresDirectorAttention": true
+    "requiresDirectorAttention": true,
+    "note": "Status updated to In Progress",
+    "actor": "Oluwaseun Bamidele",
+    "role": "Executive Director"
   },
   {
     "id": "live-iss-hum-staffing-2026",
