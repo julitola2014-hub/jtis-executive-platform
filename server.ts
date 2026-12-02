@@ -1,3 +1,4 @@
+if (typeof globalThis.DOMMatrix === 'undefined') { globalThis.DOMMatrix = class DOMMatrix {}; }
 import express from 'express';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
@@ -8,7 +9,6 @@ import { execSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-import { parseDocument, parseDocumentFallback, resolveSourceWorkflow } from './server/documentParser.js';
 import notificationsRouter from './server/routes/notifications.js';
 import medicalRecordsRouter from './server/routes/medicalRecords.js';
 import adminPurgeRouter from './server/routes/adminPurge.js';
