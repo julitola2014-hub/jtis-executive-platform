@@ -2,8 +2,8 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
-import { pushOperationalNotification } from './notifications';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
+import { pushOperationalNotification } from './notifications.js';
 
 function notifyMutation(type: string, payload: any = {}): void {
   try {

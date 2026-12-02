@@ -5,15 +5,15 @@ import { fileURLToPath } from 'url';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { GoogleGenAI } from '@google/genai';
-import { readStudentState } from './studentStore';
-import { readStaffStore } from './staffStore';
+import { readStudentState } from './studentStore.js';
+import { readStaffStore } from './staffStore.js';
 import {
   AccountableMetric,
   ExecutiveGovernanceRole,
   ReviewCadence,
   ACCOUNTABLE_OPERATIONAL_METRICS_CATALOG,
   getActiveWATDate,
-} from '../shared/kpiSchema';
+} from '../shared/kpiSchema.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -621,7 +621,7 @@ export interface CrisisAlertRecord {
   resolutionRemarks?: string;
 }
 
-import { getEmergencyRoutingDirectives, validateDestinationPhone, dispatchCrisisSmsAlert } from './services/smsGateway';
+import { getEmergencyRoutingDirectives, validateDestinationPhone, dispatchCrisisSmsAlert } from './services/smsGateway.js';
 
 export const EXECUTIVE_EMERGENCY_ROUTING = getEmergencyRoutingDirectives();
 export function getActiveEmergencyRouting() {

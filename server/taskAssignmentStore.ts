@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
-import { formatToWAT } from './timeUtils';
-import { resolveDepartmentHead } from './stakeholderDirectory';
-import { pushOperationalNotification } from './routes/notifications';
+import { formatToWAT } from './timeUtils.js';
+import { resolveDepartmentHead } from './stakeholderDirectory.js';
+import { pushOperationalNotification } from './routes/notifications.js';
 
 export interface TaskAssignment {
   id: string;

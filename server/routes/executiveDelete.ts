@@ -2,13 +2,13 @@ import express, { Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { extractAuthSession, AuthenticatedUserContext } from '../middleware/auth';
+import { extractAuthSession, AuthenticatedUserContext } from '../middleware/auth.js';
 import {
   MedicalRecordModel,
   SystemLogModel,
   DeleteQueryResult,
-} from '../models/operationalModels';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
+} from '../models/operationalModels.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

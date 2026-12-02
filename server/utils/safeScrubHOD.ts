@@ -4,8 +4,8 @@ import { fileURLToPath } from 'url';
 import {
   readHodReportsFromDisk,
   writeHodReportsToDisk,
-} from '../routes/executiveDelete';
-import { readStaffStore } from '../staffStore';
+} from '../routes/executiveDelete.js';
+import { readStaffStore } from '../staffStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

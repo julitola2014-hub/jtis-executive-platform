@@ -9,47 +9,47 @@ import { execSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-import { parseDocument, parseDocumentFallback, resolveSourceWorkflow } from './server/documentParser';
-import notificationsRouter from './server/routes/notifications';
-import medicalRecordsRouter from './server/routes/medicalRecords';
-import adminPurgeRouter from './server/routes/adminPurge';
-import reportsRouter from './server/routes/reports';
-import issuesRouter from './server/routes/issues';
-import vouchersRouter from './server/routes/vouchers';
-import complaintsRouter from './server/routes/complaints';
+import { parseDocument, parseDocumentFallback, resolveSourceWorkflow } from './server/documentParser.js';
+import notificationsRouter from './server/routes/notifications.js';
+import medicalRecordsRouter from './server/routes/medicalRecords.js';
+import adminPurgeRouter from './server/routes/adminPurge.js';
+import reportsRouter from './server/routes/reports.js';
+import issuesRouter from './server/routes/issues.js';
+import vouchersRouter from './server/routes/vouchers.js';
+import complaintsRouter from './server/routes/complaints.js';
 import executiveDeleteRouter, {
   readHodReportsFromDisk,
   writeHodReportsToDisk,
-} from './server/routes/executiveDelete';
-import unifiedApprovalsRouter from './server/routes/unifiedApprovals';
-import unifiedSubmissionsRouter from './server/routes/unifiedSubmissions';
-import fleetRouter from './server/routes/fleet';
-import fleetOpsRouter from './server/routes/fleetOps';
-import migrateInboxRouter from './server/routes/migrateInbox';
-import scienceRecoveryRouter from './server/routes/scienceRecovery';
-import attendanceLogRouter from './server/routes/attendanceLog';
-import bulkStaffUploadRouter from './server/routes/bulkStaffUpload';
-import staffLeaveRouter from './server/routes/staffLeave';
-import hrSuiteRouter from './server/routes/hrSuite';
-import globalSearchRouter from './server/routes/globalSearch';
-import transcriptionRouter from './server/routes/transcriptionRoutes';
+} from './server/routes/executiveDelete.js';
+import unifiedApprovalsRouter from './server/routes/unifiedApprovals.js';
+import unifiedSubmissionsRouter from './server/routes/unifiedSubmissions.js';
+import fleetRouter from './server/routes/fleet.js';
+import fleetOpsRouter from './server/routes/fleetOps.js';
+import migrateInboxRouter from './server/routes/migrateInbox.js';
+import scienceRecoveryRouter from './server/routes/scienceRecovery.js';
+import attendanceLogRouter from './server/routes/attendanceLog.js';
+import bulkStaffUploadRouter from './server/routes/bulkStaffUpload.js';
+import staffLeaveRouter from './server/routes/staffLeave.js';
+import hrSuiteRouter from './server/routes/hrSuite.js';
+import globalSearchRouter from './server/routes/globalSearch.js';
+import transcriptionRouter from './server/routes/transcriptionRoutes.js';
 import operationsMetricsEngine from './OperationsMetricsEngine.js';
-import { restrictToAdminAndED } from './server/middleware/deleteGuard';
-import { formSubmissionRouter, handleFormSubmission } from './server/controllers/formSubmission';
+import { restrictToAdminAndED } from './server/middleware/deleteGuard.js';
+import { formSubmissionRouter, handleFormSubmission } from './server/controllers/formSubmission.js';
 import {
   dispatchReportNotification,
   getRecentDispatches,
   registerReportNotifierBroadcaster,
-} from './server/services/reportNotifier';
+} from './server/services/reportNotifier.js';
 import {
   generateWeeklyExecutiveDossier,
   dispatchWeeklyDigestEmail,
   getWeeklySubmissionTrends,
-} from './server/services/weeklyDigestGenerator';
-import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth';
-import { authenticate, requireVerifiedIdentity, requireRoles } from './server/auth/identity';
-import { computeExecutiveOverview, loadExecutiveInputs } from './server/executiveMetrics';
-import { sendTermiiSms, sendTermiiBulk, getTermiiServerConfig, type TermiiSendResult } from './server/services/termiiClient';
+} from './server/services/weeklyDigestGenerator.js';
+import { globalDataAuthorizationMiddleware, extractAuthSession } from './server/middleware/auth.js';
+import { authenticate, requireVerifiedIdentity, requireRoles } from './server/auth/identity.js';
+import { computeExecutiveOverview, loadExecutiveInputs } from './server/executiveMetrics.js';
+import { sendTermiiSms, sendTermiiBulk, getTermiiServerConfig, type TermiiSendResult } from './server/services/termiiClient.js';
 
 // Whole-institution authority. Used to gate the most sensitive operational endpoints.
 const TOP_TIER_ROLES = ['Chairman', 'Executive Director', 'Executive Director (ED)', 'Proprietress'] as const;
@@ -59,9 +59,9 @@ import {
   approveTaskAssignment,
   addTaskFollowUp,
   TaskAssignment,
-} from './server/taskAssignmentStore';
-import { formatToWAT } from './server/timeUtils';
-import { resolveDepartmentHead } from './server/stakeholderDirectory';
+} from './server/taskAssignmentStore.js';
+import { formatToWAT } from './server/timeUtils.js';
+import { resolveDepartmentHead } from './server/stakeholderDirectory.js';
 import {
   readStudentState,
   writeStudentState,
@@ -76,8 +76,8 @@ import {
   parseSessionAndTerm,
   normalizeAcademicSession,
   normalizeAcademicTerm,
-} from './server/studentStore';
-import { parseStudentRegisterSpreadsheet } from './server/studentRegisterParser';
+} from './server/studentStore.js';
+import { parseStudentRegisterSpreadsheet } from './server/studentRegisterParser.js';
 import {
   authDataVisibilityMiddleware,
   isFinancialAuthorized,
@@ -92,7 +92,7 @@ import {
   AUTOMATION_ROLE,
   AUTOMATION_API_KEY,
   sanitizeAutomationDataMatrix,
-} from './server/authVisibilityMiddleware';
+} from './server/authVisibilityMiddleware.js';
 import {
   broadcastWebhookEvent,
   readOutboundWebhookLedger,
@@ -100,8 +100,8 @@ import {
   writeN8nConfig,
   DEFAULT_N8N_WEBHOOK_URL,
   INSTITUTIONAL_API_KEY,
-} from './server/webhookBroadcaster';
-import { buildFinancialOverview } from './server/financialStore';
+} from './server/webhookBroadcaster.js';
+import { buildFinancialOverview } from './server/financialStore.js';
 import {
   readComplianceLogs,
   addComplianceLog,
@@ -115,7 +115,7 @@ import {
   COMPLIANCE_MAX_FILE_SIZE_BYTES,
   COMPLIANCE_ALLOWED_EXTENSIONS,
   COMPLIANCE_ALLOWED_MIME_TYPES,
-} from './server/complianceStore';
+} from './server/complianceStore.js';
 import {
   readHealingBayState,
   writeHealingBayState,
@@ -133,7 +133,7 @@ import {
   StudentHealthFlagRecord,
   IncidentReportRecord,
   MedicationRequisitionRecord,
-} from './server/healingBayStore';
+} from './server/healingBayStore.js';
 import {
   readAcademicStore,
   writeAcademicStore,
@@ -148,11 +148,11 @@ import {
   getSubjectChallengeHeatmap,
   isSubjectInDepartment,
   DEPARTMENT_SUBJECT_MAPPING,
-} from './server/academicStore';
+} from './server/academicStore.js';
 import {
   parseMultiStudentReportCards,
   generateOfficialReportCardCsvTemplate,
-} from './server/reportCardParser';
+} from './server/reportCardParser.js';
 import {
   readBoardMeetings,
   createBoardMeeting,
@@ -162,7 +162,7 @@ import {
   BoardGovernanceError,
   BOARD_ACCESS_ROLES,
   BOARD_RATIFIER_ROLES,
-} from './server/boardGovernanceStore';
+} from './server/boardGovernanceStore.js';
 import {
   JTOS_INSTITUTIONAL_STANDARDS,
   JTIS_INSTITUTIONAL_STANDARDS,
@@ -198,7 +198,7 @@ import {
   calculateMasterPerformanceIndex,
   mapStaffProfileToKpiTrackingMetrics,
   StaffProfileKpiSchema,
-} from './shared/kpiSchema';
+} from './shared/kpiSchema.js';
 import {
   readAuditLedger,
   sealValidatedLogSubmission,
@@ -216,13 +216,13 @@ import {
   auditOperationalMetrics,
   readCriticalDecisions,
   executeDecisionAction,
-} from './server/executiveAccountability';
-import { getEmergencyRoutingDirectives } from './server/services/smsGateway';
+} from './server/executiveAccountability.js';
+import { getEmergencyRoutingDirectives } from './server/services/smsGateway.js';
 import crypto from 'crypto';
 import fs from 'fs';
 import * as XLSX from 'xlsx';
-import { MOCK_STAFF } from './src/data/mockStaffMembers';
-import { MOCK_DOUBLE_LOOP_RECORDS, MOCK_MASTER_TEACHER_APPRAISALS } from './src/data/mockAppraisalData';
+import { MOCK_STAFF } from './src/data/mockStaffMembers.js';
+import { MOCK_DOUBLE_LOOP_RECORDS, MOCK_MASTER_TEACHER_APPRAISALS } from './src/data/mockAppraisalData.js';
 import {
   readStaffStore,
   writeStaffStore,
@@ -231,7 +231,7 @@ import {
   resetStaffToBaseline,
   deleteStaffMember,
   bulkDeleteStaffMembers,
-} from './server/staffStore';
+} from './server/staffStore.js';
 
 // Persistent centralized staff database ledger & active in-memory caches
 let activeStaffStore = readStaffStore();

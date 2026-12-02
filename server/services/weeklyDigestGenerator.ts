@@ -1,13 +1,13 @@
 import nodemailer, { type Transporter } from 'nodemailer';
 import crypto from 'crypto';
-import { formatToWAT } from '../timeUtils';
+import { formatToWAT } from '../timeUtils.js';
 import {
   readHodReportsFromDisk,
-} from '../routes/executiveDelete';
+} from '../routes/executiveDelete.js';
 import {
   EXECUTIVE_RECIPIENTS,
   validateLiveReport,
-} from './reportNotifier';
+} from './reportNotifier.js';
 
 export interface DepartmentStanding {
   departmentName: string;

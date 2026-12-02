@@ -2,13 +2,13 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { formatToWAT } from '../timeUtils';
-import { dispatchReportNotification } from '../services/reportNotifier';
-import { broadcastDatabaseMutation } from '../../server';
-import { createTaskAssignment } from '../taskAssignmentStore';
-import { readHodReportsFromDisk, writeHodReportsToDisk } from './executiveDelete';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
-import { pushOperationalNotification } from './notifications';
+import { formatToWAT } from '../timeUtils.js';
+import { dispatchReportNotification } from '../services/reportNotifier.js';
+import { broadcastDatabaseMutation } from '../../server.js';
+import { createTaskAssignment } from '../taskAssignmentStore.js';
+import { readHodReportsFromDisk, writeHodReportsToDisk } from './executiveDelete.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
+import { pushOperationalNotification } from './notifications.js';
 
 function notifyMutation(type: string, payload: any = {}): void {
   try {

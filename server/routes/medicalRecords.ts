@@ -5,16 +5,16 @@ import fs from 'fs';
 import crypto from 'crypto';
 import { GoogleGenAI, Type } from '@google/genai';
 import { Storage } from '@google-cloud/storage';
-import { extractAuthSession } from '../middleware/auth';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
-import { pushOperationalNotification } from './notifications';
+import { extractAuthSession } from '../middleware/auth.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
+import { pushOperationalNotification } from './notifications.js';
 import {
   appendClinicVital,
   readHealingBayState,
   writeHealingBayState,
   HealingBayVisitRecord,
-} from '../healingBayStore';
-import { readStudentState } from '../studentStore';
+} from '../healingBayStore.js';
+import { readStudentState } from '../studentStore.js';
 
 const router = express.Router();
 

@@ -16,7 +16,7 @@ import type {
   CensusOverview,
   MetricStatus,
   NotConnected,
-} from '../shared/executiveOverview';
+} from '../shared/executiveOverview.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, 'data');

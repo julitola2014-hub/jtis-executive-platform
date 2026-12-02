@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
 
 const router = Router();
 

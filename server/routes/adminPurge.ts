@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
-import { extractAuthSession } from '../middleware/auth';
-import { MedicalRecordModel } from '../models/operationalModels';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
+import { extractAuthSession } from '../middleware/auth.js';
+import { MedicalRecordModel } from '../models/operationalModels.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
 
 const router = express.Router();
 

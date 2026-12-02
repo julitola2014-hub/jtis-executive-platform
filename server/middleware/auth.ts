@@ -13,7 +13,7 @@ import {
   AUTOMATION_API_KEY,
   sanitizeAutomationDataMatrix,
   authDataVisibilityMiddleware,
-} from '../authVisibilityMiddleware';
+} from '../authVisibilityMiddleware.js';
 
 /**
  * Top-tier institutional overseer roles that possess whole-institution governance purview.

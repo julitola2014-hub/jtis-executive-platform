@@ -13,8 +13,8 @@
 import crypto from 'crypto';
 import type { Request, Response, NextFunction } from 'express';
 import { createClient } from '@supabase/supabase-js';
-import { ROLE_CREDENTIALS } from '../../src/data/authCredentials';
-import { verifyApiKey, AUTOMATION_ROLE } from '../authVisibilityMiddleware';
+import { ROLE_CREDENTIALS } from '../../src/data/authCredentials.js';
+import { verifyApiKey, AUTOMATION_ROLE } from '../authVisibilityMiddleware.js';
 
 export interface VerifiedIdentity {
   /** Directory user id when the account matches the staff directory, otherwise the Supabase user id. */

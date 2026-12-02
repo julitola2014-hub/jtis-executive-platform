@@ -2,7 +2,7 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { pushOperationalNotification } from './notifications';
+import { pushOperationalNotification } from './notifications.js';
 
 /**
  * Fleet Operations store: vehicles, fuel fills, maintenance plans/records,

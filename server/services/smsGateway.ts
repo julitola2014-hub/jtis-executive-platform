@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { sendTermiiSms } from './termiiClient';
+import { sendTermiiSms } from './termiiClient.js';
 dotenv.config();
 
 export interface EmergencyRecipient {

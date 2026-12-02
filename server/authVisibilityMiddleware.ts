@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
-import { sealValidatedLogSubmission } from './executiveAccountability';
+import { sealValidatedLogSubmission } from './executiveAccountability.js';
 
 export const AUTOMATION_ROLE = 'Automation Service (n8n)';
 

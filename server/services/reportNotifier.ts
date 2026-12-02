@@ -2,9 +2,9 @@ import nodemailer, { type Transporter } from 'nodemailer';
 import crypto from 'crypto';
 import path from 'path';
 import fs from 'fs';
-import { readStaffStore } from '../staffStore';
-import { formatToWAT } from '../timeUtils';
-import { pushOperationalNotification } from '../routes/notifications';
+import { readStaffStore } from '../staffStore.js';
+import { formatToWAT } from '../timeUtils.js';
+import { pushOperationalNotification } from '../routes/notifications.js';
 
 export type BroadcasterFunction = (mutationType: string, payload?: any) => void;
 let broadcasterCallback: BroadcasterFunction | null = null;

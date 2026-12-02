@@ -9,8 +9,8 @@ import {
   computeStudentTier,
   normalizeStudentName,
   generateQuickAcademicAnalysis,
-} from './academicStore';
-import { readStudentState, StudentRecord, parseSessionAndTerm } from './studentStore';
+} from './academicStore.js';
+import { readStudentState, StudentRecord, parseSessionAndTerm } from './studentStore.js';
 
 export interface ParseReportCardsOptions {
   assessmentMode?: 'AUTO' | AssessmentMode;

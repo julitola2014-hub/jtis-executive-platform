@@ -2,10 +2,10 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { handleExecutiveResponse, resolveRecipientEmail } from '../controllers/executiveResponses';
-import { readHodReportsFromDisk } from './executiveDelete';
-import { readVouchersFromDisk } from './vouchers';
-import { readFleetLogsFromDisk } from '../models/FleetLog';
+import { handleExecutiveResponse, resolveRecipientEmail } from '../controllers/executiveResponses.js';
+import { readHodReportsFromDisk } from './executiveDelete.js';
+import { readVouchersFromDisk } from './vouchers.js';
+import { readFleetLogsFromDisk } from '../models/FleetLog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

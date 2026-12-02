@@ -10,7 +10,7 @@ import {
   deleteTranscriptionSession,
   getInstitutionalDemoFeeds,
   TranscriptionSession,
-} from '../services/audioTranscriptionService';
+} from '../services/audioTranscriptionService.js';
 
 const router = Router();
 

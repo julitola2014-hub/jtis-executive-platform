@@ -2,7 +2,7 @@ import mammoth from 'mammoth';
 import * as XLSX from 'xlsx';
 import { PDFParse } from 'pdf-parse';
 import { GoogleGenAI, Type } from '@google/genai';
-import { formatToWAT } from './timeUtils';
+import { formatToWAT } from './timeUtils.js';
 
 /**
  * Strict JSON output schema for Gemini model configuration

@@ -2,8 +2,8 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { extractAuthSession, isTopTierOverseer } from '../middleware/auth';
-import { formatToWAT } from '../timeUtils';
+import { extractAuthSession, isTopTierOverseer } from '../middleware/auth.js';
+import { formatToWAT } from '../timeUtils.js';
 
 const router = express.Router();
 const DATA_DIR = path.resolve('server/data');

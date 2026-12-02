@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { StudentRecord, parseSessionAndTerm } from './studentStore';
+import { StudentRecord, parseSessionAndTerm } from './studentStore.js';
 
 export const MANDATORY_HEADINGS = [
   'Name',

@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { syncAndMigrateEmailInbox } from '../services/emailMigrationScraper';
+import { syncAndMigrateEmailInbox } from '../services/emailMigrationScraper.js';
 
 const router = Router();
 

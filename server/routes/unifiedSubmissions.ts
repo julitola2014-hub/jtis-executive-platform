@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url';
 import {
   readFleetLogsFromDisk,
   writeFleetLogsToDisk,
-} from '../models/FleetLog';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
+} from '../models/FleetLog.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
 
 const router = Router();
 

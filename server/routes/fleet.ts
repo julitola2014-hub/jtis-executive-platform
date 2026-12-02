@@ -5,10 +5,10 @@ import {
   IFleetLog,
   FleetLogType,
   FleetLogStatus,
-} from '../models/FleetLog';
-import { restrictToAdminAndED } from '../middleware/deleteGuard';
-import { extractAuthSession } from '../middleware/auth';
-import { pushOperationalNotification } from './notifications';
+} from '../models/FleetLog.js';
+import { restrictToAdminAndED } from '../middleware/deleteGuard.js';
+import { extractAuthSession } from '../middleware/auth.js';
+import { pushOperationalNotification } from './notifications.js';
 
 const router = express.Router();
 

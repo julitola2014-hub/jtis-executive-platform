@@ -3,9 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import nodemailer, { Transporter } from 'nodemailer';
-import { formatToWAT } from '../timeUtils';
-import { readStaffStore } from '../staffStore';
-import { pushOperationalNotification } from '../routes/notifications';
+import { formatToWAT } from '../timeUtils.js';
+import { readStaffStore } from '../staffStore.js';
+import { pushOperationalNotification } from '../routes/notifications.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

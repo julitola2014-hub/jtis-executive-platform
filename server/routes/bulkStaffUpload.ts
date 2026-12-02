@@ -13,9 +13,9 @@ import {
   SpecificRole,
   ContractType,
   EmploymentCategory,
-} from '../models/StaffRegistry';
-import { readStaffStore, writeStaffStore } from '../staffStore';
-import { isRosterAdminAuthorized } from './attendanceLog';
+} from '../models/StaffRegistry.js';
+import { readStaffStore, writeStaffStore } from '../staffStore.js';
+import { isRosterAdminAuthorized } from './attendanceLog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

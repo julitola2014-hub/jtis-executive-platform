@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { readHealingBayState, writeHealingBayState, HealingBayState } from '../healingBayStore';
+import { readHealingBayState, writeHealingBayState, HealingBayState } from '../healingBayStore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -300,10 +300,10 @@ export const SystemLogModel = {
 export {
   readFleetLogsFromDisk,
   writeFleetLogsToDisk,
-} from './FleetLog';
+} from './FleetLog.js';
 
 export type {
   IFleetLog,
   FleetLogType,
   FleetLogStatus,
-} from './FleetLog';
+} from './FleetLog.js';

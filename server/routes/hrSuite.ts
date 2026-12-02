@@ -7,16 +7,16 @@ import {
   writeStaffStore,
   deleteStaffMember,
   bulkDeleteStaffMembers,
-} from '../staffStore';
+} from '../staffStore.js';
 import {
   readStaffProfilesFromDisk,
   writeStaffProfilesToDisk,
   readDailyAttendanceFromDisk,
   mapSpecificRole,
   resolveContractType,
-} from '../models/StaffRegistry';
-import { readStaffLeavesFromDisk, writeStaffLeavesToDisk } from './staffLeave';
-import { pushOperationalNotification } from './notifications';
+} from '../models/StaffRegistry.js';
+import { readStaffLeavesFromDisk, writeStaffLeavesToDisk } from './staffLeave.js';
+import { pushOperationalNotification } from './notifications.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

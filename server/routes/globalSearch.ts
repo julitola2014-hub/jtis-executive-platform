@@ -2,8 +2,8 @@ import express, { Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { readHealingBayState } from '../healingBayStore';
-import { readVouchersFromDisk } from './vouchers';
+import { readHealingBayState } from '../healingBayStore.js';
+import { readVouchersFromDisk } from './vouchers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

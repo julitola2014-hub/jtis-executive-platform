@@ -16,10 +16,10 @@ import {
   writeDailyAttendanceToDisk,
   readStaffProfilesFromDisk,
   writeStaffProfilesToDisk,
-} from '../models/StaffRegistry';
-import { readStaffStore } from '../staffStore';
-import { getActiveApprovedLeaveForStaff } from './staffLeave';
-import { pushOperationalNotification } from './notifications';
+} from '../models/StaffRegistry.js';
+import { readStaffStore } from '../staffStore.js';
+import { getActiveApprovedLeaveForStaff } from './staffLeave.js';
+import { pushOperationalNotification } from './notifications.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
