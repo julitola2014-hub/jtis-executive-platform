@@ -1170,12 +1170,12 @@ MANDATORY DIRECTIVES:
 1. ROLE-BASED SENSITIVE FINANCIAL DATA MASKING:
 ${
   isAuthorized
-    ? `The caller possesses an Authorized Executive Role (${userRole}). You are fully authorized to disclose, analyze, and discuss sensitive school finances, fee compliance amounts, tuition billing, fee collection rates, outstanding student arrears, staff payroll disbursements, expenditure ledgers, and budget requisitions. Format monetary values in Nigerian Naira (₦).`
+    ? `The caller possesses an Authorized Executive Role (${userRole}). You are fully authorized to disclose, analyze, and discuss sensitive school finances, fee compliance amounts, tuition billing, fee collection rates, outstanding student arrears, staff payroll disbursements, expenditure ledgers, and budget requisitions. Format monetary values in Nigerian Naira (â‚¦).`
     : `THE CALLER DOES NOT POSSESS AN AUTHORIZED EXECUTIVE ROLE.
 Authorized Executive Roles are strictly: Chairman, Executive Director, Head of School, Admin Officer, and Proprietress.
 Because the caller (${userName}, ${userRole}) is NOT an authorized executive:
 - You MUST COMPLETELY MASK AND WITHHOLD ALL SENSITIVE FINANCIAL DETAILS.
-- You MUST NEVER state, estimate, calculate, reveal, or summarize any monetary figures, fee amounts, tuition figures, student fee balances, payroll/salary numbers, voucher costs, or cash flow ledgers in Naira (₦) or any other currency.
+- You MUST NEVER state, estimate, calculate, reveal, or summarize any monetary figures, fee amounts, tuition figures, student fee balances, payroll/salary numbers, voucher costs, or cash flow ledgers in Naira (â‚¦) or any other currency.
 - If the caller asks for fee balances, individual tuition amounts, money collected, student invoice numbers, staff payroll, or budget costs, you MUST POLITELY REFUSE and state:
   "Sensitive financial details and individual fee balances are restricted to Authorized Executive Roles (Chairman, Executive Director, Head of School, Admin Officer, and Proprietress) in accordance with Julitola International Schools governance policy."
 - You MAY still discuss non-sensitive roster metrics and fee compliance statuses (e.g., stating how many students are Cleared vs in Arrears) as long as NO currency amounts or money balances are disclosed.`
@@ -1340,10 +1340,10 @@ Please provide an authoritative executive response strictly adhering to the syst
       answer = `**Official Outstanding Fees by Class / Cohort:**\n\n` +
         Object.entries(feesByClass)
           .map(([cls, data]) =>
-            `• **${cls}:**\n` +
+            `â€¢ **${cls}:**\n` +
             `  - Total Students: **${data.totalStudents}**\n` +
             `  - Cleared: **${data.cleared}** | In Arrears: **${data.arrears}** | Blocked: **${data.blocked}**\n` +
-            `  - Total Arrears Amount: **₦${typeof data.totalArrearsNaira === 'number' ? data.totalArrearsNaira.toLocaleString() : data.totalArrearsNaira}**`
+            `  - Total Arrears Amount: **â‚¦${typeof data.totalArrearsNaira === 'number' ? data.totalArrearsNaira.toLocaleString() : data.totalArrearsNaira}**`
           )
           .join('\n\n') +
         `\n\n*(Verified against persistent student billing database)*`;
@@ -1351,7 +1351,7 @@ Please provide an authoritative executive response strictly adhering to the syst
       answer = `**Fee Clearance Distribution by Class / Cohort (Staff View):**\n\n` +
         Object.entries(feesByClass)
           .map(([cls, data]) =>
-            `• **${cls}:**\n` +
+            `â€¢ **${cls}:**\n` +
             `  - Total Enrolled: **${data.totalStudents}**\n` +
             `  - Cleared for Class: **${data.cleared}**\n` +
             `  - Pending Clearance / Arrears: **${data.arrears + data.blocked}**\n` +
@@ -1367,20 +1367,20 @@ Please provide an authoritative executive response strictly adhering to the syst
           `${idx + 1}. **${a.anomalyType}** [${a.status}]\n   - ${a.description}`
         )
         .join('\n\n') +
-      `\n\n• **Summary Audit Status:** All ${studentCount} active records match certified baseline criteria in \`roster-compliance-archives\`. Zero ghost enrollments detected.`;
+      `\n\nâ€¢ **Summary Audit Status:** All ${studentCount} active records match certified baseline criteria in \`roster-compliance-archives\`. Zero ghost enrollments detected.`;
   } else if (qLower.includes('top unpaid balances') || qLower.includes('top unpaid')) {
     if (isAuthorized) {
       const unpaidList = Array.isArray(topUnpaidAccounts) && topUnpaidAccounts.length > 0
-        ? topUnpaidAccounts.map((u, i) => `${i + 1}. **${u.fullName}** (${u.admissionNo} · ${u.className}): **₦${u.balanceNaira.toLocaleString()}** [${u.financialClearance}]`).join('\n')
-        : 'All currently rostered students have completed fee obligations (₦0 outstanding arrears).';
+        ? topUnpaidAccounts.map((u, i) => `${i + 1}. **${u.fullName}** (${u.admissionNo} Â· ${u.className}): **â‚¦${u.balanceNaira.toLocaleString()}** [${u.financialClearance}]`).join('\n')
+        : 'All currently rostered students have completed fee obligations (â‚¦0 outstanding arrears).';
 
       answer = `**Top Outstanding / Unpaid Tuition Balances (Executive View):**\n\n` +
         unpaidList +
-        `\n\n• **Summary:** Total Rostered: ${studentCount} | Cleared: ${feeClearanceStats.clearedCount} | Arrears: ${feeClearanceStats.arrearsCount}`;
+        `\n\nâ€¢ **Summary:** Total Rostered: ${studentCount} | Cleared: ${feeClearanceStats.clearedCount} | Arrears: ${feeClearanceStats.arrearsCount}`;
     } else {
-      answer = `**Access Restricted — Confidential Financial Balances**\n\n` +
+      answer = `**Access Restricted â€” Confidential Financial Balances**\n\n` +
         `Sensitive student fee balances, individual ledger debts, and monetary amounts are restricted to Authorized Executive Roles (Chairman, Executive Director, Head of School, Admin Officer, and Proprietress) under Julitola International Schools governance policy.\n\n` +
-        `• **Non-Monetary Overview:**\n` +
+        `â€¢ **Non-Monetary Overview:**\n` +
         `  - Total Enrolled Students: **${studentCount}**\n` +
         `  - Cleared: **${feeClearanceStats.clearedCount}**\n` +
         `  - In Arrears: **${feeClearanceStats.arrearsCount}**\n` +
@@ -1388,20 +1388,20 @@ Please provide an authoritative executive response strictly adhering to the syst
     }
   } else if (qLower.includes('summarize roster counts') || qLower.includes('roster counts')) {
     answer = `**Official School Roster Counts & Enrollment Summary:**\n\n` +
-      `• **Total Continuing Active Enrollment:** **${totalActive} learners**\n` +
-      `• **Alumni Archive (Class of 2026):** **34 Year 12 graduates** archived\n` +
-      `• **Gender Breakdown:** **${malesCount} Male** (${((malesCount / studentCount) * 100).toFixed(1)}%) · **${femalesCount} Female** (${((femalesCount / studentCount) * 100).toFixed(1)}%)\n` +
-      `• **Whole-School Attendance Benchmark:** **${avgAttendance}%**\n` +
-      `• **Whole-School Academic Average:** **${avgAcademic}%**\n\n` +
+      `â€¢ **Total Continuing Active Enrollment:** **${totalActive} learners**\n` +
+      `â€¢ **Alumni Archive (Class of 2026):** **34 Year 12 graduates** archived\n` +
+      `â€¢ **Gender Breakdown:** **${malesCount} Male** (${((malesCount / studentCount) * 100).toFixed(1)}%) Â· **${femalesCount} Female** (${((femalesCount / studentCount) * 100).toFixed(1)}%)\n` +
+      `â€¢ **Whole-School Attendance Benchmark:** **${avgAttendance}%**\n` +
+      `â€¢ **Whole-School Academic Average:** **${avgAcademic}%**\n\n` +
       `**Detailed Class Breakdown:**\n` +
       Object.entries(cohortBreakdown)
-        .map(([cls, cnt]) => `• **${cls}:** ${cnt} pupils (${((cnt / studentCount) * 100).toFixed(1)}% of student body)`)
+        .map(([cls, cnt]) => `â€¢ **${cls}:** ${cnt} pupils (${((cnt / studentCount) * 100).toFixed(1)}% of student body)`)
         .join('\n');
   } else if (isFeeQuery && !isAuthorized && (qLower.includes('amount') || qLower.includes('balance') || qLower.includes('money') || qLower.includes('naira') || qLower.includes('payroll') || qLower.includes('how much') || qLower.includes('sum') || qLower.includes('total paid') || qLower.includes('revenue') || qLower.includes('budget') || qLower.includes('cost'))) {
     // Strict Financial Masking Refusal for Unauthorized Callers
-    answer = `**Access Restricted — Confidential Financial Information**\n\n` +
+    answer = `**Access Restricted â€” Confidential Financial Information**\n\n` +
       `Sensitive financial details and individual fee balances are restricted to Authorized Executive Roles (Chairman, Executive Director, Head of School, Admin Officer, and Proprietress) in accordance with Julitola International Schools governance policy.\n\n` +
-      `• **Roster Fee Clearance Summary (Non-Monetary):**\n` +
+      `â€¢ **Roster Fee Clearance Summary (Non-Monetary):**\n` +
       `  - Cleared Students: **${feeClearanceStats.clearedCount}**\n` +
       `  - Students in Arrears: **${feeClearanceStats.arrearsCount}**\n` +
       `  - Blocked for Exam Gate Clearance: **${feeClearanceStats.blockedCount}**\n\n` +
@@ -1410,22 +1410,22 @@ Please provide an authoritative executive response strictly adhering to the syst
     if (isAuthorized) {
       const fo: any = financialOverview;
       answer = `**Official School Fee Compliance & Financial Ledger Briefing:**\n\n` +
-        `• **Overall Fee Compliance:**\n` +
+        `â€¢ **Overall Fee Compliance:**\n` +
         `  - Total Rostered Students: **${studentCount}**\n` +
-        `  - Billed Tuition: **₦${(fo.feeComplianceMetrics?.totalBilledTuitionNaira || 0).toLocaleString()}**\n` +
-        `  - Tuition Collected: **₦${(fo.feeComplianceMetrics?.totalTuitionCollectedNaira || 0).toLocaleString()}** (${fo.feeComplianceMetrics?.collectionPercentage || 0}% collection rate)\n` +
-        `  - Outstanding Arrears: **₦${(fo.feeComplianceMetrics?.outstandingArrearsNaira || 0).toLocaleString()}**\n\n` +
-        `• **Clearance Status Breakdown:**\n` +
+        `  - Billed Tuition: **â‚¦${(fo.feeComplianceMetrics?.totalBilledTuitionNaira || 0).toLocaleString()}**\n` +
+        `  - Tuition Collected: **â‚¦${(fo.feeComplianceMetrics?.totalTuitionCollectedNaira || 0).toLocaleString()}** (${fo.feeComplianceMetrics?.collectionPercentage || 0}% collection rate)\n` +
+        `  - Outstanding Arrears: **â‚¦${(fo.feeComplianceMetrics?.outstandingArrearsNaira || 0).toLocaleString()}**\n\n` +
+        `â€¢ **Clearance Status Breakdown:**\n` +
         `  - Cleared: **${feeClearanceStats.clearedCount} students**\n` +
         `  - Arrears: **${feeClearanceStats.arrearsCount} students**\n` +
         `  - Blocked: **${feeClearanceStats.blockedCount} students**\n\n` +
-        `• **Institutional Ledger Position:**\n` +
-        `  - Inflows: **₦${(fo.institutionalLedger?.totalInflowNaira || 0).toLocaleString()}**\n` +
-        `  - Outflows: **₦${(fo.institutionalLedger?.totalOutflowNaira || 0).toLocaleString()}** (includes staff payroll and bus fleet maintenance)\n` +
-        `  - Net Operating Position: **₦${(fo.institutionalLedger?.netOperationalBalanceNaira || 0).toLocaleString()}**`;
+        `â€¢ **Institutional Ledger Position:**\n` +
+        `  - Inflows: **â‚¦${(fo.institutionalLedger?.totalInflowNaira || 0).toLocaleString()}**\n` +
+        `  - Outflows: **â‚¦${(fo.institutionalLedger?.totalOutflowNaira || 0).toLocaleString()}** (includes staff payroll and bus fleet maintenance)\n` +
+        `  - Net Operating Position: **â‚¦${(fo.institutionalLedger?.netOperationalBalanceNaira || 0).toLocaleString()}**`;
     } else {
       answer = `**School Fee Clearance & Compliance Overview (Staff View):**\n\n` +
-        `• **Roster Compliance Distribution:**\n` +
+        `â€¢ **Roster Compliance Distribution:**\n` +
         `  - Cleared Students: **${feeClearanceStats.clearedCount}** (${((feeClearanceStats.clearedCount / studentCount) * 100).toFixed(1)}%)\n` +
         `  - Arrears Students: **${feeClearanceStats.arrearsCount}** (${((feeClearanceStats.arrearsCount / studentCount) * 100).toFixed(1)}%)\n` +
         `  - Blocked Students: **${feeClearanceStats.blockedCount}**\n\n` +
@@ -1433,20 +1433,20 @@ Please provide an authoritative executive response strictly adhering to the syst
     }
   } else if (isRosterQuery && (qLower.includes('compliance') || qLower.includes('archive') || qLower.includes('log') || qLower.includes('bucket'))) {
     answer = `**Roster Compliance Archives & Audit Trail:**\n\n` +
-      `• **Private Archive Bucket:** \`roster-compliance-archives\`\n` +
-      `• **Total Archived Roster Runs:** **${complianceLogs.length} verified registers**\n\n` +
+      `â€¢ **Private Archive Bucket:** \`roster-compliance-archives\`\n` +
+      `â€¢ **Total Archived Roster Runs:** **${complianceLogs.length} verified registers**\n\n` +
       `**Recent Archive Logs:**\n` +
       complianceLogs.map((l) =>
-        `• **${l.file_name}**\n  - Upload Date: ${new Date(l.upload_date).toLocaleString()}\n  - Verified By: ${l.admin_user_id} | Status: **${l.status}**\n  - Records: ${l.record_count || 'Full Roster'} | MIME: ${l.mime_type}\n  - Notes: ${l.notes || 'Roster verified'}`
+        `â€¢ **${l.file_name}**\n  - Upload Date: ${new Date(l.upload_date).toLocaleString()}\n  - Verified By: ${l.admin_user_id} | Status: **${l.status}**\n  - Records: ${l.record_count || 'Full Roster'} | MIME: ${l.mime_type}\n  - Notes: ${l.notes || 'Roster verified'}`
       ).join('\n\n');
   } else if (isRosterQuery || qLower.includes('cohort') || qLower.includes('graduate')) {
     answer = `**School Roster Metrics & Enrollment Health:**\n\n` +
-      `• **Total Active Enrolled Students:** **${totalActive} continuing learners** across Primary and Secondary cohorts.\n` +
-      `• **Graduated Alumni:** **${graduatedCount || 34} Year 12 alumni (Class of 2026)** completed and archived.\n` +
-      `• **Gender Distribution:** **${malesCount} Male** (${((malesCount / studentCount) * 100).toFixed(1)}%) · **${femalesCount} Female** (${((femalesCount / studentCount) * 100).toFixed(1)}%)\n` +
-      `• **Average Attendance Rate:** **${avgAttendance}%**\n` +
-      `• **Academic Average:** **${avgAcademic}%**\n\n` +
-      `• **Active Cohort Breakdown:**\n` +
+      `â€¢ **Total Active Enrolled Students:** **${totalActive} continuing learners** across Primary and Secondary cohorts.\n` +
+      `â€¢ **Graduated Alumni:** **${graduatedCount || 34} Year 12 alumni (Class of 2026)** completed and archived.\n` +
+      `â€¢ **Gender Distribution:** **${malesCount} Male** (${((malesCount / studentCount) * 100).toFixed(1)}%) Â· **${femalesCount} Female** (${((femalesCount / studentCount) * 100).toFixed(1)}%)\n` +
+      `â€¢ **Average Attendance Rate:** **${avgAttendance}%**\n` +
+      `â€¢ **Academic Average:** **${avgAcademic}%**\n\n` +
+      `â€¢ **Active Cohort Breakdown:**\n` +
       Object.entries(cohortBreakdown)
         .slice(0, 10)
         .map(([cls, cnt]) => `  - **${cls}**: ${cnt} students`)
@@ -1454,11 +1454,11 @@ Please provide an authoritative executive response strictly adhering to the syst
   } else {
     // School Analytics Briefing
     answer = `**Julitola Executive Analytics Briefing (${ACTIVE_DASHBOARD_DATE_ORDINAL}):**\n\n` +
-      `• **Enrollment & Roster Stability:** ${totalActive} active enrolled learners across continuing cohorts; 34 Class of 2026 Year 12 alumni graduated.\n` +
-      `• **Attendance Health:** Overall student attendance rate is verified at **${avgAttendance}%**.\n` +
-      `• **Academic Benchmarking:** Whole-school average score stands at **${avgAcademic}%** with positive term progress.\n` +
-      `• **Fee Clearance Status:** **${feeClearanceStats.clearedCount}** students cleared (${((feeClearanceStats.clearedCount / studentCount) * 100).toFixed(1)}%), **${feeClearanceStats.arrearsCount}** in arrears, **${feeClearanceStats.blockedCount}** blocked.\n` +
-      `• **Compliance Verification:** ${complianceLogs.length} verified roster archives logged in \`roster-compliance-archives\`.\n\n` +
+      `â€¢ **Enrollment & Roster Stability:** ${totalActive} active enrolled learners across continuing cohorts; 34 Class of 2026 Year 12 alumni graduated.\n` +
+      `â€¢ **Attendance Health:** Overall student attendance rate is verified at **${avgAttendance}%**.\n` +
+      `â€¢ **Academic Benchmarking:** Whole-school average score stands at **${avgAcademic}%** with positive term progress.\n` +
+      `â€¢ **Fee Clearance Status:** **${feeClearanceStats.clearedCount}** students cleared (${((feeClearanceStats.clearedCount / studentCount) * 100).toFixed(1)}%), **${feeClearanceStats.arrearsCount}** in arrears, **${feeClearanceStats.blockedCount}** blocked.\n` +
+      `â€¢ **Compliance Verification:** ${complianceLogs.length} verified roster archives logged in \`roster-compliance-archives\`.\n\n` +
       `${isAuthorized ? '*(Full Executive Financial Clearance Active)*' : '*(Staff View: Sensitive financial amounts masked)*'}`;
   }
 
@@ -3046,8 +3046,8 @@ Primary Teaching & Support Staff: 27 of 28 staff present (96.4%)
 - Lagos State Spelling Bee Preliminaries: 3 Julitola primary pupils have qualified for the State Finals: Adewale Toluwani (Grade 5), David Nwachukwu (Grade 4), and Fatima Bello (Grade 6).
 
 4. OPERATIONAL MATTERS & ALERTS
-- Classroom 2A Audio Center: Interactive phonics sound bar cable is frayed and buzzing intermittently. Requisition ISS-2026-095 submitted for replacement cable (Estimate: ₦25,000).
-- Reading Library Stock: Oxford Phonics Stage 3 Readers down to 2 sets for 34 pupils. Immediate replenishment of 8 sets required (Estimate: ₦45,000).
+- Classroom 2A Audio Center: Interactive phonics sound bar cable is frayed and buzzing intermittently. Requisition ISS-2026-095 submitted for replacement cable (Estimate: â‚¦25,000).
+- Reading Library Stock: Oxford Phonics Stage 3 Readers down to 2 sets for 34 pupils. Immediate replenishment of 8 sets required (Estimate: â‚¦45,000).
 
 5. IMPROVEMENTS IMPLEMENTED
 - Reorganized primary reading stations into Lexile color-coded reading baskets, reducing morning transition time to under 90 seconds.`;
@@ -3226,14 +3226,14 @@ app.post('/api/clinic/log-vital', async (req, res) => {
       timeIn: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       timeOut: status === 'Discharged to Class' ? now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : undefined,
       vitals: {
-        temperature: `${tempNum.toFixed(1)} °C`,
+        temperature: `${tempNum.toFixed(1)} Â°C`,
         bp: req.body.bp || '115/75 mmHg',
         pulse: req.body.pulse || (isHighFever ? '104 bpm' : '78 bpm'),
       },
       symptoms: `${symptomsArray.join(', ')}: ${notes || treatmentAction}`,
-      actionTaken: `${vitalRecord.treatmentAction}${vitalRecord.medicationAdministered ? ` · Meds: ${vitalRecord.medicationAdministered}` : ''}`,
+      actionTaken: `${vitalRecord.treatmentAction}${vitalRecord.medicationAdministered ? ` Â· Meds: ${vitalRecord.medicationAdministered}` : ''}`,
       isolationCheck: isHighFever || isEmergencyReferral,
-      isolationReason: isHighFever ? `Hyperpyrexia spike (${tempNum}°C) requiring isolation observation` : undefined,
+      isolationReason: isHighFever ? `Hyperpyrexia spike (${tempNum}Â°C) requiring isolation observation` : undefined,
       status: visitStatus,
       notes: `Logged via Clinical Ingestion Vital Register at ${watTimestamp}. ${notes}`.trim(),
       parentContacted: isCrisis,
@@ -3352,11 +3352,11 @@ app.post('/api/clinic/log-vital', async (req, res) => {
           incidentId: vitalId,
           title: isEmergencyReferral
             ? `EMERGENCY HOSPITAL REFERRAL: ${vitalRecord.fullName.toUpperCase()} (${vitalRecord.section.toUpperCase()})`
-            : `CRITICAL FEVER CODE-RED: ${vitalRecord.fullName.toUpperCase()} (${tempNum}°C)`,
+            : `CRITICAL FEVER CODE-RED: ${vitalRecord.fullName.toUpperCase()} (${tempNum}Â°C)`,
           department: 'Clinic / Healing Bay',
-          description: `Healing Bay Emergency Escalation: ${vitalRecord.fullName} (${vitalRecord.section}) recorded body temperature of ${tempNum}°C with symptoms [${symptomsArray.join(', ')}]. Treatment: ${vitalRecord.treatmentAction}. Status: ${vitalRecord.status}. Timestamp: ${watTimestamp}.`,
+          description: `Healing Bay Emergency Escalation: ${vitalRecord.fullName} (${vitalRecord.section}) recorded body temperature of ${tempNum}Â°C with symptoms [${symptomsArray.join(', ')}]. Treatment: ${vitalRecord.treatmentAction}. Status: ${vitalRecord.status}. Timestamp: ${watTimestamp}.`,
           breachedVariable: isHighFever
-            ? `Body Temperature ${tempNum}°C (Exceeds 39.0°C Medical Ceiling)`
+            ? `Body Temperature ${tempNum}Â°C (Exceeds 39.0Â°C Medical Ceiling)`
             : `Emergency Hospital Referral Flagged for ${vitalRecord.section}`,
           severity: 'CRITICAL',
         });
@@ -3537,7 +3537,7 @@ app.post('/api/healing-bay/visits', (req, res) => {
       timeIn,
       timeOut,
       vitals: {
-        temperature: vitals.temperature || '36.8 °C',
+        temperature: vitals.temperature || '36.8 Â°C',
         bp: vitals.bp || '110/70 mmHg',
         pulse: vitals.pulse || '75 bpm',
       },
@@ -4134,7 +4134,7 @@ app.post('/api/healing-bay/ai-advisor', async (req, res) => {
     return res.status(400).json({ success: false, error: 'Clinical prompt query is required.' });
   }
 
-  const DISCLAIMER_HEADER = `> ⚠️ **General Medical Information Only — Not a Diagnostic Tool.**\n> *This guidance is synthesized by the AI Clinical Advisor (Gemini 3.8 Flash) for licensed school health personnel at Julitola International Schools to assist with health policy drafting, standardized first-aid compliance, and safety documentation. It does NOT replace a clinical doctor's examination or emergency hospital triage.*\n\n`;
+  const DISCLAIMER_HEADER = `> âš ï¸ **General Medical Information Only â€” Not a Diagnostic Tool.**\n> *This guidance is synthesized by the AI Clinical Advisor (Gemini 3.8 Flash) for licensed school health personnel at Julitola International Schools to assist with health policy drafting, standardized first-aid compliance, and safety documentation. It does NOT replace a clinical doctor's examination or emergency hospital triage.*\n\n`;
 
   // System instruction specifically tailored for school clinic health officer role
   const systemInstruction = `You are the Healing Bay AI Clinical Advisor for Julitola International Schools, supporting registered school nurses (James Esther Ifeoluwa, Suleiman Queen Esther, and Yusuf Blessing Adomu) and supervisor Mr. Shola Durowaiye.
@@ -4171,7 +4171,7 @@ CRITICAL RULES:
       return res.json({
         success: true,
         model: 'gemini-3.8-flash',
-        disclaimer: 'General Medical Information Only — Not a Diagnostic Tool.',
+        disclaimer: 'General Medical Information Only â€” Not a Diagnostic Tool.',
         advisorResponse: `${DISCLAIMER_HEADER}${generatedText}`,
         task,
         timestamp: new Date().toISOString(),
@@ -4186,37 +4186,37 @@ CRITICAL RULES:
       fallbackText = `### Julitola International Schools Clinical Health Guideline\n\n` +
         `**Topic:** Pediatric Health Protocol & Fever/Asthma Management\n\n` +
         `#### 1. Clinical Protocol for Healing Bay Nurses\n` +
-        `• **Vital Signs Baseline:** Record Temp, BP, Pulse, SpO2 immediately upon arrival.\n` +
-        `• **Triage Criteria:** Temperature ≥ 38.5°C or SpO2 < 95% warrants immediate isolation and parent contact.\n` +
-        `• **Asthma Exacerbation:** Check student health flag file. Administer 2 puffs Salbutamol via spacer in upright Fowler position.\n\n` +
+        `â€¢ **Vital Signs Baseline:** Record Temp, BP, Pulse, SpO2 immediately upon arrival.\n` +
+        `â€¢ **Triage Criteria:** Temperature â‰¥ 38.5Â°C or SpO2 < 95% warrants immediate isolation and parent contact.\n` +
+        `â€¢ **Asthma Exacerbation:** Check student health flag file. Administer 2 puffs Salbutamol via spacer in upright Fowler position.\n\n` +
         `#### 2. Isolation & Contagion Control\n` +
-        `• Hold students presenting with persistent coughing, conjunctivitis, or febrile rash in **Isolation Cubicle #1**.\n` +
-        `• Ensure continuous hydration (ORS or clean water) and mask provision.\n\n` +
+        `â€¢ Hold students presenting with persistent coughing, conjunctivitis, or febrile rash in **Isolation Cubicle #1**.\n` +
+        `â€¢ Ensure continuous hydration (ORS or clean water) and mask provision.\n\n` +
         `#### 3. Hospital Referral Triggers\n` +
-        `• Cyanosis, chest indrawing, uncontrolled vomiting, or fever persisting past 60 minutes.\n\n` +
-        `*Prepared by Healing Bay Clinical Team · Authorized for Julitola International Schools.*`;
+        `â€¢ Cyanosis, chest indrawing, uncontrolled vomiting, or fever persisting past 60 minutes.\n\n` +
+        `*Prepared by Healing Bay Clinical Team Â· Authorized for Julitola International Schools.*`;
     } else if (task === 'compliance' || qLower.includes('compliance') || qLower.includes('standard') || qLower.includes('first aid')) {
       fallbackText = `### Standardized First-Aid Compliance Metrics (Julitola Benchmark)\n\n` +
         `#### 1. Regulatory Standards (WHO & Nigerian Ministry of Health)\n` +
-        `• **Response Time Benchmark:** On-site nurse response within **< 5 minutes** of campus call.\n` +
-        `• **First Aid Kit Roster:** Inspected weekly with minimum 10 sterile gauze packs, antiseptic solution, splints, and ice packs.\n` +
-        `• **Mandatory Stock Par Levels:** Epinephrine autoinjector (or antihistamine), Salbutamol inhaler, Paracetamol syrup, ORS sachets.\n\n` +
+        `â€¢ **Response Time Benchmark:** On-site nurse response within **< 5 minutes** of campus call.\n` +
+        `â€¢ **First Aid Kit Roster:** Inspected weekly with minimum 10 sterile gauze packs, antiseptic solution, splints, and ice packs.\n` +
+        `â€¢ **Mandatory Stock Par Levels:** Epinephrine autoinjector (or antihistamine), Salbutamol inhaler, Paracetamol syrup, ORS sachets.\n\n` +
         `#### 2. Documentation & Inspection Metrics\n` +
-        `• Every visit must capture: Student Name, Class, Nurse on Duty, Time In/Out, Vitals, Symptoms, Action Taken, and Isolation Check.\n` +
-        `• Supervisor Mr. Shola Durowaiye review cycle: Weekly requisition audits and injury hazard mitigation.`;
+        `â€¢ Every visit must capture: Student Name, Class, Nurse on Duty, Time In/Out, Vitals, Symptoms, Action Taken, and Isolation Check.\n` +
+        `â€¢ Supervisor Mr. Shola Durowaiye review cycle: Weekly requisition audits and injury hazard mitigation.`;
     } else if (task === 'format_report' || qLower.includes('report') || qLower.includes('injury')) {
       fallbackText = `### Official Campus Incident Safety Audit Report\n\n` +
         `**Date:** ${new Date().toLocaleDateString('en-GB')} | **Reporting Nurse:** ${nurseName}\n` +
         `**Reviewed By:** Supervisor Mr. Shola Durowaiye\n\n` +
         `#### 1. Incident Overview\n` +
-        `• **Location & Severity:** Campus Outdoor Area · Moderate Safety Alert\n` +
-        `• **Raw Observation:** ${prompt}\n\n` +
+        `â€¢ **Location & Severity:** Campus Outdoor Area Â· Moderate Safety Alert\n` +
+        `â€¢ **Raw Observation:** ${prompt}\n\n` +
         `#### 2. Clinical Care Administered\n` +
-        `• Immediate wound irrigation with sterile normal saline and antiseptic dressing.\n` +
-        `• Neurovascular assessment normal. Parent and supervisor notified within 15 minutes.\n\n` +
+        `â€¢ Immediate wound irrigation with sterile normal saline and antiseptic dressing.\n` +
+        `â€¢ Neurovascular assessment normal. Parent and supervisor notified within 15 minutes.\n\n` +
         `#### 3. Preventive Safety Recommendations\n` +
-        `• Facilities team to inspect equipment playground anchors and install protective padding.\n` +
-        `• Increase duty teacher surveillance during morning and lunch breaks.`;
+        `â€¢ Facilities team to inspect equipment playground anchors and install protective padding.\n` +
+        `â€¢ Increase duty teacher surveillance during morning and lunch breaks.`;
     } else {
       fallbackText = `### Clinical Advisory Information\n\n` +
         `Based on your query regarding "${prompt}":\n\n` +
@@ -4230,7 +4230,7 @@ CRITICAL RULES:
     return res.json({
       success: true,
       model: 'gemini-3.8-flash (Offline Intelligence Engine)',
-      disclaimer: 'General Medical Information Only — Not a Diagnostic Tool.',
+      disclaimer: 'General Medical Information Only â€” Not a Diagnostic Tool.',
       advisorResponse: `${DISCLAIMER_HEADER}${fallbackText}`,
       task,
       timestamp: new Date().toISOString(),
@@ -4478,7 +4478,7 @@ app.post(['/api/healing-bay/upload-report', '/api/healing-bay/medical-reports'],
         timeIn: '08:30 AM',
         timeOut: '09:15 AM',
         vitals: req.body.vitals || {
-          temperature: '37.1 °C',
+          temperature: '37.1 Â°C',
           bp: '115/75 mmHg',
           pulse: '78 bpm',
         },
@@ -5274,7 +5274,7 @@ app.get('/api/academic/subject-students', (req, res) => {
       if (!isSubjectInDepartment(cleanSubject, authCtx.normalizedDepartment)) {
         return res.status(403).json({
           success: false,
-          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} · ${authCtx.normalizedDepartment}) is restricted from auditing student manifests for subject "${cleanSubject}". Active departmental domain authorization required.`,
+          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} Â· ${authCtx.normalizedDepartment}) is restricted from auditing student manifests for subject "${cleanSubject}". Active departmental domain authorization required.`,
           code: 'HOD_DOMAIN_COMPLIANCE_LOCK',
           supervisorDepartment: authCtx.normalizedDepartment,
         });
@@ -6266,7 +6266,7 @@ app.post(['/api/observations/verify-appointment', '/api/observation/verify-appoi
           success: false,
           authorized: false,
           code: 'HOD_DOMAIN_COMPLIANCE_LOCK',
-          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} · ${authCtx.normalizedDepartment}) is not authorized to initialize classroom observations for ${teacher.fullName} on "${subject}". An active appointment matching the "${authCtx.normalizedDepartment}" domain is strictly required.`,
+          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} Â· ${authCtx.normalizedDepartment}) is not authorized to initialize classroom observations for ${teacher.fullName} on "${subject}". An active appointment matching the "${authCtx.normalizedDepartment}" domain is strictly required.`,
           supervisorDepartment: authCtx.normalizedDepartment,
           teacherAppointments: teacher.appointments,
         });
@@ -6372,7 +6372,7 @@ app.post('/api/appraisal/double-loop', (req, res) => {
         return res.status(403).json({
           success: false,
           code: 'HOD_DOMAIN_COMPLIANCE_LOCK',
-          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} · ${authCtx.normalizedDepartment}) cannot submit an observation for governing department "${normGovDept}".`,
+          error: `Contextual Hard Compliance Lock: Supervisor (${authCtx.role} Â· ${authCtx.normalizedDepartment}) cannot submit an observation for governing department "${normGovDept}".`,
         });
       }
     }
@@ -7291,13 +7291,13 @@ app.post('/api/kpi/gemini-score', async (req, res) => {
     if (!geminiReport) {
       const p = scoringPayload.contextPayload;
       geminiReport = `**Julitola International Schools (JTIS) Institutional Compliance Certification**\n` +
-        `**Official: ${p.officerName} (${p.roleTitle})** · Date: ${p.activeDashboardDate}\n` +
-        `• **Absolute Compliance Multiplier:** **${p.absoluteComplianceMultiplier.toFixed(4)}** (${(p.absoluteComplianceMultiplier * 100).toFixed(2)}%)\n` +
-        `• **Institutional Grade:** **${p.complianceGrade}** (Critical Breaches: ${p.criticalBreachesCount})\n\n` +
+        `**Official: ${p.officerName} (${p.roleTitle})** Â· Date: ${p.activeDashboardDate}\n` +
+        `â€¢ **Absolute Compliance Multiplier:** **${p.absoluteComplianceMultiplier.toFixed(4)}** (${(p.absoluteComplianceMultiplier * 100).toFixed(2)}%)\n` +
+        `â€¢ **Institutional Grade:** **${p.complianceGrade}** (Critical Breaches: ${p.criticalBreachesCount})\n\n` +
         `**Metric Boundaries Summary:**\n` +
-        p.boundaryAuditMatrix.map((m: any) => `• **${m.metric}:** ${m.actual} [Target: ${m.target}] → ${m.status} (${m.compliant ? 'COMPLIANT' : 'BREACH'})`).join('\n') +
+        p.boundaryAuditMatrix.map((m: any) => `â€¢ **${m.metric}:** ${m.actual} [Target: ${m.target}] â†’ ${m.status} (${m.compliant ? 'COMPLIANT' : 'BREACH'})`).join('\n') +
         `\n\n**Actionable Directives (24-48h SLA):**\n` +
-        p.remedialDirectives.map((d: string) => `• ${d}`).join('\n');
+        p.remedialDirectives.map((d: string) => `â€¢ ${d}`).join('\n');
     }
 
     return res.json({
@@ -7903,7 +7903,7 @@ app.post('/api/notifications/crisis', (req, res) => {
 
     const resolvedDesc = description || (
       typeof emergencyResponseTimeMinutes === 'number'
-        ? `Emergency medical response clock registered ${emergencyResponseTimeMinutes} mins, exceeding mandatory ≤10m ceiling.`
+        ? `Emergency medical response clock registered ${emergencyResponseTimeMinutes} mins, exceeding mandatory â‰¤10m ceiling.`
         : 'Critical operational variable breached regulatory safety parameters. Dual governance protocol engaged.'
     );
 
@@ -8080,3 +8080,5 @@ async function startServer() {
 startServer().catch((err) => {
   console.error('[JTOS Server] Fatal startup failure:', err);
 });
+
+export default app;
